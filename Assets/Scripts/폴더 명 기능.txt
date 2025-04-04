@@ -1,0 +1,22 @@
+📌 폴더 설명
+1️⃣ 핵심 시스템
+Core → 게임의 핵심적인 시스템 (싱글톤, 이벤트 시스템 등)
+Managers → 씬 전환, 게임 상태 관리 등 전역 관리 기능을 담당
+Controllers → 게임 내 각종 시스템을 제어하는 스크립트 (예: PlayerController)
+Services → 외부 API 통신, 광고, 분석, 인앱결제 관련 코드
+2️⃣ 데이터 관련
+Data → JSON, ScriptableObject, CSV 데이터 관리
+SaveSystem → 세이브/로드 관련 코드
+3️⃣ 게임 플레이 관련
+Gameplay → 전반적인 게임플레이 관련 코드
+Characters → 플레이어 캐릭터 관련 코드
+Enemies → 적 캐릭터 관련 코드
+Items → 아이템 관련 코드
+Audio → 사운드 관련 코드 (배경음악, 효과음 등)
+4️⃣ UI 관련
+UI → UI 관련 코드 (메뉴, 버튼, UI 매니저 등)
+5️⃣ 네트워크 & 외부 기능
+Networking → 네트워크 기능 (서버 통신, API 요청 등)
+Extensions → 유틸리티 함수, 확장 메서드 등
+Debugging → 디버깅 관련 기능 (로그, FPS 표시 등)
+ThirdParty → 외부 플러그인, Asset Store 패키지 관련 코드
