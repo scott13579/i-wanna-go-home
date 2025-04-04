@@ -1,0 +1,17 @@
+Animations	애니메이션 클립 (.anim), 컨트롤러 (.controller)	캐릭터, UI 애니메이션 저장
+Audio	배경음악 (BGM), 효과음 (SFX), 음성 파일	.mp3, .wav 등
+Materials	머테리얼 (.mat) 저장	PBR 머테리얼, 셰이더 적용
+Models	3D 모델 파일 (.fbx, .obj)	Blender, Maya 등에서 가져옴
+Prefabs	프리팹 (.prefab) 저장	캐릭터, 아이템, UI 등 프리팹화된 오브젝트
+Scenes	씬 파일 (.unity) 저장	MainMenu.unity, Level1.unity 등
+Shaders	셰이더 (.shader, .compute) 저장	커스텀 렌더링 효과
+Textures	텍스처 (.png, .jpg, .tga) 저장	Diffuse, Normal, Specular 등
+UI	UI 관련 리소스 (이미지, 버튼, 패널)	.png, .sprite, .prefab 등
+Plugins	외부 플러그인 저장	Unity Asset Store, DLL 파일 등
+Resources	Resources.Load() 로 불러올 파일 저장	런타임 리소스 로딩
+StreamingAssets	스트리밍 전용 파일 (.mp4, .json)	동영상, 데이터 파일
+VFX	파티클 효과 (.vfx, .prefab) 저장	이펙트, 폭발, 불꽃
+Fonts	폰트 (.ttf, .otf) 저장	UI에서 사용
+Localization	다국어 지원 데이터	JSON, CSV 파일
+Editor	Unity Editor 전용 스크립트	에디터 확장 기능
+ThirdParty	외부 라이브러리 및 애셋	유니티 애셋 스토어 등
