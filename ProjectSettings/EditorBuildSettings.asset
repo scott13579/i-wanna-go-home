@@ -8,4 +8,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Test/TestGameScene.unity
+    guid: bbc664d2dfb3746429f22c88a3c97c23
+  - enabled: 1
+    path: Assets/Scenes/Test/TestMainScene.unity
+    guid: facabf099e1e2884693e1dd7dabac410
+  - enabled: 1
+    path: Assets/Scenes/Test/TestLoadingScene.unity
+    guid: c148f8d59c997664ba9ec8ccbd18ce1d
   m_configObjects: {}
