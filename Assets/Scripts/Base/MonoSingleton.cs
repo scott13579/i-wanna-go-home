@@ -1,8 +1,7 @@
-﻿// MonoSingleton.cs
+﻿using UnityEngine;
 
-using UnityEngine;
-
-namespace Base {
+namespace Base
+{
     public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T>
     {
         private static T _instance;
@@ -28,7 +27,7 @@ namespace Base {
             if (_instance == null)
             {
                 _instance = (T)this;
-                DontDestroyOnLoad(gameObject);
+                // DontDestroyOnLoad 제거됨 — 하위 클래스에서 명시적으로 호출하도록 변경
             }
             else
             {
