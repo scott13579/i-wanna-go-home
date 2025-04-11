@@ -152,7 +152,7 @@ GameObject:
   - component: {fileID: 551865862718578537}
   - component: {fileID: 8814752171170105370}
   m_Layer: 5
-  m_Name: Canvas (2)
+  m_Name: SettingsPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
