@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -121,7 +121,133 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: buttons_bg_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 706
+        width: 370
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 68, y: 50, z: 57, w: 57}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c95fa772a2a01e34a8f8e93010b25915
+      internalID: -575628363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_bg_1
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 245
+        width: 370
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 56, y: 58, z: 55, w: 59}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68c25131dafc44a4c8911601a15e269d
+      internalID: 2068213781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_bg_2
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 708
+        width: 370
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 64, y: 59, z: 63, w: 52}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fee53934dc75a04b88ef3dd191811ed
+      internalID: -1264315561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_bg_3
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 246
+        width: 370
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 59, y: 50, z: 59, w: 52}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb7122b5ab6fee842a9efab0f642f259
+      internalID: -1030355800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_bg_4
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 8
+        width: 370
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 66, y: 54, z: 62, w: 56}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40ed33c9f5ff5044bd3db1b9e33a3e8
+      internalID: 136441272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buttons_bg_5
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 8
+        width: 370
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 56, y: 47, z: 50, w: 50}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fcdc4c5af269bf4694228d80a14a43e
+      internalID: 535002588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +258,13 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      buttons_bg_0: -575628363
+      buttons_bg_1: 2068213781
+      buttons_bg_2: -1264315561
+      buttons_bg_3: -1030355800
+      buttons_bg_4: 136441272
+      buttons_bg_5: 535002588
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
