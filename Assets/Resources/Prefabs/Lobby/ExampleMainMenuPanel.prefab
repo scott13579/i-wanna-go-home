@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 671045480110585621}
   - component: {fileID: 1706161900411038497}
   m_Layer: 5
-  m_Name: MainMenuPanel
+  m_Name: ExampleMainMenuPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
