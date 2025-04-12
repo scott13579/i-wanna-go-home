@@ -1,14 +1,9 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
 
-public class LobbyUIContext : UIContext
-{
-    public override Dictionary<UIPanelType, GameObject> GetPanelPrefabs()
-    {
-        return new Dictionary<UIPanelType, GameObject>
-        {
-            { UIPanelType.MainMenu, Resources.Load<GameObject>("Prefabs/Lobby/MainMenuPanel") },
-            { UIPanelType.Settings, Resources.Load<GameObject>("Prefabs/Lobby/SettingsPanel") }
+public class LobbyUIContext : IUIPanelProvider {
+    public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
+        new() {
+            { UIPanelType.MainMenu, new UIElementInfo("Prefabs/Lobby/LobbyPanel", "UIRoot/MainArea") },
+            { UIPanelType.Inventory, new UIElementInfo("Prefabs/Game/GamePanel", "UIRoot/MainArea") }
         };
-    }
 }
