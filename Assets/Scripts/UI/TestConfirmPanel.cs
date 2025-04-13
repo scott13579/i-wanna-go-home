@@ -2,11 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class TestConfirmPanel : PanelBase
 {
-    [SerializeField] private Text titleText;
-    [SerializeField] private Text messageText;
+    [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private TextMeshProUGUI descriptionText;
     [SerializeField] private Button okButton;
 
     protected override void Start()
@@ -17,14 +18,14 @@ public class TestConfirmPanel : PanelBase
         // 패널 타입에 따른 추가 버튼 이벤트 설정
         SetButtonAction(okButton, () =>
         {
-            Debug.Log("확인했습니다!");
+            Debug.Log("Confirm!");
             HideSelf();
         });
     }
 
     public override void Init()
     {
-        titleText.text = "확인팝업";
-        messageText.text = "확인팝업 설명";
+        titleText.text = "Confirm";
+        descriptionText.text = "Confirm Description";
     }
 }

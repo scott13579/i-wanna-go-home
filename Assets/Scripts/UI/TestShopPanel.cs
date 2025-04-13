@@ -2,11 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class TestShopPanel : PanelBase
 {
-    [SerializeField] private Text titleText;
-    [SerializeField] private Text messageText;
+    [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private TextMeshProUGUI descriptionText;
     [SerializeField] private Button buyButton;
 
     protected override void Start()
@@ -16,15 +17,15 @@ public class TestShopPanel : PanelBase
         // 패널 타입에 따른 추가 버튼 이벤트 설정
         SetButtonAction(buyButton, ()=>
         {
-            Debug.Log("아이템 구매!"); 
+            Debug.Log("Buy Item!"); 
         });
        
     }
 
     public override void Init()
     {
-        titleText.text = "상점";
-        messageText.text = "상점 설명";
+        titleText.text = "Shop";
+        descriptionText.text = "Shop Description";
     }
 
    
