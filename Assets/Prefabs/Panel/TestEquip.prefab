@@ -868,7 +868,7 @@ GameObject:
   - component: {fileID: 8556579201647377740}
   - component: {fileID: 1126093413644115421}
   - component: {fileID: 6773607533459563320}
-  - component: {fileID: 3379491276352983889}
+  - component: {fileID: 4271033891559394963}
   m_Layer: 5
   m_Name: TestEquip
   m_TagString: Untagged
@@ -934,7 +934,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3379491276352983889
+--- !u!114 &4271033891559394963
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -943,7 +943,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8169551526791016113}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90bb2424850dab2489cbd1ba1e99f692, type: 3}
+  m_Script: {fileID: 11500000, guid: 510bb6840e0a57b489e2f0b36a89eee4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   panelType: 0
