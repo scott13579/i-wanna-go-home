@@ -9,13 +9,18 @@ public class PanelBase : MonoBehaviour
 
     [SerializeField] Button closeButton;
 
-    private void Start()
+    protected virtual void Start()
     {
-        // 팝업 닫기 자동 설정
-        closeButton.onClick.RemoveAllListeners();
-        closeButton.onClick.AddListener(HideSelf);
+        // 팝업 닫기 공통 자동 설정
+        SetButtonAction(closeButton, HideSelf);
     }
 
+    // 버튼과 함수를 받아서 클릭이벤트 새로 할당하는 함수
+    public void SetButtonAction(Button button, UnityEngine.Events.UnityAction action)
+    {
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(action);
+    }
 
     public void HideSelf()
     {
