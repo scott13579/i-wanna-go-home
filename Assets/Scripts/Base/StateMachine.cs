@@ -1,17 +1,18 @@
-﻿namespace Base {
-    public class StateMachine {
-        private BaseState currentState;
+﻿using UnityEngine;
 
-        public void ChangeState(BaseState newState)
-        {
-            currentState?.Exit();
-            currentState = newState;
-            currentState.Enter();
-        }
+public class StateMachine
+{
+    private State _currentState;
 
-        public void Update()
-        {
-            currentState?.Update();
-        }
+    public void ChangeState(State newState)
+    {
+        _currentState?.OnExit();
+        _currentState = newState;
+        _currentState?.OnEnter();
+    }
+
+    public void Update()
+    {
+        _currentState?.OnUpdate();
     }
 }
