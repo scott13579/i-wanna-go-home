@@ -574,6 +574,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Loading Panel
       objectReference: {fileID: 0}
+    - target: {fileID: 833086123565842070, guid: 4454689837b26e24398f92f9f0092e30,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1662072746885209169, guid: 4454689837b26e24398f92f9f0092e30,
         type: 3}
       propertyPath: m_Pivot.x
