@@ -13,7 +13,7 @@ public class BossIdleState : IState
 
     public void OnEnter()
     {
-        Debug.Log("º¸½º: ´ë±â »óÅÂ ÁøÀÔ");
+        Debug.Log("ë³´ìŠ¤: ëŒ€ê¸° ìƒíƒœ ì§„ì…");
     }
 
     public void OnUpdate()
@@ -26,13 +26,13 @@ public class BossIdleState : IState
             }
             else
             {
-                boss.MoveToPlayer(); // ±âÁ¸ ¸Ş¼­µå Àç»ç¿ë
+                boss.MoveToPlayer(); // ê¸°ì¡´ ë©”ì„œë“œ ì¬ì‚¬ìš©
             }
         }
     }
 
     public void OnExit()
     {
-        Debug.Log("º¸½º: ´ë±â »óÅÂ Á¾·á");
+        Debug.Log("ë³´ìŠ¤: ëŒ€ê¸° ìƒíƒœ ì¢…ë£Œ");
     }
 }

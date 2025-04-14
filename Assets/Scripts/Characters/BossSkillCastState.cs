@@ -15,9 +15,9 @@ public class BossSkillCastState : IState
 
     public void OnEnter()
     {
-        Debug.Log("º¸½º ½ºÅ³ ½ÃÀü ½ÃÀÛ!");
+        Debug.Log("ë³´ìŠ¤ ìŠ¤í‚¬ ì‹œì „ ì‹œì‘!");
         timer = 0f;
-        // TODO: Ä³½ºÆÃ ¾Ö´Ï¸ŞÀÌ¼Ç or ÀÌÆåÆ® ½ÃÀÛ
+        // TODO: ìºìŠ¤íŒ… ì• ë‹ˆë©”ì´ì…˜ or ì´í™íŠ¸ ì‹œì‘
     }
 
     public void OnUpdate()
@@ -32,12 +32,12 @@ public class BossSkillCastState : IState
 
     public void OnExit()
     {
-        Debug.Log("º¸½º ½ºÅ³ ½ÃÀü Á¾·á");
-        // TODO: Ä³½ºÆÃ ¾Ö´Ï¸ŞÀÌ¼Ç Á¤¸®
+        Debug.Log("ë³´ìŠ¤ ìŠ¤í‚¬ ì‹œì „ ì¢…ë£Œ");
+        // TODO: ìºìŠ¤íŒ… ì• ë‹ˆë©”ì´ì…˜ ì •ë¦¬
     }
 
     private void CastSkill()
     {
-        boss.AttackPlayer(); // ¿ø·¡ ÀÖ´ø °­·ÂÇÑ °ø°İ È£Ãâ
+        boss.AttackPlayer(); // ì›ë˜ ìˆë˜ ê°•ë ¥í•œ ê³µê²© í˜¸ì¶œ
     }
 }

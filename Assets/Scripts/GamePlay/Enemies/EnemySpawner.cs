@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    // (Àû »ı¼º±â, ¿şÀÌºê ½Ã½ºÅÛ)
+    // (ì  ìƒì„±ê¸°, ì›¨ì´ë¸Œ ì‹œìŠ¤í…œ)
     public void SpawnWave(int count) { /* Instantiate enemies */ }
 
 }
