@@ -23636,7 +23636,7 @@ GameObject:
   - component: {fileID: 8259878892552260801}
   - component: {fileID: 4478048637016598538}
   m_Layer: 0
-  m_Name: WorldBlock
+  m_Name: ExampleWorldBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
