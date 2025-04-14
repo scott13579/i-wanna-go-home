@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SceneTransitionManager : Singleton<SceneTransitionManager>
 {
-    // (ÆäÀÌµå ÀÎ/¾Æ¿ô µî ¾À ÀüÈ¯ È¿°ú)
+    // (í˜ì´ë“œ ì¸/ì•„ì›ƒ ë“± ì”¬ ì „í™˜ íš¨ê³¼)
     public void FadeToScene(string sceneName) { /* fade out, load, fade in */ }
 
 }

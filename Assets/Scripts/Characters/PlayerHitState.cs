@@ -15,9 +15,9 @@ public class PlayerHitState : IState
 
     public void OnEnter()
     {
-        Debug.Log("ÇÃ·¹ÀÌ¾î ÇÇ°İ »óÅÂ ÁøÀÔ");
+        Debug.Log("í”Œë ˆì´ì–´ í”¼ê²© ìƒíƒœ ì§„ì…");
         timer = 0f;
-        // TODO: ÇÇ°İ ¾Ö´Ï¸ŞÀÌ¼Ç Àç»ı, ¹«Àû »óÅÂ ÁøÀÔ µî
+        // TODO: í”¼ê²© ì• ë‹ˆë©”ì´ì…˜ ì¬ìƒ, ë¬´ì  ìƒíƒœ ì§„ì… ë“±
     }
 
     public void OnUpdate()
@@ -31,7 +31,7 @@ public class PlayerHitState : IState
 
     public void OnExit()
     {
-        Debug.Log("ÇÃ·¹ÀÌ¾î ÇÇ°İ »óÅÂ Á¾·á");
-        // TODO: ¹«Àû ÇØÁ¦ µî
+        Debug.Log("í”Œë ˆì´ì–´ í”¼ê²© ìƒíƒœ ì¢…ë£Œ");
+        // TODO: ë¬´ì  í•´ì œ ë“±
     }
 }

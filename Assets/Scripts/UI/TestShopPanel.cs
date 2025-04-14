@@ -14,7 +14,7 @@ public class TestShopPanel : PanelBase
     {
         base.Start();
 
-        // ÆÐ³Î Å¸ÀÔ¿¡ µû¸¥ Ãß°¡ ¹öÆ° ÀÌº¥Æ® ¼³Á¤
+        // íŒ¨ë„ íƒ€ìž…ì— ë”°ë¥¸ ì¶”ê°€ ë²„íŠ¼ ì´ë²¤íŠ¸ ì„¤ì •
         SetButtonAction(buyButton, ()=>
         {
             Debug.Log("Buy Item!"); 

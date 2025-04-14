@@ -15,9 +15,9 @@ public class BossPhaseChangeState : IState
 
     public void OnEnter()
     {
-        Debug.Log("º¸½º ÆäÀÌÁî ÀüÈ¯ ½ÃÀÛ!");
+        Debug.Log("ë³´ìŠ¤ í˜ì´ì¦ˆ ì „í™˜ ì‹œì‘!");
         timer = 0f;
-        // TODO: ÀÌÆåÆ®³ª Ä«¸Ş¶ó ¿¬Ãâ, ¹«Àû Ã³¸® µî
+        // TODO: ì´í™íŠ¸ë‚˜ ì¹´ë©”ë¼ ì—°ì¶œ, ë¬´ì  ì²˜ë¦¬ ë“±
         boss.MakeInvincible(true);
     }
 
@@ -26,15 +26,15 @@ public class BossPhaseChangeState : IState
         timer += Time.deltaTime;
         if (timer >= transitionTime)
         {
-            boss.ChangePhase();  // ½ÇÁ¦ ÆäÀÌÁî º¯È­ Ã³¸®
+            boss.ChangePhase();  // ì‹¤ì œ í˜ì´ì¦ˆ ë³€í™” ì²˜ë¦¬
             boss.StateMachine.ChangeState(new BossIdleState(boss));
         }
     }
 
     public void OnExit()
     {
-        Debug.Log("º¸½º ÆäÀÌÁî ÀüÈ¯ Á¾·á");
+        Debug.Log("ë³´ìŠ¤ í˜ì´ì¦ˆ ì „í™˜ ì¢…ë£Œ");
         boss.MakeInvincible(false);
-        // TODO: ¿¬Ãâ Á¾·á, ¹«Àû ÇØÁ¦ µî
+        // TODO: ì—°ì¶œ ì¢…ë£Œ, ë¬´ì  í•´ì œ ë“±
     }
 }

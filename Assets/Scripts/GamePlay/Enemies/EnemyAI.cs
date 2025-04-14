@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
 {
-    // (ÀÌµ¿/ÃßÀû/°ø°İ ÆĞÅÏ)
+    // (ì´ë™/ì¶”ì /ê³µê²© íŒ¨í„´)
     public Transform target;
     void Update() { /* chase/attack logic */ }
 }

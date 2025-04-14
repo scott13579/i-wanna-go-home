@@ -21,7 +21,7 @@ public abstract class EnemyBase : MonoBehaviour
         StateMachine.Update();
     }
 
-    // °øÅë Çàµ¿ Á¤ÀÇ
+    // ê³µí†µ í–‰ë™ ì •ì˜
     public virtual bool CanSeePlayer() => false;
     public virtual void MoveToPlayer() { }
     public virtual bool IsInAttackRange() => false;

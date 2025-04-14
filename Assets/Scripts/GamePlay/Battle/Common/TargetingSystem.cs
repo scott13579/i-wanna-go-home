@@ -4,6 +4,6 @@ using UnityEngine;
 
 public class TargetingSystem : MonoBehaviour
 {
-    // (°¡±î¿î Àû ÀÚµ¿ Å¸°ÙÆÃ, È¸Àü µî)
+    // (ê°€ê¹Œìš´ ì  ìë™ íƒ€ê²ŸíŒ…, íšŒì „ ë“±)
     public Transform FindClosestTarget() { /* return nearest enemy */ return null; }
 }

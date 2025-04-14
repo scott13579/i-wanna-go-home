@@ -13,7 +13,7 @@ public class PlayerIdleState : IState
 
     public void OnEnter()
     {
-        Debug.Log("ÇÃ·¹ÀÌ¾î Idle »óÅÂ");
+        Debug.Log("í”Œë ˆì´ì–´ Idle ìƒíƒœ");
     }
 
     public void OnUpdate()

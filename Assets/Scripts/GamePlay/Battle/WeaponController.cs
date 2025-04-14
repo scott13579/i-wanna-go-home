@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class WeaponController : MonoBehaviour
 {
-    //  (ÀåÂø/¹ß»ç/ÄğÅ¸ÀÓ Ã³¸® µî)
+    //  (ì¥ì°©/ë°œì‚¬/ì¿¨íƒ€ì„ ì²˜ë¦¬ ë“±)
     public void Equip(GameObject weapon) { /* attach to hand */ }
     public void Fire() { /* spawn projectile or swing */ }
 
 
 
-    // Projectile (ÅºÈ¯, Åõ»çÃ¼ º£ÀÌ½º Å¬·¡½º)
+    // Projectile (íƒ„í™˜, íˆ¬ì‚¬ì²´ ë² ì´ìŠ¤ í´ë˜ìŠ¤)
 
-    // MeleeHitBox(±ÙÁ¢ °ø°İ Ãæµ¹ °¨Áö)
+    // MeleeHitBox(ê·¼ì ‘ ê³µê²© ì¶©ëŒ ê°ì§€)
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class InputManager : Singleton<InputManager>
 {
-    // Å°º¸µå ÀÔ·Â ÅëÇÕ
+    // í‚¤ë³´ë“œ ìž…ë ¥ í†µí•©
 
     public Vector2 moveInput { get; private set; }
 

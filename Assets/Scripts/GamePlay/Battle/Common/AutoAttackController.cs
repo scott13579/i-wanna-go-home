@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AutoAttackController : MonoBehaviour
 {
-    // (±ÙÁ¢/¿ø°Å¸® ÀÚµ¿ °ø°İ)
+    // (ê·¼ì ‘/ì›ê±°ë¦¬ ìë™ ê³µê²©)
 
     public float interval = 1f;
     float timer;

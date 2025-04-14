@@ -13,8 +13,8 @@ public class EnemyIdleState : IState
 
     public void OnEnter()
     {
-        Debug.Log("Idle ½ÃÀÛ");
-        // ¾Ö´Ï¸ŞÀÌ¼Ç µî
+        Debug.Log("Idle ì‹œì‘");
+        // ì• ë‹ˆë©”ì´ì…˜ ë“±
     }
 
     public void OnUpdate()
@@ -27,6 +27,6 @@ public class EnemyIdleState : IState
 
     public void OnExit()
     {
-        Debug.Log("Idle Á¾·á");
+        Debug.Log("Idle ì¢…ë£Œ");
     }
 }

@@ -13,8 +13,8 @@ public class PlayerMoveState : IState
 
     public void OnEnter()
     {
-        Debug.Log("ÇÃ·¹ÀÌ¾î ÀÌµ¿ »óÅÂ ÁøÀÔ");
-        // TODO: ÀÌµ¿ ¾Ö´Ï¸ŞÀÌ¼Ç ½ÃÀÛ µî
+        Debug.Log("í”Œë ˆì´ì–´ ì´ë™ ìƒíƒœ ì§„ì…");
+        // TODO: ì´ë™ ì• ë‹ˆë©”ì´ì…˜ ì‹œì‘ ë“±
     }
 
     public void OnUpdate()
@@ -40,7 +40,7 @@ public class PlayerMoveState : IState
 
     public void OnExit()
     {
-        Debug.Log("ÇÃ·¹ÀÌ¾î ÀÌµ¿ »óÅÂ Á¾·á");
-        // TODO: ÀÌµ¿ ¾Ö´Ï¸ŞÀÌ¼Ç Á¾·á µî
+        Debug.Log("í”Œë ˆì´ì–´ ì´ë™ ìƒíƒœ ì¢…ë£Œ");
+        // TODO: ì´ë™ ì• ë‹ˆë©”ì´ì…˜ ì¢…ë£Œ ë“±
     }
 }

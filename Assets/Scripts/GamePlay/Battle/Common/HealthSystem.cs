@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 public class HealthSystem : MonoBehaviour
 {
-    // (HP, µ¥¹ÌÁö Ã³¸®, »ç¸Á ÀÌº¥Æ® µî)
+    // (HP, ë°ë¯¸ì§€ ì²˜ë¦¬, ì‚¬ë§ ì´ë²¤íŠ¸ ë“±)
 
     public float maxHP = 100;
     private float currentHP;

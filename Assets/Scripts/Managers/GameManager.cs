@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
-    // °ÔÀÓ »óÅÂ °ü¸®: ½ÃÀÛ/ÀÏ½ÃÁ¤Áö/°ÔÀÓ ¿À¹ö µî
+    // ê²Œì„ ìƒíƒœ ê´€ë¦¬: ì‹œì‘/ì¼ì‹œì •ì§€/ê²Œì„ ì˜¤ë²„ ë“±
 
     public enum GameState { MainMenu, Playing, Paused, GameOver }
     public GameState currentState { get; private set; }

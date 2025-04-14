@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CameraShakeEffect : MonoBehaviour
 {
-    // (Ä«¸Þ¶ó/È­¸é Èçµé¸²)
+    // (ì¹´ë©”ë¼/í™”ë©´ í”ë“¤ë¦¼)
 
     public IEnumerator Shake(float duration, float magnitude) { /* shake camera */ yield return null; }
-    // -> DoÆ®À©, ½Ã³×¸Ó½Å µî »ç¿ë°í·Á
+    // -> DoíŠ¸ìœˆ, ì‹œë„¤ë¨¸ì‹  ë“± ì‚¬ìš©ê³ ë ¤
 }

@@ -13,7 +13,7 @@ public class EnemyChaseState : IState
 
     public void OnEnter()
     {
-        Debug.Log("Chase ½ÃÀÛ");
+        Debug.Log("Chase ì‹œìž‘");
     }
 
     public void OnUpdate()
@@ -28,6 +28,6 @@ public class EnemyChaseState : IState
 
     public void OnExit()
     {
-        Debug.Log("Chase Á¾·á");
+        Debug.Log("Chase ì¢…ë£Œ");
     }
 }

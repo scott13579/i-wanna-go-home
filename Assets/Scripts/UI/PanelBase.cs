@@ -12,11 +12,11 @@ public class PanelBase : MonoBehaviour
 
     protected virtual void Start()
     {
-        // ÆË¾÷ ´İ±â °øÅë ÀÚµ¿ ¼³Á¤
+        // íŒì—… ë‹«ê¸° ê³µí†µ ìë™ ì„¤ì •
         SetButtonAction(closeButton, HideSelf);
     }
 
-    // ¹öÆ°°ú ÇÔ¼ö¸¦ ¹Ş¾Æ¼­ Å¬¸¯ÀÌº¥Æ® »õ·Î ÇÒ´çÇÏ´Â ÇÔ¼ö
+    // ë²„íŠ¼ê³¼ í•¨ìˆ˜ë¥¼ ë°›ì•„ì„œ í´ë¦­ì´ë²¤íŠ¸ ìƒˆë¡œ í• ë‹¹í•˜ëŠ” í•¨ìˆ˜
     public void SetButtonAction(Button button, UnityEngine.Events.UnityAction action)
     {
         button.onClick.RemoveAllListeners();

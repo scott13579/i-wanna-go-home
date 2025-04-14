@@ -19,7 +19,7 @@ public class PanelManager : Singleton<PanelManager>
     private Stack<PanelBase> panelStack = new Stack<PanelBase>();
 
 
-    // ÆĞ³Î ÇÁ¸®ÆÕ ½ºÅ©¸³Æ®¿¡ PanelBase »ó¼Ó, PanelManager ÀÎ½ºÆåÅÍ¿¡ Å¸ÀÔ°ú ÇÁ¸®ÆÕ µî·Ï
+    // íŒ¨ë„ í”„ë¦¬íŒ¹ ìŠ¤í¬ë¦½íŠ¸ì— PanelBase ìƒì†, PanelManager ì¸ìŠ¤í™í„°ì— íƒ€ì…ê³¼ í”„ë¦¬íŒ¹ ë“±ë¡
 
     private void Awake()
     {
@@ -45,7 +45,7 @@ public class PanelManager : Singleton<PanelManager>
     {
         if (!prefabDict.ContainsKey(type))
         {
-            Debug.LogWarning($"ÆĞ³Î ÇÁ¸®ÆÕÀÌ ¾ø½À´Ï´Ù: {type}");
+            Debug.LogWarning($"íŒ¨ë„ í”„ë¦¬íŒ¹ì´ ì—†ìŠµë‹ˆë‹¤: {type}");
             return;
         }
 
@@ -54,7 +54,7 @@ public class PanelManager : Singleton<PanelManager>
         panelBase.panelType = type;
         panelStack.Push(panelBase);
 
-        panelBase.Init(); // Å¸ÀÔº° ÃÊ±âÈ­ ½ÇÇà
+        panelBase.Init(); // íƒ€ì…ë³„ ì´ˆê¸°í™” ì‹¤í–‰
     }
 
     public void Hide(PanelBase panel)
@@ -69,7 +69,7 @@ public class PanelManager : Singleton<PanelManager>
         }
         else
         {
-            Debug.LogWarning("°¡Àå À§ÀÇ ÆĞ³ÎÀÌ ¾Æ´Ï¸é ´İÀ» ¼ö ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("ê°€ì¥ ìœ„ì˜ íŒ¨ë„ì´ ì•„ë‹ˆë©´ ë‹«ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
         }
     }
 

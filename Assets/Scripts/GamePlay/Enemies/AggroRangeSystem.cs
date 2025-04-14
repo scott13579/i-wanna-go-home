@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AggroRangeSystem : MonoBehaviour
 {
-    // (¹üÀ§ ¾È ÇÃ·¹ÀÌ¾î Å½Áö ÈÄ °ø°İ)
+    // (ë²”ìœ„ ì•ˆ í”Œë ˆì´ì–´ íƒì§€ í›„ ê³µê²©)
     public float range = 5f;
     void Update() { /* detect player and alert AI */ }
 }

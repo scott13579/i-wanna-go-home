@@ -13,7 +13,7 @@ public class EnemyAttackState : IState
 
     public void OnEnter()
     {
-        Debug.Log("Attack ½ÃÀÛ");
+        Debug.Log("Attack ì‹œìž‘");
     }
 
     public void OnUpdate()
@@ -23,6 +23,6 @@ public class EnemyAttackState : IState
 
     public void OnExit()
     {
-        Debug.Log("Attack Á¾·á");
+        Debug.Log("Attack ì¢…ë£Œ");
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FloatingText : MonoBehaviour
 {
-    //  (µ¥¹ÌÁö ¼ıÀÚ, Å©¸®Æ¼ÄÃ µî ¶°´Ù´Ï´Â ÅØ½ºÆ®)
+    //  (ë°ë¯¸ì§€ ìˆ«ì, í¬ë¦¬í‹°ì»¬ ë“± ë– ë‹¤ë‹ˆëŠ” í…ìŠ¤íŠ¸)
 
     public void Show(string message, Vector3 worldPos) { /* pop up text */ }
 }

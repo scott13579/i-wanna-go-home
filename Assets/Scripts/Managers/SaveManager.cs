@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SaveManager : Singleton<SaveManager>
 {
-    // (ÇÃ·¹ÀÌ¾î ÀúÀå/·Îµå)
+    // (í”Œë ˆì´ì–´ ì €ì¥/ë¡œë“œ)
 
     public void Save() { /* PlayerPrefs or file */ }
     public void Load() { /* Restore values */ }

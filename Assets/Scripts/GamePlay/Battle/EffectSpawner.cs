@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EffectSpawner : MonoBehaviour
 {
-    //  (ÇÇ°İ ÀÌÆåÆ®, ½ºÅ³ ÀÌÆåÆ®, »óÅÂÀÌ»ó Ç¥½Ã µî)
+    //  (í”¼ê²© ì´í™íŠ¸, ìŠ¤í‚¬ ì´í™íŠ¸, ìƒíƒœì´ìƒ í‘œì‹œ ë“±)
 
     public void SpawnEffect(string effectID, Vector3 position) { /* particle/effect */ }
 }

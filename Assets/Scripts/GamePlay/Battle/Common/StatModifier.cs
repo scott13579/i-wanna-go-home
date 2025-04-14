@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class StatModifier : MonoBehaviour
 {
-    //  (°ø°İ·Â, ¼Óµµ, Å©¸® µî ½ºÅÈ º¯È­)
+    //  (ê³µê²©ë ¥, ì†ë„, í¬ë¦¬ ë“± ìŠ¤íƒ¯ ë³€í™”)
 
     public float baseAtk;
     public float baseSpeed;

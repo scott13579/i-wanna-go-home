@@ -24,18 +24,18 @@ public class BossEnemy : EnemyBase
 
     public override void AttackPlayer()
     {
-        Debug.Log("º¸½º °­·ÂÇÑ ½ºÅ³ ¹ßµ¿!");
+        Debug.Log("ë³´ìŠ¤ ê°•ë ¥í•œ ìŠ¤í‚¬ ë°œë™!");
         Instantiate(skillEffect, transform.position, Quaternion.identity);
     }
 
 
     public void MakeInvincible(bool isOn)
     {
-        // ¹«Àû Ã³¸®
+        // ë¬´ì  ì²˜ë¦¬
     }
 
     public void ChangePhase()
     {
-        // ÆäÀÌÁî ÀüÈ¯ Ã³¸®
+        // í˜ì´ì¦ˆ ì „í™˜ ì²˜ë¦¬
     }
 }

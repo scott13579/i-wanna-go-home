@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AudioManager : Singleton<AudioManager>
 {
-    // (¹è°æÀ½, È¿°úÀ½ °ü¸®)
+    // (ë°°ê²½ìŒ, íš¨ê³¼ìŒ ê´€ë¦¬)
 
     public void PlaySFX(string id) { /* Play sfx */ }
     public void PlayBGM(string id) { /* Loop BGM */ }

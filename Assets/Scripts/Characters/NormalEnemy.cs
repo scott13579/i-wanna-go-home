@@ -23,6 +23,6 @@ public class NormalEnemy : EnemyBase
 
     public override void AttackPlayer()
     {
-        Debug.Log("ÀÏ¹İ Àû °ø°İ!");
+        Debug.Log("ì¼ë°˜ ì  ê³µê²©!");
     }
 }
