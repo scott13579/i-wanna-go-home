@@ -9,7 +9,7 @@ using CsvHelper.Configuration.Attributes;
 using CsvHelper.Configuration;
 
 [System.Serializable] 
-public class StageData
+public class ExStageData
 {
     // 지역 변수로 할 시 매핑이 제대로 되지 않는 문제가 있음.
     // 해결법 1. 프로퍼티화 
@@ -17,13 +17,14 @@ public class StageData
     public string stageName { get; set; }
     public int x { get; set; }
     public int y { get; set; }
+    public int z { get; set; }
     public string description { get; set; }
 }
 
 // 해결법 2. CsvHelper의 ClassMap 기능 이용한 명시적 매핑
 // 장점: 프로퍼티화 하지 않은 변수를 쓸 수 있음.
 // 단점: Class를 하나 더 만들게 돼서 번거로움
-public sealed class StageDataMap : ClassMap<StageData>
+public sealed class StageDataMap : ClassMap<ExStageData>
 {
     public StageDataMap()
     {
@@ -32,6 +33,7 @@ public sealed class StageDataMap : ClassMap<StageData>
         Map(m => m.stageName).Name("stageName");
         Map(m => m.x).Name("x");
         Map(m => m.y).Name("y");
+        Map(m => m.z).Name("z");
         Map(m => m.description).Name("description");
     }
 }
@@ -42,7 +44,7 @@ public class CSVLoadExample : MonoBehaviour
     [SerializeField] private TextAsset csvFileName;
 
     // 불러온 데이터를 저장할 리스트
-    public List<StageData> data = new List<StageData>();
+    public List<ExStageData> data = new List<ExStageData>();
     
     void Start()
     {
@@ -61,7 +63,7 @@ public class CSVLoadExample : MonoBehaviour
             using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
             {
                 // 불러온 데이터를 리스트 형태로 저장
-                data = csv.GetRecords<StageData>().ToList();
+                data = csv.GetRecords<ExStageData>().ToList();
             }
         }
         catch (Exception err)
@@ -76,7 +78,7 @@ public class CSVLoadExample : MonoBehaviour
         foreach (var item in data)
         {
             Debug.Log(
-                $"stageID: {item.stageID}, stageName: {item.stageName}, x: {item.x}, y: {item.y}, description: {item.description}");
+                $"stageID: {item.stageID}, stageName: {item.stageName}, x: {item.x}, y: {item.y}, z: {item.z} description: {item.description}");
         }
     }
 }
