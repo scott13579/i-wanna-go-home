@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class TestEnemyPanel : PanelInfo
+public class TestEnemyPanel : CellLayout
 {
 
     protected override void Awake()

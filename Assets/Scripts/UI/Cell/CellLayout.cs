@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class PanelInfo : MonoBehaviour
+public class CellLayout : MonoBehaviour
 {
     public enum CellSetType { Normal, Honeycomb_A, Honeycomb_B };
 
