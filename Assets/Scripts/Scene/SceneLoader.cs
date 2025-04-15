@@ -1,4 +1,3 @@
-﻿using Base;
 using System.Collections;
 
 public class SceneLoader : MonoSingleton<SceneLoader> {
