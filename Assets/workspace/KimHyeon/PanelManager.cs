@@ -40,6 +40,15 @@ public class PanelManager : MonoBehaviour
     // 패널 타입에 따라 세트 가져오기
     public PanelSet GetPanelSet(UIPanelType panelType)
     {
-        return panelSets.Find(set => set.panelType == panelType);
+        if (panelSets != null)
+        {
+            return panelSets.Find(set => set.panelType == panelType);
+        }
+          
+        else
+        {
+            return null;
+        }
+          
     }
 }

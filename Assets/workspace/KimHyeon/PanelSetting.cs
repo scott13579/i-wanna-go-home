@@ -23,7 +23,7 @@ public class PanelInfo : MonoBehaviour
     [SerializeField] CellSetType setType; // 셀 정렬 방식(지그재그등)
 
     GridLayoutGroup gridLayoutGroup;
-    GameObject cellPrefabObj;
+    [SerializeField] GameObject cellPrefabObj;
     List<GameObject> cellObjList = new(); // 생성한 셀 리스트
 
     
@@ -41,6 +41,16 @@ public class PanelInfo : MonoBehaviour
         gridLayoutGroup.constraintCount = 4;
 
 
+        // 기존 셀 제거
+        foreach (var cell in cellObjList)
+        {
+            Destroy(cell);
+        }
+        cellObjList.Clear();
+    }
+
+    protected virtual void Start()
+    {
         // 타입에 맞는 셀 프리팹 가져오기
         cellPrefabObj = PanelManager.Instance.GetPanelSet(panelType).cellPrefab;
 
@@ -49,14 +59,7 @@ public class PanelInfo : MonoBehaviour
     }
 
     void GenerateCells()
-    {
-        // 기존 셀 제거
-        foreach (var cell in cellObjList)
-        {
-            Destroy(cell);
-        }
-        cellObjList.Clear();
-
+    {      
         // 패널 영역 사이즈
         RectTransform rect = contentRange_Image.rectTransform;
         float width = rect.rect.width;
