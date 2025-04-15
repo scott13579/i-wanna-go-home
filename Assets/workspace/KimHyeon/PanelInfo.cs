@@ -130,8 +130,7 @@ public class PanelInfo : MonoBehaviour
     }
 
 
-    protected virtual void OnCellCreated(GameObject cell, int index)
-    {
-        // 자식 클래스에서 오버라이드해서 셀별 초기화 가능
-    }
+    protected virtual void OnCellCreated(GameObject cell, int index) { } // 자식 클래스에서 오버라이드, 셀별 초기화 실행
+
+
 }

@@ -16,4 +16,9 @@ public class TestItemPanel : PanelInfo
         base.Start();
     }
 
+    protected override void OnCellCreated(GameObject cell, int index)
+    {
+        // 각 셀별 초기화
+
+    }
 }
