@@ -66,13 +66,27 @@ public class PanelInfo : MonoBehaviour
         float height = rect.rect.height;
         Debug.Log($"배경 범위: {width}, {height}");
 
+        // 최소 셀 크기 (너무 작아지면 UI가 망가지니까 최소 한도 정함)
+        float minCellSize = 30f;
+
         // 셀 크기 계산
-        float cellWidth = (width - (colNum - 1) * spacing) / colNum;
-        float cellHeight = (height - (rowNum - 1) * spacing) / rowNum;
+        float availableWidth = width - (colNum + 1) * spacing;
+        float availableHeight = height - (rowNum + 1) * spacing;
+
+        float cellWidth = Mathf.Floor(availableWidth / colNum);
+        float cellHeight = Mathf.Floor(availableHeight / rowNum);
+
+        // 너무 작아지면 최소 크기로 제한
+        cellWidth = Mathf.Max(cellWidth, minCellSize);
+        cellHeight = Mathf.Max(cellHeight, minCellSize);
+
+        // 셀 크기 적용
         gridLayoutGroup.cellSize = new Vector2(cellWidth, cellHeight);
         gridLayoutGroup.spacing = new Vector2(spacing, spacing);
 
         Debug.Log($"셀 크기: {gridLayoutGroup.cellSize}, 간격: {gridLayoutGroup.spacing}");
+
+
 
         // 지그재그나 중앙 정렬 때문에 수동 배치 필요할 수 있음
         if (setType == CellSetType.None)
@@ -98,8 +112,12 @@ public class PanelInfo : MonoBehaviour
                 else if (setType == CellSetType.B && row % 2 == 1)
                     currentColNum = colNum - 1; // B 타입: 가운데 짧은 줄
 
-                float xOffset = (width - (currentColNum * cellWidth + (currentColNum - 1) * spacing)) / 2;
-                float yOffset = -row * (cellHeight + spacing);
+               // float xOffset = (width - (currentColNum * cellWidth + (currentColNum - 1) * spacing)) / 2;
+               // float yOffset = -row * (cellHeight + spacing);
+
+                // 수정
+                float xOffset = spacing + (width - (currentColNum * cellWidth + (currentColNum + 1) * spacing)) / 2;
+                float yOffset = -spacing - row * (cellHeight + spacing);
 
                 for (int col = 0; col < currentColNum; col++)
                 {

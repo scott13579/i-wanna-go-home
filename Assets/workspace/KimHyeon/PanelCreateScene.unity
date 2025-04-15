@@ -590,10 +590,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentRange_Image: {fileID: 6614764342574900467}
   panelType: 2
-  rowNum: 0
-  colNum: 0
-  spacing: 0
+  rowNum: 5
+  colNum: 5
+  spacing: 10
   setType: 0
+  cellPrefabObj: {fileID: 0}
 --- !u!224 &564871348373402324
 RectTransform:
   m_ObjectHideFlags: 0
@@ -635,10 +636,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentRange_Image: {fileID: 4693321267294090893}
   panelType: 1
-  rowNum: 0
-  colNum: 0
-  spacing: 0
+  rowNum: 1
+  colNum: 4
+  spacing: 10
   setType: 0
+  cellPrefabObj: {fileID: 0}
 --- !u!1 &1721857835130111422
 GameObject:
   m_ObjectHideFlags: 0
@@ -866,10 +868,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentRange_Image: {fileID: 8777459375364951229}
   panelType: 0
-  rowNum: 0
-  colNum: 0
-  spacing: 0
-  setType: 0
+  rowNum: 4
+  colNum: 4
+  spacing: 10
+  setType: 1
+  cellPrefabObj: {fileID: 0}
 --- !u!224 &8656893749309435307
 RectTransform:
   m_ObjectHideFlags: 0
