@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class PanelInfo : MonoBehaviour
 {
-    public enum CellSetType { None,A,B };
+    public enum CellSetType { Normal, Honeycomb_A, Honeycomb_B };
 
     [Header("셀이 정렬될 범위 이미지 할당")]
     [SerializeField] Image contentRange_Image;
@@ -75,7 +75,7 @@ public class PanelInfo : MonoBehaviour
         Debug.Log($"셀 크기: {gridLayoutGroup.cellSize}, 간격: {gridLayoutGroup.spacing}");
 
         // 지그재그나 중앙 정렬 때문에 수동 배치 필요할 수 있음
-        if (setType == CellSetType.None)
+        if (setType == CellSetType.Normal)
         {
             gridLayoutGroup.enabled = true;
 
@@ -93,9 +93,9 @@ public class PanelInfo : MonoBehaviour
             {
                 int currentColNum = colNum;
 
-                if (setType == CellSetType.A && row % 2 == 0)
+                if (setType == CellSetType.Honeycomb_A && row % 2 == 0)
                     currentColNum = colNum - 1; // A 타입: 위아래 짧은 줄
-                else if (setType == CellSetType.B && row % 2 == 1)
+                else if (setType == CellSetType.Honeycomb_B && row % 2 == 1)
                     currentColNum = colNum - 1; // B 타입: 가운데 짧은 줄
 
                // float xOffset = (width - (currentColNum * cellWidth + (currentColNum - 1) * spacing)) / 2;
