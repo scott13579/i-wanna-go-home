@@ -26,8 +26,8 @@ public class PanelInfo : MonoBehaviour
     GameObject cellPrefabObj;
     List<GameObject> cellObjList = new(); // 생성한 셀 리스트
 
-    
-    private void Awake()
+
+    protected virtual void Awake()
     {
         // GridLayoutGroup 기본 설정
         if (!contentRange_Image.gameObject.TryGetComponent(out gridLayoutGroup))
@@ -39,7 +39,7 @@ public class PanelInfo : MonoBehaviour
         gridLayoutGroup.childAlignment = TextAnchor.MiddleCenter;
         gridLayoutGroup.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         gridLayoutGroup.constraintCount = colNum;
-
+        
 
         // 기존 셀 제거
         foreach (var cell in cellObjList)

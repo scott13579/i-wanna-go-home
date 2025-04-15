@@ -10,8 +10,11 @@ public class TestEnemyPanel : PanelInfo
     [SerializeField] List<string> enemyNames;
     [SerializeField] List<Sprite> enemyIcons;
 
-    private void Awake()
+
+    protected override void Awake()
     {
+        base.Awake();
+
         // 적의 이름과 아이콘 데이터 설정 (예시)
         enemyNames = new List<string> { "Goblin", "Orc", "Dragon" };
         enemyIcons = new List<Sprite> { null, null, null };
@@ -26,7 +29,6 @@ public class TestEnemyPanel : PanelInfo
     {
         base.OnCellCreated(cell, index);  // 부모 클래스의 기본 동작 호출
 
-        Debug.Log("ㅇㅇ");
         // `EnemyPanelCell` 컴포넌트를 가져옴
         EnemyPanelCell enemyCell = cell.GetComponent<EnemyPanelCell>();
 

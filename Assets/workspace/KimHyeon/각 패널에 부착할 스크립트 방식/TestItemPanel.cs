@@ -6,6 +6,11 @@ using TMPro;
 
 public class TestItemPanel : PanelInfo
 {
+    protected override void Awake()
+    {
+        base.Awake();
+    }
+
     protected override void Start()
     {
         base.Start();
