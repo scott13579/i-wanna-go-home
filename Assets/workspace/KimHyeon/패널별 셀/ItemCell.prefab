@@ -145,6 +145,7 @@ GameObject:
   - component: {fileID: 9104762349385882123}
   - component: {fileID: 7427004143654266918}
   - component: {fileID: 379765470280933199}
+  - component: {fileID: 1725588027008199029}
   m_Layer: 5
   m_Name: ItemCell
   m_TagString: Untagged
@@ -211,6 +212,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1725588027008199029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5878657697938483016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30b3f9fbd1a28644392c24be9d74a73a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameText: {fileID: 1317258463588065465}
+  iconImage: {fileID: 1862525790329108970}
 --- !u!1 &7162314404490429983
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,8 +10,6 @@ public class PanelSet
     public GameObject cellPrefab;               // 셀 프리팹
 }
 
-
-
 public class PanelManager : MonoBehaviour
 {
     // 싱글톤
