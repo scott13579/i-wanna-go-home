@@ -83,6 +83,8 @@ public class PanelInfo : MonoBehaviour
             {
                 GameObject cell = Instantiate(cellPrefabObj, contentRange_Image.transform);
                 cellObjList.Add(cell);
+
+                OnCellCreated(cell, i);
             }
         }
         else
@@ -120,28 +122,16 @@ public class PanelInfo : MonoBehaviour
 
                     rt.anchoredPosition = new Vector2(x, y);
                     rt.sizeDelta = new Vector2(cellWidth, cellHeight);
+
+                    OnCellCreated(cell, cellObjList.Count - 1);
                 }
             }
         }
     }
-    // 셀 사이즈 구해서 저장하는 함수
-    // contentRange_Image의 크기안에 셀 사이즈에 맞게 행열과 간격 맞춰서 셀 생성
-    // CellSetType에 따라 정렬 형태 변경
-    /* 예시
-    None
-    ㅁㅁㅁㅁ
-    ㅁㅁㅁㅁ
-    ㅁㅁㅁㅁ
 
-    A
-     ㅁㅁㅁ
-    ㅁㅁㅁㅁ
-     ㅁㅁㅁ
 
-    B
-    ㅁㅁㅁㅁ
-     ㅁㅁㅁ
-    ㅁㅁㅁㅁ
-    */
-
+    protected virtual void OnCellCreated(GameObject cell, int index)
+    {
+        // 자식 클래스에서 오버라이드해서 셀별 초기화 가능
+    }
 }
