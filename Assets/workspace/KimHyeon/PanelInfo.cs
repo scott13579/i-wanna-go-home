@@ -29,24 +29,9 @@ public class PanelInfo : MonoBehaviour
 
     protected virtual void Awake()
     {
-        // GridLayoutGroup 기본 설정
-        if (!contentRange_Image.gameObject.TryGetComponent(out gridLayoutGroup))
-        {
-            // 없으면 새로 추가
-            gridLayoutGroup = contentRange_Image.gameObject.AddComponent<GridLayoutGroup>();
-        }
+        SetGridLayoutGroup(); // 그리드 레이아웃 세팅
 
-        gridLayoutGroup.childAlignment = TextAnchor.MiddleCenter;
-        gridLayoutGroup.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        gridLayoutGroup.constraintCount = colNum;
-        
-
-        // 기존 셀 제거
-        foreach (var cell in cellObjList)
-        {
-            Destroy(cell);
-        }
-        cellObjList.Clear();
+        CleanCell(); // 기존 셀 제거
     }
 
     protected virtual void Start()
@@ -58,7 +43,31 @@ public class PanelInfo : MonoBehaviour
         GenerateCells();
     }
 
-    void GenerateCells()
+    void SetGridLayoutGroup()
+    {
+        // GridLayoutGroup 기본 설정
+        if (!contentRange_Image.gameObject.TryGetComponent(out gridLayoutGroup))
+        {
+            // 없으면 새로 추가
+            gridLayoutGroup = contentRange_Image.gameObject.AddComponent<GridLayoutGroup>();
+        }
+
+        gridLayoutGroup.childAlignment = TextAnchor.MiddleCenter;
+        gridLayoutGroup.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        gridLayoutGroup.constraintCount = colNum;
+    }
+
+    void CleanCell()
+    {
+        // 기존 셀 제거
+        foreach (var cell in cellObjList)
+        {
+            Destroy(cell);
+        }
+        cellObjList.Clear();
+    }
+
+    void GenerateCells() // 셀 생성
     {      
         // 패널 영역 사이즈
         RectTransform rect = contentRange_Image.rectTransform;

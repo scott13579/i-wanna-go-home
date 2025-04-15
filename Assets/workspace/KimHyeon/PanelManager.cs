@@ -12,7 +12,8 @@ public class PanelSet
 
 public class PanelManager : MonoBehaviour
 {
-    // 싱글톤
+    #region 싱글톤
+    
     public static PanelManager Instance { get; private set; }
 
     private void Awake()
@@ -28,9 +29,15 @@ public class PanelManager : MonoBehaviour
         DontDestroyOnLoad(gameObject); // 필요시: 씬 전환 유지
     }
 
-    // 모든 패널 프리팹 초기저장
-    // 모든 셀 프리팹 초기저장
-    // -> 패널과 해당 패널의 셀은 세트로 묶어서 인스펙터에서 할당 가능하게
+    #endregion
+
+    #region 패널 추가 방법
+    // 1. 패널을 씬에 구현
+    // 2. 패널에 "ㅇㅇPanel" 스크립트 작성 및 부착, PanelInfo 상속, awake와 start 오버라이드, 셀 초기화용 OnCellCreated 오버라이드 작성
+    // 3. 패널에 사용될 셀 프리팹 구현, PanelManager 인스펙터에 알맞은 타입과 해당 셀 프리팹 할당
+    // 4. 셀 프리팹에 "ㅇㅇCell" 스크립트 작성 및 부착, 셀에 필요한 UI요소 추가 및 인스펙터 할당, UI 초기화 함수 추가
+    // 5. "ㅇㅇPanel" 에 작성했던 OnCellCreated 에서 각 셀별 초기화 실행
+    #endregion
 
     [Header("패널 타입별 셀 할당")]
     public List<PanelSet> panelSets = new List<PanelSet>();
