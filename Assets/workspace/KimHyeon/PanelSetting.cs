@@ -23,7 +23,7 @@ public class PanelInfo : MonoBehaviour
     [SerializeField] CellSetType setType; // 셀 정렬 방식(지그재그등)
 
     GridLayoutGroup gridLayoutGroup;
-    [SerializeField] GameObject cellPrefabObj;
+    GameObject cellPrefabObj;
     List<GameObject> cellObjList = new(); // 생성한 셀 리스트
 
     
@@ -38,7 +38,7 @@ public class PanelInfo : MonoBehaviour
 
         gridLayoutGroup.childAlignment = TextAnchor.MiddleCenter;
         gridLayoutGroup.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        gridLayoutGroup.constraintCount = 4;
+        gridLayoutGroup.constraintCount = colNum;
 
 
         // 기존 셀 제거
@@ -66,27 +66,13 @@ public class PanelInfo : MonoBehaviour
         float height = rect.rect.height;
         Debug.Log($"배경 범위: {width}, {height}");
 
-        // 최소 셀 크기 (너무 작아지면 UI가 망가지니까 최소 한도 정함)
-        float minCellSize = 30f;
-
-        // 셀 크기 계산
-        float availableWidth = width - (colNum + 1) * spacing;
-        float availableHeight = height - (rowNum + 1) * spacing;
-
-        float cellWidth = Mathf.Floor(availableWidth / colNum);
-        float cellHeight = Mathf.Floor(availableHeight / rowNum);
-
-        // 너무 작아지면 최소 크기로 제한
-        cellWidth = Mathf.Max(cellWidth, minCellSize);
-        cellHeight = Mathf.Max(cellHeight, minCellSize);
-
-        // 셀 크기 적용
+        // 셀 크기 계산 (가장자리 spacing 포함)
+        float cellWidth = (width - (colNum + 1) * spacing) / colNum;
+        float cellHeight = (height - (rowNum + 1) * spacing) / rowNum;
         gridLayoutGroup.cellSize = new Vector2(cellWidth, cellHeight);
         gridLayoutGroup.spacing = new Vector2(spacing, spacing);
 
         Debug.Log($"셀 크기: {gridLayoutGroup.cellSize}, 간격: {gridLayoutGroup.spacing}");
-
-
 
         // 지그재그나 중앙 정렬 때문에 수동 배치 필요할 수 있음
         if (setType == CellSetType.None)

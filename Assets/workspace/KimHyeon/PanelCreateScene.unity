@@ -590,8 +590,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentRange_Image: {fileID: 6614764342574900467}
   panelType: 2
-  rowNum: 5
-  colNum: 5
+  rowNum: 6
+  colNum: 2
   spacing: 10
   setType: 0
   cellPrefabObj: {fileID: 0}
@@ -637,8 +637,8 @@ MonoBehaviour:
   contentRange_Image: {fileID: 4693321267294090893}
   panelType: 1
   rowNum: 1
-  colNum: 4
-  spacing: 10
+  colNum: 8
+  spacing: 20
   setType: 0
   cellPrefabObj: {fileID: 0}
 --- !u!1 &1721857835130111422
@@ -869,7 +869,7 @@ MonoBehaviour:
   contentRange_Image: {fileID: 8777459375364951229}
   panelType: 0
   rowNum: 4
-  colNum: 4
+  colNum: 6
   spacing: 10
   setType: 1
   cellPrefabObj: {fileID: 0}
