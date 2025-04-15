@@ -6,6 +6,14 @@ using UnityEngine.UI;
 
 public class CellLayout : MonoBehaviour
 {
+    #region 패널 추가 방법
+    // 1. 패널을 씬에 구현
+    // 2. 패널에 "ㅇㅇPanel" 스크립트 작성 및 부착, CellLayout 상속, awake와 start 오버라이드, 셀 초기화용 OnCellCreated 오버라이드 작성
+    // 3. 패널에 사용될 셀 프리팹 구현, "ㅇㅇPanel" 인스펙터에 알맞은 타입과 해당 셀 프리팹 할당
+    // 4. 셀 프리팹에 "ㅇㅇCell" 스크립트 작성 및 부착, 셀에 필요한 UI요소 추가 및 인스펙터 할당, UI 초기화 함수 추가
+    // 5. "ㅇㅇPanel" 에 작성했던 OnCellCreated 에서 각 셀별 초기화 실행
+    #endregion
+
     public enum CellSetType { Normal, Honeycomb_A, Honeycomb_B };
 
     [Header("셀이 정렬될 범위 이미지 할당")]
@@ -22,8 +30,10 @@ public class CellLayout : MonoBehaviour
     [Header("셀 정렬 방식 지정")]
     [SerializeField] CellSetType setType; // 셀 정렬 방식(지그재그등)
 
+    [Header("셀 프리팹 할당")]
+    [SerializeField] GameObject cellPrefab;
+
     GridLayoutGroup gridLayoutGroup;
-    GameObject cellPrefabObj;
     List<GameObject> cellObjList = new(); // 생성한 셀 리스트
 
 
@@ -36,10 +46,6 @@ public class CellLayout : MonoBehaviour
 
     protected virtual void Start()
     {
-        // 타입에 맞는 셀 프리팹 가져오기
-        cellPrefabObj = PanelManager.Instance.GetPanelSet(panelType).cellPrefab;
-
-
         GenerateCells();
     }
 
@@ -90,7 +96,7 @@ public class CellLayout : MonoBehaviour
 
             for (int i = 0; i < rowNum * colNum; i++)
             {
-                GameObject cell = Instantiate(cellPrefabObj, contentRange_Image.transform);
+                GameObject cell = Instantiate(cellPrefab, contentRange_Image.transform);
                 cellObjList.Add(cell);
 
                 OnCellCreated(cell, i);
@@ -118,7 +124,7 @@ public class CellLayout : MonoBehaviour
 
                 for (int col = 0; col < currentColNum; col++)
                 {
-                    GameObject cell = Instantiate(cellPrefabObj, contentRange_Image.transform);
+                    GameObject cell = Instantiate(cellPrefab, contentRange_Image.transform);
                     cellObjList.Add(cell);
 
                     RectTransform rt = cell.GetComponent<RectTransform>();

@@ -400,60 +400,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2044150785
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2044150787}
-  - component: {fileID: 2044150786}
-  m_Layer: 0
-  m_Name: PanelManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2044150786
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2044150785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a318e9c185a682f478c931428a9c00d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panelSets:
-  - panelType: 2
-    cellPrefab: {fileID: 5878657697938483016, guid: abe33b7203df37142991b1df3cc78724,
-      type: 3}
-  - panelType: 1
-    cellPrefab: {fileID: 1075952202066529521, guid: 538e2cda1c63f2e48bd844b032358e70,
-      type: 3}
-  - panelType: 0
-    cellPrefab: {fileID: 5878657697938483016, guid: 415843e96f2ecb748b1751d5a4812db0,
-      type: 3}
---- !u!4 &2044150787
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2044150785}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2084663684
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,6 +540,8 @@ MonoBehaviour:
   colNum: 4
   spacing: 10
   setType: 0
+  cellPrefab: {fileID: 5878657697938483016, guid: abe33b7203df37142991b1df3cc78724,
+    type: 3}
 --- !u!224 &564871348373402324
 RectTransform:
   m_ObjectHideFlags: 0
@@ -639,6 +587,8 @@ MonoBehaviour:
   colNum: 5
   spacing: 20
   setType: 0
+  cellPrefab: {fileID: 1075952202066529521, guid: 538e2cda1c63f2e48bd844b032358e70,
+    type: 3}
 --- !u!1 &1721857835130111422
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,6 +820,8 @@ MonoBehaviour:
   colNum: 4
   spacing: 10
   setType: 1
+  cellPrefab: {fileID: 5878657697938483016, guid: 415843e96f2ecb748b1751d5a4812db0,
+    type: 3}
 --- !u!224 &8656893749309435307
 RectTransform:
   m_ObjectHideFlags: 0
@@ -954,6 +906,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 872763794}
   - {fileID: 803979752}
-  - {fileID: 2044150787}
   - {fileID: 2084663688}
   - {fileID: 1665826997}
