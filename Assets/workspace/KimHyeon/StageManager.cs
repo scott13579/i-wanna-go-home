@@ -2,17 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StageManager : Singleton<StageManager>
+public class StageManager : MonoSingleton<StageManager>
 {
     // StageManager: 현재 스테이지의 진행 상황 추적(InProgress, Cleared, Shop 등) 
 
-    public enum StageState
-    {
-        InProgress,
-        Shop,
-        Cleared,
-        Failed
-    }
+    public enum StageState { Playing, Shop, Completed, Failed }
 
 
     public StageState CurrentStageState { get; private set; }
@@ -20,18 +14,21 @@ public class StageManager : Singleton<StageManager>
     public void StartStage(int stageNumber)
     {
         // 스테이지 초기화
-        CurrentStageState = StageState.InProgress;
+        CurrentStageState = StageState.Playing;
 
-        // 적 생성, 구조물 생성 등
-      //  EnemyGenerator.Instance.SpawnEnemies(stageNumber);
-      //  StructGenerator.Instance.GenerateStructures(stageNumber);
+
+        // 적 생성, 구조물 생성, 타이머 시작 등
+        //  EnemyGenerator.Instance.SpawnEnemies(stageNumber);
+        //  StructGenerator.Instance.GenerateStructures(stageNumber);
+        // Timer.Instance.StartTimer();
     }
 
     public void EndStage(bool success)
     {
         if (success)
         {
-            CurrentStageState = StageState.Cleared;
+            CurrentStageState = StageState.Completed;
+          //  Timer.Instance.StopTimer();
             GameManager.Instance.OnStageEnd();
         }
         else
