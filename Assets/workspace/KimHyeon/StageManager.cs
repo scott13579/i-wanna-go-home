@@ -11,6 +11,7 @@ public class StageManager : MonoBehaviour
     public StageState currentStageState { get; private set; }
 
     Timer timer;
+    EnemySpawner enemySpawner;
 
     public void SetState(StageState newState)
     {
@@ -45,7 +46,8 @@ public class StageManager : MonoBehaviour
 
 
         // 적 생성
-        EnemySpawner.SpawnEnemies(stageNumber);
+        enemySpawner = new EnemySpawner();
+        enemySpawner.SpawnEnemies(stageNumber);
 
         // 타이머 설정
         timer = new Timer();
