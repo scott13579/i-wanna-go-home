@@ -4,47 +4,46 @@ using UnityEngine;
 
 public class GameManager : MonoSingleton<GameManager>
 {
-    // 게임 상태 관리: 시작/일시정지/게임 오버 등
-    // GameManager: 전체 게임 상태 관리(Playing, Paused, GameOver 등)
+    public enum GameState { Wait, Playing, Shop, Paused }
+    public GameState currentState { get; private set; } = GameState.Wait;
 
-    public enum StageState { Wait, Playing, Shop, Pause }
-    public StageState currentState { get; private set; } = StageState.Wait;
-    
-    private Timer timer;
-    
-    
-    
+
+
+
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
-    StageManager currentStageManager;
-    GameEndHandler gameEndHandler;
+    GameProgressData gameProgressData; // 한 회차의 게임의 재화 및 정보를 관리할 객체
+    StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
+    Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
+    GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
 
     private void Start()
     {
+        gameProgressData = new GameProgressData(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
 
 
-        timer = new Timer();
+        currentState = GameState.Playing; // 게임 시작됨
+
+        // 타이머 설정
+        // timer = new Timer();
         // timer.Init();
-        timer.StartTimer();
-        // 플레이어 로컬 데이터 로딩
-
-        // 플레이어 런타임 데이터 로딩
-        
+        //timer.StartTimer();
     }
     
     public void TogglePause() // 일시정지 토글
     {
-        // 일시정지 관련 로직 처리
-        // if (currentState == GameState.Playing)
-        // {            
-        //     SetState(GameState.Paused);
-        // }
-        //   
-        // else if (currentState == GameState.Paused)
-        // {
-        //     SetState(GameState.Playing);
-        // }
-            
+        if (currentState == GameState.Playing)
+        {
+            Time.timeScale = 0f;
+            currentState = GameState.Paused;
+        }
+
+        else if (currentState == GameState.Paused)
+        {
+            Time.timeScale = 1f;
+            currentState = GameState.Playing;
+        }
+
     }
 
     void OnStageStart(int stageNum) // 스테이지 시작
