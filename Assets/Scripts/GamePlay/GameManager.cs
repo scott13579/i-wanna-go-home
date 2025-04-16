@@ -28,74 +28,85 @@ public class GameManager : MonoSingleton<GameManager>
         switch (newState)
         {
             case GameState.MainMenu: // 	메인화면 대기 상태
-                // 기본 초기화
+                
                 Time.timeScale = 1f;
                 break;
 
             case GameState.Playing: // 라운드 진행 중
-                // 타이머, 적 소환, 게임 정상 흐름
-                                    // StageManager.Instance.StartRound(CurrentStage);
                 Time.timeScale = 1f;
+
                 break;
 
             case GameState.Paused:  // 게임 일시정지
-                Time.timeScale = 0f; 
-              //  UIManager.Instance.OpenPauseMenu();
+                Time.timeScale = 0f;
+
                 break;
 
             case GameState.GameOver: // 게임 끝
-               // Time.timeScale = 0f;
-                // GameEndHandler.Instance.SaveRewardAndQuit(); //저장, 결과 화면
+                Time.timeScale = 0f;
+             
                 break;
         }
 
-        Debug.Log($"Game state changed to: {newState}");
+        Debug.Log($"Game state changed to: {currentState}");
     }
 
     public void TogglePause() // 일시정지 토글
     {
         if (currentState == GameState.Playing)
+        {            
             SetState(GameState.Paused);
+        }
+          
         else if (currentState == GameState.Paused)
+        {
             SetState(GameState.Playing);
+        }
+            
     }
 
-    public void StartNextStage() // 다음 스테이지 시작
+    public void StartNextStage() // 다음 스테이지 시작(보류)
     {
         //currentStage++;
         //SetState(GameState.Playing);
         //StageManager.Instance.StartStage(currentStage);
     }
 
-    void OnStageStart()
+    void OnStageStart(int stageNum) // 스테이지 시작
     {
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
 
-
+        currentStage = stageNum;
+        currentStageManager.StartStage(currentStage); // 스테이지 시작
 
         SetState(GameState.Playing); // 게임 플레이중 상태 전환
     }
 
-    public void OnStageEnd(StageManager.StageState stageState)
+    public void OnStageEnd(StageManager.StageState stageState) // 스테이지 종료
     {
-        // 보상 처리, 게임 상태 업데이트 등
-        
-        //  Timer.Instance.StopTimer(); // 
         SetState(GameState.GameOver); // 게임 종료됨 상태 전환
 
+        StageEndSet(stageState);
+    }
+
+    void StageEndSet(StageManager.StageState stageState) // 스테이지 종료 세부처리
+    {
         switch (stageState)
-        { 
+        {
             case StageManager.StageState.Completed:
                 // 승리 시 구현
                 // RewardManager.Instance.GiveReward();
+                // GameEndHandler.Instance.SaveRewardAndQuit(); //저장, 결과 화면
                 break;
             case StageManager.StageState.Failed:
                 // 패배 시 구현
+                // GameEndHandler.Instance.SaveRewardAndQuit(); //저장, 결과 화면
                 break;
         }
 
-    }
 
+        currentStageManager = null; // 스테이지 매니저 제거
+    }
     
 }
 
