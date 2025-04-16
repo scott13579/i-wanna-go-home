@@ -57,34 +57,31 @@ public class GameManager : MonoSingleton<GameManager>
         currentStageManager.StartStage(); // 스테이지 시작
     }
 
-    // public void OnStageEnd(StageManager.StageState stageState) // 스테이지 종료
-    // {
-    //     // SetState(GameState.GameOver); // 게임 종료됨 상태 전환
-    //
-    //     StageEndSet(stageState);
-    // }
+    public void OnStageEnd(bool stageResult) // 스테이지 종료
+    {
+        if(stageResult) // 스테이지 승리 시
+        {
+            RewardManager.GiveStageClearReward(); // 보상 지급
+        }
+        else // 스테이지 패배시
+        {
 
-    // void StageEndSet(StageManager.StageState stageState) // 스테이지 종료 세부처리
-    // {
-    //     switch (stageState)
-    //     {
-    //         // case StageManager.StageState.Completed:
-    //         //     // 승리 시 구현
-    //         //     rewardManager.GiveReward(); // 보상 지급
-    //         //     gameEndHandler.SaveRewardAndQuit(); //저장, 결과 화면
-    //         //     break;
-    //         // case StageManager.StageState.Failed:
-    //         //     // 패배 시 구현
-    //         //     gameEndHandler.SaveRewardAndQuit(); //저장, 결과 화면
-    //         //     break;
-    //     }
-    //
-    //
-    //     currentStageManager = null; // 스테이지 매니저 제거
-    //     gameEndHandler = null; // 게임 랜드 핸들러 제거
-    // }
-    
-    
+        }
+
+        currentStageManager = null; // 스테이지 매니저 제거
+        timer = null; // 스테이지 타이머 제거
+    }
+
+    public void OnGameEnd() // 게임 종료(회차)
+    {
+
+        gameEndHandler.SaveRewardAndQuit();
+
+        gameProgressData = null; // 이번 회차 정보 데이터 제거
+        gameEndHandler = null; // 게임 종료 핸들러 제거
+    }
+
+
     public void OpenShop()
     {
         currentState = GameState.Shop;

@@ -9,7 +9,7 @@ public class GameEndHandler : MonoBehaviour
         // 플레이어 코인 저장
         Debug.Log("Game Over. Saving rewards...");
         // SavePlayerData()
-
+        
         // 게임 종료 처리
        // UIManager.Instance.ShowGameOverScreen();
     }
