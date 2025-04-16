@@ -13,7 +13,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
     StageManager currentStageManager;
-
+    GameEndHandler gameEndHandler;
 
 
     private void Start()
@@ -75,6 +75,7 @@ public class GameManager : MonoSingleton<GameManager>
     void OnStageStart(int stageNum) // 스테이지 시작
     {
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
+        gameEndHandler = new GameEndHandler(); // 해당 스테이지 게임 앤드 핸들러 생성
 
         currentStage = stageNum;
         currentStageManager.StartStage(currentStage); // 스테이지 시작
@@ -96,11 +97,11 @@ public class GameManager : MonoSingleton<GameManager>
             case StageManager.StageState.Completed:
                 // 승리 시 구현
                 // RewardManager.Instance.GiveReward();
-                // GameEndHandler.Instance.SaveRewardAndQuit(); //저장, 결과 화면
+                gameEndHandler.SaveRewardAndQuit(); //저장, 결과 화면
                 break;
             case StageManager.StageState.Failed:
                 // 패배 시 구현
-                // GameEndHandler.Instance.SaveRewardAndQuit(); //저장, 결과 화면
+                gameEndHandler.SaveRewardAndQuit(); //저장, 결과 화면
                 break;
         }
 
@@ -113,28 +114,6 @@ public class GameManager : MonoSingleton<GameManager>
 
 
 /*
- * 적 생성
-
-
-
-
-라운드 타이머
-
-
-
-게임 종료 및 보상 저장
-public class GameEndHandler : Singleton<GameEndHandler>
-{
-    public void SaveRewardAndQuit()
-    {
-        // 플레이어 코인 저장
-        Debug.Log("Game Over. Saving rewards...");
-        // SavePlayerData()
-
-        // 게임 종료 처리
-        UIManager.Instance.ShowGameOverScreen();
-    }
-}
 
 
  라운드 보상 처리

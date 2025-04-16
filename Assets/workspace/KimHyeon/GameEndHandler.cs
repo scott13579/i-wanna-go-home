@@ -4,15 +4,13 @@ using UnityEngine;
 
 public class GameEndHandler : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public void SaveRewardAndQuit()
     {
-        
-    }
+        // 플레이어 코인 저장
+        Debug.Log("Game Over. Saving rewards...");
+        // SavePlayerData()
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        // 게임 종료 처리
+       // UIManager.Instance.ShowGameOverScreen();
     }
 }
