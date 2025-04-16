@@ -11,6 +11,11 @@ public class GameManager : MonoSingleton<GameManager>
     public GameState currentState { get; private set; }
     public int currentStage { get; private set; }
 
+
+    StageManager currentStageManager;
+
+
+
     private void Start()
     {
         SetState(GameState.MainMenu);
@@ -57,17 +62,38 @@ public class GameManager : MonoSingleton<GameManager>
 
     public void StartNextStage() // 다음 스테이지 시작
     {
-        currentStage++;
-        SetState(GameState.Playing);
-        StageManager.Instance.StartStage(currentStage);
+        //currentStage++;
+        //SetState(GameState.Playing);
+        //StageManager.Instance.StartStage(currentStage);
     }
 
+    void OnStageStart()
+    {
+        currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
 
-    public void OnStageEnd()
+
+
+        SetState(GameState.Playing); // 게임 플레이중 상태 전환
+    }
+
+    public void OnStageEnd(StageManager.StageState stageState)
     {
         // 보상 처리, 게임 상태 업데이트 등
-        //   RewardManager.Instance.GiveReward();
-        SetState(GameState.GameOver);
+        
+        //  Timer.Instance.StopTimer(); // 
+        SetState(GameState.GameOver); // 게임 종료됨 상태 전환
+
+        switch (stageState)
+        { 
+            case StageManager.StageState.Completed:
+                // 승리 시 구현
+                // RewardManager.Instance.GiveReward();
+                break;
+            case StageManager.StageState.Failed:
+                // 패배 시 구현
+                break;
+        }
+
     }
 
     
@@ -83,34 +109,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 라운드 타이머
 
-public class Timer : Singleton<Timer>
-{
-    public float roundDuration = 60f;
-    private float timeLeft;
-    private bool isRunning = false;
 
-    public void StartTimer()
-    {
-        timeLeft = roundDuration;
-        isRunning = true;
-    }
-
-    public void StopTimer()
-    {
-        isRunning = false;
-    }
-
-    private void Update()
-    {
-        if (!isRunning) return;
-
-        timeLeft -= Time.deltaTime;
-        if (timeLeft <= 0f)
-        {
-            StageManager.Instance.CompleteRound();
-        }
-    }
-}
 
 게임 종료 및 보상 저장
 public class GameEndHandler : Singleton<GameEndHandler>
