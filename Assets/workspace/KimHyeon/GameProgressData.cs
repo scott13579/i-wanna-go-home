@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class GameProgressData
 {
+    public int coin;
     public int maxHP;
     public int currentHP;
     public int stageDifficultyLevel;
@@ -17,7 +18,7 @@ public class GameProgressData
 
         // Character character = PlayerData.Instance().GetCharacter(Enum.Designer);
         // currentHP = character.currentHP;
-
+        coin = 0;
         maxHP = 100;
         currentHP = 100;
         stageDifficultyLevel = 1;

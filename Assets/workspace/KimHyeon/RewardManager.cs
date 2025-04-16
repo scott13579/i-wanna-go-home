@@ -9,6 +9,8 @@ public class RewardManager : MonoBehaviour
         int rewardAmount = 100; // 예시
        // PlayerData.Instance.AddCoin(rewardAmount);
         Debug.Log($"Reward {rewardAmount} coins given.");
+
+        gameProgressData.coin += rewardAmount;
     }
 
     public static void GiveGameClearReward() // 플레이어 글로벌 데이터 보상
