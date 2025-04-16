@@ -1,3 +1,4 @@
+﻿using Base;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,7 +31,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
         // 플레이어 로컬 데이터 로딩
-        playerData = new PlayerData();
+        playerData = PlayerData.Instance;
         if (playerData != null)
             playerData.LoadData();
 

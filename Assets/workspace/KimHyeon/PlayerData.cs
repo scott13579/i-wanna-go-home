@@ -1,3 +1,4 @@
+using Base;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,7 @@ using System.IO;
 
 
 
-public class PlayerData : MonoBehaviour
+public class PlayerData : MonoSingleton<PlayerData>
 {
     public int coin;
     public bool[] unlockedCharacters;
@@ -14,6 +15,10 @@ public class PlayerData : MonoBehaviour
 
     string savePath => Path.Combine(Application.persistentDataPath, "playerData.json");
 
+
+    private void Start() {
+        DontDestroyOnLoad(this);
+    }
 
     public void SaveData()
     {
