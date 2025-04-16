@@ -18,7 +18,7 @@ public class StageManager : MonoSingleton<StageManager>
 
 
         // 적 생성, 구조물 생성, 타이머 시작 등
-        //  EnemyGenerator.Instance.SpawnEnemies(stageNumber);
+        EnemySpawner.SpawnEnemies(stageNumber);
         //  StructGenerator.Instance.GenerateStructures(stageNumber);
         // Timer.Instance.StartTimer();
     }

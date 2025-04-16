@@ -77,15 +77,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 /*
  * 적 생성
-public class EnemyGenerator : Singleton<EnemyGenerator>
-{
-    public void SpawnEnemies(int stageNumber)
-    {
-        // 스테이지 번호에 따라 적 종류와 수 결정
-        Debug.Log($"Spawn enemies for stage {stageNumber}");
-        // Instantiate(enemyPrefab) ...
-    }
-}
+
 
 
 
