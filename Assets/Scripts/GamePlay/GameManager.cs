@@ -6,9 +6,7 @@ public class GameManager : MonoSingleton<GameManager>
 {
     public enum GameState { Wait, Playing, Shop, Paused }
     public GameState currentState { get; private set; } = GameState.Wait;
-
-
-
+    GameState previousState;
 
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
@@ -23,27 +21,23 @@ public class GameManager : MonoSingleton<GameManager>
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
 
         currentState = GameState.Playing; // 게임 시작됨
-
-        // 타이머 설정
-        // timer = new Timer();
-        // timer.Init();
-        //timer.StartTimer();
     }
     
     public void TogglePause() // 일시정지 토글
     {
-        if (currentState == GameState.Playing)
+        if (currentState != GameState.Paused)
         {
+            // 퍼즈가 아니었으면, 현재 상태 저장 후 퍼즈
+            previousState = currentState;
             Time.timeScale = 0f;
             currentState = GameState.Paused;
         }
-
-        else if (currentState == GameState.Paused)
+        else
         {
+            // 퍼즈 상태면, 이전 상태로 복원
             Time.timeScale = 1f;
-            currentState = GameState.Playing;
+            currentState = previousState;
         }
-
     }
 
     void OnStageStart(int stageNum) // 스테이지 시작 버튼을 눌러서 스테이지가 시작됨
