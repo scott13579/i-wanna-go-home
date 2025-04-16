@@ -31,14 +31,7 @@ public class GameManager : MonoSingleton<GameManager>
         // 플레이어 로컬 데이터 로딩
 
         // 플레이어 런타임 데이터 로딩
-        currentRuntimePlayerData = new RuntimePlayerSaveDataFrame
-        {
-            currentHP = 100,
-            currentStage = 1,
-            acquiredWeapons = new List<string>(),
-            itemCounts = new Dictionary<string, int>(),
-            damageMultiplier = 1.0f
-        };
+        
     }
     
     public void TogglePause() // 일시정지 토글

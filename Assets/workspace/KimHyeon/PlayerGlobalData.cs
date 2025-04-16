@@ -5,24 +5,23 @@ using System.IO;
 
 
 
-public class PlayerData : MonoSingleton<PlayerData>
+public class PlayerGlobalData : MonoSingleton<PlayerGlobalData>
 {
     private PlayerSaveDataFrame data = new PlayerSaveDataFrame();
 
     string savePath => Path.Combine(Application.persistentDataPath, "playerData.json");
 
 
-    private void Start() {
+    private void Start() 
+    {
         DontDestroyOnLoad(this);
-        // if (Exist()) {
-        //     LoadData();
-        // }
-        // else {
-        //     CreateData();
-        // }
+
+        LoadData();
     }
 
-    public void SaveData() {
+    public void SaveData() // 변동 사항 있을때 (해금등)
+    {
+        // TODO 현재 임시값, 글로벌 데이터 저장
         data.coin = 10;
         data.unlockedCharacters = new bool[5];
         data.maxStageReached = 1;
@@ -33,7 +32,7 @@ public class PlayerData : MonoSingleton<PlayerData>
         Debug.Log($"저장됨: {savePath}");
     }
 
-    public void LoadData()
+    public void LoadData() // 게임 처음 시작 시 로드
     {
         if (File.Exists(savePath))
         {
@@ -46,7 +45,7 @@ public class PlayerData : MonoSingleton<PlayerData>
         {
             Debug.LogWarning("저장된 파일이 없습니다. 기본값 사용.");
             // 기본값 지정
-            // unlockedCharacters = new bool[5]; // 캐릭터 수 맞춰서
+            // TODO 기본 글로벌 데이터 저장
         }
     }
 }
