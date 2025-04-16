@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 
 public class TestGameLoadingController : MonoBehaviour
@@ -13,7 +12,7 @@ public class TestGameLoadingController : MonoBehaviour
         "Loading... 야근 가능성 평가 중...",
         "Loading... 회의 중 탈출 루트 계산...",
         "Loading... 퇴근 루머 수집 중...",
-        "Loading... 점심 메뉴 복기 중...",
+        "점심 메뉴 복기 중...",
         "퇴근까지 남은 시간 계산 중... 오류: 퇴근이 존재하지 않습니다.",
         "오늘도 무사히... 라고 쓰고 무사고 출근이라 읽는다.",
         "당신의 정신이 점점 사라지고 있습니다... (99%)",
@@ -27,7 +26,11 @@ public class TestGameLoadingController : MonoBehaviour
     private void Start()
     {
         ShowRandomText();
-        StartCoroutine(LoadGameScene());
+
+        Debug.Log("[TestGameLoading] Preloading 시작");
+        SceneLoader.Instance.PreloadScene("TestGameScene");
+
+        StartCoroutine(WaitUntilSceneReady());
     }
 
     private void ShowRandomText()
@@ -36,18 +39,16 @@ public class TestGameLoadingController : MonoBehaviour
         loadingText.text = loadingMessages[index];
     }
 
-    private IEnumerator LoadGameScene()
+    private IEnumerator WaitUntilSceneReady()
     {
-        var async = SceneManager.LoadSceneAsync("TestGameScene");
-        async.allowSceneActivation = false;
+        Debug.Log("[TestGameLoading] 로딩 대기 시작...");
 
-        while (async.progress < 0.9f)
+        while (!SceneLoader.Instance.IsPreloadComplete())
         {
             yield return null;
         }
 
-        yield return new WaitForSeconds(1f);
-
-        async.allowSceneActivation = true;
+        Debug.Log("[TestGameLoading] 로딩 완료됨. 씬 전환 시도");
+        SceneLoader.Instance.ActivatePreloadedScene(new GameUIContext());
     }
 }

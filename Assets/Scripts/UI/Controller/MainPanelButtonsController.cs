@@ -4,6 +4,6 @@ public class MainPanelButtonsController : MonoBehaviour
 {
     public void onClickGameStartButton()
     {
-        SceneLoader.Instance.LoadScene("TestGameScene", new GameUIContext());
+        SceneLoader.Instance.LoadScene("TestGameLoadingScene");
     }
 }
