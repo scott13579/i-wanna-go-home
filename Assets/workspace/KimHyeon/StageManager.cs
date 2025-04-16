@@ -8,34 +8,64 @@ public class StageManager : MonoBehaviour
 
     public enum StageState { Playing, Shop, Completed, Failed }
 
-
     public StageState currentStageState { get; private set; }
 
-    public void StartStage(int stageNumber)
+    Timer timer;
+
+    public void SetState(StageState newState)
+    {
+        currentStageState = newState;
+
+        switch (newState)
+        {
+            case StageState.Playing: //
+
+                break;
+
+            case StageState.Shop: // 
+
+                break;
+
+            case StageState.Completed:  // 
+
+                break;
+
+            case StageState.Failed: // 
+
+                break;
+        }
+
+        Debug.Log($"Game state changed to: {currentStageState}");
+    }
+
+    public void StartStage(int stageNumber) // 해당 스테이지 시작
     {
         // 스테이지 초기화
-        currentStageState = StageState.Playing;
+        SetState(StageState.Playing);
 
 
-        // 적 생성, 구조물 생성, 타이머 시작 등
+        // 적 생성
         EnemySpawner.SpawnEnemies(stageNumber);
-        //  StructGenerator.Instance.GenerateStructures(stageNumber);
-        // Timer.Instance.StartTimer();
+
+        // 타이머 설정
+        timer = new Timer();
+        timer.Init(this);
+        timer.StartTimer();
     }
 
     public void EndStage(bool success)
     {
         if (success)
-            currentStageState = StageState.Completed;    
+            SetState(StageState.Completed);
         else
-            currentStageState = StageState.Failed;
+            SetState(StageState.Failed);
 
         GameManager.Instance.OnStageEnd(currentStageState);
     } // 게임 종료 호출
 
     public void OpenShop()
     {
-        currentStageState = StageState.Shop;
+        SetState(StageState.Shop);
         // 상점 UI 호출
     }
 
