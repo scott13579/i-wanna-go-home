@@ -1,7 +1,8 @@
 ﻿public enum UIPanelType {
-    MainMenu,
-    Settings,
-    Inventory,
-    Quest,
+    ItemShop,
+    MonsterShop,
+    MainBackground,
+    LeftButton,
+    Topic
     // ... 필요한 만큼 추가
 }
