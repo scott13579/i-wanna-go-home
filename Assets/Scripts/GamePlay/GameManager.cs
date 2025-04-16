@@ -65,13 +65,6 @@ public class GameManager : MonoSingleton<GameManager>
             
     }
 
-    public void StartNextStage() // 다음 스테이지 시작(보류)
-    {
-        //currentStage++;
-        //SetState(GameState.Playing);
-        //StageManager.Instance.StartStage(currentStage);
-    }
-
     void OnStageStart(int stageNum) // 스테이지 시작
     {
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
@@ -107,6 +100,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
         currentStageManager = null; // 스테이지 매니저 제거
+        gameEndHandler = null; // 게임 랜드 핸들러 제거
     }
     
 }
@@ -116,16 +110,16 @@ public class GameManager : MonoSingleton<GameManager>
 /*
 
 
- 라운드 보상 처리
-public class RewardManager : Singleton<RewardManager>
-{
-    public void GiveReward()
+
+    public void StartNextStage() // 다음 스테이지 시작(보류)
     {
-        int rewardAmount = 100; // 예시
-        PlayerData.Instance.AddCoin(rewardAmount);
-        Debug.Log($"Reward {rewardAmount} coins given.");
+        //currentStage++;
+        //SetState(GameState.Playing);
+        //StageManager.Instance.StartStage(currentStage);
     }
-}
+
+
+
 
 
 재화 저장 예시
