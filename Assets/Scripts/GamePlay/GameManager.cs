@@ -66,7 +66,7 @@ public class GameManager : MonoSingleton<GameManager>
         timer = null; // 스테이지 타이머 제거
     }
 
-    public void OnGameEnd() // 게임 종료(회차)
+    public void OnGameEnd() // 게임 종료(회차) TODO 게임 종료의 기준? (플레이어 사망or포기?)
     {
 
         gameEndHandler.SaveRewardAndQuit();

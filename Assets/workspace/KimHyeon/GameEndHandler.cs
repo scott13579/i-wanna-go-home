@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class GameEndHandler : MonoBehaviour
 {
-    public void SaveRewardAndQuit()
+    public void SaveRewardAndQuit() // 회차 종료
     {
-        // 플레이어 코인 저장
+        // 플레이어 글로벌 데이터 저장
         Debug.Log("Game Over. Saving rewards...");
-        // SavePlayerData()
+        PlayerGlobalData.Instance.SaveData();
         
-        // 게임 종료 처리
-       // UIManager.Instance.ShowGameOverScreen();
+        
+        // TODO 게임 클리어 씬 전환
+        
     }
 }
