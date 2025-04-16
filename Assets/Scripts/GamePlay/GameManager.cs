@@ -17,10 +17,10 @@ public class GameManager : MonoSingleton<GameManager>
     Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
 
-    private void Start()
+    private void Start() // 게임 시작 버튼을 눌러서 게임이 시작됨
     {
         gameProgressData = new GameProgressData(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
-
+        gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
 
         currentState = GameState.Playing; // 게임 시작됨
 
@@ -46,19 +46,15 @@ public class GameManager : MonoSingleton<GameManager>
 
     }
 
-    void OnStageStart(int stageNum) // 스테이지 시작
+    void OnStageStart(int stageNum) // 스테이지 시작 버튼을 눌러서 스테이지가 시작됨
     {
-       currentStageManager.currentStage = stageNum;
+        currentStageManager.currentStage = stageNum;
 
 
-
-        // 2. 매니저 생성
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
-        gameEndHandler = new GameEndHandler(); // 해당 스테이지 게임 앤드 핸들러 생성
-
+        timer = new Timer(); // 해당 스테이지 타이머 생성
+        timer.Init(currentStageManager);
         currentStageManager.StartStage(); // 스테이지 시작
-
-        // SetState(GameState.Playing); // 게임 플레이중 상태 전환
     }
 
     // public void OnStageEnd(StageManager.StageState stageState) // 스테이지 종료
@@ -91,7 +87,7 @@ public class GameManager : MonoSingleton<GameManager>
     
     public void OpenShop()
     {
-        // SetState(StageState.Shop);
+        currentState = GameState.Shop;
         // 상점 UI 호출
     }
 

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Timer : MonoBehaviour
 {
-
+    StageManager stageManager;
     public float roundDuration = 60f;
     private float timeLeft;
     private bool isRunning = false;
@@ -12,7 +12,7 @@ public class Timer : MonoBehaviour
 
     public void Init(StageManager stageManager)
     {
-        // this.stageManager = stageManager;
+        this.stageManager = stageManager;
     }
 
     public void StartTimer()
@@ -47,7 +47,7 @@ public class Timer : MonoBehaviour
 
         if (isRunning && timeLeft <= 0f)
         {
-            // stageManager.EndStage(false); // 타임 오버 처리
+            stageManager.EndStage(false); // 타임 오버 처리
         }
     }
 }
