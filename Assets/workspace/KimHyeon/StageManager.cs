@@ -20,18 +20,10 @@ public class StageManager : MonoBehaviour
         
     }
 
-    public void EndStage(bool success)
+    public void EndStage(bool success) // TODO 플레이어 사망 시 패배 처리(false) 추가
     {
         GameManager.Instance.OnStageEnd(success);
     }
 
 
-
-
-    public bool IsStageCleared() // TODO 스테이지 클리어 조건
-    {
-        // 적 전멸 여부 등으로 판단
-        //return EnemyGenerator.Instance.AllEnemiesDefeated();
-        return false;
-    }
 }
