@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TestIntroLoadingController : MonoBehaviour
 {
@@ -12,23 +11,22 @@ public class TestIntroLoadingController : MonoBehaviour
     private void Start()
     {
         loadingText.SetActive(true);
-        touchToStartText.SetActive(false); // 처음엔 숨김
-        StartCoroutine(PreloadMainScene());
+        touchToStartText.SetActive(false);
+
+        // 실제 로딩 시작
+        SceneLoader.Instance.PreloadScene("TestMainScene");
+
+        StartCoroutine(WaitUntilSceneReady());
     }
 
-    private IEnumerator PreloadMainScene()
+    private IEnumerator WaitUntilSceneReady()
     {
-        // 로딩 시작
-        var async = SceneManager.LoadSceneAsync("TestMainScene");
-        async.allowSceneActivation = false;
-
-        // 로딩이 끝날 때까지 기다림
-        while (async.progress < 0.9f)
+        while (!SceneLoader.Instance.IsPreloadComplete())
         {
             yield return null;
         }
 
-        // 로딩 완료됨
+        // 로딩 완료 후
         isReadyToStart = true;
         loadingText.SetActive(false);
         touchToStartText.SetActive(true);
@@ -38,8 +36,7 @@ public class TestIntroLoadingController : MonoBehaviour
     {
         if (isReadyToStart && Input.GetMouseButtonDown(0))
         {
-            // MainScene으로 진입 허용
-            SceneManager.LoadScene("TestMainScene"); // or SceneLoader.Instance.LoadScene("TestMainScene") if needed
+            SceneLoader.Instance.ActivatePreloadedScene(new LobbyUIContext());
         }
     }
 }

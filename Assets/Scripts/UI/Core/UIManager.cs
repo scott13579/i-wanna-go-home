@@ -16,22 +16,32 @@ public class UIManager : MonoSingleton<UIManager> {
     }
 
     private void Start() {
+        
     }
 
-    private void CreateCanvasRoots() {
-        // UICanvas GameObject 생성 및 UIManager의 자식으로 설정
-        var canvasGO = new GameObject("Canvas");
-        canvasGO.transform.SetParent(transform, false); // 여기서 부모 설정!
+    private void CreateCanvasRoots()
+    {
+        // Canvas 생성
+        var canvasGO = new GameObject("Canvas", typeof(RectTransform)); // 🔹 RectTransform 명시
+        canvasGO.transform.SetParent(transform, false);
 
         var canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvasGO.AddComponent<CanvasScaler>();
         canvasGO.AddComponent<GraphicRaycaster>();
 
-        // UIRoot도 생성해서 UICanvas의 자식으로 설정
-        var uiRootGO = new GameObject("UIRoot");
-        uiRootGO.transform.SetParent(canvasGO.transform, false);
+        // UIRoot 생성
+        var uiRootGO = new GameObject("UIRoot", typeof(RectTransform)); // 🔹 RectTransform 필수
+        var uiRootRect = uiRootGO.GetComponent<RectTransform>();
 
+        // Full Stretch 설정
+        uiRootRect.anchorMin = Vector2.zero;
+        uiRootRect.anchorMax = Vector2.one;
+        uiRootRect.offsetMin = Vector2.zero;
+        uiRootRect.offsetMax = Vector2.zero;
+        uiRootRect.pivot = new Vector2(0.5f, 0.5f);
+
+        uiRootGO.transform.SetParent(canvasGO.transform, false);
         panelRoot = uiRootGO.transform;
     }
 

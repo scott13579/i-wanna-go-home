@@ -3,6 +3,11 @@
     MonsterShop,
     MainBackground,
     LeftButton,
-    Topic
+    Topic,
+    StatusPanel,
+    CenterPanel,
+    SynergyPanel,
+    AdditionalInfoPanel,
+    GameBackgroundPanel,
     // ... 필요한 만큼 추가
 }
