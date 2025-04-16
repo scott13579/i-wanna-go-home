@@ -55,11 +55,12 @@ public class GameManager : MonoSingleton<GameManager>
     {
         if(stageResult) // 스테이지 승리 시
         {
-            RewardManager.GiveStageClearReward(); // 보상 지급
+            RewardManager.GiveStageClearReward(gameProgressData); // 게임 진행 데이터 보상 지급
         }
+
         else // 스테이지 패배시
         {
-
+            // TODO 스테이지 패비시 처리(게임 종료?)
         }
 
         currentStageManager = null; // 스테이지 매니저 제거
@@ -85,13 +86,3 @@ public class GameManager : MonoSingleton<GameManager>
     
 }
 
-
-
-/*
-    public void StartNextStage() // 다음 스테이지 시작(보류)
-    {
-        //currentStage++;
-        //SetState(GameState.Playing);
-        //StageManager.Instance.StartStage(currentStage);
-    }
- */
