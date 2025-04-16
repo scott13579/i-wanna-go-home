@@ -10,11 +10,6 @@ public class GameEndHandler : MonoBehaviour
         RewardManager.GiveGameClearReward();
 
 
-        // 플레이어 글로벌 데이터 저장
-        Debug.Log("Game Over. Saving rewards...");
-        PlayerGlobalData.Instance.SaveData();
-
-
         // TODO 게임 클리어 씬 전환
         // SceneLoader.Instance.LoadScene();
     }
