@@ -4,15 +4,10 @@ using UnityEngine;
 
 public class RewardManager : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public void GiveReward()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        int rewardAmount = 100; // 예시
+       // PlayerData.Instance.AddCoin(rewardAmount);
+        Debug.Log($"Reward {rewardAmount} coins given.");
     }
 }

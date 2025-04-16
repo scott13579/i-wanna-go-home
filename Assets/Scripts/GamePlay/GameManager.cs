@@ -11,10 +11,10 @@ public class GameManager : MonoSingleton<GameManager>
     public GameState currentState { get; private set; }
     public int currentStage { get; private set; }
 
-
+    // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager;
     GameEndHandler gameEndHandler;
-
+    RewardManager rewardManager;
 
     private void Start()
     {
@@ -69,6 +69,7 @@ public class GameManager : MonoSingleton<GameManager>
     {
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
         gameEndHandler = new GameEndHandler(); // 해당 스테이지 게임 앤드 핸들러 생성
+        rewardManager = new RewardManager(); // 해당 스테이지 보상 매니저 생성
 
         currentStage = stageNum;
         currentStageManager.StartStage(currentStage); // 스테이지 시작
@@ -89,7 +90,7 @@ public class GameManager : MonoSingleton<GameManager>
         {
             case StageManager.StageState.Completed:
                 // 승리 시 구현
-                // RewardManager.Instance.GiveReward();
+                rewardManager.GiveReward(); // 보상 지급
                 gameEndHandler.SaveRewardAndQuit(); //저장, 결과 화면
                 break;
             case StageManager.StageState.Failed:
@@ -101,6 +102,7 @@ public class GameManager : MonoSingleton<GameManager>
 
         currentStageManager = null; // 스테이지 매니저 제거
         gameEndHandler = null; // 게임 랜드 핸들러 제거
+        rewardManager = null; // 보상 매니저 제거
     }
     
 }
