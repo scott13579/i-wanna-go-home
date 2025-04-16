@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;using Unity.VisualScripting;
 using UnityEngine;
 
@@ -13,8 +13,6 @@ public class GameManager : MonoSingleton<GameManager>
     private Timer timer;
     
     
-    // 게임 시작 시 플레이어 데이터 관리할 객체들
-    private RuntimePlayerSaveDataFrame currentRuntimePlayerData = new RuntimePlayerSaveDataFrame();
     
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
