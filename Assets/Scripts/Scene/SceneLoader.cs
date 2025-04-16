@@ -1,7 +1,13 @@
 ﻿using Base;
+using System;
 using System.Collections;
 
 public class SceneLoader : MonoSingleton<SceneLoader> {
+
+    private void Start() {
+        DontDestroyOnLoad(this.gameObject);
+    }
+
     public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null) {
         // 1. 로딩 화면 띄우기
         // LoadingUI.Instance.Show();

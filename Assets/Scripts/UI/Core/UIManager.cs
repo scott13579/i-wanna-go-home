@@ -11,30 +11,39 @@ public class UIManager : MonoSingleton<UIManager> {
     protected override void Awake() {
         base.Awake();
         DontDestroyOnLoad(gameObject);
-    }
-
-    private void Start() {
+        Debug.Log("UIManager Start");
         CreateCanvasRoots();
     }
 
+    private void Start() {
+    }
+
     private void CreateCanvasRoots() {
-        var canvasGO = new GameObject("UICanvas");
+        // UICanvas GameObject 생성 및 UIManager의 자식으로 설정
+        var canvasGO = new GameObject("Canvas");
+        canvasGO.transform.SetParent(transform, false); // 여기서 부모 설정!
+
         var canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvasGO.AddComponent<CanvasScaler>();
         canvasGO.AddComponent<GraphicRaycaster>();
 
-        panelRoot = new GameObject("PanelRoot").transform;
-        panelRoot.SetParent(canvasGO.transform, true);
+        // UIRoot도 생성해서 UICanvas의 자식으로 설정
+        var uiRootGO = new GameObject("UIRoot");
+        uiRootGO.transform.SetParent(canvasGO.transform, false);
+
+        panelRoot = uiRootGO.transform;
     }
+
 
     public void SetContext(IUIPanelProvider context) {
         repository.ClearAll();
 
         foreach (var pair in context.GetPanelDefinitions()) {
+            Debug.Log($"Creating panel: {pair.Key}");
             var panel = UIPanelFactory.Create(pair.Value, panelRoot);
             repository.RegisterPanel(pair.Key, panel);
-            panel.SetActive(true); // 기본 비활성
+            panel.SetActive(true);
         }
     }
 
