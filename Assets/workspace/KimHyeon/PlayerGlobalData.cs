@@ -7,7 +7,7 @@ using System.IO;
 
 public class PlayerGlobalData : MonoSingleton<PlayerGlobalData>
 {
-    private PlayerSaveDataFrame data = new PlayerSaveDataFrame();
+    PlayerGlobalDataSaveFrame data = new();
 
     string savePath => Path.Combine(Application.persistentDataPath, "playerData.json");
 
@@ -37,7 +37,7 @@ public class PlayerGlobalData : MonoSingleton<PlayerGlobalData>
         if (File.Exists(savePath))
         {
             string json = File.ReadAllText(savePath);
-            PlayerSaveDataFrame data = JsonUtility.FromJson<PlayerSaveDataFrame>(json);
+            data = JsonUtility.FromJson<PlayerGlobalDataSaveFrame>(json);
 
             Debug.Log($"불러옴: {savePath}");
         }

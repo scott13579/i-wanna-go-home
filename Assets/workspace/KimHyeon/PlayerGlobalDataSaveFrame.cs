@@ -1,5 +1,5 @@
 [System.Serializable]
-public class PlayerSaveDataFrame
+public class PlayerGlobalDataSaveFrame
 {
     public int coin;
     public bool[] unlockedCharacters;
