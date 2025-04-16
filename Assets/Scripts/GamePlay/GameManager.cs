@@ -11,6 +11,14 @@ public class GameManager : MonoSingleton<GameManager>
     public GameState currentState { get; private set; }
     public int currentStage { get; private set; }
 
+
+    [SerializeField] GameObject playerPrefab;
+    GameObject playerInstance;
+
+    // 게임 시작 시 플레이어 데이터 관리할 객체들
+    PlayerData playerData;
+    RuntimePlayerSaveDataFrame currentRuntimePlayerData;
+
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager;
     GameEndHandler gameEndHandler;
@@ -19,6 +27,22 @@ public class GameManager : MonoSingleton<GameManager>
     private void Start()
     {
         SetState(GameState.MainMenu);
+
+
+        // 플레이어 로컬 데이터 로딩
+        playerData = new PlayerData();
+        if (playerData != null)
+            playerData.LoadData();
+
+        // 플레이어 런타임 데이터 로딩
+        currentRuntimePlayerData = new RuntimePlayerSaveDataFrame
+        {
+            currentHP = 100,
+            currentStage = 1,
+            acquiredWeapons = new List<string>(),
+            itemCounts = new Dictionary<string, int>(),
+            damageMultiplier = 1.0f
+        };
     }
 
     public void SetState(GameState newState)
@@ -43,7 +67,7 @@ public class GameManager : MonoSingleton<GameManager>
                 break;
 
             case GameState.GameOver: // 게임 끝
-                Time.timeScale = 0f;
+                //Time.timeScale = 0f;
              
                 break;
         }
@@ -67,11 +91,21 @@ public class GameManager : MonoSingleton<GameManager>
 
     void OnStageStart(int stageNum) // 스테이지 시작
     {
+        currentStage = stageNum;
+
+
+        // 1. 플레이어 생성
+        if (playerInstance != null)
+            Destroy(playerInstance); // 이전에 있던 거 제거
+
+        playerInstance = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
+
+
+        // 2. 매니저 생성
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
         gameEndHandler = new GameEndHandler(); // 해당 스테이지 게임 앤드 핸들러 생성
         rewardManager = new RewardManager(); // 해당 스테이지 보상 매니저 생성
 
-        currentStage = stageNum;
         currentStageManager.StartStage(currentStage); // 스테이지 시작
 
         SetState(GameState.Playing); // 게임 플레이중 상태 전환
@@ -110,36 +144,10 @@ public class GameManager : MonoSingleton<GameManager>
 
 
 /*
-
-
-
     public void StartNextStage() // 다음 스테이지 시작(보류)
     {
         //currentStage++;
         //SetState(GameState.Playing);
         //StageManager.Instance.StartStage(currentStage);
     }
-
-
-
-
-
-재화 저장 예시
-public class PlayerData : Singleton<PlayerData>
-{
-    public int coin = 0;
-
-    public void AddCoin(int amount)
-    {
-        coin += amount;
-        SaveData();
-    }
-
-    private void SaveData()
-    {
-        PlayerPrefs.SetInt("Coin", coin);
-        PlayerPrefs.Save();
-    }
-}
-
  */
