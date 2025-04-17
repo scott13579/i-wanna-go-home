@@ -26,7 +26,7 @@ public class GameManager : MonoSingleton<GameManager>
 
         CharacterSelectManager characterSelectManager = new CharacterSelectManager(); // 최초 캐릭터 선택 객체 생성
 
-        characterSelectManager.CharacterSelectShow(gameProgressData);
+        characterSelectManager.CharacterSelectShow(gameProgressData); // 최초 캐릭터 선택 UI 표기
 
 
         currentState = GameState.Playing; // 게임 시작됨
