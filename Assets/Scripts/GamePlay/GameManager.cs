@@ -39,6 +39,9 @@ public class GameManager : MonoSingleton<GameManager>
         gameProgressData = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
     }
+
+
+
     #endregion
 
 

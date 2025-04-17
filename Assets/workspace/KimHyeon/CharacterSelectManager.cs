@@ -10,7 +10,7 @@ public class CharacterSelectManager : MonoBehaviour
     {
         currentGameProgressData = gameProgressData;
         // 최초 캐릭터 선택 UI 표기
-
+       
 
     }
 
@@ -19,4 +19,8 @@ public class CharacterSelectManager : MonoBehaviour
     {
         // currentGameProgressData 에 선택한 캐릭터 할당
     }
+
+    //  gameProgressData.difficultyUnlockLevel 승천 난이도 지정
+
+
 }

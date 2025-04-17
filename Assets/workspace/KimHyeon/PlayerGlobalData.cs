@@ -24,7 +24,6 @@ public class PlayerGlobalData : MonoSingleton<PlayerGlobalData>
         // 글로벌 데이터 저장
         data.unlockedCharacterNames = unlockCharName;
         data.gem = gem;
-        data.DifficultyUnlockLevel = difficultyLevel;
 
         JsonSaved();
     }
@@ -52,14 +51,7 @@ public class PlayerGlobalData : MonoSingleton<PlayerGlobalData>
         JsonSaved();
     }
 
-    // 난이도 업데이트
-    public void DifficultyUnlockLevelUpdate(int difficultyLevel)
-    {
-        data.DifficultyUnlockLevel = difficultyLevel;
-
-        JsonSaved();
-    }
-
+    
 
 
 
