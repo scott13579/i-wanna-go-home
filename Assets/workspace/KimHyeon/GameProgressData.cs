@@ -4,28 +4,6 @@ using System.Linq;
 using UnityEngine;
 
 
-public class InventorySlot
-{
-    public ItemData item { get; private set; }
-    public int amount { get; private set; }
-
-    public InventorySlot(ItemData item, int amount)
-    {
-        this.item = item;
-        this.amount = amount;
-    }
-
-    public void AddAmount(int value)
-    {
-        amount += value;
-    }
-
-    public void RemoveAmount(int value)
-    {
-        amount = Mathf.Max(0, amount - value); // 음수로 내려가지 않도록
-    }
-}
-
 public class GameProgressData
 {
     // 보유 아이템 데이터
@@ -55,7 +33,7 @@ public class GameProgressData
 
         stageDifficultyLevel = 0;
 
-        allItemList = Resources.LoadAll<ItemData>("Items").ToList(); // 예: Resources/Items 폴더에 있는 모든 아이템 불러오기
+       // allItemList = Resources.LoadAll<ItemData>("Items").ToList(); // 예: Resources/Items 폴더에 있는 모든 아이템 불러오기
 
     }
 
@@ -70,10 +48,10 @@ public class GameProgressData
     }
 
 
-    ItemData FindItemByName(string itemKey)
-    {
-        return allItemList.Find(item => item.itemKey == itemKey);
-    }
+    //ItemData FindItemByName(string itemKey) // 아이템 찾기
+    //{
+    //    return allItemList.Find(item => item.itemKey == itemKey);
+    //}
 
 
     public void AddCoin(int amount)
@@ -81,181 +59,103 @@ public class GameProgressData
         coin += amount;
     }
 
-    public void AddItem(string itemKey, int amount)
+    public void AddItem(string itemKey, int amount) // 인벤에 특정 아이템 추가
     {
-        if (amount <= 0)
-        {
-            Debug.LogWarning("아이템 수량은 1 이상이어야 합니다.");
-            return;
-        }
+        //if (amount <= 0)
+        //{
+        //    Debug.LogWarning("아이템 수량은 1 이상이어야 합니다.");
+        //    return;
+        //}
 
-        var item = FindItemByName(itemKey);
-        if (item == null)
-        {
-            Debug.LogWarning($"'{itemKey}'이라는 이름의 아이템을 찾을 수 없습니다.");
-            return;
-        }
+        //var item = FindItemByName(itemKey);
+        //if (item == null)
+        //{
+        //    Debug.LogWarning($"'{itemKey}'이라는 이름의 아이템을 찾을 수 없습니다.");
+        //    return;
+        //}
 
-        var slot = inventoryItems.Find(s => s.item == item);
-        if (slot != null)
-        {
-            slot.AddAmount(amount);
-        }
-        else
-        {
-            inventoryItems.Add(new InventorySlot(item, amount));
-        }
+        //var slot = inventoryItems.Find(s => s.item == item);
+        //if (slot != null)
+        //{
+        //    slot.AddAmount(amount);
+        //}
+        //else
+        //{
+        //    inventoryItems.Add(new InventorySlot(item, amount));
+        //}
     }
 
-    public void RemoveItem(string itemKey, int amount)
+    public void RemoveItem(string itemKey, int amount) // 인벤에서 특정 아이템 버리기
     {
-        if (string.IsNullOrEmpty(itemKey) || amount <= 0)
-        {
-            Debug.LogWarning("유효하지 않은 아이템 이름 또는 수량입니다.");
-            return;
-        }
+        //if (string.IsNullOrEmpty(itemKey) || amount <= 0)
+        //{
+        //    Debug.LogWarning("유효하지 않은 아이템 이름 또는 수량입니다.");
+        //    return;
+        //}
 
-        var item = FindItemByName(itemKey);
-        if (item == null)
-        {
-            Debug.LogWarning($"'{itemKey}'이라는 이름의 아이템을 찾을 수 없습니다.");
-            return;
-        }
+        //var item = FindItemByName(itemKey);
+        //if (item == null)
+        //{
+        //    Debug.LogWarning($"'{itemKey}'이라는 이름의 아이템을 찾을 수 없습니다.");
+        //    return;
+        //}
 
-        var slot = inventoryItems.Find(s => s.item == item);
-        if (slot != null)
-        {
-            if (slot.amount < amount)
-            {
-                Debug.LogWarning("보유 수량보다 많은 수량을 제거하려고 합니다.");
-                return;
-            }
+        //var slot = inventoryItems.Find(s => s.item == item);
+        //if (slot != null)
+        //{
+        //    if (slot.amount < amount)
+        //    {
+        //        Debug.LogWarning("보유 수량보다 많은 수량을 제거하려고 합니다.");
+        //        return;
+        //    }
 
-            slot.RemoveAmount(amount);
+        //    slot.RemoveAmount(amount);
 
-            if (slot.amount == 0)
-            {
-                inventoryItems.Remove(slot);
-            }
-        }
-        else
-        {
-            Debug.LogWarning("해당 아이템이 존재하지 않습니다.");
-        }
+        //    if (slot.amount == 0)
+        //    {
+        //        inventoryItems.Remove(slot);
+        //    }
+        //}
+        //else
+        //{
+        //    Debug.LogWarning("해당 아이템이 존재하지 않습니다.");
+        //}
     }
 
-    public void UseConsumable(string itemKey)
+    public void UseConsumable(string itemKey) // 소모품 사용
     {
-        if (string.IsNullOrEmpty(itemKey))
-        {
-            Debug.LogWarning("아이템 이름이 비어 있습니다.");
-            return;
-        }
+        //if (string.IsNullOrEmpty(itemKey))
+        //{
+        //    Debug.LogWarning("아이템 이름이 비어 있습니다.");
+        //    return;
+        //}
 
-        var item = FindItemByName(itemKey) as ConsumableData;
-        if (item == null)
-        {
-            Debug.LogWarning($"'{itemKey}'이라는 이름의 소모품을 찾을 수 없습니다.");
-            return;
-        }
+        //var item = FindItemByName(itemKey) as ConsumableData;
+        //if (item == null)
+        //{
+        //    Debug.LogWarning($"'{itemKey}'이라는 이름의 소모품을 찾을 수 없습니다.");
+        //    return;
+        //}
 
-        var slot = inventoryItems.Find(s => s.item == item);
-        if (slot == null || slot.amount <= 0)
-        {
-            Debug.LogWarning("소모품이 인벤토리에 없습니다.");
-            return;
-        }
+        //var slot = inventoryItems.Find(s => s.item == item);
+        //if (slot == null || slot.amount <= 0)
+        //{
+        //    Debug.LogWarning("소모품이 인벤토리에 없습니다.");
+        //    return;
+        //}
 
-        characterRuntimeData.Heal(Mathf.RoundToInt(item.hpRestoreValue));
-        slot.RemoveAmount(1);
+        //characterRuntimeData.Heal(Mathf.RoundToInt(item.hpRestoreValue));
+        //slot.RemoveAmount(1);
 
-        if (slot.amount == 0)
-        {
-            inventoryItems.Remove(slot);
-        }
+        //if (slot.amount == 0)
+        //{
+        //    inventoryItems.Remove(slot);
+        //}
 
         //Debug.Log($"{item.itemKey}을(를) 사용하여 HP를 회복했습니다.");
     }
 }
 
-
-
-public class CharacterRuntimeData
-{
-    public int currentHp { get; private set; }
-    public int maxHp { get; private set; }
-    public float attackPower { get; private set; }
-
-    public CharacterRuntimeData(int maxHp, float attackPower)
-    {
-        this.maxHp = maxHp;
-        this.attackPower = attackPower;
-        this.currentHp = maxHp;
-    }
-
-    public void TakeDamage(int damage) // 피해 받기
-    {
-        currentHp = Mathf.Max(0, currentHp - damage);
-    }
-
-    public void Heal(int amount) // 회복
-    {
-        currentHp = Mathf.Min(maxHp, currentHp + amount);
-    }
-
-    public void UpdateAttackPower(float attackPowerPlus) // 캐릭터 공격력 증가
-    {
-        attackPower += attackPowerPlus;
-    }
-
-    public void SetMaxHp(int newMaxHp) // 최대 체력 증가
-    {
-        maxHp = newMaxHp;
-        currentHp = Mathf.Min(currentHp, maxHp); // 현재 HP가 maxHp를 초과하지 않도록 설정
-    }
-}
-
-
-
-#region 아이템 ScriptableObject 방식 예시
-public abstract class ItemData : ScriptableObject
-{
-    public string itemKey;
-    public string itemName;
-    public Sprite icon;
-    public ItemType itemType;
-}
-
-public enum ItemType
-{
-    Weapon, // 무기
-    Artifact, // 유물
-    Consumable // 소모품
-}
-
-
-
-[CreateAssetMenu(menuName = "Item/Weapon")]
-public class WeaponData : ItemData
-{
-    public float attackPowerRate;
-    public float attackSpeedRate;
-}
-
-[CreateAssetMenu(menuName = "Item/Artifact")]
-public class ArtifactData : ItemData
-{
-    public float attackPowerPlus;
-    public float maxHpPlus;
-}
-
-[CreateAssetMenu(menuName = "Item/Consumable")]
-public class ConsumableData : ItemData
-{
-    public float hpRestoreValue;    
-}
-
-#endregion
 
 #region 캐릭터 ScriptableObject 방식 예시
 [CreateAssetMenu(menuName = "Character/CharacterData")]
@@ -273,3 +173,47 @@ public class CharacterDataSO : ScriptableObject
 }
 
 #endregion
+
+
+
+
+//#region 아이템 ScriptableObject 방식 예시
+//public abstract class ItemData : ScriptableObject
+//{
+//    public string itemKey;
+//    public string itemName;
+//    public Sprite icon;
+//    public ItemType itemType;
+//}
+
+//public enum ItemType
+//{
+//    Weapon, // 무기
+//    Artifact, // 유물
+//    Consumable // 소모품
+//}
+
+
+
+//[CreateAssetMenu(menuName = "Item/Weapon")]
+//public class WeaponData : ItemData
+//{
+//    public float attackPowerRate;
+//    public float attackSpeedRate;
+//}
+
+//[CreateAssetMenu(menuName = "Item/Artifact")]
+//public class ArtifactData : ItemData
+//{
+//    public float attackPowerPlus;
+//    public float maxHpPlus;
+//}
+
+//[CreateAssetMenu(menuName = "Item/Consumable")]
+//public class ConsumableData : ItemData
+//{
+//    public float hpRestoreValue;    
+//}
+
+//#endregion
+
