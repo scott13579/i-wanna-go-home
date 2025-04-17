@@ -24,6 +24,11 @@ public class GameManager : MonoSingleton<GameManager>
         gameProgressData = new GameProgressData(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
 
+        CharacterSelectManager characterSelectManager = new CharacterSelectManager(); // 최초 캐릭터 선택 객체 생성
+
+        characterSelectManager.CharacterSelectShow(gameProgressData);
+
+
         currentState = GameState.Playing; // 게임 시작됨
     }
 
