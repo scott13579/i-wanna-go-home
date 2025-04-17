@@ -55,6 +55,7 @@ public class GameManager : MonoSingleton<GameManager>
         if(stageResult) // 스테이지 승리 시
         {
             RewardManager.GiveStageClearReward(gameProgressData); // 게임 진행 데이터 보상 지급
+            // TODO 자동 상점 전환??
         }
 
         else // 스테이지 패배시
@@ -87,6 +88,9 @@ public class GameManager : MonoSingleton<GameManager>
 
 
         shopManager = null;
+
+
+        // TODO 자동 스테이지 전환??
     }
 
 
