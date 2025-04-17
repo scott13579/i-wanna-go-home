@@ -512,5 +512,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panel: {fileID: 6834199301374525716}
-  slideDistance: 1000
+  slideDistance: 2000
   duration: 0.3

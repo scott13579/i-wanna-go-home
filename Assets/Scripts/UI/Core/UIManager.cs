@@ -15,7 +15,8 @@ public class UIManager : MonoSingleton<UIManager> {
         CreateCanvasRoots();
     }
 
-    private void Start() {
+    private void Start() 
+    {
         
     }
 
@@ -27,13 +28,18 @@ public class UIManager : MonoSingleton<UIManager> {
 
         var canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasGO.AddComponent<CanvasScaler>();
         canvasGO.AddComponent<GraphicRaycaster>();
-
+        
         // UIRoot 생성
         var uiRootGO = new GameObject("UIRoot", typeof(RectTransform)); // 🔹 RectTransform 필수
         var uiRootRect = uiRootGO.GetComponent<RectTransform>();
 
+        // CanvasScaler 설정
+        var scaler = canvasGO.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        
         // Full Stretch 설정
         uiRootRect.anchorMin = Vector2.zero;
         uiRootRect.anchorMax = Vector2.one;
@@ -71,5 +77,4 @@ public class UIManager : MonoSingleton<UIManager> {
         var panel = repository.GetPanel(type);
         return panel != null ? panel.GetComponent<T>() : null;
     }
-
 }
