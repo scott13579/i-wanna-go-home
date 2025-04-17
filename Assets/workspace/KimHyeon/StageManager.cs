@@ -15,7 +15,7 @@ public class StageManager : MonoBehaviour
 
         // 적 생성
         enemySpawner = new EnemySpawner();
-        enemySpawner.SpawnEnemies(this.currentStage);
+        enemySpawner.SpawnEnemies(currentStage);
 
         
     }

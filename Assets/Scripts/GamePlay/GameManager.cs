@@ -9,12 +9,16 @@ public class GameManager : MonoSingleton<GameManager>
     GameState previousState;
 
 
-    // 스테이지 시작 시 관리를 위해 생성되는 객체들
+    // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     GameProgressData gameProgressData; // 한 회차의 게임의 재화 및 정보를 관리할 객체
-    StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
-    Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
 
+    // 스테이지 시작 시 관리를 위해 생성되는 객체들
+    StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
+    Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
+    ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
+
+    #region 게임 시작과 종료 (하나의 회차)
     private void Start() // 게임 시작 버튼을 눌러서 게임이 시작됨
     {
         gameProgressData = new GameProgressData(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
@@ -22,24 +26,19 @@ public class GameManager : MonoSingleton<GameManager>
 
         currentState = GameState.Playing; // 게임 시작됨
     }
-    
-    public void TogglePause() // 일시정지 토글
-    {
-        if (currentState != GameState.Paused)
-        {
-            // 퍼즈가 아니었으면, 현재 상태 저장 후 퍼즈
-            previousState = currentState;
-            Time.timeScale = 0f;
-            currentState = GameState.Paused;
-        }
-        else
-        {
-            // 퍼즈 상태면, 이전 상태로 복원
-            Time.timeScale = 1f;
-            currentState = previousState;
-        }
-    }
 
+    public void OnGameEnd() // 게임 종료(회차)
+    {
+        gameEndHandler.SaveRewardAndQuit();
+
+        gameProgressData = null; // 이번 회차 정보 데이터 제거
+        gameEndHandler = null; // 게임 종료 핸들러 제거
+    }
+    #endregion
+
+
+
+    #region 개별 스테이지 시작과 종료
     void OnStageStart(int stageNum) // 스테이지 시작 버튼을 눌러서 스테이지가 시작됨
     {
         currentStageManager.currentStage = stageNum;
@@ -67,22 +66,50 @@ public class GameManager : MonoSingleton<GameManager>
         timer = null; // 스테이지 타이머 제거
     }
 
-    public void OnGameEnd() // 게임 종료(회차)
-    {
+    #endregion
 
-        gameEndHandler.SaveRewardAndQuit();
+   
 
-        gameProgressData = null; // 이번 회차 정보 데이터 제거
-        gameEndHandler = null; // 게임 종료 핸들러 제거
-    }
-
-
+    #region 상점 시작과 종료
     public void OpenShop()
     {
         currentState = GameState.Shop;
-        // 상점 UI 호출
+
+
+        // 상점 매니저 생성
+        shopManager = new ShopManager();
+        shopManager.ShopOpen(); // 상점 열기
     }
 
-    
+    public void CloseShop()
+    {
+        currentState = GameState.Playing;
+
+
+        shopManager = null;
+    }
+
+
+    #endregion
+
+
+
+    public void TogglePause() // 일시정지 토글
+    {
+        if (currentState != GameState.Paused)
+        {
+            // 퍼즈가 아니었으면, 현재 상태 저장 후 퍼즈
+            previousState = currentState;
+            Time.timeScale = 0f;
+            currentState = GameState.Paused;
+        }
+        else
+        {
+            // 퍼즈 상태면, 이전 상태로 복원
+            Time.timeScale = 1f;
+            currentState = previousState;
+        }
+    }
+
 }
 
