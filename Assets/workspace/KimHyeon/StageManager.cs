@@ -4,13 +4,19 @@ using UnityEngine;
 
 public class StageManager : MonoBehaviour
 {
-    EnemySpawner enemySpawner;
     public int currentStage { get; set; }
 
-    
+    GameProgressData currentGameProgressData; // 이번 회차 데이터를 참조할 변수
+
+
+    EnemySpawner enemySpawner;
+
+
     public void StartStage(GameProgressData gameProgressData) // 해당 스테이지 시작
     {
-        // 프로그래스에 따라 적 생성, 적처치나 자원등 변동 관리
+        currentGameProgressData = gameProgressData;
+
+        // 프로그래스에 따라 적 생성
 
         // 적 생성
         enemySpawner = new EnemySpawner();
@@ -25,4 +31,5 @@ public class StageManager : MonoBehaviour
     }
 
 
+    // TODO 자원 획득 등으로 인한 currentGameProgressData 값 수정 함수 등 추가
 }

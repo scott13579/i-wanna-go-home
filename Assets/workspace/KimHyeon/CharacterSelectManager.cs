@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CharacterSelectManager : MonoBehaviour
 {
-    GameProgressData currentGameProgressData;
+    GameProgressData currentGameProgressData; // 이번 회차 데이터를 참조할 변수
 
     public void CharacterSelectShow(GameProgressData gameProgressData)
     {
