@@ -29,17 +29,17 @@ public class UIManager : MonoSingleton<UIManager> {
         var canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvasGO.AddComponent<GraphicRaycaster>();
-        
-        // UIRoot 생성
-        var uiRootGO = new GameObject("UIRoot", typeof(RectTransform)); // 🔹 RectTransform 필수
-        var uiRootRect = uiRootGO.GetComponent<RectTransform>();
-
+    
         // CanvasScaler 설정
         var scaler = canvasGO.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        
+    
+        // UIRoot 생성
+        var uiRootGO = new GameObject("UIRoot", typeof(RectTransform)); // 🔹 RectTransform 필수
+        var uiRootRect = uiRootGO.GetComponent<RectTransform>();
+
         // Full Stretch 설정
         uiRootRect.anchorMin = Vector2.zero;
         uiRootRect.anchorMax = Vector2.one;
@@ -47,8 +47,26 @@ public class UIManager : MonoSingleton<UIManager> {
         uiRootRect.offsetMax = Vector2.zero;
         uiRootRect.pivot = new Vector2(0.5f, 0.5f);
 
+        // 하위 레이어들 생성
+        CreateLayer("HUDLayer", uiRootGO.transform);
+        CreateLayer("MainLayer", uiRootGO.transform);
+        CreateLayer("PopupLayer", uiRootGO.transform);
+
         uiRootGO.transform.SetParent(canvasGO.transform, false);
         panelRoot = uiRootGO.transform;
+    }
+
+// 레이어 생성 메소드
+    private void CreateLayer(string name, Transform parent)
+    {
+        var layerGO = new GameObject(name, typeof(RectTransform));
+        var rect = layerGO.GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        rect.pivot = new Vector2(0.5f, 0.5f);
     }
 
 

@@ -1,9 +1,13 @@
 ﻿public enum UIPanelType {
-    ItemShop,
-    MonsterShop,
+    // Lobby UI
     MainBackground,
     LeftButton,
     Topic,
+    SettingsPanel,
+    InventoryPanel,
+    // Shop UI
+    ItemShop,
+    MonsterShop,
     StatusPanel,
     CenterPanel,
     SynergyPanel,

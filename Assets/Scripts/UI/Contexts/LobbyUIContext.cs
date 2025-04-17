@@ -5,12 +5,16 @@ public class LobbyUIContext : IUIPanelProvider {
         UIPanelType.MainBackground,
         UIPanelType.LeftButton,
         UIPanelType.Topic,
+        UIPanelType.SettingsPanel,
+        UIPanelType.InventoryPanel,
     };
 
     public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
         new() {
-            { UIPanelType.MainBackground, new UIElementInfo("Prefabs/Lobby/MainBackgroundPanel", "UIRoot") },
-            { UIPanelType.LeftButton, new UIElementInfo("Prefabs/Lobby/LeftButtonPanel", "UIRoot") },
-            { UIPanelType.Topic, new UIElementInfo("Prefabs/Lobby/TopicPanel", "UIRoot") }
+            { UIPanelType.MainBackground, new UIElementInfo("Prefabs/Lobby/MainBackgroundPanel", UILayerPath.MainLayer) },
+            { UIPanelType.LeftButton, new UIElementInfo("Prefabs/Lobby/LeftButtonPanel", UILayerPath.MainLayer) },
+            { UIPanelType.Topic, new UIElementInfo("Prefabs/Lobby/TopicPanel", UILayerPath.MainLayer) },
+            { UIPanelType.SettingsPanel, new UIElementInfo("Prefabs/Lobby/SettingsPanel", UILayerPath.PopupLayer) },
+            { UIPanelType.InventoryPanel, new UIElementInfo("Prefabs/Lobby/InventoryPanel", UILayerPath.PopupLayer) },
         };
 }

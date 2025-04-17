@@ -254,7 +254,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8653801070741553001}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3750554274513480286}
+        m_TargetAssemblyTypeName: MainPanelButtonsController, Assembly-CSharp
+        m_MethodName: onClickSettingsButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3977982747454362738
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,6 +637,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864446f6922446d0a44f8c52d51e2b58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slideDistance: 2000
+  duration: 0.3
 --- !u!1 &6775410238562159297
 GameObject:
   m_ObjectHideFlags: 0
@@ -878,7 +892,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2970194870333524149}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3750554274513480286}
+        m_TargetAssemblyTypeName: MainPanelButtonsController, Assembly-CSharp
+        m_MethodName: onClickInventoryButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8600866203206512223
 GameObject:
   m_ObjectHideFlags: 0
