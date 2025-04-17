@@ -4,14 +4,13 @@ using UnityEngine;
 
 public class StageManager : MonoBehaviour
 {
-    // StageManager: 현재 스테이지의 진행 상황 추적(InProgress, Cleared, Shop 등) 
-
     EnemySpawner enemySpawner;
     public int currentStage { get; set; }
+
     
-    
-    public void StartStage() // 해당 스테이지 시작
+    public void StartStage(GameProgressData gameProgressData) // 해당 스테이지 시작
     {
+        
 
         // 적 생성
         enemySpawner = new EnemySpawner();

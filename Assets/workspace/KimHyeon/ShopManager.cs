@@ -7,7 +7,7 @@ public class ShopManager : MonoBehaviour
     public int currentStage { get; set; }
 
 
-    public void ShopOpen()
+    public void ShopOpen(GameProgressData gameProgressData)
     {
 
     }

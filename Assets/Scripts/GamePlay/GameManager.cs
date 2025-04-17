@@ -47,7 +47,7 @@ public class GameManager : MonoSingleton<GameManager>
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
         timer = new Timer(); // 해당 스테이지 타이머 생성
         timer.Init(currentStageManager);
-        currentStageManager.StartStage(); // 스테이지 시작
+        currentStageManager.StartStage(gameProgressData); // 스테이지 시작
     }
 
     public void OnStageEnd(bool stageResult) // 스테이지 종료
@@ -78,7 +78,7 @@ public class GameManager : MonoSingleton<GameManager>
 
         // 상점 매니저 생성
         shopManager = new ShopManager();
-        shopManager.ShopOpen(); // 상점 열기
+        shopManager.ShopOpen(gameProgressData); // 상점 열기
     }
 
     public void CloseShop()
