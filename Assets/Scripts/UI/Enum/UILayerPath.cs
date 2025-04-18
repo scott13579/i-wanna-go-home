@@ -1,5 +1,6 @@
 ﻿public static class UILayerPath {
-    public const string HUDLayer = "UIRoot/HUDLayer";
-    public const string MainLayer = "UIRoot/MainLayer";
-    public const string PopupLayer = "UIRoot/PopupLayer";
+    // 임의로 UIRoot로 모두 변경
+    public const string HUDLayer = "HUDLayer";
+    public const string MainLayer = "MainLayer";
+    public const string PopupLayer = "PopupLayer";
 }
