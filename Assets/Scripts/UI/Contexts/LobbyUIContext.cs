@@ -10,11 +10,27 @@ public class LobbyUIContext : IUIPanelProvider {
     };
 
     public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
-        new() {
-            { UIPanelType.MainBackground, new UIElementInfo("Prefabs/Lobby/MainBackgroundPanel", UILayerPath.MainLayer) },
-            { UIPanelType.LeftButton, new UIElementInfo("Prefabs/Lobby/LeftButtonPanel", UILayerPath.MainLayer) },
-            { UIPanelType.Topic, new UIElementInfo("Prefabs/Lobby/TopicPanel", UILayerPath.MainLayer) },
-            { UIPanelType.SettingsPanel, new UIElementInfo("Prefabs/Lobby/SettingsPanel", UILayerPath.PopupLayer) },
-            { UIPanelType.InventoryPanel, new UIElementInfo("Prefabs/Lobby/InventoryPanel", UILayerPath.PopupLayer) },
+        new()
+        {
+            { 
+                UIPanelType.MainBackground,
+                new UIElementInfo("Prefabs/Main/MainBackgroundPanel", UILayerPath.MainLayer, AnchorPreset.MiddleCenter) 
+            },
+            {
+                UIPanelType.LeftButton,
+                new UIElementInfo("Prefabs/Main/LeftButtonPanel", UILayerPath.MainLayer, AnchorPreset.BottomLeft,30,0)
+            },
+            {
+                UIPanelType.Topic,
+                new UIElementInfo("Prefabs/Main/TopicPanel", UILayerPath.MainLayer, AnchorPreset.TopCenter, 0, -300)
+            },
+            {
+                UIPanelType.SettingsPanel, 
+                new UIElementInfo("Prefabs/Main/SettingsPanel", UILayerPath.PopupLayer, AnchorPreset.MiddleCenter, 0, -3000)
+            },
+            {
+                UIPanelType.InventoryPanel, 
+                new UIElementInfo("Prefabs/Main/InventoryPanel", UILayerPath.PopupLayer, AnchorPreset.MiddleCenter, 0, -3000)
+            },
         };
 }

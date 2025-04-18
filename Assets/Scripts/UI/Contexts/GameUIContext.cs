@@ -14,12 +14,33 @@ public class GameUIContext : IUIPanelProvider {
 
     public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
         new() {
-            { UIPanelType.GameBackgroundPanel, new UIElementInfo("Prefabs/Game/GameBackgroundPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.ItemShop, new UIElementInfo("Prefabs/Game/ItemShop",UILayerPath.HUDLayer) },
-            { UIPanelType.MonsterShop, new UIElementInfo("Prefabs/Game/MonsterShop", UILayerPath.HUDLayer) },
-            { UIPanelType.StatusPanel, new UIElementInfo("Prefabs/Game/StatusPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.CenterPanel, new UIElementInfo("Prefabs/Game/CenterPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.AdditionalInfoPanel, new UIElementInfo("Prefabs/Game/AdditionalInfoPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.SynergyPanel, new UIElementInfo("Prefabs/Game/SynergyPanel", UILayerPath.HUDLayer) },
+            {
+                UIPanelType.GameBackgroundPanel,
+                new UIElementInfo("Prefabs/Game/GameBackgroundPanel", UILayerPath.HUDLayer, AnchorPreset.MiddleCenter)
+            },
+            {
+                UIPanelType.ItemShop,
+                new UIElementInfo("Prefabs/Game/ItemShop",UILayerPath.HUDLayer, AnchorPreset.TopLeft)
+            },
+            {
+                UIPanelType.MonsterShop,
+                new UIElementInfo("Prefabs/Game/MonsterShop", UILayerPath.HUDLayer, AnchorPreset.BottomRight)
+            },
+            {
+                UIPanelType.StatusPanel, 
+                new UIElementInfo("Prefabs/Game/StatusPanel", UILayerPath.HUDLayer, AnchorPreset.BottomLeft, 20, 20)
+            },
+            {
+                UIPanelType.CenterPanel,
+                new UIElementInfo("Prefabs/Game/CenterPanel", UILayerPath.HUDLayer, AnchorPreset.MiddleCenter)
+            },
+            {
+                UIPanelType.AdditionalInfoPanel,
+                new UIElementInfo("Prefabs/Game/AdditionalInfoPanel", UILayerPath.HUDLayer, AnchorPreset.TopRight)
+            },
+            {
+                UIPanelType.SynergyPanel,
+                new UIElementInfo("Prefabs/Game/SynergyPanel", UILayerPath.HUDLayer, AnchorPreset.MiddleRight)
+            },
         };
 }
