@@ -210,7 +210,7 @@ GameObject:
   - component: {fileID: 2269754462399267583}
   - component: {fileID: 933196517843026844}
   m_Layer: 5
-  m_Name: AdditionalInfoPanel
+  m_Name: PrototypeAdditionalInfoPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -3218,7 +3218,7 @@ GameObject:
   - component: {fileID: 4177794665830454581}
   - component: {fileID: 4241801269423782263}
   m_Layer: 5
-  m_Name: StatusPanel
+  m_Name: PrototypeStatusPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

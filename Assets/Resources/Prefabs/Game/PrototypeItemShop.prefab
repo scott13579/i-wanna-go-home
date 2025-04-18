@@ -506,7 +506,7 @@ GameObject:
   - component: {fileID: 332700652943629325}
   - component: {fileID: 441845654482959377}
   m_Layer: 5
-  m_Name: ItemShop
+  m_Name: PrototypeItemShop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

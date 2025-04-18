@@ -536,7 +536,7 @@ GameObject:
   - component: {fileID: 102163447276519235}
   - component: {fileID: 3750554274513480286}
   m_Layer: 5
-  m_Name: LeftButtonPanel
+  m_Name: PrototypeLeftButtonPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

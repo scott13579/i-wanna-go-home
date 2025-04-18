@@ -400,7 +400,7 @@ GameObject:
   - component: {fileID: 4969299667646072386}
   - component: {fileID: 3228031729631269575}
   m_Layer: 5
-  m_Name: MonsterShop
+  m_Name: PrototypeMonsterShop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
