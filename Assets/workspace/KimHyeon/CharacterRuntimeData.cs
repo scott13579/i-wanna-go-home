@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterRuntimeData // 실제 게임시 변동되는 런타임 데이터
+public class CharacterRuntimeData // 실제 게임시 변동되는 플레이어 런타임 데이터
 {
     public int currentHp { get; private set; }
     public int maxHp { get; private set; }

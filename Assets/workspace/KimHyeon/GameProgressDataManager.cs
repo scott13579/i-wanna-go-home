@@ -12,6 +12,7 @@ public class GameProgressDataManager
     public List<InventorySlot> inventoryWeappons { get; private set; } // 보유 무기
     public List<InventorySlot> inventoryMonsters { get; private set; } // 보유 적
 
+    public int shopLevel { get; private set; } // 상점 레벨
 
     // 스테이지 데이터
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
@@ -31,6 +32,7 @@ public class GameProgressDataManager
     public GameProgressDataManager() 
     {
         coin = 0;
+        shopLevel = 0;
         inventoryItems = new List<InventorySlot>();
 
 
@@ -55,6 +57,11 @@ public class GameProgressDataManager
     //{
     //    return allItemList.Find(item => item.itemKey == itemKey);
     //}
+
+    public void ShopLevelUp()
+    {
+        // 상점 레벨업
+    }
 
 
     public void AddCoin(int amount)

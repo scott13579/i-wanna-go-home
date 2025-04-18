@@ -13,6 +13,7 @@ public class ShopManager : MonoBehaviour
         currentGameProgressDataManager = gameProgressDataManager;
 
         // currentGameProgressData에 따라 자원, 현재 정보 표기
+        // 상점 레벨에 따라 품목 결정
     }
 
     public void ShopClose()
