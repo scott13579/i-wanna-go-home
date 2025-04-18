@@ -12,4 +12,18 @@ public class EnemySpawner : MonoBehaviour
         // Instantiate(enemyPrefab) ...
     }
 
+    void DefaultEnemySet()
+    {
+        // 스테이지 레벨에 따라 기본 적 세팅
+    }
+
+    void PlusEnemySet()
+    {
+        // 배치한 적 세팅
+    }
+
+    IEnumerable EnemySpawnSystem() // 주기별 적 스폰 기능
+    {
+        yield return null;
+    }
 }
