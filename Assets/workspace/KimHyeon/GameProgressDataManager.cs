@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 
 
-public class GameProgressData
+public class GameProgressDataManager
 {
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
@@ -25,7 +25,7 @@ public class GameProgressData
     // 현재 플레이 중인 실시간 데이터 (HP 등)
     public CharacterRuntimeData characterRuntimeData { get; private set; }
 
-    public GameProgressData() 
+    public GameProgressDataManager() 
     {
         coin = 0;
         inventoryItems = new List<InventorySlot>();

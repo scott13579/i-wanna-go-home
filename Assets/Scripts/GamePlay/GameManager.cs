@@ -10,7 +10,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
-    GameProgressData gameProgressData; // 한 회차의 게임의 재화 및 정보를 관리할 객체
+    GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
@@ -21,12 +21,12 @@ public class GameManager : MonoSingleton<GameManager>
     #region 게임 시작과 종료 (하나의 회차)
     private void Start() // 게임 시작 버튼을 눌러서 게임이 시작됨
     {
-        gameProgressData = new GameProgressData(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
+        gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
 
         CharacterSelectManager characterSelectManager = new CharacterSelectManager(); // 최초 캐릭터 선택 객체 생성
 
-        characterSelectManager.CharacterSelectShow(gameProgressData); // 최초 캐릭터 선택 UI 표기
+        characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
 
 
         currentState = GameState.Playing; // 게임 시작됨
@@ -36,7 +36,7 @@ public class GameManager : MonoSingleton<GameManager>
     {
         gameEndHandler.SaveRewardAndQuit();
 
-        gameProgressData = null; // 이번 회차 정보 데이터 제거
+        gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
     }
 
@@ -55,14 +55,14 @@ public class GameManager : MonoSingleton<GameManager>
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
         timer = new Timer(); // 해당 스테이지 타이머 생성
         timer.Init(currentStageManager);
-        currentStageManager.StartStage(gameProgressData); // 스테이지 시작
+        currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작
     }
 
     public void OnStageEnd(bool stageResult) // 스테이지 종료
     {
         if(stageResult) // 스테이지 승리 시
         {
-            RewardManager.GiveStageClearReward(gameProgressData); // 게임 진행 데이터 보상 지급
+            RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
             // TODO 자동 상점 전환??
         }
 
@@ -87,7 +87,7 @@ public class GameManager : MonoSingleton<GameManager>
 
         // 상점 매니저 생성
         shopManager = new ShopManager();
-        shopManager.ShopOpen(gameProgressData); // 상점 열기
+        shopManager.ShopOpen(gameProgressDataManager); // 상점 열기
     }
 
     public void CloseShop()

@@ -6,11 +6,11 @@ public class ShopManager : MonoBehaviour
 {
     public int currentStage { get; set; }
 
-    GameProgressData currentGameProgressData; // 이번 회차 데이터를 참조할 변수
+    GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
-    public void ShopOpen(GameProgressData gameProgressData)
+    public void ShopOpen(GameProgressDataManager gameProgressDataManager)
     {
-        currentGameProgressData = gameProgressData;
+        currentGameProgressDataManager = gameProgressDataManager;
 
         // currentGameProgressData에 따라 자원, 현재 정보 표기
     }

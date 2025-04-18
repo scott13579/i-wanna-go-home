@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class CharacterSelectManager : MonoBehaviour
 {
-    GameProgressData currentGameProgressData; // 이번 회차 데이터를 참조할 변수
+    GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
-    public void CharacterSelectShow(GameProgressData gameProgressData)
+    public void CharacterSelectShow(GameProgressDataManager gameProgressDataManager)
     {
-        currentGameProgressData = gameProgressData;
+        currentGameProgressDataManager = gameProgressDataManager;
         // 최초 캐릭터 선택 UI 표기
        
 
