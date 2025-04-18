@@ -10,7 +10,7 @@ public class GameEndHandler : MonoBehaviour
         RewardManager.GiveGameClearReward();
 
 
-        // TODO 게임 클리어 씬 전환
+        // TODO 게임 종료 씬 전환
         // SceneLoader.Instance.LoadScene();
     }
 }

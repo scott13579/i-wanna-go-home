@@ -28,4 +28,9 @@ public class CharacterSelectManager : MonoBehaviour
     //  gameProgressData.difficultyUnlockLevel 승천 난이도 지정
 
 
+
+    public void GameStart()
+    {
+        GameManager.Instance.OnNextStageStart(); //
+    }
 }

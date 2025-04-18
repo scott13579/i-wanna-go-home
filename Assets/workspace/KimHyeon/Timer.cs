@@ -47,7 +47,7 @@ public class Timer : MonoBehaviour
 
         if (isRunning && timeLeft <= 0f)
         {
-            stageManager.EndStage(true); // 타임 오버 처리
+            stageManager.EndStage(true); // 타임 오버 처리 TODO 보스의 경우 다른 조건 추가
         }
     }
 }

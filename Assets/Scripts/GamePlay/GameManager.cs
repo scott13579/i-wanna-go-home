@@ -12,6 +12,7 @@ public class GameManager : MonoSingleton<GameManager>
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
+    int currentStage; // 현재 스테이지 관리
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
@@ -21,6 +22,7 @@ public class GameManager : MonoSingleton<GameManager>
     #region 게임 시작과 종료 (하나의 회차)
     private void Start() // 게임 시작 버튼을 눌러서 게임이 시작됨
     {
+        currentStage = 0; // 스테이지 진행도 초기화
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
 
@@ -47,15 +49,25 @@ public class GameManager : MonoSingleton<GameManager>
 
 
     #region 개별 스테이지 시작과 종료
-    void OnStageStart(int stageNum) // 스테이지 시작 버튼을 눌러서 스테이지가 시작됨
+
+    public void OnNextStageStart() // 다음 스테이지 시작
     {
-        currentStageManager.currentStage = stageNum;
+        currentStage++;
+        OnStageStart(currentStage);
+    }
 
-
+    void OnStageStart(int stageNum) // 스테이지가 시작됨
+    {
         currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
+
+        currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
+
+
         timer = new Timer(); // 해당 스테이지 타이머 생성
         timer.Init(currentStageManager);
-        currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작
+
+        // TODO 게임 씬으로 이동(로딩)
+        currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
     }
 
     public void OnStageEnd(bool stageResult) // 스테이지 종료
@@ -63,7 +75,7 @@ public class GameManager : MonoSingleton<GameManager>
         if(stageResult) // 스테이지 승리 시
         {
             RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
-            // TODO 자동 상점 전환??
+            // TODO 시간 텀이나 버튼 등으로 상점 패널 보이기
         }
 
         else // 스테이지 패배시
