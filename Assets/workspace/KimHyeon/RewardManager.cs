@@ -19,7 +19,7 @@ public class RewardManager : MonoBehaviour
                                 // PlayerData.Instance.AddCoin(rewardAmount);
         Debug.Log($"Reward {rewardAmount} coins given.");
 
-        PlayerGlobalData.Instance.GemUpdate(rewardAmount); // 젬 획득
+        PlayerGlobalDataManager.Instance.GemUpdate(rewardAmount); // 젬 획득
 
         // PlayerGlobalData.Instance.DifficultyUnlockLevelUpdate(1); // 난이도 획득 (알맞은곳에 이동 필요)
         // PlayerGlobalData.Instance.UnlockCharUpdate("Unlock Character Name"); // 해금된 캐릭터 이름 (알맞은곳에 이동 필요)
