@@ -1,17 +1,165 @@
 using System.Collections;
-using System.Collections.Generic;
+using System.Collections.Generic;using Unity.VisualScripting;
 using UnityEngine;
 
-public class GameManager : Singleton<GameManager>
+public class GameManager : MonoSingleton<GameManager>
 {
-    // 게임 상태 관리: 시작/일시정지/게임 오버 등
+    public enum GameState { Wait, Playing, Shop, Paused }
+    public GameState currentState { get; private set; } = GameState.Wait;
+    GameState previousState;
 
-    public enum GameState { MainMenu, Playing, Paused, GameOver }
-    public GameState currentState { get; private set; }
 
-    public void SetState(GameState newState)
+    // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
+    GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
+    GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
+    int currentStage; // 현재 스테이지 관리
+
+    // 스테이지 시작 시 관리를 위해 생성되는 객체들
+    StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
+    Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
+    ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
+
+    #region 게임 시작과 종료 (하나의 회차)
+    private void Start() // 메인 메뉴에서 게임 시작 누름
     {
-        currentState = newState;
-        // Broadcast event or handle state logic
+        GameStart();
+        CharacterSelectShowBeforeStart();
     }
+
+    void GameStart()
+    {
+        // 게임 초기화
+        gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
+        gameEndHandler = null; // 게임 종료 핸들러 제거
+        currentStage = 0; // 스테이지 진행도 초기화
+        gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
+        gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
+
+        currentState = GameState.Playing; // 게임 시작됨
+    }
+
+    void CharacterSelectShowBeforeStart() // 캐릭터 선택
+    {
+        CharacterSelectManager characterSelectManager = new CharacterSelectManager(); // 최초 캐릭터 선택 객체 생성
+
+        characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
+    }
+
+
+    public void OnGameEnd() // 게임 종료(회차)
+    {
+        gameEndHandler.SaveRewardAndQuit();
+
+    }
+
+
+
+    public void RestartGameToSameCharacter() // 동일 캐릭터 게임 재시작 -> TODO 비정상 작동 가능성 높음
+    {
+        GameStart();
+        OnNextStageStart();
+    }
+
+    public void RestartGameToCharacterSelect() // 캐릭터 선택부터 재시작
+    {
+        GameStart();
+        CharacterSelectShowBeforeStart();
+    }
+
+
+
+    #endregion
+
+
+
+    #region 개별 스테이지 시작과 종료
+
+    public void OnNextStageStart() // 다음 스테이지 시작
+    {
+        currentStage++;
+        OnStageStart(currentStage);
+    }
+
+    void OnStageStart(int stageNum) // 스테이지가 시작됨
+    {
+        currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
+
+        currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
+
+
+        timer = new Timer(); // 해당 스테이지 타이머 생성
+        timer.Init(currentStageManager);
+
+        // TODO 게임 씬으로 이동(로딩)
+        currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
+    }
+
+    public void OnStageEnd(bool stageResult) // 스테이지 종료
+    {
+        if(stageResult) // 스테이지 승리 시
+        {
+            RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
+            // TODO 시간 텀이나 버튼 등으로 상점 패널 보이기
+            OpenShop();
+        }
+
+        else // 스테이지 패배시
+        {
+            OnGameEnd();
+        }
+
+        currentStageManager = null; // 스테이지 매니저 제거
+        timer = null; // 스테이지 타이머 제거
+    }
+
+    #endregion
+
+   
+
+    #region 상점 시작과 종료
+    public void OpenShop()
+    {
+        currentState = GameState.Shop;
+
+
+        // 상점 매니저 생성
+        shopManager = new ShopManager();
+        shopManager.ShopOpen(gameProgressDataManager); // 상점 열기
+    }
+
+    public void CloseShop()
+    {
+        currentState = GameState.Playing;
+
+
+        shopManager = null;
+
+
+        // 스테이지 전환
+        OnNextStageStart();
+    }
+
+
+    #endregion
+
+
+
+    public void TogglePause() // 일시정지 토글
+    {
+        if (currentState != GameState.Paused)
+        {
+            // 퍼즈가 아니었으면, 현재 상태 저장 후 퍼즈
+            previousState = currentState;
+            Time.timeScale = 0f;
+            currentState = GameState.Paused;
+        }
+        else
+        {
+            // 퍼즈 상태면, 이전 상태로 복원
+            Time.timeScale = 1f;
+            currentState = previousState;
+        }
+    }
+
 }
+
