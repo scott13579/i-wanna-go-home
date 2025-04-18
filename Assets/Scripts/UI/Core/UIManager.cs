@@ -2,15 +2,25 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIManager : MonoSingleton<UIManager> {
+public class UIManager : PersistentMonoSingleton<UIManager> {
+    
+    // 1. 모든 Controller를 interface로 상속 
+    //   - interface에는 UpdateData(object data) 필수 사용
+    /**
+     * 시나리오 1
+     * Panel -> GameManger 데이터 전송: GameManager.Instance.UpdateData(object data)
+     */
+    /**
+     * 시나리오 2
+     * GameManager -> Panel 데이터 전송: UIManager.Instance.GetPanel<PanelType>(UIPanelType).UpdateData(object data)
+     */
+    // 2. UIPanelRepository에 스크립트 등록 코드 추가
     
     private Transform panelRoot;
     private UIPanelRepository repository = new();
 
     protected override void Awake() {
         base.Awake();
-        DontDestroyOnLoad(gameObject);
-        Debug.Log("UIManager Start");
         CreateCanvasRoots();
     }
 
