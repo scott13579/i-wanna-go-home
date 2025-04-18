@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1803035332490614365}
   - component: {fileID: 160090889460027488}
   m_Layer: 5
-  m_Name: ConfirmPopup
+  m_Name: PrototypeConfirmPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
