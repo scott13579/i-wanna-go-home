@@ -1,7 +1,17 @@
 ﻿public enum UIPanelType {
-    MainMenu,
-    Settings,
-    Inventory,
-    Quest,
+    // Lobby UI
+    MainBackground,
+    LeftButton,
+    Topic,
+    SettingsPanel,
+    InventoryPanel,
+    // Shop UI
+    ItemShop,
+    MonsterShop,
+    StatusPanel,
+    CenterPanel,
+    SynergyPanel,
+    AdditionalInfoPanel,
+    GameBackgroundPanel,
     // ... 필요한 만큼 추가
 }
