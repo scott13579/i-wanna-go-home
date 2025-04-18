@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 
 public enum AnchorPreset {
+    
+    // 1. TMP_Compatibility.AnchorPositions.BottomLeft 의 기능 여부? 텍스트라서 안되려나
+    
     TopLeft, TopCenter, TopRight,
     MiddleLeft, MiddleCenter, MiddleRight,
     BottomLeft, BottomCenter, BottomRight
