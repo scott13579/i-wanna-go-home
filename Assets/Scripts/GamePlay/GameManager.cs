@@ -20,26 +20,50 @@ public class GameManager : MonoSingleton<GameManager>
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
 
     #region 게임 시작과 종료 (하나의 회차)
-    private void Start() // 게임 시작 버튼을 눌러서 게임이 시작됨
+    private void Start() // 메인 메뉴에서 게임 시작 누름
     {
+        GameStart();
+        CharacterSelectShowBeforeStart();
+    }
+
+    void GameStart()
+    {
+        // 게임 초기화
+        gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
+        gameEndHandler = null; // 게임 종료 핸들러 제거
         currentStage = 0; // 스테이지 진행도 초기화
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
 
+        currentState = GameState.Playing; // 게임 시작됨
+    }
+
+    void CharacterSelectShowBeforeStart() // 캐릭터 선택
+    {
         CharacterSelectManager characterSelectManager = new CharacterSelectManager(); // 최초 캐릭터 선택 객체 생성
 
         characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
-
-
-        currentState = GameState.Playing; // 게임 시작됨
     }
+
 
     public void OnGameEnd() // 게임 종료(회차)
     {
         gameEndHandler.SaveRewardAndQuit();
 
-        gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
-        gameEndHandler = null; // 게임 종료 핸들러 제거
+    }
+
+
+
+    public void RestartGameToSameCharacter() // 동일 캐릭터 게임 재시작 -> TODO 비정상 작동 가능성 높음
+    {
+        GameStart();
+        OnNextStageStart();
+    }
+
+    public void RestartGameToCharacterSelect() // 캐릭터 선택부터 재시작
+    {
+        GameStart();
+        CharacterSelectShowBeforeStart();
     }
 
 

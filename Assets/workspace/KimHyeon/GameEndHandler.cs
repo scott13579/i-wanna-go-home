@@ -12,5 +12,19 @@ public class GameEndHandler : MonoBehaviour
 
         // TODO 게임 종료 씬 전환
         // SceneLoader.Instance.LoadScene();
+
+        
+    }
+
+    public void RestartGameToSameCharacter()
+    {
+        // 동일 캐릭터로 재시작
+        GameManager.Instance.RestartGameToSameCharacter();
+    }
+
+    public void RestartGameToCharacterSelect()
+    {
+        // 캐릭터 선택 부터 재시작
+        GameManager.Instance.RestartGameToCharacterSelect();
     }
 }
