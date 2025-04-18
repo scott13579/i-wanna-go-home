@@ -6,6 +6,7 @@ using TMPro;
 
 public class EnemyPanelCell : MonoBehaviour
 {
+    // 세 Cell이 겹치지만 수정 X -> 추후 유동적 변동을 위해서
     [SerializeField] TMP_Text nameText;
     [SerializeField] Image iconImage;
 
