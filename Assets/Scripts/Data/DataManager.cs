@@ -8,6 +8,9 @@ using UnityEngine.Serialization;
 
 public class DataManager : MonoBehaviour
 {
+    
+    // 1. 기능상 static class 구현 고려
+    
     [SerializeField] private LoadCSVGeneric loadCSVGeneric;
     [SerializeField] private SOContainer soContainer; // 컨테이너 ScriptableObject 연결
     [SerializeField] private GameObject testCubePrefab; // 테스트용 Cube 프리팹을 연결할 변수
