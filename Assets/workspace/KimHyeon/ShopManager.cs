@@ -22,4 +22,6 @@ public class ShopManager : MonoBehaviour
 
 
     // TODO 구매등으로 인한 currentGameProgressData 값 수정 함수 추가
+
+    // 무기/아이템 구매 및 판매, 적 구매 및 판매, 무기 장착 및 적 배치, 팝업등 관리
 }
