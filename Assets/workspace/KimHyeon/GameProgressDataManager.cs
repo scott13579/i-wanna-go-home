@@ -8,12 +8,15 @@ public class GameProgressDataManager
 {
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
-    public List<InventorySlot> inventoryItems { get; private set; } // 보유 아이템(가방)
+    public List<InventorySlot> inventoryItems { get; private set; } // 보유 아이템
+    public List<InventorySlot> inventoryWeappons { get; private set; } // 보유 무기
+    public List<InventorySlot> inventoryMonsters { get; private set; } // 보유 적
 
 
     // 스테이지 데이터
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
     public List<ItemData> allItemList = new();
+    public List<MonsterData> allMonsterList = new();
     // 필요에 따라 추가 가능
 
 
@@ -34,7 +37,7 @@ public class GameProgressDataManager
         stageDifficultyLevel = 0;
 
        // allItemList = Resources.LoadAll<ItemData>("Items").ToList(); // 예: Resources/Items 폴더에 있는 모든 아이템 불러오기
-
+       // 무기와 적도
     }
 
     // 캐릭터 선택 메서드 (Setter 역할)

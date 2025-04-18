@@ -5,11 +5,13 @@ using UnityEngine;
 public class InventorySlot
 {
     public ItemData item { get; private set; }
+    public MonsterData monster { get; private set; }
     public int amount { get; private set; }
 
-    public InventorySlot(ItemData item, int amount)
+    public InventorySlot(ItemData item, MonsterData monster, int amount)
     {
         this.item = item;
+        this.monster = monster;
         this.amount = amount;
     }
 
