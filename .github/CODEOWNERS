@@ -1,0 +1,11 @@
+# 전체 프로젝트의 기본 리뷰어
+# * @yu-ffe
+
+# 특정 디렉토리에 대한 리뷰어
+#/assets/ @yoondev @graphicDesignTeam
+
+# 특정 파일
+#README.md @team-lead
+
+# 특정 언어 확장자
+*.cs @yu-ffe
