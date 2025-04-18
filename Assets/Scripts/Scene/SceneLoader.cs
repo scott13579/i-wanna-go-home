@@ -2,12 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneLoader : MonoSingleton<SceneLoader>
+public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 {
-    private void Start()
-    {
-        DontDestroyOnLoad(this.gameObject);
-    }
     
     public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null)
     {
