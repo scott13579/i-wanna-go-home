@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 379765470280933199}
   - component: {fileID: 1219997847041125729}
   m_Layer: 5
-  m_Name: EnemyCell
+  m_Name: PrototypeEnemyCell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
