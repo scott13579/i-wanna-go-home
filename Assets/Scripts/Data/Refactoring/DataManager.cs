@@ -5,6 +5,7 @@ using System.IO;
 public class DataManager : MonoBehaviour
 {
     [SerializeField] private LoadCSVGeneric loadCSVGeneric;
+    public SOContainer SoContainer => soContainer;
     [SerializeField] private SOContainer soContainer; // 모든 데이터 SO를 담는 컨테이너
     [SerializeField] private TextAsset[] csvFiles; // 에디터에서 할당할 CSV 파일들
 

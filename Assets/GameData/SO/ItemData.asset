@@ -9,7 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: MonsterData
-  m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSO
-  monsterList: []
+  m_Script: {fileID: 11500000, guid: beeeb2b68f6a48ebb48458c28a3387ab, type: 3}
+  m_Name: ItemData
+  m_EditorClassIdentifier: 
+  itemList:
+  - Value: 10
+  - Value: 25
+  - Value: 50
+  - Value: 40

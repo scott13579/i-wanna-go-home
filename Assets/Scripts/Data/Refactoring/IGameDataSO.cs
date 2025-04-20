@@ -8,28 +8,26 @@ public interface IGameDataSO
 }
 
 [System.Serializable]
-public struct ItemData : IGameDataSO
+public class ItemData : IGameDataSO
 {
     public int ID { get; set; }
     public string Name { get; set; }
     public string Description { get; set; }
     public int Value;
-    
 }
 
 [System.Serializable]
-public struct MonsterData : IGameDataSO
+public class MonsterData : IGameDataSO
 {
     public int ID { get; set; }
     public string Name { get; set; }
     public string Description { get; set; }
     public int Health;
     public Vector3 SpawnPosition;
-    
 }
 
 [System.Serializable]
-public struct StageData : IGameDataSO
+public class StageData : IGameDataSO
 {
     public int ID { get; set; }
     public string Name { get; set; }

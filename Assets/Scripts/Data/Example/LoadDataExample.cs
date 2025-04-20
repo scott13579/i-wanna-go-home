@@ -21,28 +21,28 @@ public class LoadDataExample : MonoBehaviour
 
     void Example1()
     {
-        ItemData? potion = itemDatabase.FindItem(101);
-        if (potion.HasValue)
+        ItemData potion = itemDatabase.FindItem(101);
+        if (potion != null)
         {
-            Debug.Log($"아이템 이름: {potion.Value.Name} | 설명: {potion.Value.Description} | 가치: {potion.Value.Value}");
+            Debug.Log($"아이템 이름: {potion.Name} | 설명: {potion.Description} | 가치: {potion.Value}");
         }
     }
 
 
     void Example2()
     {
-        MonsterData? goblin = gameData.monsterData.FindMonster(1);
-        if (goblin.HasValue)
+        MonsterData goblin = gameData.monsterData.FindMonster(1);
+        if (goblin != null)
         {
-            Debug.Log($"몬스터 이름: {goblin.Value.Name} | 설명: {goblin.Value.Description} | 체력: {goblin.Value.Health} | 스폰 위치: {goblin.Value.SpawnPosition}");
+            Debug.Log($"몬스터 이름: {goblin.Name} | 설명: {goblin.Description} | 체력: {goblin.Health} | 스폰 위치: {goblin.SpawnPosition}");
         }
 
-        StageData? startStage = gameData.stageData.FindStage(1);
-        if (startStage.HasValue)
+        StageData startStage = gameData.stageData.FindStage(1);
+        if (startStage != null)
         {
-            Debug.Log($"스테이지 이름: {startStage.Value.Name} | 설명: {startStage.Value.Description} | 위치: {startStage.Value.Position}");
-            var obj =  Instantiate(testCube, startStage.Value.Position, Quaternion.identity);
-            obj.name = startStage.Value.Name;
+            Debug.Log($"스테이지 이름: {startStage.Name} | 설명: {startStage.Description} | 위치: {startStage.Position}");
+            var obj =  Instantiate(testCube, startStage.Position, Quaternion.identity);
+            obj.name = startStage.Name;
         }
     }
 }
