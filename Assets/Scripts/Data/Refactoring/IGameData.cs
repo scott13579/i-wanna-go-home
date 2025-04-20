@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public interface IGameDataSO
+public interface IGameData
 {
     int ID { get; set; }
     string Name { get; set; }
@@ -8,7 +8,7 @@ public interface IGameDataSO
 }
 
 [System.Serializable]
-public class ItemData : IGameDataSO
+public class ItemData : IGameData
 {
     public int ID { get; set; }
     public string Name { get; set; }
@@ -17,7 +17,7 @@ public class ItemData : IGameDataSO
 }
 
 [System.Serializable]
-public class MonsterData : IGameDataSO
+public class MonsterData : IGameData
 {
     public int ID { get; set; }
     public string Name { get; set; }
@@ -27,7 +27,7 @@ public class MonsterData : IGameDataSO
 }
 
 [System.Serializable]
-public class StageData : IGameDataSO
+public class StageData : IGameData
 {
     public int ID { get; set; }
     public string Name { get; set; }
