@@ -70,3 +70,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# DVC (Data Version Control) files
+/.[Dd]vc/              # Ignore the DVC directory itself
+/cache/               # Ignore the DVC cache directory (location might vary)
+*.dvc                 # Ignore DVC-info files for directories (although adding files to dvc usually handles this)
+/config.local         # Ignore local configuration file
+/tmp                  # Ignore temporary directory
