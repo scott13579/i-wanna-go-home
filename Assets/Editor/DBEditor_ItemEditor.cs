@@ -12,6 +12,10 @@ using System; // Exception 등 사용
 [CustomEditor(typeof(ItemDataSO))]
 public class DBEditor_ItemEditor : Editor
 {
+    // ===========================================================================================
+    // TODO: 새로운 CSV 헤더(컬럼) 추가/변경 시: Ctrl + F 키를 눌러 [Add Header] 입력 후 찾아서 변경 
+    // ===========================================================================================
+    
     // 현재 편집 대상인 ItemDataSO 에셋에 대한 참조
     ItemDataSO targetSO;
 
@@ -38,6 +42,8 @@ public class DBEditor_ItemEditor : Editor
     public override void OnInspectorGUI()
     {
         // --- 1. CSV 폴더 선택 및 버튼 ---
+        #region CSV 폴더 선택 및 버튼
+
         EditorGUILayout.BeginHorizontal();
         EditorGUILayout.LabelField("CSV 저장/로드 폴더", GUILayout.Width(120));
         exportFolderPath = EditorGUILayout.TextField(exportFolderPath);
@@ -67,7 +73,11 @@ public class DBEditor_ItemEditor : Editor
 
         EditorGUILayout.Space(20); // 가시성 확보를 위한 여백
 
+        #endregion
+
         // --- 2. 아이템 목록 표시 ---
+        #region 아이템 목록 표시
+
         // 편집 대상 SO나 리스트가 유효한지 확인
         if (targetSO == null || targetSO.itemList == null)
         {
@@ -78,7 +88,11 @@ public class DBEditor_ItemEditor : Editor
         EditorGUILayout.LabelField("Item DB List", EditorStyles.boldLabel);
         EditorGUILayout.Space();
 
+        #endregion
+
         // --- 3. 아이템 추가 버튼 ---
+        #region 아이템 추가 버튼
+
         if (GUILayout.Button("+ Add New Item"))
         {
             // 리스트에 새 ItemData 객체 인스턴스 추가
@@ -86,16 +100,20 @@ public class DBEditor_ItemEditor : Editor
             EditorUtility.SetDirty(targetSO); // SO 에셋 변경됨 표시 (저장 필요)
             // 새 아이템 추가 시 보통 마지막 페이지로 이동하거나 첫 페이지에 추가하는 로직 고려 가능
         }
-
+        
         EditorGUILayout.Space(10);
 
+        #endregion
+        
         // --- 4. 페이지네이션 정보 및 버튼 ---
+        #region 페이지네이션 정보 및 버튼
+
         int totalItems = targetSO.itemList.Count;
         // 아이템이 0개일 경우 totalPages는 0, currentPage는 0으로 유지
         int totalPages = (totalItems > 0) ? Mathf.CeilToInt(totalItems / (float)itemsPerPage) : 1;
         // 현재 페이지가 유효 범위 내에 있는지 확인 (삭제 등으로 전체 페이지 수 줄었을 경우 대비)
         currentPage = Mathf.Clamp(currentPage, 0, totalPages - 1);
-         if (totalItems == 0) currentPage = 0; // 아이템 없으면 0 페이지
+        if (totalItems == 0) currentPage = 0; // 아이템 없으면 0 페이지
 
         EditorGUILayout.LabelField($"Page {currentPage + 1} / {totalPages} ({totalItems} items total)"); // 현재/전체 페이지 및 총 아이템 수 표시
 
@@ -103,13 +121,16 @@ public class DBEditor_ItemEditor : Editor
         int startIdx = currentPage * itemsPerPage;
         int endIdx = Mathf.Min(startIdx + itemsPerPage, totalItems);
 
-        // --- 5. 아이템 목록 루프 (현재 페이지) ---
+        #endregion
+
         if (totalItems == 0) // 아이템이 하나도 없을 경우 메시지 표시
         {
             EditorGUILayout.HelpBox("아이템이 없습니다. '+ Add New Item' 버튼을 눌러 추가하세요.", MessageType.Info);
         }
         else
         {
+            // --- 5. 아이템 목록 루프 (현재 페이지) ---
+            #region 아이템 목록 루프
             // 현재 페이지의 아이템들을 순회하며 UI 그리기
             for (int i = startIdx; i < endIdx; i++)
             {
@@ -139,11 +160,12 @@ public class DBEditor_ItemEditor : Editor
 
                 if (editStates[i]) // --- 편집 모드 (Editing Mode) ---
                 {
-                    // currentItem은 이제 참조이므로, 필드를 수정하면 리스트 안의 원본 객체가 직접 수정됩니다.
+                    // TODO: [Add Header] 새로운 ItemData 필드 추가 시 여기에 편집 UI(EditorGUILayout...)를 추가하세요.
                     currentItem.ID = EditorGUILayout.IntField("ID", currentItem.ID);
                     currentItem.Name = EditorGUILayout.TextField("Name", currentItem.Name);
                     currentItem.Description = EditorGUILayout.TextField("Description", currentItem.Description);
                     currentItem.Value = EditorGUILayout.IntField("Value", currentItem.Value);
+                    // 예시: currentItem.NewField = EditorGUILayout.NewFieldType("New Field", currentItem.NewField);
 
                     EditorGUILayout.Space(5);
 
@@ -178,11 +200,12 @@ public class DBEditor_ItemEditor : Editor
                 }
                 else // --- 보기 모드 (Viewing Mode) ---
                 {
-                    // 필드 값을 라벨로 표시
+                    // TODO: [Add Header] 새로운 ItemData 필드 추가 시 여기에 보기 UI(EditorGUILayout.LabelField...)를 추가하세요.
                     EditorGUILayout.LabelField("ID", currentItem.ID.ToString());
                     EditorGUILayout.LabelField("Name", currentItem.Name);
                     EditorGUILayout.LabelField("Description", currentItem.Description);
                     EditorGUILayout.LabelField("Value", currentItem.Value.ToString());
+                    // 예시: EditorGUILayout.LabelField("New Field", currentItem.NewField.ToString());
 
                     EditorGUILayout.Space(5);
 
@@ -198,26 +221,32 @@ public class DBEditor_ItemEditor : Editor
                 EditorGUILayout.Space(5); // 아이템들 사이에 약간의 여백 추가
             } // for 루프 끝
 
+            #endregion
+            
             // --- 6. 페이지네이션 이전/다음 버튼 ---
+            #region 페이지네이션 이전/다음 버튼
+
             EditorGUILayout.BeginHorizontal();
             // 현재 페이지가 0보다 클 경우에만 Prev 버튼 활성화
             GUI.enabled = (currentPage > 0);
             if (GUILayout.Button("Prev"))
             {
-                 currentPage--; // 이전 페이지로 이동
-                 editStates.Clear(); // 페이지 이동 시 편집 상태 초기화 (다른 페이지 아이템 편집 상태 유지 필요 없으므로)
-                 GUI.FocusControl(null);
+                currentPage--; // 이전 페이지로 이동
+                editStates.Clear(); // 페이지 이동 시 편집 상태 초기화 (다른 페이지 아이템 편집 상태 유지 필요 없으므로)
+                GUI.FocusControl(null);
             }
             // 현재 페이지가 전체 페이지 수 - 1보다 작을 경우에만 Next 버튼 활성화
             GUI.enabled = (currentPage < totalPages - 1);
             if (GUILayout.Button("Next"))
             {
-                 currentPage++; // 다음 페이지로 이동
-                 editStates.Clear(); // 페이지 이동 시 편집 상태 초기화
-                 GUI.FocusControl(null);
+                currentPage++; // 다음 페이지로 이동
+                editStates.Clear(); // 페이지 이동 시 편집 상태 초기화
+                GUI.FocusControl(null);
             }
             GUI.enabled = true; // GUI 활성화 상태 복원
             EditorGUILayout.EndHorizontal();
+
+            #endregion
         } // totalItems > 0 일 경우 끝
 
         EditorGUILayout.Space(20); // 인스펙터 하단 여백
@@ -379,11 +408,12 @@ public class DBEditor_ItemEditor : Editor
 
         try
         {
-            // CsvDataMapper를 사용하여 ItemData 리스트를 Dictionary 리스트로 변환합니다.
             List<Dictionary<string, string>> rawCsvData = CsvDataMapper.MapItemDataListToDictList(targetSO.itemList);
 
-            // CSV 파일에 작성할 헤더 순서를 정의합니다. (MapItemDataListToDictList에서 사용된 키와 일치해야 함)
-            string[] headers = { "ID", "Name", "Description", "Value" };
+            // CSV 파일에 작성할 헤더 순서를 정의합니다. (CsvDataMapper Export 메서드에서 사용된 Dictionary 키와 일치해야 함)
+            // ItemData 클래스의 속성 이름과 일치해야 합니다.
+            // TODO: [Add Header] 새로운 ItemData 필드(헤더)가 추가되면 여기에 헤더 이름을 추가하세요.
+            string[] headers = { "ID", "Name", "Description", "Value" }; // <-- 새로운 헤더 이름을 여기에 추가
 
             // StreamWriter와 CsvWriter를 사용하여 파일에 데이터를 작성합니다.
             using (var writer = new StreamWriter(filePath))
