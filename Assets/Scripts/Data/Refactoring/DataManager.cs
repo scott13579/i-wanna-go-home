@@ -1,29 +1,22 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Globalization; // CsvHelper는 LoadCSVGeneric에서 사용하지만, DataManager 자체는 직접 사용 안 함.
-using System.Linq;
-// using CsvHelper; // DataManager는 CsvHelper 직접 사용 안 함
 using System.IO;
-using UnityEngine.Serialization;
-using System;
 
 public class DataManager : MonoBehaviour
 {
-    [SerializeField] private LoadCSVGeneric loadCSVGeneric; // CSV 파일 로더 (기존 유지)
-    [SerializeField] private SOContainer soContainer; // 모든 데이터 SO를 담는 컨테이너 (기존 유지)
-    // [SerializeField] private GameObject testCubePrefab; // 테스트용 변수 (리팩토링과 무관하므로 일단 유지 또는 삭제)
-
-    [SerializeField] private TextAsset[] csvFiles; // 에디터에서 할당할 CSV 파일들 (기존 유지)
+    [SerializeField] private LoadCSVGeneric loadCSVGeneric;
+    [SerializeField] private SOContainer soContainer; // 모든 데이터 SO를 담는 컨테이너
+    [SerializeField] private TextAsset[] csvFiles; // 에디터에서 할당할 CSV 파일들
 
     // 로드된 원본 CSV 데이터를 임시로 저장하는 딕셔너리
     // 파일 이름(확장자 제외)을 키로 사용
     // DataManager는 로드까지만 하고 매퍼에게 넘기므로, ApplyDataToScriptableObjects 호출 후에 클리어 가능
     private Dictionary<string, List<Dictionary<string, string>>> _loadedCsvData = new Dictionary<string, List<Dictionary<string, string>>>();
 
-    void Awake() // Start() 대신 Awake()에서 데이터 로딩하는 경우가 많음
+    void Awake()
     {
         LoadAllCsvData();
-        ApplyDataToScriptableObjects();
+        ApplyDataToSO();
         _loadedCsvData.Clear(); // 데이터 적용 후 원본 CSV 데이터 임시 저장소는 비워줘도 됩니다. 메모리 절약.
     }
 
@@ -64,14 +57,14 @@ public class DataManager : MonoBehaviour
                 Debug.LogWarning("[DataManager] 할당되지 않은 CSV 파일 슬롯이 있습니다.");
             }
         }
-         Debug.Log("[DataManager] 모든 CSV 파일 로딩 완료.");
+        Debug.Log("[DataManager] 모든 CSV 파일 로딩 완료.");
     }
 
     /// <summary>
     /// 로드된 원본 CSV 데이터를 ScriptableObject 컨테이너에 적용합니다.
     /// 각 데이터 타입별 매핑은 CsvDataMapper를 사용합니다.
     /// </summary>
-    private void ApplyDataToScriptableObjects()
+    private void ApplyDataToSO()
     {
         if (soContainer == null)
         {
