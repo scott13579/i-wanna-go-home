@@ -1,0 +1,6 @@
+outs:
+- md5: c0cd683c5e317c4ff3171407ca4108a0.dir
+  size: 1617
+  nfiles: 8
+  hash: md5
+  path: CSVs
