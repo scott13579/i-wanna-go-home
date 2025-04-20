@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public interface IDataSO
+public interface IGameDataSO
 {
     int ID { get; set; }
     string Name { get; set; }
@@ -8,7 +8,7 @@ public interface IDataSO
 }
 
 [System.Serializable]
-public struct ItemData : IDataSO
+public struct ItemData : IGameDataSO
 {
     public int ID { get; set; }
     public string Name { get; set; }
@@ -18,7 +18,7 @@ public struct ItemData : IDataSO
 }
 
 [System.Serializable]
-public struct MonsterData : IDataSO
+public struct MonsterData : IGameDataSO
 {
     public int ID { get; set; }
     public string Name { get; set; }
@@ -29,7 +29,7 @@ public struct MonsterData : IDataSO
 }
 
 [System.Serializable]
-public struct StageData : IDataSO
+public struct StageData : IGameDataSO
 {
     public int ID { get; set; }
     public string Name { get; set; }
