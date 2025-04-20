@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a32aac209c0462abe359fddf187d7fd, type: 3}
   m_Name: StageData
   m_EditorClassIdentifier: 
-  stageList: []
+  stageList:
+  - Position: {x: 0, y: -1, z: 0}
+  - Position: {x: 10, y: -1, z: 0}
+  - Position: {x: 20, y: 5, z: 10}
