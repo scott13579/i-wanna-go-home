@@ -1,0 +1,30 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Audio;
+
+public class SoundMixer : MonoBehaviour
+{
+    public AudioMixer mixer;
+
+    private const string BGM_PARAM = "BGMVolume";
+    private const string SFX_PARAM = "SFXVolume";
+
+    public void SetBGMVolume(float linearVolume)
+    {
+        float dB = Mathf.Log10(Mathf.Clamp(linearVolume, 0.0001f, 1f)) * 20;
+        mixer.SetFloat(BGM_PARAM, dB);
+    }
+
+    public void SetSFXVolume(float linearVolume)
+    {
+        float dB = Mathf.Log10(Mathf.Clamp(linearVolume, 0.0001f, 1f)) * 20;
+        mixer.SetFloat(SFX_PARAM, dB);
+    }
+
+    public float GetSFXVolume()
+    {
+        mixer.GetFloat(SFX_PARAM, out float dB);
+        return Mathf.Pow(10, dB / 20);
+    }
+}
