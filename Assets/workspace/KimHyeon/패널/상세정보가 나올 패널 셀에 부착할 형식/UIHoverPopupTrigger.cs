@@ -38,10 +38,25 @@ public class UIHoverPopupTrigger : MonoBehaviour, IPointerEnterHandler, IPointer
         var provider = GetComponent<IDetailDataProvider>();
         if (provider == null) yield break;
 
-        UIPanelType panelType = FindParentPanelType(); // 아래에서 설명
-        Vector3 popupPosition = Input.mousePosition;
+        Canvas canvas = GetComponentInParent<Canvas>();
+        if (canvas == null) yield break;
 
-        currentPopup = DetailPopupManager.Instance.ShowDetailPopup(panelType, popupPosition, provider.GetDetailData());
+        RectTransform canvasRect = canvas.transform as RectTransform;
+        Vector2 localPoint;
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvasRect, Input.mousePosition, canvas.worldCamera, out localPoint))
+        {
+            // 팝업 생성
+            currentPopup = DetailPopupManager.Instance.ShowDetailPopup(
+                FindParentPanelType(), provider.GetDetailData());
+
+            if (currentPopup != null)
+            {
+                RectTransform popupRect = currentPopup.GetComponent<RectTransform>();
+                popupRect.SetParent(canvas.transform, false);
+                popupRect.anchoredPosition = localPoint;
+            }
+        }
     }
 
     private void ClearPopup()
@@ -55,11 +70,11 @@ public class UIHoverPopupTrigger : MonoBehaviour, IPointerEnterHandler, IPointer
         Transform t = transform;
         while (t != null)
         {
-            var panel = t.GetComponent<UIPanelTag>(); // 패널 타입 표시용 컴포넌트
+            var panel = t.GetComponent<UIPanelTag>();
             if (panel != null) return panel.panelType;
             t = t.parent;
         }
 
-        return UIPanelType.InventoryPanel; // fallback or throw
+        return UIPanelType.InventoryPanel; // 기본 fallback
     }
 }

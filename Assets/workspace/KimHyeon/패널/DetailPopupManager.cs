@@ -13,7 +13,7 @@ public class DetailPopupManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public GameObject ShowDetailPopup(UIPanelType panelType, Vector3 position, object detailData)
+    public GameObject ShowDetailPopup(UIPanelType panelType, object detailData)
     {
         string path = $"Prefabs/DetailPopups/{panelType}DetailPopup";
         GameObject prefab = Resources.Load<GameObject>(path);
@@ -24,8 +24,7 @@ public class DetailPopupManager : MonoBehaviour
             return null;
         }
 
-        GameObject popup = Instantiate(prefab, transform); // UI상에 적절한 부모로 바꿔도 됨
-        popup.transform.position = position;
+        GameObject popup = Instantiate(prefab); // 부모 및 위치는 나중에 설정
 
         var receiver = popup.GetComponent<IDetailPopup>();
         if (receiver != null)
