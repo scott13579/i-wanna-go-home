@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
 
 public class GameUIContext : IUIPanelProvider {
+    
+    // 1. 경로 전부 PrefabsPanelPath.cs에 옮긴 후 Enum으로 관리: 유지보수 용이.
+    
     public static readonly UIPanelType[] SupportedPanels = {
         UIPanelType.GameBackgroundPanel,
         UIPanelType.ItemShop,
@@ -14,12 +17,33 @@ public class GameUIContext : IUIPanelProvider {
 
     public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
         new() {
-            { UIPanelType.GameBackgroundPanel, new UIElementInfo("Prefabs/Game/GameBackgroundPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.ItemShop, new UIElementInfo("Prefabs/Game/ItemShop",UILayerPath.HUDLayer) },
-            { UIPanelType.MonsterShop, new UIElementInfo("Prefabs/Game/MonsterShop", UILayerPath.HUDLayer) },
-            { UIPanelType.StatusPanel, new UIElementInfo("Prefabs/Game/StatusPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.CenterPanel, new UIElementInfo("Prefabs/Game/CenterPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.AdditionalInfoPanel, new UIElementInfo("Prefabs/Game/AdditionalInfoPanel", UILayerPath.HUDLayer) },
-            { UIPanelType.SynergyPanel, new UIElementInfo("Prefabs/Game/SynergyPanel", UILayerPath.HUDLayer) },
+            {
+                UIPanelType.GameBackgroundPanel,
+                new UIElementInfo("Prefabs/Game/PrototypeGameBackgroundPanel", UILayerPath.HUDLayer, AnchorPreset.MiddleCenter)
+            },
+            {
+                UIPanelType.ItemShop,
+                new UIElementInfo("Prefabs/Game/PrototypeItemShop",UILayerPath.HUDLayer, AnchorPreset.TopLeft)
+            },
+            {
+                UIPanelType.MonsterShop,
+                new UIElementInfo("Prefabs/Game/PrototypeMonsterShop", UILayerPath.HUDLayer, AnchorPreset.BottomRight)
+            },
+            {
+                UIPanelType.StatusPanel, 
+                new UIElementInfo("Prefabs/Game/PrototypeStatusPanel", UILayerPath.HUDLayer, AnchorPreset.BottomLeft, 20, 20)
+            },
+            {
+                UIPanelType.CenterPanel,
+                new UIElementInfo("Prefabs/Game/PrototypeCenterPanel", UILayerPath.HUDLayer, AnchorPreset.MiddleCenter)
+            },
+            {
+                UIPanelType.AdditionalInfoPanel,
+                new UIElementInfo("Prefabs/Game/PrototypeAdditionalInfoPanel", UILayerPath.HUDLayer, AnchorPreset.TopRight)
+            },
+            {
+                UIPanelType.SynergyPanel,
+                new UIElementInfo("Prefabs/Game/PrototypeSynergyPanel", UILayerPath.HUDLayer, AnchorPreset.MiddleRight)
+            },
         };
 }

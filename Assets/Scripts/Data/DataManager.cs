@@ -4,6 +4,9 @@ using System.IO;
 
 public class DataManager : MonoBehaviour
 {
+    
+    // 1. 기능상 static class 구현 고려
+    
     [SerializeField] private LoadCSVGeneric loadCSVGeneric;
     public SOContainer SoContainer => soContainer;
     [SerializeField] private SOContainer soContainer; // 모든 데이터 SO를 담는 컨테이너

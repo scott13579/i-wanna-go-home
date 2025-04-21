@@ -2,6 +2,12 @@
 
 public class ShopUIManager : MonoBehaviour
 {
+    // 1. Dictionary 형태로 개선
+    // 2. 이름 통일 ex) ItemShopController -> ItemShop"Panel"Controller
+    // 3. 삭제 고려
+    //   - Controller 속성은 각 Panel Prefab에서 동작
+    //   - 각 패널에서 GameMangaer.Instance를 통해 데이터 전송 및 받기.
+    
     [SerializeField] private ItemShopController itemShop;
     [SerializeField] private MonsterShopController monsterShop;
     [SerializeField] private StatusPanelController statusPanel;

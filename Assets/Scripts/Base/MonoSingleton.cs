@@ -1,29 +1,35 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-namespace Base {
-    public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T> {
-        private static T _instance;
-        public static T Instance {
-            get {
-                if (!_instance) {
-                    _instance = FindObjectOfType<T>();
-                    if (!_instance) {
-                        GameObject singletonObject = new GameObject(typeof(T).Name);
-                        _instance = singletonObject.AddComponent<T>();
-                    }
+public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T>
+{
+    private static T _instance;
+    public static T Instance
+    {
+        get
+        {
+            if (!_instance)
+            {
+                _instance = FindObjectOfType<T>();
+                if (!_instance)
+                {
+                    GameObject singletonObject = new GameObject(typeof(T).Name);
+                    _instance = singletonObject.AddComponent<T>();
                 }
-                return _instance;
             }
+            return _instance;
         }
+    }
 
-        protected virtual void Awake() {
-            if (!_instance) {
-                _instance = (T)this;
-                // DontDestroyOnLoad 제거됨 — 하위 클래스에서 명시적으로 호출하도록 변경
-            }
-            else {
-                Destroy(gameObject);
-            }
+    protected virtual void Awake()
+    {
+        if (!_instance)
+        {
+            _instance = (T)this;
+            // DontDestroyOnLoad 제거됨 — 하위 클래스에서 명시적으로 호출하도록 변경
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 }
