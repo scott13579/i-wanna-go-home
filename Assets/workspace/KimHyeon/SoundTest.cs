@@ -4,8 +4,23 @@ using UnityEngine;
 
 public class SoundTest : MonoBehaviour
 {
-    void Start()
+    IEnumerator Start()
     {
-        SoundManager.SoundTest();
+        SoundManager.PlayBGM(SoundManager.testBGM);
+
+        yield return new WaitForSeconds(1f);
+        SoundManager.PlaySFX(SoundManager.testSFX);
+
+        yield return new WaitForSeconds(1f);
+        SoundManager.PlaySFX(SoundManager.testSFX);
+
+        yield return new WaitForSeconds(1f);
+        SoundManager.PlaySFX(SoundManager.testSFX);
+
+        yield return new WaitForSeconds(1f);
+        SoundManager.PlaySFX(SoundManager.testSFX);
+
+        yield return new WaitForSeconds(1f);
+        SoundManager.PlaySFX(SoundManager.testSFX);
     }
 }

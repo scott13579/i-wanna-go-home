@@ -1,14 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public static class SoundManager
 {
-    public const string testBgm = "TestBGM";
+    public const string testBGM = "TestBGM";
+    public const string testSFX = "TestSFX";
 
     private static SoundMixer mixer;
     private static BackgroundSound bgmPlayer;
     private static GameObject root;
+    private static SFXPlayer sfxPlayer;
 
     static SoundManager()
     {
@@ -18,22 +21,13 @@ public static class SoundManager
         mixer = root.AddComponent<SoundMixer>();
         bgmPlayer = root.AddComponent<BackgroundSound>();
         bgmPlayer.Init(mixer); // AudioMixer 연결
-    }
-        
 
-
-    public static void PlaySFX(string clipName)
-    {
-        AudioClip clip = Resources.Load<AudioClip>($"Audio/SFX/{clipName}");
-        if (clip == null)
-        {
-            Debug.LogWarning($"SFX Clip not found: {clipName}");
-            return;
-        }
-
-        AudioSource.PlayClipAtPoint(clip, Vector3.zero, mixer.GetSFXVolume());
+        sfxPlayer = root.AddComponent<SFXPlayer>();
+        sfxPlayer.Init(mixer);
     }
 
+
+    // BGM
     public static void PlayBGM(string clipName)
     {
         bgmPlayer.Play(clipName);
@@ -44,13 +38,29 @@ public static class SoundManager
         bgmPlayer.Stop();
     }
 
+    // SFX
+    public static void PlaySFX(string clipName)
+    {
+        AudioClip clip = Resources.Load<AudioClip>($"Audio/SFX/{clipName}");
+        if (clip == null)
+        {
+            Debug.LogWarning($"SFX Clip not found: {clipName}");
+            return;
+        }
+
+        sfxPlayer.PlaySFX(clip);
+    }
+
+    // 볼륨 조절
+    public static void SetBGMVolume(float value)
+    {
+        mixer.SetBGMVolume(value);
+    }
+
     public static void SetSFXVolume(float value)
     {
         mixer.SetSFXVolume(value);
     }
 
-    public static void SetBGMVolume(float value)
-    {
-        mixer.SetBGMVolume(value);
-    }
+    
 }
