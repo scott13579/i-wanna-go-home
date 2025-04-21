@@ -8,6 +8,7 @@ public class BackgroundSound : MonoBehaviour
 
     public void Init(SoundMixer mixer)
     {
+        Debug.Log(mixer);
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.outputAudioMixerGroup = mixer.mixer.FindMatchingGroups("BGM")[0];
         audioSource.loop = true;

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public static class SoundManager
 {
+    public const string testBgm = "TestBGM";
+
     private static SoundMixer mixer;
     private static BackgroundSound bgmPlayer;
     private static GameObject root;
@@ -16,15 +18,8 @@ public static class SoundManager
         mixer = root.AddComponent<SoundMixer>();
         bgmPlayer = root.AddComponent<BackgroundSound>();
         bgmPlayer.Init(mixer); // AudioMixer 연결
-
-        SoundTest();
     }
-
-    static void SoundTest()
-    {
-        SetBGMVolume(1f);
-        PlayBGM("TestBGM");
-    }
+        
 
 
     public static void PlaySFX(string clipName)
