@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4028a25191e147b3bfc573f3bb13f093, type: 3}
+  m_Name: Container
+  m_EditorClassIdentifier: 
+  itemData: {fileID: 11400000, guid: 00d48a2ebf9394645837d94afb14c342, type: 2}
+  monsterData: {fileID: 11400000, guid: e9545367d77ad7d45b6d0603757d95a1, type: 2}
+  stageData: {fileID: 11400000, guid: 33b59e02a3c0bab4c8f719c5884e83a8, type: 2}

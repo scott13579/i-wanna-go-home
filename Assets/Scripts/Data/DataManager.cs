@@ -1,10 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using CsvHelper;
 using System.IO;
-using UnityEngine.Serialization;
 
 public class DataManager : MonoBehaviour
 {
@@ -12,141 +8,176 @@ public class DataManager : MonoBehaviour
     // 1. 기능상 static class 구현 고려
     
     [SerializeField] private LoadCSVGeneric loadCSVGeneric;
-    [SerializeField] private SOContainer soContainer; // 컨테이너 ScriptableObject 연결
-    [SerializeField] private GameObject testCubePrefab; // 테스트용 Cube 프리팹을 연결할 변수
+    public SOContainer SoContainer => soContainer;
+    [SerializeField] private SOContainer soContainer; // 모든 데이터 SO를 담는 컨테이너
+    [SerializeField] private TextAsset[] csvFiles; // 에디터에서 할당할 CSV 파일들
 
-    [SerializeField] private TextAsset[] csvFiles; // 에디터에서 CSV 파일을 할당할 변수
-
+    // 로드된 원본 CSV 데이터를 임시로 저장하는 딕셔너리
+    // 파일 이름(확장자 제외)을 키로 사용
+    // DataManager는 로드까지만 하고 매퍼에게 넘기므로, ApplyDataToScriptableObjects 호출 후에 클리어 가능
     private Dictionary<string, List<Dictionary<string, string>>> _loadedCsvData = new Dictionary<string, List<Dictionary<string, string>>>();
 
-    void Start()
+    void Awake()
     {
         LoadAllCsvData();
-        ApplyDataToScriptableObjects();
+        ApplyDataToSO();
+        _loadedCsvData.Clear(); // 데이터 적용 후 원본 CSV 데이터 임시 저장소는 비워줘도 됩니다. 메모리 절약.
     }
 
+    /// <summary>
+    /// 할당된 모든 TextAsset CSV 파일을 읽어와 _loadedCsvData에 저장합니다.
+    /// </summary>
     private void LoadAllCsvData()
     {
-        _loadedCsvData.Clear();
+        if (loadCSVGeneric == null)
+        {
+             Debug.LogError("[DataManager] 로드 실패: LoadCSVGeneric 오브젝트가 할당되지 않았습니다. CSV 로딩 불가.");
+             return;
+        }
+
+        _loadedCsvData.Clear(); // 이전 로드 데이터 클리어
+        Debug.Log("[DataManager] CSV 파일 로딩 시작...");
+
         foreach (var csvFile in csvFiles)
         {
             if (csvFile != null)
             {
                 string fileName = Path.GetFileNameWithoutExtension(csvFile.name);
-                _loadedCsvData[fileName] = loadCSVGeneric.LoadData(csvFile);
+                Debug.Log($"[DataManager] '{csvFile.name}' 파일 로딩 중...");
+                List<Dictionary<string, string>> loadedData = loadCSVGeneric.LoadData(csvFile);
+                if(loadedData != null)
+                {
+                    _loadedCsvData[fileName] = loadedData;
+                     Debug.Log($"[DataManager] '{csvFile.name}' 파일 로딩 완료. {loadedData.Count} 행 읽음.");
+                }
+                else
+                {
+                    Debug.LogError($"[DataManager] '{csvFile.name}' 파일 로드 실패.");
+                }
+
             }
             else
             {
-                Debug.LogError("할당되지 않은 CSV 파일이 있습니다.");
+                Debug.LogWarning("[DataManager] 할당되지 않은 CSV 파일 슬롯이 있습니다.");
             }
         }
+        Debug.Log("[DataManager] 모든 CSV 파일 로딩 완료.");
     }
 
-    private void ApplyDataToScriptableObjects()
+    /// <summary>
+    /// 로드된 원본 CSV 데이터를 ScriptableObject 컨테이너에 적용합니다.
+    /// 각 데이터 타입별 매핑은 CsvDataMapper를 사용합니다.
+    /// </summary>
+    private void ApplyDataToSO()
     {
         if (soContainer == null)
         {
-            Debug.LogError("GameDataContainerSO ScriptableObject가 연결되지 않았습니다.");
+            Debug.LogError("[DataManager] 적용 실패: SOContainer ScriptableObject가 할당되지 않았습니다. 데이터 적용 불가.");
             return;
         }
 
+        Debug.Log("[DataManager] 로드된 데이터를 SO에 적용 시작...");
+
+        // 각 데이터 타입별 로딩 메서드 호출.
+        // 각 메서드는 _loadedCsvData에서 해당 데이터를 찾아 매퍼를 통해 변환/할당합니다.
         LoadItemData();
         LoadMonsterData();
         LoadStageData();
+
+         Debug.Log("[DataManager] 로드된 데이터를 SO에 적용 완료.");
     }
 
+    /// <summary>
+    /// 로드된 원본 CSV 데이터에서 Item 데이터를 추출하여 ItemDataSO에 적용합니다.
+    /// CsvDataMapper를 사용하여 변환합니다.
+    /// </summary>
     private void LoadItemData()
     {
-        if (soContainer.itemData == null) return;
-        soContainer.itemData.itemList = new List<ItemData>();
-
-        if (_loadedCsvData.ContainsKey("Item")) // CSV 파일 이름에 맞춰 변경
+        // SOContainer에 해당 데이터 SO가 할당되어 있는지 확인
+        if (soContainer.itemData == null)
         {
-            foreach (var row in _loadedCsvData["Item"])
-            {
-                if (row.ContainsKey("ID") && row.ContainsKey("Name") && row.ContainsKey("Value"))
-                {
-                    int id = int.Parse(row["ID"]);
-                    string name = row["Name"];
-                    string description = row["Description"];
-                    int value = int.Parse(row["Value"]);
-                    soContainer.itemData.itemList.Add(new ItemData { ID = id, Name = name, Description = description, Value = value });
-                }
-                else
-                {
-                    Debug.LogWarning("ItemData CSV에 필요한 컬럼이 없습니다.");
-                }
-            }
+            Debug.LogWarning("[DataManager] ItemDataSO가 soContainer에 할당되지 않았습니다. Item 데이터 로드 스킵.");
+            return;
+        }
+
+        // _loadedCsvData에서 "Item" 키에 해당하는 원본 Dictionary 리스트를 가져옵니다.
+        if (_loadedCsvData.TryGetValue("Item", out List<Dictionary<string, string>> itemCsvData))
+        {
+            Debug.Log("[DataManager] Item 데이터 매핑 및 적용 시작...");
+            // CsvDataMapper를 사용하여 Dictionary 리스트를 ItemData 리스트로 변환합니다.
+            List<ItemData> itemList = CsvDataMapper.MapDictListToItemDataList(itemCsvData);
+
+            // 변환된 ItemData 리스트를 ItemDataSO의 itemList에 할당합니다.
+            soContainer.itemData.itemList = itemList;
+
+            Debug.Log($"[DataManager] Item 데이터 매핑 및 적용 완료. 총 {itemList.Count}개 아이템.");
+        }
+        else
+        {
+            Debug.LogWarning("[DataManager] '_loadedCsvData'에 'Item' 키가 없습니다. 'Item.csv' 파일이 로드되지 않았거나 이름이 잘못되었습니다.");
         }
     }
 
+    /// <summary>
+    /// 로드된 원본 CSV 데이터에서 Monster 데이터를 추출하여 MonsterDataSO에 적용합니다.
+    /// CsvDataMapper를 사용하여 변환합니다.
+    /// </summary>
     private void LoadMonsterData()
     {
-        if (soContainer.monsterData == null) return;
-        soContainer.monsterData.monsterList = new List<MonsterData>();
-
-        if (_loadedCsvData.ContainsKey("Monster")) // CSV 파일 이름에 맞춰 변경
+         // SOContainer에 해당 데이터 SO가 할당되어 있는지 확인
+         if (soContainer.monsterData == null)
         {
-            foreach (var row in _loadedCsvData["Monster"])
-            {
-                if (row.ContainsKey("ID") && row.ContainsKey("Name") && row.ContainsKey("Description") && row.ContainsKey("Health") && row.ContainsKey("SpawnPosition"))
-                {
-                    int id = int.Parse(row["ID"]);
-                    string name = row["Name"];
-                    string description = row["Description"];
-                    int health = int.Parse(row["Health"]);
-                    Vector3 spawnPos = ParseVector3(row["SpawnPosition"]);
-                    soContainer.monsterData.monsterList.Add(new MonsterData { ID = id, Name = name, Description = description, Health = health, SpawnPosition = spawnPos });
-                }
-                else
-                {
-                    Debug.LogWarning("MonsterData CSV에 필요한 컬럼이 없습니다.");
-                }
-            }
+            Debug.LogWarning("[DataManager] MonsterDataSO가 soContainer에 할당되지 않았습니다. Monster 데이터 로드 스킵.");
+            return;
+        }
+
+        // _loadedCsvData에서 "Monster" 키에 해당하는 원본 Dictionary 리스트를 가져옵니다.
+        if (_loadedCsvData.TryGetValue("Monster", out List<Dictionary<string, string>> monsterCsvData))
+        {
+             Debug.Log("[DataManager] Monster 데이터 매핑 및 적용 시작...");
+            // CsvDataMapper를 사용하여 Dictionary 리스트를 MonsterData 리스트로 변환합니다.
+            List<MonsterData> monsterList = CsvDataMapper.MapDictListToMonsterDataList(monsterCsvData); // CsvDataMapper에 새로 추가된 메서드 사용
+
+            // 변환된 MonsterData 리스트를 MonsterDataSO의 monsterList에 할당합니다.
+            soContainer.monsterData.monsterList = monsterList;
+
+             Debug.Log($"[DataManager] Monster 데이터 매핑 및 적용 완료. 총 {monsterList.Count}개 몬스터.");
+        }
+        else
+        {
+            Debug.LogWarning("[DataManager] '_loadedCsvData'에 'Monster' 키가 없습니다. 'Monster.csv' 파일이 로드되지 않았거나 이름이 잘못되었습니다.");
         }
     }
 
+    /// <summary>
+    /// 로드된 원본 CSV 데이터에서 Stage 데이터를 추출하여 StageDataSO에 적용합니다.
+    /// CsvDataMapper를 사용하여 변환합니다.
+    /// </summary>
     private void LoadStageData()
     {
-        if (soContainer.stageData == null) return;
-        soContainer.stageData.stageList = new List<StageData>();
-
-        if (_loadedCsvData.ContainsKey("Stage")) // CSV 파일 이름에 맞춰 변경
+        // SOContainer에 해당 데이터 SO가 할당되어 있는지 확인
+        if (soContainer.stageData == null)
         {
-            foreach (var row in _loadedCsvData["Stage"])
-            {
-                if (row.ContainsKey("ID") && row.ContainsKey("Name") && row.ContainsKey("Description") && row.ContainsKey("Position"))
-                {
-                    int id = int.Parse(row["ID"]);
-                    string name = row["Name"];
-                    string description = row["Description"];
-                    Vector3 position = ParseVector3(row["Position"]);
-                    soContainer.stageData.stageList.Add(new StageData { ID = id, Name = name, Description = description, Position = position});
-                }
-                else
-                {
-                    Debug.LogWarning("StageData CSV에 필요한 컬럼이 없습니다.");
-                }
-            }
+            Debug.LogWarning("[DataManager] StageDataSO가 soContainer에 할당되지 않았습니다. Stage 데이터 로드 스킵.");
+            return;
+        }
+
+        // _loadedCsvData에서 "Stage" 키에 해당하는 원본 Dictionary 리스트를 가져옵니다.
+        if (_loadedCsvData.TryGetValue("Stage", out List<Dictionary<string, string>> stageCsvData))
+        {
+            Debug.Log("[DataManager] Stage 데이터 매핑 및 적용 시작...");
+            // CsvDataMapper를 사용하여 Dictionary 리스트를 StageData 리스트로 변환합니다.
+            List<StageData> stageList = CsvDataMapper.MapDictListToStageDataList(stageCsvData); // CsvDataMapper에 새로 추가된 메서드 사용
+
+            // 변환된 StageData 리스트를 StageDataSO의 stageList에 할당합니다.
+            soContainer.stageData.stageList = stageList;
+
+             Debug.Log($"[DataManager] Stage 데이터 매핑 및 적용 완료. 총 {stageList.Count}개 스테이지.");
+        }
+        else
+        {
+            Debug.LogWarning("[DataManager] '_loadedCsvData'에 'Stage' 키가 없습니다. 'Stage.csv' 파일이 로드되지 않았거나 이름이 잘못되었습니다.");
         }
     }
-
-    private Vector3 ParseVector3(string vector3String)
-    {
-        // "(x, y, z)" 형태의 문자열을 Vector3로 파싱하는 함수
-        if (string.IsNullOrEmpty(vector3String)) return Vector3.zero;
-        vector3String = vector3String.Trim('(', ')');
-        string[] values = vector3String.Split(',');
-        if (values.Length == 3)
-        {
-            if (float.TryParse(values[0].Trim(), out float x) &&
-                float.TryParse(values[1].Trim(), out float y) &&
-                float.TryParse(values[2].Trim(), out float z))
-            {
-                return new Vector3(x, y, z);
-            }
-        }
-        Debug.LogError($"Vector3 파싱 실패: {vector3String}");
-        return Vector3.zero;
-    }
+     // TODO: 필요하다면 특정 SO에서 ID로 데이터를 찾는 GetItem/GetMonster/GetStage 등의 공개 메서드 추가
 }
