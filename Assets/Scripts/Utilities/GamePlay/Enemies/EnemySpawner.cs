@@ -10,6 +10,8 @@ public class EnemySpawner : MonoBehaviour
 
     List<string> spawnEnemyNameList = new List<string>(); // 스폰할 몬스터 리스트
 
+    [SerializeField] int enemyPoolMaxNum = 10;
+
     void Awake()
     {
         enemyParent = new GameObject("EnemyPoolParent").transform;
@@ -21,7 +23,7 @@ public class EnemySpawner : MonoBehaviour
             Enemy prefab = Resources.Load<Enemy>($"Enemies/{name}");
             if (prefab != null)
             {
-                enemyPools[name] = new ObjectPool<Enemy>(prefab, 10, enemyParent);
+                enemyPools[name] = new ObjectPool<Enemy>(prefab, enemyPoolMaxNum, enemyParent);
             }
             else
             {
@@ -42,7 +44,7 @@ public class EnemySpawner : MonoBehaviour
         StartCoroutine(EnemySpawnSystem());
     }
 
-    void DefaultEnemySet(int stage) // 	기본 적 구성 (스테이지 기반)
+    void DefaultEnemySet(int stage) // 기본 적 구성 (스테이지 기반)
     {
         Debug.Log($"Setting default enemies for stage {stage}");
 
