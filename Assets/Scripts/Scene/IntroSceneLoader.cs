@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public static class IntroSceneLoader
@@ -6,6 +6,6 @@ public static class IntroSceneLoader
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void LoadIntroScene()
     {
-        SceneManager.LoadScene("TestIntroLoadingScene");
+       // SceneManager.LoadScene("TestIntroLoadingScene");
     }
 }

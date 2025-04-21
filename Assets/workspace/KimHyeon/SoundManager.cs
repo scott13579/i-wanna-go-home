@@ -16,7 +16,16 @@ public static class SoundManager
         mixer = root.AddComponent<SoundMixer>();
         bgmPlayer = root.AddComponent<BackgroundSound>();
         bgmPlayer.Init(mixer); // AudioMixer 연결
+
+        SoundTest();
     }
+
+    static void SoundTest()
+    {
+        SetBGMVolume(1f);
+        PlayBGM("TestBGM");
+    }
+
 
     public static void PlaySFX(string clipName)
     {
