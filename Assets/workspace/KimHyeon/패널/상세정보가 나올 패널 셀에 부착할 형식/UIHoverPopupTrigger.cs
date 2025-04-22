@@ -27,13 +27,22 @@ public class UIHoverPopupTrigger : MonoBehaviour, IPointerEnterHandler, IPointer
 
     private IEnumerator WaitAndShowPopup()
     {
+        /* 쉬프트 관련
         float elapsed = 0f;
+
         while (elapsed < popupDelay)
         {
-            if (!Input.GetKey(KeyCode.LeftShift)) yield return null;
-            elapsed += Time.deltaTime;
+            if (Input.GetKey(KeyCode.LeftShift))
+            {
+                elapsed += Time.deltaTime;
+            }
+            else
+            {
+                elapsed = 0f; // Shift 안 누르면 시간 초기화 (계속 누르고 있어야 함)
+            }
+
             yield return null;
-        }
+        }*/
 
         var provider = GetComponent<IDetailDataProvider>();
         if (provider == null) yield break;
