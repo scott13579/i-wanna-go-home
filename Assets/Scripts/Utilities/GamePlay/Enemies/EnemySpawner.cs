@@ -85,7 +85,7 @@ public class EnemySpawner : MonoBehaviour
 
         Enemy enemy = enemyPools[enemyName].Get();
         enemy.transform.position = position;
-        enemy.Init(enemyName); // SO 데이터 초기화 가능 enemy.Init(EnemyDatabase.Get(enemyName));
+        enemy.Init(enemyName); // TODO SO 데이터 초기화 가능 enemy.Init(EnemyDatabase.Get(enemyName));
         enemy.OnSpawn();
         return enemy;
     }
