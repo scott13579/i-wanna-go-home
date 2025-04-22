@@ -112,6 +112,8 @@ public class GameManager : MonoSingleton<GameManager>
             OpenShop();
         }
 
+        // 최종 스테이지 클리어시 상점이 아니라 클리어 판정
+
         else // 스테이지 패배시
         {
             OnGameEnd();
