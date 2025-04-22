@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterSelectManager : MonoBehaviour
+public class CharacterSelectManager
 {
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
