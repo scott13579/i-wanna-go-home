@@ -47,7 +47,7 @@ public class UIHoverPopupTrigger : MonoBehaviour, IPointerEnterHandler, IPointer
             canvasRect, Input.mousePosition, canvas.worldCamera, out localPoint))
         {
             // 팝업 생성
-            currentPopup = DetailPopupManager.Instance.ShowDetailPopup(
+            currentPopup = GameManager.Instance.ShowDetailPopup(
                 FindParentPanelType(), provider.GetDetailData());
 
             if (currentPopup != null)

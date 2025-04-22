@@ -12,6 +12,7 @@ public class GameManager : MonoSingleton<GameManager>
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
+    DetailPopupManager detailPopupManager; // 상세 팝업을 관리할 객체
     int currentStage; // 현재 스테이지 관리
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
@@ -31,9 +32,12 @@ public class GameManager : MonoSingleton<GameManager>
         // 게임 초기화
         gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
+        detailPopupManager = null; // 상사 팝업 관리자 제거
         currentStage = 0; // 스테이지 진행도 초기화
+
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
+        detailPopupManager = new DetailPopupManager(); // 상세 팝업 관리자 객체 생성 
 
         currentState = GameState.Playing; // 게임 시작됨
     }
@@ -161,5 +165,11 @@ public class GameManager : MonoSingleton<GameManager>
         }
     }
 
+
+    public GameObject ShowDetailPopup(UIPanelType panelType, object detailData)
+    {
+        return detailPopupManager.ShowDetailPopup(
+                panelType, detailData);
+    }
 }
 

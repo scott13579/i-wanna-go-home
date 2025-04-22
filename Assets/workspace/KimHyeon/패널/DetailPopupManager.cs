@@ -4,14 +4,6 @@ using UnityEngine;
 
 public class DetailPopupManager : MonoBehaviour
 {
-    private static DetailPopupManager instance;
-    public static DetailPopupManager Instance => instance;
-
-    private void Awake()
-    {
-        if (instance == null) instance = this;
-        else Destroy(gameObject);
-    }
 
     public GameObject ShowDetailPopup(UIPanelType panelType, object detailData)
     {
