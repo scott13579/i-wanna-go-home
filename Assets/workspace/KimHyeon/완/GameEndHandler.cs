@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameEndHandler : MonoBehaviour
+public class GameEndHandler
 {
     public void SaveRewardAndQuit() // 회차 종료
     {
