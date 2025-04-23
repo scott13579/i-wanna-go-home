@@ -8,7 +8,7 @@ public class StageManager : MonoBehaviour
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
-
+    
     EnemySpawner enemySpawner;
 
 
