@@ -8,10 +8,10 @@ public class EnemySpawner : MonoBehaviour
     private Dictionary<string, ObjectPool<Enemy>> enemyPools = new Dictionary<string, ObjectPool<Enemy>>();
     private Transform enemyParent;
 
-    List<EnemyData> defaultEnemyDatas = new List<EnemyData>(); // 스테이지별 기본 적
-    List<EnemyData> plusEnemyDatas = new List<EnemyData>(); // 추가된 적
+    List<EnemyInfoData> defaultEnemyDatas = new List<EnemyInfoData>(); // 스테이지별 기본 적
+    List<EnemyInfoData> plusEnemyDatas = new List<EnemyInfoData>(); // 추가된 적
 
-    List<EnemyData> spawnEnemyNameList = new List<EnemyData>(); // 스폰할 몬스터 리스트
+    List<EnemyInfoData> spawnEnemyNameList = new List<EnemyInfoData>(); // 스폰할 몬스터 리스트
 
     [SerializeField] int enemyPoolMaxNum = 10;
 
@@ -64,12 +64,12 @@ public class EnemySpawner : MonoBehaviour
 
         for (int i = 0; i < spawnEnemyNameList.Count; i++)
         {
-            EnemyData enemyData = spawnEnemyNameList[i];
+            EnemyInfoData enemyData = spawnEnemyNameList[i];
             StartCoroutine(SpawnEnemyRoutine(enemyData, 1)); // 한 개씩 스폰하도록 개수는 1
         }
     }
 
-    IEnumerator SpawnEnemyRoutine(EnemyData enemyData, int spawnCount) // 적 이름, 동시 스폰 개수
+    IEnumerator SpawnEnemyRoutine(EnemyInfoData enemyData, int spawnCount) // 적 이름, 동시 스폰 개수
     {
         while (spawnCount > 0)
         {
@@ -96,7 +96,7 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // 풀에서 적 가져오기
-    public Enemy SpawnEnemy(EnemyData enemyData, Vector3 position)
+    public Enemy SpawnEnemy(EnemyInfoData enemyData, Vector3 position)
     {
         if (!enemyPools.ContainsKey(enemyData.enemyName))
         {
@@ -138,25 +138,25 @@ public class EnemySpawner : MonoBehaviour
 
         if (stage == 1)
         {
-            defaultEnemyDatas = new List<EnemyData>
+            defaultEnemyDatas = new List<EnemyInfoData>
     {
-        new EnemyData { enemyName = "Test_Goblin", maxHp = 100, attackPower = 10, spawnCoolTime = 2f },
-        new EnemyData { enemyName = "Test_Orc", maxHp = 150, attackPower = 20, spawnCoolTime = 3f  },
-        new EnemyData { enemyName = "Test_Slime", maxHp = 80, attackPower = 5, spawnCoolTime = 1f  }
+        new EnemyInfoData { enemyName = "Test_Goblin", maxHp = 100, attackPower = 10, spawnCoolTime = 2f },
+        new EnemyInfoData { enemyName = "Test_Orc", maxHp = 150, attackPower = 20, spawnCoolTime = 3f  },
+        new EnemyInfoData { enemyName = "Test_Slime", maxHp = 80, attackPower = 5, spawnCoolTime = 1f  }
     };
         }
 
         else
         {
-            defaultEnemyDatas = new List<EnemyData>
+            defaultEnemyDatas = new List<EnemyInfoData>
     {
-        new EnemyData { enemyName = "Test_Goblin", maxHp = 100, attackPower = 10, spawnCoolTime = 2f },
-        new EnemyData { enemyName = "Test_Orc", maxHp = 150, attackPower = 20, spawnCoolTime = 3f  },
-        new EnemyData { enemyName = "Test_Slime", maxHp = 80, attackPower = 5, spawnCoolTime = 1f  }
+        new EnemyInfoData { enemyName = "Test_Goblin", maxHp = 100, attackPower = 10, spawnCoolTime = 2f },
+        new EnemyInfoData { enemyName = "Test_Orc", maxHp = 150, attackPower = 20, spawnCoolTime = 3f  },
+        new EnemyInfoData { enemyName = "Test_Slime", maxHp = 80, attackPower = 5, spawnCoolTime = 1f  }
     };
         }
 
-        foreach(EnemyData enemyData in defaultEnemyDatas)
+        foreach(EnemyInfoData enemyData in defaultEnemyDatas)
         {
             spawnEnemyNameList.Add(enemyData);
         }      
@@ -172,13 +172,13 @@ public class EnemySpawner : MonoBehaviour
 
 
 
-        plusEnemyDatas = new List<EnemyData>
+        plusEnemyDatas = new List<EnemyInfoData>
     {
-        new EnemyData { enemyName = "Test_Slime", maxHp = 200, attackPower = 30 , spawnCoolTime = 0.5f }
+        new EnemyInfoData { enemyName = "Test_Slime", maxHp = 200, attackPower = 30 , spawnCoolTime = 0.5f }
     };
 
 
-        foreach (EnemyData enemyData in plusEnemyDatas)
+        foreach (EnemyInfoData enemyData in plusEnemyDatas)
         {
             spawnEnemyNameList.Add(enemyData);
         }

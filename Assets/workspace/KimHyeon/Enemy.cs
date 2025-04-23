@@ -9,7 +9,7 @@ public class Enemy : MonoBehaviour
     public int attackPower;
     public float spawnCoolTime;
 
-    public void Init(EnemyData enemyData)
+    public void Init(EnemyInfoData enemyData)
     {
         enemyName = enemyData.enemyName;
         maxHp = enemyData.maxHp;
