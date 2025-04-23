@@ -8,7 +8,10 @@ public class EnemySpawner : MonoBehaviour
     private Dictionary<string, ObjectPool<Enemy>> enemyPools = new Dictionary<string, ObjectPool<Enemy>>();
     private Transform enemyParent;
 
-    List<string> spawnEnemyNameList = new List<string>(); // 스폰할 몬스터 리스트
+    List<EnemyData> defaultEnemyDatas = new List<EnemyData>(); // 스테이지별 기본 적
+    List<EnemyData> plusEnemyDatas = new List<EnemyData>(); // 추가된 적
+
+    List<EnemyData> spawnEnemyNameList = new List<EnemyData>(); // 스폰할 몬스터 리스트
 
     [SerializeField] int enemyPoolMaxNum = 10;
 
@@ -43,62 +46,67 @@ public class EnemySpawner : MonoBehaviour
         PlusEnemySet(gameProgressDataManager);
 
         // 적 이름별 개수 집계
+        /*
         Dictionary<string, int> enemySpawnCounts = new Dictionary<string, int>();
-        foreach (var enemyName in spawnEnemyNameList)
+        foreach (var enemyData in spawnEnemyNameList)
         {
-            if (enemySpawnCounts.ContainsKey(enemyName))
-                enemySpawnCounts[enemyName]++;
+            if (enemySpawnCounts.ContainsKey(enemyData.enemyName))
+                enemySpawnCounts[enemyData.enemyName]++;
             else
-                enemySpawnCounts[enemyName] = 1;
+                enemySpawnCounts[enemyData.enemyName] = 1;
         }
 
         // 각 적에 대해 개별 코루틴 시작
         foreach (var kvp in enemySpawnCounts)
         {
             StartCoroutine(SpawnEnemyRoutine(kvp.Key, kvp.Value));
+        }*/
+
+        for (int i = 0; i < spawnEnemyNameList.Count; i++)
+        {
+            EnemyData enemyData = spawnEnemyNameList[i];
+            StartCoroutine(SpawnEnemyRoutine(enemyData, 1)); // 한 개씩 스폰하도록 개수는 1
         }
     }
 
-    IEnumerator SpawnEnemyRoutine(string enemyName, int spawnCount) // 적 이름, 동시 스폰 개수
+    IEnumerator SpawnEnemyRoutine(EnemyData enemyData, int spawnCount) // 적 이름, 동시 스폰 개수
     {
-        float spawnInterval = 3.0f; // TODO: 적별 설정이 필요하면 추후 변경
-
         while (spawnCount > 0)
         {
             // 풀에 여유가 없다면 대기
-            if (enemyPools[enemyName].IsFull())
+            if (enemyPools[enemyData.enemyName].IsFull())
             {
-                Debug.Log($"No space in pool for {enemyName}, waiting...");
-                yield return new WaitUntil(() => !enemyPools[enemyName].IsFull()); // 풀에 여유가 생길 때까지 대기
+                Debug.Log($"No space in pool for {enemyData.enemyName}, waiting...");
+                yield return new WaitUntil(() => !enemyPools[enemyData.enemyName].IsFull()); // 풀에 여유가 생길 때까지 대기
             }
 
             // 풀에 여유가 있으면 스폰
             for (int i = 0; i < spawnCount; i++)
             {
-                if (!enemyPools[enemyName].IsFull()) // 여유가 있을 경우에만 스폰
+                if (!enemyPools[enemyData.enemyName].IsFull()) // 여유가 있을 경우에만 스폰
                 {
-                    Enemy enemy = SpawnEnemy(enemyName, GetRandomSpawnPoint());
-                    Debug.Log($"{enemyName} 스폰 완료");
+                    Enemy enemy = SpawnEnemy(enemyData, GetRandomSpawnPoint());
+                    Debug.Log($"{enemyData.enemyName} 스폰 완료");
                 }
             }
 
             // 일정 시간 후 다음 스폰
-            yield return new WaitForSeconds(spawnInterval);
+            yield return new WaitForSeconds(enemyData.spawnCoolTime);
         }
     }
 
     // 풀에서 적 가져오기
-    public Enemy SpawnEnemy(string enemyName, Vector3 position)
+    public Enemy SpawnEnemy(EnemyData enemyData, Vector3 position)
     {
-        if (!enemyPools.ContainsKey(enemyName))
+        if (!enemyPools.ContainsKey(enemyData.enemyName))
         {
-            Debug.LogError($"No pool found for enemy: {enemyName}");
+            Debug.LogError($"No pool found for enemy: {enemyData.enemyName}");
             return null;
         }
 
-        Enemy enemy = enemyPools[enemyName].Get();
-        enemy.transform.position = position;
-        enemy.Init(enemyName); // TODO SO 데이터 초기화 가능 enemy.Init(EnemyDatabase.Get(enemyName));
+        Enemy enemy = enemyPools[enemyData.enemyName].Get(); // 적 생성
+        enemy.transform.position = position; // 적 위치 지정
+        enemy.Init(enemyData); // TODO SO 데이터 초기화 가능 enemy.Init(EnemyDatabase.Get(enemyName));
         enemy.OnSpawn();
         return enemy;
     }
@@ -121,21 +129,59 @@ public class EnemySpawner : MonoBehaviour
 
         spawnEnemyNameList.Clear();
 
+        //if (stage == 1)
+        //    spawnEnemyNameList.Add("Test_Slime");
+        //else if (stage == 2)
+        //    spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin" });
+        //else
+        //    spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin", "Test_Orc" });
+
         if (stage == 1)
-            spawnEnemyNameList.Add("Test_Slime");
-        else if (stage == 2)
-            spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin" });
+        {
+            defaultEnemyDatas = new List<EnemyData>
+    {
+        new EnemyData { enemyName = "Test_Goblin", maxHp = 100, attackPower = 10, spawnCoolTime = 2f },
+        new EnemyData { enemyName = "Test_Orc", maxHp = 150, attackPower = 20, spawnCoolTime = 3f  },
+        new EnemyData { enemyName = "Test_Slime", maxHp = 80, attackPower = 5, spawnCoolTime = 1f  }
+    };
+        }
+
         else
-            spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin", "Test_Orc" });
+        {
+            defaultEnemyDatas = new List<EnemyData>
+    {
+        new EnemyData { enemyName = "Test_Goblin", maxHp = 100, attackPower = 10, spawnCoolTime = 2f },
+        new EnemyData { enemyName = "Test_Orc", maxHp = 150, attackPower = 20, spawnCoolTime = 3f  },
+        new EnemyData { enemyName = "Test_Slime", maxHp = 80, attackPower = 5, spawnCoolTime = 1f  }
+    };
+        }
+
+        foreach(EnemyData enemyData in defaultEnemyDatas)
+        {
+            spawnEnemyNameList.Add(enemyData);
+        }      
     }
 
     void PlusEnemySet(GameProgressDataManager gameProgressDataManager)  // 추가 적 구성(플레이어 선택 기반) // TODO gameProgressDataManager 데이터 안 적 기물 등록 정보 불러오기
     {
         Debug.Log("Adding player-selected enemies");
         // 예시: 유저 커스터마이징
-        spawnEnemyNameList.Add("Test_Goblin");
-        spawnEnemyNameList.Add("Test_Goblin");
-        spawnEnemyNameList.Add("Test_Orc");
+        //spawnEnemyNameList.Add("Test_Goblin");
+        //spawnEnemyNameList.Add("Test_Goblin");
+        //spawnEnemyNameList.Add("Test_Orc");
+
+
+
+        plusEnemyDatas = new List<EnemyData>
+    {
+        new EnemyData { enemyName = "Test_Slime", maxHp = 200, attackPower = 30 , spawnCoolTime = 0.5f }
+    };
+
+
+        foreach (EnemyData enemyData in plusEnemyDatas)
+        {
+            spawnEnemyNameList.Add(enemyData);
+        }
     }
     #endregion
 
