@@ -8,4 +8,5 @@ public struct EnemyData
     public string enemyName;
     public int maxHp;
     public int attackPower;
+    public float spawnCoolTime;
 }
