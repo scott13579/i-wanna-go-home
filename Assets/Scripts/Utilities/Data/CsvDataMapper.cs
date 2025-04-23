@@ -6,7 +6,7 @@ using System.Linq; // LINQ 사용
 using System.Dynamic; // dynamic 타입 사용 시 필요
 
 // 이 클래스는 CSV 파일의 Dictionary<string, string> 형태 데이터와
-// 게임 내 데이터 클래스(ItemData, MonsterData, StageData 등) 리스트 형태 간의 변환을 담당합니다.
+// 게임 내 데이터 클래스(WeaponData, ItemData, CharacterData, EnemyData, BossData, SynergyData 등) 리스트 형태 간의 변환을 담당합니다.
 public static class CsvDataMapper
 {
     // ========================================================================================
@@ -24,7 +24,7 @@ public static class CsvDataMapper
     private static string GetStringValue(Dictionary<string, string> row, string headerName, string context = "")
     {
         if (row.TryGetValue(headerName, out string value))
-        {
+        { 
             return value ?? "";
         }
         else
@@ -81,6 +81,43 @@ public static class CsvDataMapper
             return defaultValue;
         }
     }
+    
+    /// <summary>
+    /// Dictionary에서 bool 값을 안전하게 가져와 파싱합니다. 컬럼 없거나 파싱 실패 시 기본값 반환 및 경고 출력.
+    /// "true", "false" (대소문자 무관), "1", "0" 등을 인식합니다.
+    /// </summary>
+    private static bool GetBoolValue(Dictionary<string, string> row, string headerName, bool defaultValue = false, string context = "")
+    {
+        if (row.TryGetValue(headerName, out string value))
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                Debug.LogWarning($"[CsvDataMapper] '{headerName}' 값이 비어 있음. Context: {context}. 기본값 {defaultValue} 처리.");
+                return defaultValue;
+            }
+
+            // bool.TryParse는 "true", "false" 문자열만 파싱하므로, "1", "0" 처리를 위해 추가 로직 필요
+            string lowerValue = value.Trim().ToLower();
+            if (lowerValue == "true" || lowerValue == "1")
+            {
+                return true;
+            }
+            else if (lowerValue == "false" || lowerValue == "0")
+            {
+                return false;
+            }
+            else
+            {
+                Debug.LogWarning($"[CsvDataMapper] '{headerName}' 값 '{value}' bool 파싱 실패. Context: {context}. 기본값 {defaultValue} 처리.");
+                return defaultValue;
+            }
+        }
+        else
+        {
+            Debug.LogWarning($"[CsvDataMapper] '{headerName}' 컬럼 없음. Context: {context}. 기본값 {defaultValue} 처리.");
+            return defaultValue;
+        }
+    }
 
     /// <summary>
     /// Dictionary에서 Vector3 값을 안전하게 가져와 파싱합니다. 컬럼 없거나 파싱 실패 시 기본값 반환 및 경고 출력.
@@ -126,6 +163,56 @@ public static class CsvDataMapper
     #region Import용 (CSV -> Class 리스트 변환)
 
     /// <summary>
+    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 WeaponData 리스트로 변환합니다 (CSV Import).
+    /// 헬퍼 메서드를 사용하여 안전하게 파싱합니다.
+    /// </summary>
+    public static List<WeaponData> MapDictListToWeaponDataList(List<Dictionary<string, string>> csvData)
+    {
+        List<WeaponData> weaponList = new List<WeaponData>();
+        if (csvData == null || csvData.Count == 0) return weaponList;
+
+        for (int i = 0; i < csvData.Count; i++)
+        {
+            var row = csvData[i];
+            string context = $"Weapon Row {i + 1}";
+            WeaponData weapon = new WeaponData();
+
+            // TODO: [Add Header-Weapon] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {자료형 매핑}
+            // 예: weapon.NewField = GetNewFieldType(row, "NewHeader", context: context);
+            weapon.ID = GetIntValue(row, "ID", context: context);
+            weapon.Weapon_Name = GetStringValue(row, "Weapon_Name", context: context);
+            weapon.Weapon_Info = GetStringValue(row, "Weapon_Info", context: context);
+            
+            weapon.Weapon_Category = GetStringValue(row, "Weapon_Category", context: context);
+            weapon.Weapon_Subcategory = GetStringValue(row, "Weapon_Subcategory", context: context);
+            weapon.Weapon_Base_Price = GetFloatValue(row, "Weapon_Base_Price", context: context);
+            weapon.Weapon_Rarity = GetIntValue(row, "Weapon_Rarity", context: context);
+            weapon.Weapon_Attack_Multiplier = GetFloatValue(row, "Weapon_Attack_Multiplier", context: context);
+            weapon.Weapon_Attack_Speed_Multiplier = GetFloatValue(row, "Weapon_Attack_Speed_Multiplier", context: context);
+            weapon.Weapon_Range_Multiplier = GetFloatValue(row, "Weapon_Range_Multiplier", context: context);
+            weapon.Weapon_Effect = GetStringValue(row, "Weapon_Effect", context: context);
+
+            // TODO: [WeaponData] 추가 유효성 검사 로직 (예: ID 중복 체크 등)을 여기에 추가하세요.
+            if (weapon.ID >= 0)
+            {
+                if (weaponList.Any(existingWeapon => existingWeapon.ID == weapon.ID))
+                {
+                    Debug.LogWarning($"[CsvDataMapper] 중복 Weapon ID 스킵. ID: {weapon.ID}. Context: {context}.");
+                }
+                else
+                {
+                    weaponList.Add(weapon);
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Weapon 행 스킵. ID: {weapon.ID}. Context: {context}.");
+            }
+        }
+        return weaponList;
+    }
+    
+    /// <summary>
     /// List<Dictionary<string, string>> 형태의 CSV 데이터를 ItemData 리스트로 변환합니다 (CSV Import).
     /// 헬퍼 메서드를 사용하여 안전하게 파싱합니다.
     /// </summary>
@@ -140,12 +227,15 @@ public static class CsvDataMapper
             string context = $"Item Row {i + 1}";
             ItemData item = new ItemData();
 
-            // TODO: [ItemData] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요.
+            // TODO: [Add Header-Item] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {자료형 매핑}
             // 예: item.NewField = GetNewFieldType(row, "NewHeader", context: context);
             item.ID = GetIntValue(row, "ID", context: context);
-            item.Name = GetStringValue(row, "Name", context: context);
-            item.Description = GetStringValue(row, "Description", context: context);
-            item.Value = GetIntValue(row, "Value", context: context);
+            item.Item_Name = GetStringValue(row, "Item_Name", context: context);
+            item.Item_Info = GetStringValue(row, "Item_Info", context: context);
+            item.Item_Base_Price = GetFloatValue(row, "Item_Base_Price", context: context);
+            item.Item_Rarity = GetIntValue(row, "Item_Rarity", context: context);
+            item.Item_Stat = GetStringValue(row, "Item_Stat", context: context);
+            item.Item_Effect = GetStringValue(row, "Item_Effect", context: context);
 
             // TODO: [ItemData] 추가 유효성 검사 로직 (예: ID 중복 체크 등)을 여기에 추가하세요.
             if (item.ID >= 0)
@@ -166,94 +256,237 @@ public static class CsvDataMapper
         }
         return itemList;
     }
-
+    
     /// <summary>
-    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 MonsterData 리스트로 변환합니다 (CSV Import).
+    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 CharacterData 리스트로 변환합니다 (CSV Import).
     /// 헬퍼 메서드를 사용하여 안전하게 파싱합니다.
     /// </summary>
-    public static List<MonsterData> MapDictListToMonsterDataList(List<Dictionary<string, string>> csvData)
+    public static List<CharacterData> MapDictListToCharacterDataList(List<Dictionary<string, string>> csvData)
     {
-        List<MonsterData> monsterList = new List<MonsterData>();
-        if (csvData == null || csvData.Count == 0) return monsterList;
+        List<CharacterData> characterList = new List<CharacterData>();
+        if (csvData == null || csvData.Count == 0) return characterList;
 
         for (int i = 0; i < csvData.Count; i++)
         {
             var row = csvData[i];
-            string context = $"Monster Row {i + 1}";
-            MonsterData monster = new MonsterData();
+            string context = $"Character Row {i + 1}";
+            CharacterData character = new CharacterData();
 
-            // TODO: [MonsterData] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요.
-            monster.ID = GetIntValue(row, "ID", context: context);
-            monster.Name = GetStringValue(row, "Name", context: context);
-            monster.Description = GetStringValue(row, "Description", context: context);
-            monster.Health = GetIntValue(row, "Health", context: context);
-            monster.SpawnPosition = GetVector3Value(row, "SpawnPosition", context: context);
-
-            // TODO: [MonsterData] 추가 유효성 검사 로직을 여기에 추가하세요.
-             if (monster.ID >= 0)
+            // TODO: [Add Header-Character] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {자료형 매핑}
+            // 예: character.NewField = GetNewFieldType(row, "NewHeader", context: context);
+            character.ID = GetIntValue(row, "ID", context: context);
+            character.Character_Name = GetStringValue(row, "Character_Name", context: context);
+            character.Character_Info = GetStringValue(row, "Character_Info", context: context);
+            
+            character.Character_Health = GetFloatValue(row, "Character_Health", context: context);
+            character.Character_Move_Speed = GetFloatValue(row, "Character_Move_Speed", context: context);
+            character.Character_Attack_Speed = GetFloatValue(row, "Character_Attack_Speed", context: context);
+            character.Character_Attack_Power = GetFloatValue(row, "Character_Attack_Power", context: context);
+            character.Character_Range = GetFloatValue(row, "Character_Range", context: context);
+            character.Character_Default_Weapon = GetStringValue(row, "Character_Default_Weapon", context: context);
+            
+            // TODO: [CharacterData] 추가 유효성 검사 로직 (예: ID 중복 체크 등)을 여기에 추가하세요.
+            if (character.ID >= 0)
             {
-                if (monsterList.Any(existingMonster => existingMonster.ID == monster.ID))
+                if (characterList.Any(existingCharacter => existingCharacter.ID == character.ID))
                 {
-                    Debug.LogWarning($"[CsvDataMapper] 중복 Monster ID 스킵. ID: {monster.ID}. Context: {context}.");
+                    Debug.LogWarning($"[CsvDataMapper] 중복 Character ID 스킵. ID: {character.ID}. Context: {context}.");
                 }
                 else
                 {
-                    monsterList.Add(monster);
+                    characterList.Add(character);
                 }
             }
             else
             {
-                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Monster 행 스킵. ID: {monster.ID}. Context: {context}.");
+                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Character 행 스킵. ID: {character.ID}. Context: {context}.");
             }
         }
-        return monsterList;
+        return characterList;
     }
 
     /// <summary>
-    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 StageData 리스트로 변환합니다 (CSV Import).
+    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 EnemyData 리스트로 변환합니다 (CSV Import).
     /// 헬퍼 메서드를 사용하여 안전하게 파싱합니다.
     /// </summary>
-    public static List<StageData> MapDictListToStageDataList(List<Dictionary<string, string>> csvData)
+    public static List<EnemyData> MapDictListToEnemyDataList(List<Dictionary<string, string>> csvData)
     {
-         List<StageData> stageList = new List<StageData>();
-        if (csvData == null || csvData.Count == 0) return stageList;
+        List<EnemyData> enemyList = new List<EnemyData>();
+        if (csvData == null || csvData.Count == 0) return enemyList;
 
         for (int i = 0; i < csvData.Count; i++)
         {
             var row = csvData[i];
-            string context = $"Stage Row {i + 1}";
-            StageData stage = new StageData();
+            string context = $"Enemy Row {i + 1}";
+            EnemyData enemy = new EnemyData();
 
-            // TODO: [StageData] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요.
-            stage.ID = GetIntValue(row, "ID", context: context);
-            stage.Name = GetStringValue(row, "Name", context: context);
-            stage.Description = GetStringValue(row, "Description", context: context);
-            stage.Position = GetVector3Value(row, "Position", context: context);
+            // TODO: [Add Header-Enemy] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {자료형 매핑}
+            enemy.ID = GetIntValue(row, "ID", context: context);
+            enemy.Enemy_Name = GetStringValue(row, "Enemy_Name", context: context);
+            enemy.Enemy_Info = GetStringValue(row, "Enemy_Info", context: context);
+            
+            enemy.Enemy_Rarity = GetIntValue(row, "Enemy_Rarity", context: context);
+            enemy.Enemy_Price = GetFloatValue(row, "Enemy_Price", context: context);
+            enemy.Enemy_Type = GetStringValue(row, "Enemy_Type", context: context);
+            enemy.Enemy_Trait = GetStringValue(row, "Enemy_Trait", context: context);
+            enemy.Enemy_Effect = GetBoolValue(row, "Enemy_Effect", context: context);
+            enemy.Enemy_Health = GetFloatValue(row, "Enemy_Health", context: context);
+            enemy.Enemy_Move_Speed = GetFloatValue(row, "Enemy_Move_Speed", context: context);
+            enemy.Enemy_Attack_Power = GetFloatValue(row, "Enemy_Attack_Power", context: context);
+            enemy.Enemy_Respawn_Interval = GetFloatValue(row, "Enemy_Respawn_Interval", context: context);
+            enemy.Enemy_Gold_Drop = GetFloatValue(row, "Enemy_Gold_Drop", context: context);
+            enemy.Enemy_Two_Star_Effect = GetStringValue(row, "Enemy_Two_Star_Effect", context: context);
+            enemy.Enemy_Three_Star_Effect = GetStringValue(row, "Enemy_Three_Star_Effect", context: context);
+                											
 
-            // TODO: [StageData] 추가 유효성 검사 로직을 여기에 추가하세요.
-             if (stage.ID >= 0)
+            // TODO: [EnemyData] 추가 유효성 검사 로직을 여기에 추가하세요.
+             if (enemy.ID >= 0)
             {
-                if (stageList.Any(existingStage => existingStage.ID == stage.ID))
+                if (enemyList.Any(existingEnemy => existingEnemy.ID == enemy.ID))
                 {
-                    Debug.LogWarning($"[CsvDataMapper] 중복 Stage ID 스킵. ID: {stage.ID}. Context: {context}.");
+                    Debug.LogWarning($"[CsvDataMapper] 중복 Enemy ID 스킵. ID: {enemy.ID}. Context: {context}.");
                 }
                 else
                 {
-                    stageList.Add(stage);
+                    enemyList.Add(enemy);
                 }
             }
             else
             {
-                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Stage 행 스킵. ID: {stage.ID}. Context: {context}.");
+                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Enemy 행 스킵. ID: {enemy.ID}. Context: {context}.");
             }
         }
-        return stageList;
+        return enemyList;
     }
+    
+    /// <summary>
+    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 BossData 리스트로 변환합니다 (CSV Import).
+    /// 헬퍼 메서드를 사용하여 안전하게 파싱합니다.
+    /// </summary>
+    public static List<BossData> MapDictListToBossDataList(List<Dictionary<string, string>> csvData)
+    {
+        List<BossData> bossList = new List<BossData>();
+        if (csvData == null || csvData.Count == 0) return bossList;
+
+        for (int i = 0; i < csvData.Count; i++)
+        {
+            var row = csvData[i];
+            string context = $"Boss Row {i + 1}";
+            BossData boss = new BossData();
+
+            // TODO: [Add Header-Boss] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {자료형 매핑}
+            // 예: boss.NewField = GetNewFieldType(row, "NewHeader", context: context);
+            boss.ID = GetIntValue(row, "ID", context: context);
+            boss.Boss_Name = GetStringValue(row, "Boss_Name", context: context);
+            boss.Boss_Info = GetStringValue(row, "Boss_Info", context: context);
+            
+            boss.Boss_Health = GetFloatValue(row, "Boss_Health", context: context);
+            boss.Boss_Move_Speed = GetFloatValue(row, "Boss_Move_Speed", context: context);
+            boss.Boss_Attack_Power = GetFloatValue(row, "Boss_Attack_Power", context: context);
+            boss.Boss_Effect = GetStringValue(row, "Boss_Effect", context: context);
+            
+            // TODO: [BossData] 추가 유효성 검사 로직 (예: ID 중복 체크 등)을 여기에 추가하세요.
+            if (boss.ID >= 0)
+            {
+                if (bossList.Any(existingBoss => existingBoss.ID == boss.ID))
+                {
+                    Debug.LogWarning($"[CsvDataMapper] 중복 Boss ID 스킵. ID: {boss.ID}. Context: {context}.");
+                }
+                else
+                {
+                    bossList.Add(boss);
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Boss 행 스킵. ID: {boss.ID}. Context: {context}.");
+            }
+        }
+        return bossList;
+    }
+    
+    /// <summary>
+    /// List<Dictionary<string, string>> 형태의 CSV 데이터를 SynergyData 리스트로 변환합니다 (CSV Import).
+    /// 헬퍼 메서드를 사용하여 안전하게 파싱합니다.
+    /// </summary>
+    public static List<SynergyData> MapDictListToSynergyDataList(List<Dictionary<string, string>> csvData)
+    {
+        List<SynergyData> synergyList = new List<SynergyData>();
+        if (csvData == null || csvData.Count == 0) return synergyList;
+
+        for (int i = 0; i < csvData.Count; i++)
+        {
+            var row = csvData[i];
+            string context = $"Synergy Row {i + 1}";
+            SynergyData synergy = new SynergyData();
+
+            // TODO: [Add Header-Synergy] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {자료형 매핑}
+            // 예: synergy.NewField = GetNewFieldType(row, "NewHeader", context: context);
+            synergy.ID = GetIntValue(row, "ID", context: context);
+            synergy.Synergy_Name = GetStringValue(row, "Synergy_Name", context: context);
+            synergy.Synergy_Info = GetStringValue(row, "Synergy_Info", context: context);
+            
+            synergy.Synergy_Unit_Count = GetIntValue(row, "Synergy_Unit_Count", context: context);
+            synergy.Synergy_Effect_On_Enemy = GetStringValue(row, "Synergy_Effect_On_Enemy", context: context);
+            synergy.Synergy_Effect_On_Player = GetStringValue(row, "Synergy_Effect_On_Player", context: context);
+            
+            // TODO: [SynergyData] 추가 유효성 검사 로직 (예: ID 중복 체크 등)을 여기에 추가하세요.
+            if (synergy.ID >= 0)
+            {
+                if (synergyList.Any(existingSynergy => existingSynergy.ID == synergy.ID))
+                {
+                    Debug.LogWarning($"[CsvDataMapper] 중복 Synergy ID 스킵. ID: {synergy.ID}. Context: {context}.");
+                }
+                else
+                {
+                    synergyList.Add(synergy);
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"[CsvDataMapper] ID 유효하지 않은 Synergy 행 스킵. ID: {synergy.ID}. Context: {context}.");
+            }
+        }
+        return synergyList;
+    }
+    
     #endregion
 
     // ============== 특정 데이터 타입 매핑 메서드 (Export용: Class -> Dict) ==============
     #region Export용 (Class 리스트 -> CSV 변환)
 
+    /// <summary>
+    /// WeaponData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
+    /// </summary>
+    public static List<Dictionary<string, string>> MapWeaponDataListToDictList(List<WeaponData> weaponList)
+    {
+        List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
+        if (weaponList == null) return dictList;
+
+        foreach (var weapon in weaponList)
+        {
+            Dictionary<string, string> row = new Dictionary<string, string>();
+
+            // TODO: [Add Header-Weapon] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
+            // 예: row["NewHeader"] = weapon.NewField.ToString();
+            row["ID"] = weapon.ID.ToString();
+            row["Weapon_Name"] = weapon.Weapon_Name ?? "";
+            row["Weapon_Info"] = weapon.Weapon_Info ?? "";
+            
+            row["Weapon_Category"] = weapon.Weapon_Category ?? "";
+            row["Weapon_Subcategory"] = weapon.Weapon_Subcategory ?? "";
+            row["Weapon_Base_Price"] = weapon.Weapon_Base_Price.ToString();
+            row["Weapon_Rarity"] = weapon.Weapon_Rarity.ToString();
+            row["Weapon_Attack_Multiplier"] = weapon.Weapon_Attack_Multiplier.ToString();
+            row["Weapon_Attack_Speed_Multiplier"] = weapon.Weapon_Attack_Speed_Multiplier.ToString();
+            row["Weapon_Range_Multiplier"] = weapon.Weapon_Range_Multiplier.ToString();
+            row["Weapon_Effect"] = weapon.Weapon_Effect ?? "";
+
+            dictList.Add(row);
+        }
+        return dictList;
+    }
+    
     /// <summary>
     /// ItemData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
     /// </summary>
@@ -266,12 +499,46 @@ public static class CsvDataMapper
         {
             Dictionary<string, string> row = new Dictionary<string, string>();
 
-            // TODO: [Add Header] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요.
+            // TODO: [Add Header-Item] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
             // 예: row["NewHeader"] = item.NewField.ToString();
             row["ID"] = item.ID.ToString();
-            row["Name"] = item.Name ?? "";
-            row["Description"] = item.Description ?? "";
-            row["Value"] = item.Value.ToString();
+            row["Item_Name"] = item.Item_Name ?? "";
+            row["Item_Info"] = item.Item_Info ?? "";
+            
+            row["Item_Base_Price"] = item.Item_Base_Price.ToString();
+            row["Item_Rarity"] = item.Item_Rarity.ToString();
+            row["Item_Stat"] = item.Item_Stat ?? "";
+            row["Item_Effect"] = item.Item_Effect ?? "";
+
+            dictList.Add(row);
+        }
+        return dictList;
+    }
+    
+    /// <summary>
+    /// CharacterData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
+    /// </summary>
+    public static List<Dictionary<string, string>> MapCharacterDataListToDictList(List<CharacterData> characterList)
+    {
+        List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
+        if (characterList == null) return dictList;
+
+        foreach (var character in characterList)
+        {
+            Dictionary<string, string> row = new Dictionary<string, string>();
+
+            // TODO: [Add Header-Character] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
+            // 예: row["NewHeader"] = character.NewField.ToString();
+            row["ID"] = character.ID.ToString();
+            row["Character_Name"] = character.Character_Name ?? "";
+            row["Character_Info"] = character.Character_Info ?? "";
+            
+            row["Character_Health"] = character.Character_Health.ToString();
+            row["Character_Move_Speed"] = character.Character_Move_Speed.ToString();
+            row["Character_Attack_Speed"] = character.Character_Attack_Speed.ToString();
+            row["Character_Attack_Power"] = character.Character_Attack_Power.ToString();
+            row["Character_Range"] = character.Character_Range.ToString();
+            row["Character_Default_Weapon"] = character.Character_Default_Weapon ?? "";
 
             dictList.Add(row);
         }
@@ -279,46 +546,88 @@ public static class CsvDataMapper
     }
 
     /// <summary>
-    /// MonsterData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
+    /// EnemyData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
     /// </summary>
-    public static List<Dictionary<string, string>> MapMonsterDataListToDictList(List<MonsterData> monsterList)
+    public static List<Dictionary<string, string>> MapEnemyDataListToDictList(List<EnemyData> enemyList)
     {
          List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
-         if (monsterList == null) return dictList;
+         if (enemyList == null) return dictList;
 
-         foreach (var monster in monsterList)
+         foreach (var enemy in enemyList)
          {
               Dictionary<string, string> row = new Dictionary<string, string>();
-              // TODO: [Add Header] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요.
-              row["ID"] = monster.ID.ToString();
-              row["Name"] = monster.Name ?? "";
-              row["Description"] = monster.Description ?? "";
-              row["Health"] = monster.Health.ToString();
-              row["SpawnPosition"] = monster.SpawnPosition.ToString(); // Vector3.ToString() 기본 포맷 사용
+              // TODO: [Add Header-Enemy] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
+              row["ID"] = enemy.ID.ToString();
+              row["Enemy_Name"] = enemy.Enemy_Name ?? "";
+              row["Enemy_Info"] = enemy.Enemy_Info ?? "";
+              
+              row["Enemy_Rarity"] = enemy.Enemy_Rarity.ToString();
+              row["Enemy_Price"] = enemy.Enemy_Price.ToString();
+              row["Enemy_Type"] = enemy.Enemy_Type ?? "";
+              row["Enemy_Trait"] = enemy.Enemy_Trait ?? "";
+              row["Enemy_Effect"] = enemy.Enemy_Effect.ToString();
+              row["Enemy_Health"] = enemy.Enemy_Health.ToString();
+              row["Enemy_Move_Speed"] = enemy.Enemy_Move_Speed.ToString();
+              row["Enemy_Attack_Power"] = enemy.Enemy_Attack_Power.ToString();
+              row["Enemy_Respawn_Interval"] = enemy.Enemy_Respawn_Interval.ToString();
+              row["Enemy_Gold_Drop"] = enemy.Enemy_Gold_Drop.ToString();
+              row["Enemy_Two_Star_Effect"] = enemy.Enemy_Two_Star_Effect ?? "";
+              row["Enemy_Three_Star_Effect"] = enemy.Enemy_Three_Star_Effect ?? "";
+              
               dictList.Add(row);
          }
          return dictList;
     }
-
+    
     /// <summary>
-    /// StageData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
+    /// BossData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
     /// </summary>
-    public static List<Dictionary<string, string>> MapStageDataListToDictList(List<StageData> stageList)
+    public static List<Dictionary<string, string>> MapBossDataListToDictList(List<BossData> bossList)
     {
-         List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
-         if (stageList == null) return dictList;
+        List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
+        if (bossList == null) return dictList;
 
-          foreach (var stage in stageList)
-         {
-              Dictionary<string, string> row = new Dictionary<string, string>();
-               // TODO: [Add Header] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요.
-              row["ID"] = stage.ID.ToString();
-              row["Name"] = stage.Name ?? "";
-              row["Description"] = stage.Description ?? "";
-              row["Position"] = stage.Position.ToString(); // Vector3.ToString()
-              dictList.Add(row);
-         }
-         return dictList;
+        foreach (var boss in bossList)
+        {
+            Dictionary<string, string> row = new Dictionary<string, string>();
+            // TODO: [Add Header-Boss] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
+            row["ID"] = boss.ID.ToString();
+            row["Boss_Name"] = boss.Boss_Name ?? "";
+            row["Boss_Info"] = boss.Boss_Info ?? "";
+            
+            row["Boss_Health"] = boss.Boss_Health.ToString();
+            row["Boss_Move_Speed"] = boss.Boss_Move_Speed.ToString();
+            row["Boss_Attack_Power"] = boss.Boss_Attack_Power.ToString();
+            row["Boss_Effect"] = boss.Boss_Effect ?? "";
+              
+            dictList.Add(row);
+        }
+        return dictList;
+    }
+    
+    /// <summary>
+    /// SynergyData 리스트를 List<Dictionary<string, string>> 형태로 변환합니다 (CSV Export).
+    /// </summary>
+    public static List<Dictionary<string, string>> MapSynergyDataListToDictList(List<SynergyData> synergyList)
+    {
+        List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
+        if (synergyList == null) return dictList;
+
+        foreach (var synergy in synergyList)
+        {
+            Dictionary<string, string> row = new Dictionary<string, string>();
+            // TODO: [Add Header-Synergy] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
+            row["ID"] = synergy.ID.ToString();
+            row["Synergy_Name"] = synergy.Synergy_Name ?? "";
+            row["Synergy_Info"] = synergy.Synergy_Info ?? "";
+              
+            row["Synergy_Unit_Count"] = synergy.Synergy_Unit_Count.ToString();
+            row["Synergy_Effect_On_Enemy"] = synergy.Synergy_Effect_On_Enemy ?? "";
+            row["Synergy_Effect_On_Player"] = synergy.Synergy_Effect_On_Player ?? "";
+            		
+            dictList.Add(row);
+        }
+        return dictList;
     }
 
     #endregion

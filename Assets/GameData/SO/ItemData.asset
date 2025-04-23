@@ -12,8 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beeeb2b68f6a48ebb48458c28a3387ab, type: 3}
   m_Name: ItemData
   m_EditorClassIdentifier: 
-  itemList:
-  - Value: 10
-  - Value: 25
-  - Value: 50
-  - Value: 40
+  itemList: []

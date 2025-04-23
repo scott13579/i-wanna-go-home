@@ -4,9 +4,11 @@ using UnityEngine.Serialization;
 
 // 모든 데이터 ScriptableObject들을 담는 컨테이너 클래스
 [CreateAssetMenu(fileName = "Container", menuName = "ScriptableObjects/Container")]
-public class SOContainer : ScriptableObject
-{
+public class SOContainer : ScriptableObject {
+    public WeaponDataSO weaponData;
     public ItemDataSO itemData;
-    public MonsterDataSO monsterData;
-    public StageDataSO stageData;
+    public CharacterDataSO characterData;
+    public EnemyDataSO enemyData;
+    public BossDataSO bossData;
+    public SynergyDataSO synergyData;
 }

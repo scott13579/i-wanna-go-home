@@ -23,7 +23,13 @@ public class TestRuntimeData : MonoBehaviour
                     ItemData firstItem = dataManager.SoContainer.itemData.itemList[0];
                     if (firstItem != null)
                     {
-                        Debug.Log($"[TestRuntimeData] 첫 번째 아이템 정보: ID={firstItem.ID}, Name={firstItem.Name}, Value={firstItem.Value}");
+                        Debug.Log($"[TestRuntimeData] 첫 번째 아이템 정보: " +
+                                  $"ID={firstItem.ID}, " +
+                                  $"Item_Info={firstItem.Item_Info}, " +
+                                  $"Item_Base_Price={firstItem.Item_Base_Price}, " +
+                                  $"Item_Rarity={firstItem.Item_Rarity}, " +
+                                  $"Item_Stat={firstItem.Item_Stat}, " +
+                                  $"Item_Effect={firstItem.Item_Effect}");
                     }
                     else
                     {
