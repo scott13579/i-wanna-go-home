@@ -20,10 +20,11 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (var name in enemyNames)
         {
-            Enemy prefab = Resources.Load<Enemy>($"Enemies/{name}");
+            Enemy prefab = Resources.Load<Enemy>($"Prefabs/Enemies/{name}");
             if (prefab != null)
             {
                 enemyPools[name] = new ObjectPool<Enemy>(prefab, enemyPoolMaxNum, enemyParent);
+                Debug.Log("적 풀링 오브젝트 생성");
             }
             else
             {
@@ -42,6 +43,7 @@ public class EnemySpawner : MonoBehaviour
         PlusEnemySet(gameProgressDataManager);
 
         StartCoroutine(EnemySpawnSystem());
+        // TODO spawnEnemyNameList의 수만큼 코루틴 동시 작동, 각자 인덱스에 해당하는 적들을 개별 스폰
     }
 
     void DefaultEnemySet(int stage) // 기본 적 구성 (스테이지 기반) TODO 스테이지SO 데이터 불러오기
@@ -69,8 +71,9 @@ public class EnemySpawner : MonoBehaviour
     {
         foreach (var enemyName in spawnEnemyNameList)
         {
-            SpawnEnemy(enemyName, GetRandomSpawnPoint());
-            yield return new WaitForSeconds(1.0f);
+            Enemy enemy = SpawnEnemy(enemyName, GetRandomSpawnPoint());
+            Debug.Log($"{enemyName} 스폰 완료");
+            yield return new WaitForSeconds(1.0f); // TODO enemy 안의 리스폰 타임으로 지정
         }
     }
 
@@ -90,7 +93,7 @@ public class EnemySpawner : MonoBehaviour
         return enemy;
     }
 
-    Vector3 GetRandomSpawnPoint() // 위치 샘플
+    Vector3 GetRandomSpawnPoint() // TODO 전체 맵에서 랜덤 좌표 - 맵 크기 유동적
     {
         return new Vector3(Random.Range(-5f, 5f), 0, Random.Range(-5f, 5f));
     }
