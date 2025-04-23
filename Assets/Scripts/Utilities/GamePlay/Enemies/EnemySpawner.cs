@@ -34,17 +34,17 @@ public class EnemySpawner : MonoBehaviour
 
 
     // 전체 스폰 시작. Default/Plus 세팅과 Coroutine 시작 
-    public void SpawnEnemies(int currentStage)
+    public void SpawnEnemies(GameProgressDataManager gameProgressDataManager, int currentStage)
     {
         Debug.Log($"Spawn enemies for stage {currentStage}");
 
         DefaultEnemySet(currentStage);
-        PlusEnemySet();
+        PlusEnemySet(gameProgressDataManager);
 
         StartCoroutine(EnemySpawnSystem());
     }
 
-    void DefaultEnemySet(int stage) // 기본 적 구성 (스테이지 기반)
+    void DefaultEnemySet(int stage) // 기본 적 구성 (스테이지 기반) TODO 스테이지SO 데이터 불러오기
     {
         Debug.Log($"Setting default enemies for stage {stage}");
 
@@ -58,7 +58,7 @@ public class EnemySpawner : MonoBehaviour
             spawnEnemyNameList.AddRange(new[] { "Slime", "Goblin", "Orc" });
     }
 
-    void PlusEnemySet()  // 추가 적 구성(플레이어 선택 기반)
+    void PlusEnemySet(GameProgressDataManager gameProgressDataManager)  // 추가 적 구성(플레이어 선택 기반) // TODO gameProgressDataManager 데이터 안 적 기물 등록 정보 불러오기
     {
         Debug.Log("Adding player-selected enemies");
         spawnEnemyNameList.Add("Goblin"); // 예시: 유저 커스터마이징
