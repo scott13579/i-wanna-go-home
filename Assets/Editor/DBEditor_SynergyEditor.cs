@@ -341,8 +341,8 @@ public class DBEditor_SynergyEditor : Editor
                 editStates.Clear();
                 currentPage = 0;
 
-                Debug.Log($"[DBEditor_SynergyEditor] CSV 로드 완료: {path}, 총 {loadedSynergyList.Count}개 몬스터 로드됨.");
-                EditorUtility.DisplayDialog("로드 완료", $"{loadedSynergyList.Count}개 몬스터를 성공적으로 로드했습니다.", "확인");
+                Debug.Log($"[DBEditor_SynergyEditor] CSV 로드 완료: {path}, 총 {loadedSynergyList.Count}개 시너지 로드됨.");
+                EditorUtility.DisplayDialog("로드 완료", $"{loadedSynergyList.Count}개 시너지를 성공적으로 로드했습니다.", "확인");
             }
         }
         catch (FileNotFoundException)
