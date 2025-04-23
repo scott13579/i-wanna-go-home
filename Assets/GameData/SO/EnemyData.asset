@@ -10,12 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3de5d07c54fe4fd991adda16423c3f57, type: 3}
-  m_Name: MonsterData
+  m_Name: EnemyData
   m_EditorClassIdentifier: 
-  monsterList:
-  - Health: 20
-    SpawnPosition: {x: 0, y: 0, z: 0}
-  - Health: 50
-    SpawnPosition: {x: 5, y: 0, z: 3}
-  - Health: 10
-    SpawnPosition: {x: -2, y: 1, z: 1}
+  enemyList: []
