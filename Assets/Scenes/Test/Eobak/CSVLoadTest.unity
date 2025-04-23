@@ -262,8 +262,12 @@ MonoBehaviour:
   loadCSVGeneric: {fileID: 1102779220}
   soContainer: {fileID: 11400000, guid: 9288852bd85b17c4d80f1a80b50d69ce, type: 2}
   csvFiles:
-  - {fileID: 4900000, guid: 4f0f984a1c1a18c4fb802cefe63bad16, type: 3}
-  - {fileID: 4900000, guid: b66a4c89cfa73d34299dd8d9b440ba28, type: 3}
+  - {fileID: 4900000, guid: 31c18602ab137a44bb6e38f8a60f2a10, type: 3}
+  - {fileID: 4900000, guid: 6b1d58a80a00bc04495b6b21048b4e33, type: 3}
+  - {fileID: 4900000, guid: 47e30af5959267948835eac8e3cc2489, type: 3}
+  - {fileID: 4900000, guid: dfe80e4d2f0e3bf4eb0288ab4ace8b96, type: 3}
+  - {fileID: 4900000, guid: ccc032ca1f3119040959b740d1dcf5fe, type: 3}
+  - {fileID: 4900000, guid: c3c0a1494cd486f4c8458e56d579af79, type: 3}
   - {fileID: 4900000, guid: 642ff640d77d89d42b9551ea08647106, type: 3}
 --- !u!114 &1102779220
 MonoBehaviour:

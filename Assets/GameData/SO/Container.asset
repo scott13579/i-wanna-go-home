@@ -9,9 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4028a25191e147b3bfc573f3bb13f093, type: 3}
+  m_Script: {fileID: 11500000, guid: 44a0284f2076db344b36dc7afc046faa, type: 3}
   m_Name: Container
   m_EditorClassIdentifier: 
+  weaponData: {fileID: 11400000, guid: 4cb22547b2719254f995780f13df6b88, type: 2}
   itemData: {fileID: 11400000, guid: 00d48a2ebf9394645837d94afb14c342, type: 2}
-  monsterData: {fileID: 11400000, guid: e9545367d77ad7d45b6d0603757d95a1, type: 2}
-  stageData: {fileID: 11400000, guid: 33b59e02a3c0bab4c8f719c5884e83a8, type: 2}
+  characterData: {fileID: 11400000, guid: 1c270e06c6bd13645a7b274b0926bbf7, type: 2}
+  enemyData: {fileID: 11400000, guid: 4be123b112b46ae48bddf36ff3a991c9, type: 2}
+  bossData: {fileID: 11400000, guid: a69dba00b35d35f41a59f102fdb449a7, type: 2}
+  synergyData: {fileID: 11400000, guid: 17ccaf9bf54b01f4eb40dcf22348da35, type: 2}
