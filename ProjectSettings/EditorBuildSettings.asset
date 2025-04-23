@@ -5,25 +5,31 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Prototype/Sample1.unity
     guid: 501093bf1882a6042b28aded1e3a2f08
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Prototype/Sample2.unity
     guid: dd440e06317fca64ba2f79e729e564fe
   - enabled: 1
-    path: Assets/Scenes/Prototype/KWS/TestMainScene.unity
-    guid: afa417fb881f7134f80f0ec91f41c815
+    path: Assets/Scenes/Prototype Scene/Prototype Intro.unity
+    guid: 1db9c708b8b44a24a8e93b158174c5a3
   - enabled: 1
-    path: Assets/Scenes/Prototype/KWS/TestIntroLoadingScene.unity
-    guid: 01ac029791429ce4c8883c5c7db38333
+    path: Assets/Scenes/Prototype Scene/Prototype Main.unity
+    guid: b166f3e1268862b4ca4dab51cc535953
   - enabled: 1
-    path: Assets/Scenes/Prototype/KWS/TestGameScene.unity
-    guid: 21032a04c1b0eeb4ba408e8855b9a4e2
+    path: Assets/Scenes/Prototype Scene/Prototype Select.unity
+    guid: dec775a7adc81644f93e763b6ba49c50
   - enabled: 1
-    path: Assets/Scenes/Prototype/KWS/TestGameLoadingScene.unity
-    guid: 176fee9408640ce449501d237e427d47
+    path: Assets/Scenes/Prototype Scene/Prototype Loading.unity
+    guid: 38507fe5f239f014c825489369271707
+  - enabled: 1
+    path: Assets/Scenes/Prototype Scene/Prototype Game.unity
+    guid: 63c573152c4c42548896aeb089464344
+  - enabled: 1
+    path: Assets/Scenes/Prototype Scene/Prototype End.unity
+    guid: d2339a839e400c14db40a60b816cc8c8
   m_configObjects: {}

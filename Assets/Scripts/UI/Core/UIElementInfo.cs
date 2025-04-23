@@ -6,7 +6,10 @@ public enum AnchorPreset {
     
     TopLeft, TopCenter, TopRight,
     MiddleLeft, MiddleCenter, MiddleRight,
-    BottomLeft, BottomCenter, BottomRight
+    BottomLeft, BottomCenter, BottomRight,
+    StretchAll,
+    StretchHorizontalTop, StretchHorizontalMiddle, StretchHorizontalBottom,
+    StretchVerticalLeft, StretchVerticalCenter, StretchVerticalRight 
 }
 
 public class UIElementInfo {
@@ -24,18 +27,32 @@ public class UIElementInfo {
         this.offsetY = offsetY;
     }
 
-    public Vector2 GetAnchorVector() {
+    public (Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot) GetAnchorData()
+    {
         return anchorPreset switch {
-            AnchorPreset.TopLeft => new Vector2(0, 1),
-            AnchorPreset.TopCenter => new Vector2(0.5f, 1),
-            AnchorPreset.TopRight => new Vector2(1, 1),
-            AnchorPreset.MiddleLeft => new Vector2(0, 0.5f),
-            AnchorPreset.MiddleCenter => new Vector2(0.5f, 0.5f),
-            AnchorPreset.MiddleRight => new Vector2(1, 0.5f),
-            AnchorPreset.BottomLeft => new Vector2(0, 0),
-            AnchorPreset.BottomCenter => new Vector2(0.5f, 0),
-            AnchorPreset.BottomRight => new Vector2(1, 0),
-            _ => Vector2.zero
+            AnchorPreset.TopLeft => (new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1)),
+            AnchorPreset.TopCenter => (new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0.5f, 1)),
+            AnchorPreset.TopRight => (new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1)),
+
+            AnchorPreset.MiddleLeft => (new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0.5f)),
+            AnchorPreset.MiddleCenter => (new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f)),
+            AnchorPreset.MiddleRight => (new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(1, 0.5f)),
+
+            AnchorPreset.BottomLeft => (new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 0)),
+            AnchorPreset.BottomCenter => (new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0)),
+            AnchorPreset.BottomRight => (new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0)),
+
+            AnchorPreset.StretchAll => (Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f)),
+
+            AnchorPreset.StretchHorizontalTop => (new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1)),
+            AnchorPreset.StretchHorizontalMiddle => (new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f)),
+            AnchorPreset.StretchHorizontalBottom => (new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0)),
+
+            AnchorPreset.StretchVerticalLeft => (new Vector2(0, 0), new Vector2(0, 1), new Vector2(0, 0.5f)),
+            AnchorPreset.StretchVerticalCenter => (new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f)),
+            AnchorPreset.StretchVerticalRight => (new Vector2(1, 0), new Vector2(1, 1), new Vector2(1, 0.5f)),
+
+            _ => (Vector2.zero, Vector2.zero, Vector2.zero)
         };
     }
 }

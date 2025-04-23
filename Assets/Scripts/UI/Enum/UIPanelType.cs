@@ -1,10 +1,12 @@
 ﻿public enum UIPanelType {
     // Lobby UI
-    MainBackground,
-    LeftButton,
-    Topic,
-    SettingsPanel,
-    InventoryPanel,
+    // MainBackground,
+    // LeftButton,
+    // Topic,
+    // SettingsPanel,
+    // InventoryPanel,
+    MainPanel,
+    LoadingPanel,
     // Shop UI
     ItemShop,
     MonsterShop,

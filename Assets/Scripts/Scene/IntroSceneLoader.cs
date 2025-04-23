@@ -6,6 +6,6 @@ public static class IntroSceneLoader
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void LoadIntroScene()
     {
-        SceneManager.LoadScene("TestIntroLoadingScene");
+        SceneManager.LoadScene("Prototype Intro");
     }
 }
