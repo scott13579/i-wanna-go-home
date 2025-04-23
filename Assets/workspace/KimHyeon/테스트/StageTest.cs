@@ -7,5 +7,6 @@ public class StageTest : MonoBehaviour
     public void TestGameStart()
     {
         GameManager.Instance.OnNextStageStart();
+        gameObject.SetActive(false);
     }
 }

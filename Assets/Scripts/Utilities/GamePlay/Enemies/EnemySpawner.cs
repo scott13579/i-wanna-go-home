@@ -16,7 +16,7 @@ public class EnemySpawner : MonoBehaviour
     {
         enemyParent = new GameObject("EnemyPoolParent").transform;
 
-        string[] enemyNames = { "Slime", "Goblin", "Orc" };
+        string[] enemyNames = { "Test_Slime", "Test_Goblin", "Test_Orc" };
 
         foreach (var name in enemyNames)
         {
@@ -51,17 +51,17 @@ public class EnemySpawner : MonoBehaviour
         spawnEnemyNameList.Clear();
 
         if (stage == 1)
-            spawnEnemyNameList.Add("Slime");
+            spawnEnemyNameList.Add("Test_Slime");
         else if (stage == 2)
-            spawnEnemyNameList.AddRange(new[] { "Slime", "Goblin" });
+            spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin" });
         else
-            spawnEnemyNameList.AddRange(new[] { "Slime", "Goblin", "Orc" });
+            spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin", "Test_Orc" });
     }
 
     void PlusEnemySet(GameProgressDataManager gameProgressDataManager)  // 추가 적 구성(플레이어 선택 기반) // TODO gameProgressDataManager 데이터 안 적 기물 등록 정보 불러오기
     {
         Debug.Log("Adding player-selected enemies");
-        spawnEnemyNameList.Add("Goblin"); // 예시: 유저 커스터마이징
+        spawnEnemyNameList.Add("Test_Goblin"); // 예시: 유저 커스터마이징
     }
 
     // 주기별 스폰 (오브젝트 풀에서 꺼내 사용)
