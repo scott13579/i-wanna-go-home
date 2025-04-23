@@ -1,0 +1,13 @@
+ID,Enemy_Name,Enemy_Info,Enemy_Rarity,Enemy_Price,Enemy_Type,Enemy_Trait,Enemy_Effect,Enemy_Health,Enemy_Move_Speed,Enemy_Attack_Power,Enemy_Respawn_Interval,Enemy_Gold_Drop,Enemy_Two_Star_Effect,Enemy_Three_Star_Effect
+3001,A,,1,1,인사팀,관종,False,5,3,1,1,1,,
+3002,B,,1,1,인사팀,싸움꾼,False,2,1,10,1.3,1,,
+3003,C,,1,1,법무팀,관종,False,5,3,3,1,1,,
+3004,D,,2,2,법무팀,싸움꾼,False,3,1,15,1,2,,
+3005,E,,2,2,인사팀,관종,False,10,3,5,0.8,2,,
+3006,F,,3,3,인사팀,싸움꾼,False,7,2,20,1,3,,
+3007,G,,3,3,인사팀,관종,False,12,4,10,0.8,3,,
+3008,H,,4,4,인사팀,싸움꾼,False,10,5,25,1.3,4,,
+3009,I,,4,4,법무팀,관종,False,13,10,20,1,4,,
+3010,J,,5,5,법무팀,싸움꾼,False,15,10,30,3,20,,
+0,,,0,0,,,False,0,0,0,0,0,,
+0,,,0,0,,,False,0,0,0,0,0,,
