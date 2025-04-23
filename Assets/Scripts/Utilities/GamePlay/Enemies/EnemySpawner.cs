@@ -59,18 +59,30 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    IEnumerator SpawnEnemyRoutine(string enemyName, int spawnCount)
+    IEnumerator SpawnEnemyRoutine(string enemyName, int spawnCount) // 적 이름, 동시 스폰 개수
     {
         float spawnInterval = 3.0f; // TODO: 적별 설정이 필요하면 추후 변경
 
-        while (true)
+        while (spawnCount > 0)
         {
-            for (int i = 0; i < spawnCount; i++)
+            // 풀에 여유가 없다면 대기
+            if (enemyPools[enemyName].IsFull())
             {
-                Enemy enemy = SpawnEnemy(enemyName, GetRandomSpawnPoint());
-                Debug.Log($"{enemyName} 스폰 완료");
+                Debug.Log($"No space in pool for {enemyName}, waiting...");
+                yield return new WaitUntil(() => !enemyPools[enemyName].IsFull()); // 풀에 여유가 생길 때까지 대기
             }
 
+            // 풀에 여유가 있으면 스폰
+            for (int i = 0; i < spawnCount; i++)
+            {
+                if (!enemyPools[enemyName].IsFull()) // 여유가 있을 경우에만 스폰
+                {
+                    Enemy enemy = SpawnEnemy(enemyName, GetRandomSpawnPoint());
+                    Debug.Log($"{enemyName} 스폰 완료");
+                }
+            }
+
+            // 일정 시간 후 다음 스폰
             yield return new WaitForSeconds(spawnInterval);
         }
     }
