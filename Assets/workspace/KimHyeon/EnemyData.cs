@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public struct EnemyData
+public struct EnemyInfoData
 {
     public string enemyName;
     public int maxHp;
