@@ -38,7 +38,7 @@ public sealed class StageDataMap : ClassMap<ExStageData>
     }
 }
 
-public class CSVLoadExample : MonoBehaviour
+public class LoadCSVExample : MonoBehaviour
 {
     // 불러올 CSV 파일 (인스펙터 창에서 Csv 파일 드래그 앤 드롭)
     [SerializeField] private TextAsset csvFileName;
@@ -49,7 +49,6 @@ public class CSVLoadExample : MonoBehaviour
     void Start()
     {
         LoadData();
-        PrintData();
     }
 
     // CSV 파일의 데이터 로드
@@ -69,16 +68,6 @@ public class CSVLoadExample : MonoBehaviour
         catch (Exception err)
         {
             Debug.LogError("CSV 파일 로딩 중 오류 발생: " + err.Message);
-        }
-    }
-
-    // 불러온 CSV 파일 출력
-    void PrintData()
-    {
-        foreach (var item in data)
-        {
-            Debug.Log(
-                $"stageID: {item.stageID}, stageName: {item.stageName}, x: {item.x}, y: {item.y}, z: {item.z} description: {item.description}");
         }
     }
 }
