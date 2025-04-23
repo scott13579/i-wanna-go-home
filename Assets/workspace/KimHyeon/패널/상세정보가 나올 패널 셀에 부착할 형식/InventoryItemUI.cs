@@ -9,8 +9,8 @@ public class InventoryItemUI : MonoBehaviour, IDetailDataProvider
     public object GetDetailData()
     {
         Debug.Log("임시 아이템 정보 저장");
-        itemData.Name = "Test1";
-        itemData.Description = "TTT";
+        // itemData.Name = "Test1";
+        // itemData.Description = "TTT";
         return itemData;
     }
 }

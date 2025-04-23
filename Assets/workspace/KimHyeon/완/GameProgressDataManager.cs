@@ -17,7 +17,7 @@ public class GameProgressDataManager
     // 스테이지 데이터
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
     public List<ItemData> allItemList = new();
-    public List<MonsterData> allMonsterList = new();
+    public List<EnemyData> allMonsterList = new();
     // 필요에 따라 추가 가능
 
 
@@ -46,10 +46,11 @@ public class GameProgressDataManager
     public void SetCharacter(CharacterDataSO selectedCharacter)
     {
         characterBaseData = selectedCharacter;
-        characterRuntimeData = new CharacterRuntimeData(
-            selectedCharacter.baseMaxHp,
-            selectedCharacter.baseAttackPower
-        );
+        // TODO: CharacterDataSO 겹칩에 따라 임시 주석 처리
+        // characterRuntimeData = new CharacterRuntimeData(
+        //     selectedCharacter.baseMaxHp,
+        //     selectedCharacter.baseAttackPower
+        // );
     }
 
 
@@ -167,22 +168,23 @@ public class GameProgressDataManager
 }
 
 
-#region 캐릭터 ScriptableObject 방식 예시
-[CreateAssetMenu(menuName = "Character/CharacterData")]
-public class CharacterDataSO : ScriptableObject
-{
-    public string characterName;
-    public int baseMaxHp;
-    public float baseAttackPower;
-
-    // 초기 능력치 외에도
-    public Sprite portrait;
-    public string description;
-
-    // 필요하면 스킬이나 패시브 등도 넣을 수 있음
-}
-
-#endregion
+// TODO: CharacterDataSO 겹칩에 따라 임시 주석 처리
+// #region 캐릭터 ScriptableObject 방식 예시
+// [CreateAssetMenu(menuName = "Character/CharacterData")]
+// public class CharacterDataSO : ScriptableObject
+// {
+//     public string characterName;
+//     public int baseMaxHp;
+//     public float baseAttackPower;
+//
+//     // 초기 능력치 외에도
+//     public Sprite portrait;
+//     public string description;
+//
+//     // 필요하면 스킬이나 패시브 등도 넣을 수 있음
+// }
+//
+// #endregion
 
 
 
