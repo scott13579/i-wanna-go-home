@@ -6,18 +6,28 @@ using UnityEngine;
 
 public class GameProgressDataManager
 {
+    #region 보유 아이템 데이터
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
     public List<InventorySlot> inventoryItems { get; private set; } // 보유 아이템
     public List<InventorySlot> inventoryWeappons { get; private set; } // 보유 무기
     public List<InventorySlot> inventoryMonsters { get; private set; } // 보유 적
 
+    public List<EnemyData> placedEnemyDatas { get; private set; } // 배치한 적 데이터
+
+    #endregion
+
+    #region 회차 변동 데이터
     public int shopLevel { get; private set; } // 상점 레벨
 
-    // 스테이지 데이터
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
-    public List<ItemData> allItemList = new();
-    public List<MonsterData> allMonsterList = new();
+
+    #endregion
+
+
+    // 스테이지 데이터
+    //public List<ItemData> allItemList = new();
+    //public List<MonsterData> allMonsterList = new();
     // 필요에 따라 추가 가능
 
 
@@ -25,6 +35,7 @@ public class GameProgressDataManager
 
     // 현재 선택된 캐릭터의 base 데이터
     public CharacterDataSO characterBaseData { get; private set; }
+
 
     // 현재 플레이 중인 실시간 데이터 (HP 등)
     public CharacterRuntimeData characterRuntimeData { get; private set; }
