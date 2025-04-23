@@ -66,7 +66,7 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
         panelRoot = uiRootGO.transform;
     }
 
-// 레이어 생성 메소드
+    // 레이어 생성 메소드
     private void CreateLayer(string name, Transform parent)
     {
         var layerGO = new GameObject(name, typeof(RectTransform));
@@ -81,7 +81,9 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
 
 
     public void SetContext(IUIPanelProvider context) {
-        repository.ClearAll();
+        repository.ClearAll(); // 기존 UI 모두 제거
+
+        if (context == null) return;
 
         foreach (var pair in context.GetPanelDefinitions()) {
             Debug.Log($"Creating panel: {pair.Key}");
