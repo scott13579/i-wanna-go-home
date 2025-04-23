@@ -111,7 +111,7 @@ public class DBEditor_BossEditor : Editor
         currentPage = Mathf.Clamp(currentPage, 0, totalPages - 1);
         if (totalItems == 0) currentPage = 0;
 
-        EditorGUILayout.LabelField($"Page {currentPage + 1} / {totalPages} ({totalItems} bosss total)");
+        EditorGUILayout.LabelField($"Page {currentPage + 1} / {totalPages} ({totalItems} bosses total)");
 
         // 현재 페이지에 표시할 아이템의 시작 및 끝 인덱스 계산
         int startIdx = currentPage * itemsPerPage;
