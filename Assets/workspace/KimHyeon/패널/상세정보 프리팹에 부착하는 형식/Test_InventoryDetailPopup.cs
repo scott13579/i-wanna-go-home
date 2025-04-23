@@ -13,8 +13,8 @@ public class Test_InventoryDetailPopup : MonoBehaviour, IDetailPopup
     {
         if (data is ItemData itemData)
         {
-            nameText.text = itemData.Name;
-            descriptionText.text = itemData.Description;
+            nameText.text = itemData.Item_Name;
+            descriptionText.text = itemData.Item_Info;
         }
     }
 }
