@@ -9,27 +9,32 @@ public class GameUIContext : IUIPanelProvider {
         UIPanelType.StatPanel,
         UIPanelType.WeaponPanel,
         UIPanelType.PauseMenuPanel,
+        UIPanelType.GamePanel,
         // 여기에만 나열하면 확인 가능
     };
-
+    
     public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
         new()
         {
             {
+                UIPanelType.GamePanel,
+                new UIElementInfo("Prefabs/Game/Game Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+            },
+            {
                 UIPanelType.ItemPanel,
-                new UIElementInfo("Prefabs/Game/Item Panel", UILayerPath.PopupLayer, AnchorPreset.BottomCenter, -180)
+                new UIElementInfo("Prefabs/Game/Item Panel", UILayerPath.PopupLayer, AnchorPreset.BottomCenter, -180, 0, false)
             },
             {
                 UIPanelType.StatPanel,
-                new UIElementInfo("Prefabs/Game/Stat Panel", UILayerPath.PopupLayer, AnchorPreset.StretchVerticalRight)
+                new UIElementInfo("Prefabs/Game/Stat Panel", UILayerPath.PopupLayer, AnchorPreset.StretchVerticalRight, 0, 0, false)
             },
             {
                 UIPanelType.WeaponPanel,
-                new UIElementInfo("Prefabs/Game/Weapon Panel", UILayerPath.PopupLayer, AnchorPreset.TopCenter, -180)
+                new UIElementInfo("Prefabs/Game/Weapon Panel", UILayerPath.PopupLayer, AnchorPreset.TopCenter, -180, 0, false)
             },
             {
                 UIPanelType.PauseMenuPanel,
-                new UIElementInfo("Prefabs/Game/Pause Menu Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll)
+                new UIElementInfo("Prefabs/Game/Pause Menu Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
             },
         };
 }

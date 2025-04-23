@@ -79,7 +79,6 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
         rect.pivot = new Vector2(0.5f, 0.5f);
     }
 
-
     public void SetContext(IUIPanelProvider context) {
         repository.ClearAll(); // 기존 UI 모두 제거
 
@@ -89,7 +88,7 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
             Debug.Log($"Creating panel: {pair.Key}");
             var panel = UIPanelFactory.Create(pair.Value, panelRoot);
             repository.RegisterPanel(pair.Key, panel);
-            panel.SetActive(true);
+            panel.SetActive(pair.Value.startActive); // ✅ 여기를 수정!
         }
     }
 

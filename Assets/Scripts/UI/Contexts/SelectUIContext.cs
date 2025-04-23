@@ -13,7 +13,7 @@ public class SelectUIContext : IUIPanelProvider
     {
         {
             UIPanelType.SelectPanel,
-            new UIElementInfo("Prefabs/Select/Char Select Panel",UILayerPath.MainLayer, AnchorPreset.StretchAll)
-        },
+            new UIElementInfo("Prefabs/Select/Char Select Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+        }
     };
 }

@@ -8,6 +8,7 @@
     PauseMenuPanel,
     StatPanel,
     WeaponPanel,
+    GamePanel,
     
     // Select UI
     SelectPanel,

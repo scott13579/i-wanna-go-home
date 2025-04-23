@@ -18,13 +18,15 @@ public class UIElementInfo {
     public AnchorPreset anchorPreset;
     public int offsetX;
     public int offsetY;
+    public bool startActive;     // 시작 시 패널의 활성화 여부
 
-    public UIElementInfo(string prefabPath, string parentPath, AnchorPreset anchorPreset, int offsetX = 0, int offsetY = 0) {
+    public UIElementInfo(string prefabPath, string parentPath, AnchorPreset anchorPreset, int offsetX = 0, int offsetY = 0, bool startActive = true) {
         this.prefabPath = prefabPath;
         this.parentPath = parentPath;
         this.anchorPreset = anchorPreset;
         this.offsetX = offsetX;
         this.offsetY = offsetY;
+        this.startActive = startActive;
     }
 
     public (Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot) GetAnchorData()

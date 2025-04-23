@@ -198,7 +198,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3039394666723685591}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8215081739100822782}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8193226604908866408
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,6 +297,8 @@ GameObject:
   - component: {fileID: 4125730851597744041}
   - component: {fileID: 4939778806514608676}
   - component: {fileID: 3668247690449581341}
+  - component: {fileID: 3261664270241506070}
+  - component: {fileID: 6674477420573884601}
   m_Layer: 0
   m_Name: Pause Menu Panel
   m_TagString: Untagged
@@ -352,6 +366,32 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &3261664270241506070
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8215081739100822782}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &6674477420573884601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8215081739100822782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 472d11153b1f4f4fbe24b4e9c292c08d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 3261664270241506070}
+  duration: 0.25
 --- !u!1 &8792224186088037435
 GameObject:
   m_ObjectHideFlags: 0
@@ -1160,10 +1200,110 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 964316935737672705}
     m_Modifications:
+    - target: {fileID: 391873357433401834, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 391873357433401834, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 391873357433401834, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 391873357433401834, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 969412907847018543, guid: aa9a5e2af450675479e1c0dc38b4ef42,
         type: 3}
       propertyPath: m_Name
       value: Menu Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 1405587373603198519, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1405587373603198519, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1405587373603198519, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1405587373603198519, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813276822790658821, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813276822790658821, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813276822790658821, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813276822790658821, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5316263420530968800, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5316263420530968800, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5316263420530968800, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5316263420530968800, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5682610737502486749, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5682610737502486749, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5682610737502486749, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5682610737502486749, guid: aa9a5e2af450675479e1c0dc38b4ef42,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6840958919033852238, guid: aa9a5e2af450675479e1c0dc38b4ef42,
         type: 3}

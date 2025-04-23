@@ -11,7 +11,7 @@ public class LobbyUIContext : IUIPanelProvider {
         {
             {
                 UIPanelType.MainPanel,
-                new UIElementInfo("Prefabs/Main/Main Panel",UILayerPath.MainLayer, AnchorPreset.StretchAll)
-            },
+                new UIElementInfo("Prefabs/Main/Main Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+            }
         };
 }
