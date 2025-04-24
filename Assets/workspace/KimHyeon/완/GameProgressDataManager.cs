@@ -6,18 +6,28 @@ using UnityEngine;
 
 public class GameProgressDataManager
 {
+    #region 보유 아이템 데이터
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
     public List<InventorySlot> inventoryItems { get; private set; } // 보유 아이템
     public List<InventorySlot> inventoryWeappons { get; private set; } // 보유 무기
     public List<InventorySlot> inventoryMonsters { get; private set; } // 보유 적
 
+    public List<EnemyInfoData> placedEnemyDatas { get; private set; } // 배치한 적 데이터
+
+    #endregion
+
+    #region 회차 변동 데이터
     public int shopLevel { get; private set; } // 상점 레벨
 
-    // 스테이지 데이터
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
-    public List<ItemData> allItemList = new();
-    public List<MonsterData> allMonsterList = new();
+
+    #endregion
+
+
+    // 스테이지 데이터
+    //public List<ItemData> allItemList = new();
+    //public List<MonsterData> allMonsterList = new();
     // 필요에 따라 추가 가능
 
 
@@ -25,6 +35,7 @@ public class GameProgressDataManager
 
     // 현재 선택된 캐릭터의 base 데이터
     public CharacterDataSO characterBaseData { get; private set; }
+
 
     // 현재 플레이 중인 실시간 데이터 (HP 등)
     public CharacterRuntimeData characterRuntimeData { get; private set; }
@@ -46,10 +57,11 @@ public class GameProgressDataManager
     public void SetCharacter(CharacterDataSO selectedCharacter)
     {
         characterBaseData = selectedCharacter;
-        characterRuntimeData = new CharacterRuntimeData(
-            selectedCharacter.baseMaxHp,
-            selectedCharacter.baseAttackPower
-        );
+        // TODO: CharacterDataSO 겹칩에 따라 임시 주석 처리
+        // characterRuntimeData = new CharacterRuntimeData(
+        //     selectedCharacter.baseMaxHp,
+        //     selectedCharacter.baseAttackPower
+        // );
     }
 
 
@@ -167,22 +179,23 @@ public class GameProgressDataManager
 }
 
 
-#region 캐릭터 ScriptableObject 방식 예시
-[CreateAssetMenu(menuName = "Character/CharacterData")]
-public class CharacterDataSO : ScriptableObject
-{
-    public string characterName;
-    public int baseMaxHp;
-    public float baseAttackPower;
-
-    // 초기 능력치 외에도
-    public Sprite portrait;
-    public string description;
-
-    // 필요하면 스킬이나 패시브 등도 넣을 수 있음
-}
-
-#endregion
+// TODO: CharacterDataSO 겹칩에 따라 임시 주석 처리
+// #region 캐릭터 ScriptableObject 방식 예시
+// [CreateAssetMenu(menuName = "Character/CharacterData")]
+// public class CharacterDataSO : ScriptableObject
+// {
+//     public string characterName;
+//     public int baseMaxHp;
+//     public float baseAttackPower;
+//
+//     // 초기 능력치 외에도
+//     public Sprite portrait;
+//     public string description;
+//
+//     // 필요하면 스킬이나 패시브 등도 넣을 수 있음
+// }
+//
+// #endregion
 
 
 

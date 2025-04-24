@@ -162,11 +162,24 @@ public class DBEditor_ItemEditor : Editor
                 {
                     // TODO: [Add Header] 새로운 ItemData 필드 추가 시 여기에 편집 UI(EditorGUILayout...)를 추가하세요.
                     currentItem.ID = EditorGUILayout.IntField("ID", currentItem.ID);
-                    currentItem.Name = EditorGUILayout.TextField("Name", currentItem.Name);
-                    currentItem.Description = EditorGUILayout.TextField("Description", currentItem.Description);
-                    currentItem.Value = EditorGUILayout.IntField("Value", currentItem.Value);
+                    currentItem.Item_Name = EditorGUILayout.TextField("Item_Name", currentItem.Item_Name);
+                    currentItem.Item_Info = EditorGUILayout.TextField("Item_Info", currentItem.Item_Info);
+                    
+                    currentItem.Item_Base_Price = EditorGUILayout.FloatField("Item_Base_Price", currentItem.Item_Base_Price);
+                    currentItem.Item_Rarity = EditorGUILayout.IntField("Item_Rarity", currentItem.Item_Rarity);
+                    currentItem.Item_Stat = EditorGUILayout.TextField("Item_Stat", currentItem.Item_Stat);
+                    currentItem.Item_Effect = EditorGUILayout.TextField("Item_Effect", currentItem.Item_Effect);
+                    
+                    // ===========================================================================================
+                    // int => IntField
+                    // float => FloatField
+                    // string => TextField
+                    // bool => Toggle
+                    // Vector3 => Vector3Field
                     // 예시: currentItem.NewField = EditorGUILayout.NewFieldType("New Field", currentItem.NewField);
-
+                    // ===========================================================================================
+                    
+                    
                     EditorGUILayout.Space(5);
 
                     EditorGUILayout.BeginHorizontal();
@@ -202,9 +215,13 @@ public class DBEditor_ItemEditor : Editor
                 {
                     // TODO: [Add Header] 새로운 ItemData 필드 추가 시 여기에 보기 UI(EditorGUILayout.LabelField...)를 추가하세요.
                     EditorGUILayout.LabelField("ID", currentItem.ID.ToString());
-                    EditorGUILayout.LabelField("Name", currentItem.Name);
-                    EditorGUILayout.LabelField("Description", currentItem.Description);
-                    EditorGUILayout.LabelField("Value", currentItem.Value.ToString());
+                    EditorGUILayout.LabelField("Item_Name", currentItem.Item_Name);
+                    EditorGUILayout.LabelField("Item_Info", currentItem.Item_Info);
+                    
+                    EditorGUILayout.LabelField("Item_Base_Price", currentItem.Item_Base_Price.ToString());
+                    EditorGUILayout.LabelField("Item_Rarity", currentItem.Item_Rarity.ToString());
+                    EditorGUILayout.LabelField("Item_Stat", currentItem.Item_Stat);
+                    EditorGUILayout.LabelField("Item_Effect", currentItem.Item_Effect);
                     // 예시: EditorGUILayout.LabelField("New Field", currentItem.NewField.ToString());
 
                     EditorGUILayout.Space(5);
@@ -413,7 +430,11 @@ public class DBEditor_ItemEditor : Editor
             // CSV 파일에 작성할 헤더 순서를 정의합니다. (CsvDataMapper Export 메서드에서 사용된 Dictionary 키와 일치해야 함)
             // ItemData 클래스의 속성 이름과 일치해야 합니다.
             // TODO: [Add Header] 새로운 ItemData 필드(헤더)가 추가되면 여기에 헤더 이름을 추가하세요.
-            string[] headers = { "ID", "Name", "Description", "Value" }; // <-- 새로운 헤더 이름을 여기에 추가
+            string[] headers = { "ID", "Item_Name", "Item_Info",
+                "Item_Base_Price", 
+                "Item_Rarity", 
+                "Item_Stat", 
+                "Item_Effect" }; // <-- 새로운 헤더 이름을 여기에 추가
 
             // StreamWriter와 CsvWriter를 사용하여 파일에 데이터를 작성합니다.
             using (var writer = new StreamWriter(filePath))

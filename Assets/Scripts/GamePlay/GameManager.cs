@@ -12,7 +12,6 @@ public class GameManager : MonoSingleton<GameManager>
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
-    GameObject detailPopupManagerObj; // 상세 팝업을 관리할 객체
     DetailPopupManager detailPopupManager; // 상세 팝업을 관리할 객체
     int currentStage; // 현재 스테이지 관리
 
@@ -33,16 +32,15 @@ public class GameManager : MonoSingleton<GameManager>
         // 게임 초기화
         gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
-        detailPopupManager = null; // 상세 팝업 관리자 제거
-        Destroy(detailPopupManagerObj); // 상세 팝업 관리자 제거
+        DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
         currentStage = 0; // 스테이지 진행도 초기화
 
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
+
+
         // 상세 팝업 관리자 객체 생성 
-        detailPopupManagerObj = new GameObject("DetailPopupManager");
-        detailPopupManagerObj.AddComponent<DetailPopupManager>(); 
-        detailPopupManager = detailPopupManagerObj.GetComponent<DetailPopupManager>();
+        detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");
 
         currentState = GameState.Playing; // 게임 시작됨
     }
@@ -91,12 +89,12 @@ public class GameManager : MonoSingleton<GameManager>
 
     void OnStageStart(int stageNum) // 스테이지가 시작됨
     {
-        currentStageManager = new StageManager(); // 해당 스테이지 매니저 생성
+        currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
 
         currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
 
 
-        timer = new Timer(); // 해당 스테이지 타이머 생성
+        timer = CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
         timer.Init(currentStageManager);
 
         // TODO 게임 씬으로 이동(로딩)
@@ -119,8 +117,8 @@ public class GameManager : MonoSingleton<GameManager>
             OnGameEnd();
         }
 
-        currentStageManager = null; // 스테이지 매니저 제거
-        timer = null; // 스테이지 타이머 제거
+        DestroyMonoManager(ref currentStageManager); // 스테이지 매니저 제거
+        DestroyMonoManager(ref timer); // 스테이지 타이머 제거
     }
 
     #endregion
@@ -177,6 +175,29 @@ public class GameManager : MonoSingleton<GameManager>
     {
         return detailPopupManager.ShowDetailPopup(
                 panelType, detailData);
+    }
+
+
+
+
+
+
+
+
+    // GameObject를 생성하고, 원하는 컴포넌트를 붙여서 반환하는 유틸 함수
+    public T CreateMonoManagerObject<T>(string objectName) where T : Component
+    {
+        GameObject obj = new GameObject(objectName);
+        return obj.AddComponent<T>();
+    }
+
+    public void DestroyMonoManager<T>(ref T manager) where T : Component
+    {
+        if (manager != null)
+        {
+            Destroy(manager.gameObject);
+            manager = null;
+        }
     }
 }
 

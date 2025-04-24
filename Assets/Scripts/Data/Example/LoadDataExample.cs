@@ -10,39 +10,37 @@ public class LoadDataExample : MonoBehaviour
     // 2. Container를 통한 접근 방법
     [SerializeField] private SOContainer gameData; // 인스펙터에서 연결
 
-    [SerializeField] private GameObject testCube;
-
+    [SerializeField] private BossDataSO bossData;
 
     private void Start()
     {
         Example1();
         Example2();
     }
-
+    
+    // SO Container의 ID로 접근
     void Example1()
     {
-        ItemData potion = itemDatabase.FindItem(101);
-        if (potion != null)
+        EnemyData goblin = gameData.enemyData.FindEnemy(1);
+        if (goblin != null)
         {
-            Debug.Log($"아이템 이름: {potion.Name} | 설명: {potion.Description} | 가치: {potion.Value}");
+            Debug.Log($"몬스터 이름: {goblin.Enemy_Name} | 설명: {goblin.Enemy_Info} | ");
         }
     }
 
-
+    // SO Container의 리스트에 직접 접근
     void Example2()
     {
-        MonsterData goblin = gameData.monsterData.FindMonster(1);
-        if (goblin != null)
+        ItemData firstItem = gameData.itemData.itemList[0];
+        if (firstItem != null)
         {
-            Debug.Log($"몬스터 이름: {goblin.Name} | 설명: {goblin.Description} | 체력: {goblin.Health} | 스폰 위치: {goblin.SpawnPosition}");
-        }
-
-        StageData startStage = gameData.stageData.FindStage(1);
-        if (startStage != null)
-        {
-            Debug.Log($"스테이지 이름: {startStage.Name} | 설명: {startStage.Description} | 위치: {startStage.Position}");
-            var obj =  Instantiate(testCube, startStage.Position, Quaternion.identity);
-            obj.name = startStage.Name;
+            Debug.Log($"[TestRuntimeData] 첫 번째 아이템 정보: " +
+                      $"ID={firstItem.ID}, " +
+                      $"Item_Info={firstItem.Item_Info}, " +
+                      $"Item_Base_Price={firstItem.Item_Base_Price} " +
+                      $"Item_Rarity={firstItem.Item_Rarity}, " +
+                      $"Item_Stat={firstItem.Item_Stat}, " + 
+                      $"Item_Effect={firstItem.Item_Effect}");
         }
     }
 }

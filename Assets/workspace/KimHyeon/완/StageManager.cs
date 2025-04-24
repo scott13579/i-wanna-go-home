@@ -8,7 +8,7 @@ public class StageManager : MonoBehaviour
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
-
+    
     EnemySpawner enemySpawner;
 
 
@@ -19,8 +19,8 @@ public class StageManager : MonoBehaviour
         // 프로그래스에 따라 적 생성
 
         // 적 생성
-        enemySpawner = new EnemySpawner();
-        enemySpawner.SpawnEnemies(currentStage);
+        enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
+        enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage);
 
         
     }
