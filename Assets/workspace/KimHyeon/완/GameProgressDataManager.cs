@@ -56,6 +56,7 @@ public class GameProgressDataManager
     {
         
          characterRuntimeData = new CharacterRuntimeData(
+             characterData.Character_Name,
              (int)characterData.Character_Health,
              characterData.Character_Attack_Power
          );
