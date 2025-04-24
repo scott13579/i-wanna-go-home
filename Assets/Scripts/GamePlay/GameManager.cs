@@ -18,7 +18,6 @@ public class GameManager : MonoSingleton<GameManager>
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
-    Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
 
     #region 게임 시작과 종료 (하나의 회차)
@@ -94,8 +93,7 @@ public class GameManager : MonoSingleton<GameManager>
 
         currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
         
-        timer = CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
-        timer.Init(currentStageManager);
+     
 
         // TODO 게임 씬으로 이동(로딩)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
@@ -118,7 +116,6 @@ public class GameManager : MonoSingleton<GameManager>
         }
 
         DestroyMonoManager(ref currentStageManager); // 스테이지 매니저 제거
-        DestroyMonoManager(ref timer); // 스테이지 타이머 제거
     }
 
     #endregion
