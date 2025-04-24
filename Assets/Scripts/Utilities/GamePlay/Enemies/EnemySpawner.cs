@@ -85,7 +85,7 @@ public class EnemySpawner : MonoBehaviour
                 if (!enemyPools[enemyData.enemyName].IsFull()) // 여유가 있을 경우에만 스폰
                 {
                     Enemy enemy = SpawnEnemy(enemyData, GetRandomSpawnPoint());
-                    Debug.Log($"{enemyData.enemyName} 스폰 완료");
+                    Debug.Log($"{enemyData.enemyName} 스폰 완료 (체력:{enemyData.maxHp}, 리스폰 쿨타임:{enemyData.spawnCoolTime}초)");
                 }
             }
 
