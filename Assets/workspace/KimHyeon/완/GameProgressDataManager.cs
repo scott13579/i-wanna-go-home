@@ -51,7 +51,7 @@ public class GameProgressDataManager
        // 무기와 적도
     }
 
-    // 캐릭터 선택 메서드 (Setter 역할)
+    // 캐릭터 데이터 원본 유지를 위해 런타임 데이터로 별도 복사
     public void SetCharacter(CharacterData characterData)
     {
         
