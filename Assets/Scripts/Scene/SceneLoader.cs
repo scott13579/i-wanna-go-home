@@ -5,6 +5,15 @@ using UnityEngine.SceneManagement;
 public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 {
     
+    private void PlaySceneBGM()
+    {
+        string bgmName = SceneBGMMapper.GetBGMForCurrentScene();
+        if (!string.IsNullOrEmpty(bgmName))
+        {
+            AudioManager.PlayBGM(bgmName);
+        }
+    }
+    
     public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null)
     {
         // 1. 로딩 화면 띄우기
@@ -21,12 +30,16 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 
         // 4. 로딩 UI 닫기
         // LoadingUI.Instance.Hide();
+        
+        PlaySceneBGM();
     }
 
     public void LoadScene(string sceneName, IUIPanelProvider contextToApply = null)
     {
         StartCoroutine(LoadSceneAsync(sceneName, contextToApply));
     }
+    
+
 
     #region Intro 로딩용 preload
 
