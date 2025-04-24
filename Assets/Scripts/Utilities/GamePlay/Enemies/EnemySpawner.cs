@@ -17,11 +17,22 @@ public class EnemySpawner : MonoBehaviour
 
     void Awake()
     {
+        EnemyLoad();
+    }
+
+    void EnemyLoad()    // 모든 적 풀링을 위한 로드
+    {     
         enemyParent = new GameObject("EnemyPoolParent").transform;
 
-        string[] enemyNames = { "Test_Slime", "Test_Goblin", "Test_Orc" };
+        List<EnemyData> enemyDataList = DataManager.Instance.SoContainer.enemyData.enemyList;
+        List<string> enemyNames = new List<string>();
 
-        foreach (var name in enemyNames)
+        foreach (EnemyData enemyData in enemyDataList)
+        {
+            enemyNames.Add(enemyData.Enemy_Name);
+        }
+
+        foreach (var name in enemyNames) // 경로 탐색 후 적 프리팹에 부착된 Enemy를 기반으로 딕셔너리 저장 (이름이 키값)
         {
             Enemy prefab = Resources.Load<Enemy>($"Prefabs/Enemies/{name}");
             if (prefab != null)
