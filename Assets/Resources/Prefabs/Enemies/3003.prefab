@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4364186647724077412}
   - component: {fileID: 111050147234676106}
   m_Layer: 0
-  m_Name: B
+  m_Name: 3003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63,7 +63,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d1c3f65dd8d28a6489d2890ded319404, type: 2}
+  - {fileID: 2100000, guid: 7deaa49712a2c784d8c52ae1593f5ae8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -118,7 +118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22a136ede890ea1478bcf42a8bc849c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: Test B
+  enemyName: Test C
   maxHp: 0
   attackPower: 0
   spawnCoolTime: 0
