@@ -1,54 +1,82 @@
-﻿using System.Collections;
-using UnityEngine;
-using TMPro;
+﻿using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+
+public static class SceneTransitionData
+{
+    public static string PreviousScene;
+    public static string NextScene;
+}
 
 public class TestGameLoadingController : MonoBehaviour
 {
-    [SerializeField] private TMP_Text loadingText;
+    [SerializeField] private Image fadeImage;
 
-    private readonly string[] loadingMessages = new string[]
-    {
-        "Loading... 상사의 눈치 스캔 중...",
-        "Loading... 야근 가능성 평가 중...",
-        "Loading... 회의 중 탈출 루트 계산...",
-        "Loading... 퇴근 루머 수집 중...",
-        "점심 메뉴 복기 중...",
-        "퇴근까지 남은 시간 계산 중... 오류: 퇴근이 존재하지 않습니다.",
-        "오늘도 무사히... 라고 쓰고 무사고 출근이라 읽는다.",
-        "당신의 정신이 점점 사라지고 있습니다... (99%)",
-        "현재 스트레스 레벨 측정 중... 경고: 상한치 초과",
-        "업무가 당신을 찾는 중입니다. 출구 없음",
-        "서류의 탑을 쌓는 중... Jenga 모드 활성화",
-        "회의실 입장 대기 중... 영혼을 두고 오세요.",
-        "출근이 곧 전투다 – 전장 분석 중..."
-    };
+    private string sceneToLoad;
 
     private void Start()
     {
-        ShowRandomText();
-
-        Debug.Log("[TestGameLoading] Preloading 시작");
-        SceneLoader.Instance.PreloadScene("TestGameScene");
-
-        StartCoroutine(WaitUntilSceneReady());
+        DetermineNextScene();
+        StartCoroutine(LoadingSequence());
     }
 
-    private void ShowRandomText()
+    private void DetermineNextScene()
     {
-        int index = Random.Range(0, loadingMessages.Length);
-        loadingText.text = loadingMessages[index];
+        // 이전 씬 기준으로 다음 씬 설정
+        if (SceneTransitionData.PreviousScene == "Prototype Main")
+        {
+            sceneToLoad = "Prototype Select";
+        }
+        else if (SceneTransitionData.PreviousScene == "Prototype Select")
+        {
+            sceneToLoad = "Prototype Game";
+        }
+        else
+        {
+            Debug.LogWarning("이전 씬을 인식할 수 없습니다. 기본 씬으로 이동합니다.");
+            sceneToLoad = "Prototype Main";
+        }
     }
 
-    private IEnumerator WaitUntilSceneReady()
+    private IEnumerator LoadingSequence()
     {
-        Debug.Log("[TestGameLoading] 로딩 대기 시작...");
+        yield return FadeIn(1.0f);
+        yield return new WaitForSeconds(0.3f);
+
+        SceneLoader.Instance.PreloadScene(sceneToLoad);
 
         while (!SceneLoader.Instance.IsPreloadComplete())
+            yield return null;
+
+        yield return new WaitForSeconds(0.3f);
+        yield return FadeOut(1.0f);
+
+        SceneLoader.Instance.ActivatePreloadedScene();
+    }
+
+    private IEnumerator FadeIn(float duration)
+    {
+        Color c = fadeImage.color;
+        for (float t = 0; t < duration; t += Time.deltaTime)
         {
+            c.a = 1 - (t / duration);
+            fadeImage.color = c;
             yield return null;
         }
+        c.a = 0;
+        fadeImage.color = c;
+    }
 
-        Debug.Log("[TestGameLoading] 로딩 완료됨. 씬 전환 시도");
-        SceneLoader.Instance.ActivatePreloadedScene(new GameUIContext());
+    private IEnumerator FadeOut(float duration)
+    {
+        Color c = fadeImage.color;
+        for (float t = 0; t < duration; t += Time.deltaTime)
+        {
+            c.a = t / duration;
+            fadeImage.color = c;
+            yield return null;
+        }
+        c.a = 1;
+        fadeImage.color = c;
     }
 }
