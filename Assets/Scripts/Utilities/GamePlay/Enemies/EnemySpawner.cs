@@ -44,22 +44,7 @@ public class EnemySpawner : MonoBehaviour
         DefaultEnemySet(currentStage);
         PlusEnemySet(gameProgressDataManager);
 
-        // 적 이름별 개수 집계
-        /*
-        Dictionary<string, int> enemySpawnCounts = new Dictionary<string, int>();
-        foreach (var enemyData in spawnEnemyNameList)
-        {
-            if (enemySpawnCounts.ContainsKey(enemyData.enemyName))
-                enemySpawnCounts[enemyData.enemyName]++;
-            else
-                enemySpawnCounts[enemyData.enemyName] = 1;
-        }
 
-        // 각 적에 대해 개별 코루틴 시작
-        foreach (var kvp in enemySpawnCounts)
-        {
-            StartCoroutine(SpawnEnemyRoutine(kvp.Key, kvp.Value));
-        }*/
 
         for (int i = 0; i < spawnEnemyNameList.Count; i++)
         {
@@ -128,19 +113,15 @@ public class EnemySpawner : MonoBehaviour
 
         spawnEnemyNameList.Clear();
 
-        //if (stage == 1)
-        //    spawnEnemyNameList.Add("Test_Slime");
-        //else if (stage == 2)
-        //    spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin" });
-        //else
-        //    spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin", "Test_Orc" });
-
+        
         if (stage == 1)
         {
             defaultEnemyDatas = new List<EnemyData>
     {
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Goblin", Enemy_Info = "테스트 고블린 디폴트", Enemy_Health = 100, Enemy_Attack_Power=10, Enemy_Respawn_Interval = 2f },
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Orc", Enemy_Info = "테스트 오크 디폴트", Enemy_Health = 300, Enemy_Attack_Power=20, Enemy_Respawn_Interval = 3f },
+                DataManager.Instance.SoContainer.enemyData.FindEnemy(3001),
+                DataManager.Instance.SoContainer.enemyData.FindEnemy(3002)
+               // new EnemyData { ID = 0000, Enemy_Name = "Test_Goblin", Enemy_Info = "테스트 고블린 디폴트", Enemy_Health = 100, Enemy_Attack_Power=10, Enemy_Respawn_Interval = 2f },
+               // new EnemyData { ID = 0000, Enemy_Name = "Test_Orc", Enemy_Info = "테스트 오크 디폴트", Enemy_Health = 300, Enemy_Attack_Power=20, Enemy_Respawn_Interval = 3f },
     };
         }
 
@@ -148,9 +129,10 @@ public class EnemySpawner : MonoBehaviour
         {
             defaultEnemyDatas = new List<EnemyData>
     {
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Goblin", Enemy_Info = "테스트 고블린 디폴트", Enemy_Health = 100, Enemy_Attack_Power=10, Enemy_Respawn_Interval = 2f },
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Orc", Enemy_Info = "테스트 오크 디폴트", Enemy_Health = 300, Enemy_Attack_Power=20, Enemy_Respawn_Interval = 3f },
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 디폴트", Enemy_Health = 80, Enemy_Attack_Power=2, Enemy_Respawn_Interval = 1f },
+                 DataManager.Instance.SoContainer.enemyData.FindEnemy(3002)
+               // new EnemyData { ID = 0000, Enemy_Name = "Test_Goblin", Enemy_Info = "테스트 고블린 디폴트", Enemy_Health = 100, Enemy_Attack_Power=10, Enemy_Respawn_Interval = 2f },
+               // new EnemyData { ID = 0000, Enemy_Name = "Test_Orc", Enemy_Info = "테스트 오크 디폴트", Enemy_Health = 300, Enemy_Attack_Power=20, Enemy_Respawn_Interval = 3f },
+               // new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 디폴트", Enemy_Health = 80, Enemy_Attack_Power=2, Enemy_Respawn_Interval = 1f },
     };
         }
 
