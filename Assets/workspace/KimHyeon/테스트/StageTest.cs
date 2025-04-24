@@ -4,8 +4,14 @@ using UnityEngine;
 
 public class StageTest : MonoBehaviour
 {
+    private void Start()
+    {
+        GameManager gameManager = GameManager.Instance;
+    }
+
     public void TestGameStart()
     {
+        GameManager.Instance.TestSetEnemyData();
         GameManager.Instance.OnNextStageStart();
         gameObject.SetActive(false);
     }
