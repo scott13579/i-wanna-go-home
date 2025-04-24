@@ -21,7 +21,7 @@ public class GameManager : MonoSingleton<GameManager>
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
 
     #region 게임 시작과 종료 (하나의 회차)
-    private void Start() // 메인 메뉴에서 게임 시작 누름
+    private void Start() // 메인 메뉴에서 게임 시작 누름 (게임 매니저 객체 생성 필요)
     {
         GameStart();
         CharacterSelectShowBeforeStart();
@@ -37,7 +37,6 @@ public class GameManager : MonoSingleton<GameManager>
 
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
-
 
         // 상세 팝업 관리자 객체 생성 
         detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");
@@ -92,8 +91,7 @@ public class GameManager : MonoSingleton<GameManager>
         currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
 
         currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
-
-
+        
         timer = CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
         timer.Init(currentStageManager);
 
@@ -199,5 +197,23 @@ public class GameManager : MonoSingleton<GameManager>
             manager = null;
         }
     }
+
+
+
+
+
+    #region 테스트 코드
+
+    public void TestSetEnemyData()
+    {
+        gameProgressDataManager.placedEnemyDatas.Add(
+            new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 배치 등록", Enemy_Health = 80, Enemy_Attack_Power = 2, Enemy_Respawn_Interval = 1f }
+        );
+        gameProgressDataManager.placedEnemyDatas.Add(
+            new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 배치 등록2", Enemy_Health = 160, Enemy_Attack_Power = 4, Enemy_Respawn_Interval = 0.5f }
+        );
+    }
+
+    #endregion
 }
 

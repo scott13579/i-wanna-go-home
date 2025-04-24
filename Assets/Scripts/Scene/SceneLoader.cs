@@ -14,6 +14,10 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         }
     }
     
+    private AsyncOperation preloadOperation;
+    private bool preloadDone = false;
+    private string preloadedSceneName; // ✅ 프리로드된 씬 이름 저장용
+
     public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null)
     {
         // 1. 로딩 화면 띄우기
@@ -26,7 +30,10 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 
         // 3. UIContext 적용
         if (contextToApply != null)
+        {
+            Debug.Log($"[SceneLoader] SetContext: {sceneName}");
             UIManager.Instance.SetContext(contextToApply);
+        }
 
         // 4. 로딩 UI 닫기
         // LoadingUI.Instance.Hide();
@@ -34,24 +41,20 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         PlaySceneBGM();
     }
 
-    public void LoadScene(string sceneName, IUIPanelProvider contextToApply = null)
+    public void LoadScene(string sceneName)
     {
-        StartCoroutine(LoadSceneAsync(sceneName, contextToApply));
+        // 현재 씬 이름을 저장
+        SceneTransitionData.PreviousScene = SceneManager.GetActiveScene().name;
+        StartCoroutine(LoadSceneAsync(sceneName, GetContextForScene(sceneName)));
     }
     
 
 
-    #region Intro 로딩용 preload
-
-    private AsyncOperation preloadOperation;
-    private bool preloadDone = false;
-
-    /// <summary>
-    /// 씬을 백그라운드에서 미리 로드하고, 전환은 보류함
-    /// </summary>
     public void PreloadScene(string sceneName)
     {
-        if (preloadOperation != null) return; // 중복 방지
+        if (preloadOperation != null) return;
+
+        preloadedSceneName = sceneName; // ✅ 프리로드 대상 씬 이름 저장
         Debug.Log($"[SceneLoader] PreloadScene 시작: {sceneName}");
         StartCoroutine(PreloadSceneAsync(sceneName));
     }
@@ -71,18 +74,9 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         preloadDone = true;
     }
 
-    /// <summary>
-    /// 프리로딩 완료 여부 반환
-    /// </summary>
-    public bool IsPreloadComplete()
-    {
-        return preloadDone;
-    }
+    public bool IsPreloadComplete() => preloadDone;
 
-    /// <summary>
-    /// 프리로딩된 씬을 실제로 전환
-    /// </summary>
-    public void ActivatePreloadedScene(IUIPanelProvider context = null)
+    public void ActivatePreloadedScene()
     {
         Debug.Log("[SceneLoader] ActivatePreloadedScene 호출됨");
 
@@ -98,6 +92,8 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
             return;
         }
 
+        // ✅ 자동으로 UIContext 적용
+        var context = GetContextForScene(preloadedSceneName);
         StartCoroutine(ActivatePreloadedSceneAsync(context));
     }
 
@@ -120,13 +116,21 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
             UIManager.Instance.SetContext(context);
         }
 
-        // 👉 여기에서 한 프레임 기다려서 Awake/Start 완료 보장
         yield return null;
 
-        // 다음 로딩을 위한 초기화
         preloadOperation = null;
         preloadDone = false;
+        preloadedSceneName = null;
     }
 
-    #endregion
+    private IUIPanelProvider GetContextForScene(string sceneName)
+    {
+        return sceneName switch
+        {
+            "Prototype Main"   => new LobbyUIContext(),
+            "Prototype Select" => new SelectUIContext(),
+            "Prototype Game"   => new GameUIContext(),
+            _ => null
+        };
+    }
 }

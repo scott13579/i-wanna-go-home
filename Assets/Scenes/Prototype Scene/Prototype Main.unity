@@ -122,6 +122,12 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &83075196 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4452069839552541043, guid: 1d3d974f3f527be4b930c11277b06c5c,
+    type: 3}
+  m_PrefabInstance: {fileID: 5258614520390405093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &110266909 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1662072746885209169, guid: 4454689837b26e24398f92f9f0092e30,
@@ -146,7 +152,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &392315104
 RectTransform:
   m_ObjectHideFlags: 0
@@ -571,7 +577,7 @@ PrefabInstance:
     - target: {fileID: 833086123565842070, guid: 4454689837b26e24398f92f9f0092e30,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1662072746885209169, guid: 4454689837b26e24398f92f9f0092e30,
         type: 3}
@@ -811,10 +817,19 @@ PrefabInstance:
       propertyPath: m_Name
       value: Main Panel
       objectReference: {fileID: 0}
+    - target: {fileID: 4452069839552541043, guid: 1d3d974f3f527be4b930c11277b06c5c,
+        type: 3}
+      propertyPath: m_IsActive
+
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4452069839552541043, guid: 1d3d974f3f527be4b930c11277b06c5c,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5258614520390405099}
   m_SourcePrefab: {fileID: 100100000, guid: 1d3d974f3f527be4b930c11277b06c5c, type: 3}
 --- !u!224 &5258614520390405094 stripped
 RectTransform:
@@ -822,6 +837,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 5258614520390405093}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5258614520390405099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 83075196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 864446f6922446d0a44f8c52d51e2b58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
