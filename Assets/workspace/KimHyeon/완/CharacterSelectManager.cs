@@ -46,16 +46,12 @@ public class CharacterSelectManager : MonoBehaviour
 
         CharacterSelectController characterSelectController = popup.GetComponent<CharacterSelectController>();
 
-        //var receiver = popup.GetComponent<IDetailPopup>();
-        //if (receiver != null)
-        //{
-        //    receiver.SetData(detailData);
-        //}
+        characterSelectController.Init(this, characterDataList);
 
     }
 
 
-    public void CharacterSelect() // 캐릭터 선택 버튼
+    public void CharacterSelect(CharacterData characterData) // 캐릭터 선택 버튼
     {
         //CharacterDataSO selectedCharacter = ...; // 선택된 캐릭터 ScriptableObject
 
