@@ -9,11 +9,11 @@ public class GameProgressDataManager
     #region 보유 아이템 데이터
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
-    public List<InventorySlot> inventoryItems { get; private set; } // 보유 아이템
-    public List<InventorySlot> inventoryWeappons { get; private set; } // 보유 무기
-    public List<InventorySlot> inventoryMonsters { get; private set; } // 보유 적
+    public List<InventorySlot> inventoryItems { get; private set; } = new(); // 보유 아이템
+    public List<InventorySlot> inventoryWeappons { get; private set; } = new(); // 보유 무기
+    public List<InventorySlot> inventoryMonsters { get; private set; } = new(); // 보유 적
 
-    public List<EnemyInfoData> placedEnemyDatas { get; private set; } // 배치한 적 데이터
+    public List<EnemyInfoData> placedEnemyDatas { get; private set; } = new(); // 배치한 적 데이터
 
     #endregion
 

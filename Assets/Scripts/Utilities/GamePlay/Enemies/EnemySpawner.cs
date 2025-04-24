@@ -27,7 +27,6 @@ public class EnemySpawner : MonoBehaviour
             if (prefab != null)
             {
                 enemyPools[name] = new ObjectPool<Enemy>(prefab, enemyPoolMaxNum, enemyParent);
-                Debug.Log("적 풀링 오브젝트 생성");
             }
             else
             {
@@ -162,20 +161,10 @@ public class EnemySpawner : MonoBehaviour
         }      
     }
 
-    void PlusEnemySet(GameProgressDataManager gameProgressDataManager)  // 추가 적 구성(플레이어 선택 기반) // TODO gameProgressDataManager 데이터 안 적 기물 등록 정보 불러오기
+    void PlusEnemySet(GameProgressDataManager gameProgressDataManager)  // 추가 적 구성(플레이어 선택 기반)
     {
-        Debug.Log("Adding player-selected enemies");
-        // 예시: 유저 커스터마이징
-        //spawnEnemyNameList.Add("Test_Goblin");
-        //spawnEnemyNameList.Add("Test_Goblin");
-        //spawnEnemyNameList.Add("Test_Orc");
-
-
-
-        plusEnemyDatas = new List<EnemyInfoData>
-    {
-        new EnemyInfoData { enemyName = "Test_Slime", maxHp = 200, attackPower = 30 , spawnCoolTime = 0.5f }
-    };
+        // 플레이어의 적 기물 배치 목록 불러오기
+        plusEnemyDatas = gameProgressDataManager.placedEnemyDatas;
 
 
         foreach (EnemyInfoData enemyData in plusEnemyDatas)
