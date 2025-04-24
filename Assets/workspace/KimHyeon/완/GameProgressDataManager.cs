@@ -33,9 +33,7 @@ public class GameProgressDataManager
 
 
 
-    // 현재 선택된 캐릭터의 base 데이터
-    public CharacterDataSO characterBaseData { get; private set; }
-
+   
 
     // 현재 플레이 중인 실시간 데이터 (HP 등)
     public CharacterRuntimeData characterRuntimeData { get; private set; }
@@ -54,14 +52,13 @@ public class GameProgressDataManager
     }
 
     // 캐릭터 선택 메서드 (Setter 역할)
-    public void SetCharacter(CharacterDataSO selectedCharacter)
+    public void SetCharacter(CharacterData characterData)
     {
-        characterBaseData = selectedCharacter;
-        // TODO: CharacterDataSO 겹칩에 따라 임시 주석 처리
-        // characterRuntimeData = new CharacterRuntimeData(
-        //     selectedCharacter.baseMaxHp,
-        //     selectedCharacter.baseAttackPower
-        // );
+        
+         characterRuntimeData = new CharacterRuntimeData(
+             (int)characterData.Character_Health,
+             characterData.Character_Attack_Power
+         );
     }
 
 
@@ -178,65 +175,4 @@ public class GameProgressDataManager
     }
 }
 
-
-// TODO: CharacterDataSO 겹칩에 따라 임시 주석 처리
-// #region 캐릭터 ScriptableObject 방식 예시
-// [CreateAssetMenu(menuName = "Character/CharacterData")]
-// public class CharacterDataSO : ScriptableObject
-// {
-//     public string characterName;
-//     public int baseMaxHp;
-//     public float baseAttackPower;
-//
-//     // 초기 능력치 외에도
-//     public Sprite portrait;
-//     public string description;
-//
-//     // 필요하면 스킬이나 패시브 등도 넣을 수 있음
-// }
-//
-// #endregion
-
-
-
-
-//#region 아이템 ScriptableObject 방식 예시
-//public abstract class ItemData : ScriptableObject
-//{
-//    public string itemKey;
-//    public string itemName;
-//    public Sprite icon;
-//    public ItemType itemType;
-//}
-
-//public enum ItemType
-//{
-//    Weapon, // 무기
-//    Artifact, // 유물
-//    Consumable // 소모품
-//}
-
-
-
-//[CreateAssetMenu(menuName = "Item/Weapon")]
-//public class WeaponData : ItemData
-//{
-//    public float attackPowerRate;
-//    public float attackSpeedRate;
-//}
-
-//[CreateAssetMenu(menuName = "Item/Artifact")]
-//public class ArtifactData : ItemData
-//{
-//    public float attackPowerPlus;
-//    public float maxHpPlus;
-//}
-
-//[CreateAssetMenu(menuName = "Item/Consumable")]
-//public class ConsumableData : ItemData
-//{
-//    public float hpRestoreValue;    
-//}
-
-//#endregion
 
