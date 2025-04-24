@@ -1,17 +1,21 @@
 ﻿public enum UIPanelType {
     // Lobby UI
-    MainBackground,
-    LeftButton,
-    Topic,
-    SettingsPanel,
+    MainPanel,
+    LoadingPanel,
+    
+    // Game UI
+    ItemPanel,
+    PauseMenuPanel,
+    StatPanel,
+    WeaponPanel,
+    GamePanel,
+    ShopPanel,
+    
+    // Select UI
+    SelectPanel,
+    
+    
     InventoryPanel,
-    // Shop UI
-    ItemShop,
-    MonsterShop,
-    StatusPanel,
-    CenterPanel,
-    SynergyPanel,
-    AdditionalInfoPanel,
-    GameBackgroundPanel,
+    
     // ... 필요한 만큼 추가
 }
