@@ -182,8 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -602,8 +601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -834,8 +832,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -946,7 +943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &384643511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1384,8 +1381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -1818,8 +1814,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -2079,8 +2074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -2235,8 +2229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -2778,7 +2771,7 @@ Transform:
   m_GameObject: {fileID: 1375128101}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.26, y: 0, z: 0.323}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3180,8 +3173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
@@ -3484,7 +3476,7 @@ Transform:
   m_GameObject: {fileID: 2124220704}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -48.1, y: 1, z: -9.23}
+  m_LocalPosition: {x: 50, y: 0, z: 50}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3503,8 +3495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
-  detectionRadius: 110.2
+  monsterType: 
   chaseSpeed: 15
   rotationSpeed: 5
   minDistance: 0
