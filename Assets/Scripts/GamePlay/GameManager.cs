@@ -199,5 +199,20 @@ public class GameManager : MonoSingleton<GameManager>
             manager = null;
         }
     }
+
+
+
+
+
+    #region 테스트 코드
+
+    public void SetEnemyData()
+    {
+        gameProgressDataManager.placedEnemyDatas.Add(
+            new EnemyInfoData { enemyName = "Test_Slime", maxHp = 200, attackPower = 30, spawnCoolTime = 0.5f }
+        );
+    }
+
+    #endregion
 }
 
