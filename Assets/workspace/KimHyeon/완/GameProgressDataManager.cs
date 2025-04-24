@@ -9,9 +9,9 @@ public class GameProgressDataManager
     #region 보유 아이템 데이터
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
-    public List<InventorySlot> inventoryItems { get; private set; } = new(); // 보유 아이템
-    public List<InventorySlot> inventoryWeappons { get; private set; } = new(); // 보유 무기
-    public List<InventorySlot> inventoryMonsters { get; private set; } = new(); // 보유 적
+    public List<ItemData> inventoryItems { get; private set; } = new(); // 보유 아이템
+    public List<WeaponData> inventoryWeappons { get; private set; } = new(); // 보유 무기
+    public List<EnemyData> inventoryMonsters { get; private set; } = new(); // 보유 적
 
     public List<EnemyData> placedEnemyDatas { get; private set; } = new(); // 배치한 적 데이터
 
@@ -44,7 +44,7 @@ public class GameProgressDataManager
     {
         coin = 0;
         shopLevel = 0;
-        inventoryItems = new List<InventorySlot>();
+        
 
 
         stageDifficultyLevel = 0;
