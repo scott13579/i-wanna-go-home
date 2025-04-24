@@ -9,6 +9,7 @@
     StatPanel,
     WeaponPanel,
     GamePanel,
+    ShopPanel,
     
     // Select UI
     SelectPanel,

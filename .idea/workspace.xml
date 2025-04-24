@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6308e63c-0666-4060-bdc5-a61e629f4fb3" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Enemy.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Enemy/Enemy_00.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Enemy/Enemy_00.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_00.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_00.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_02.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_02.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_03.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Property_icon_03.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Refresh_icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Refresh_icon.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Rock_icon_01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Rock_icon_01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Trait_00.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Trait_00.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Trait_01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Trait_01.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/XP_icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/XP_icon.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/UI/Enemy_BG.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/UI/Enemy_BG.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/UI/Shop-Bar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/UI/Shop-Bar.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_BossEditor.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_CharacterEditor.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_CharacterEditor.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_EnemyEditor.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_SynergyEditor.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_WeaponEditor.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Boss.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Character.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Enemy.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Item.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Synergy.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Synergy.csv.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Weapon.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Weapon.csv.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/SO/CharacterData.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/SO/EnemyData.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/SO/SynergyData.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/SO/SynergyData.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/SO/WeaponData.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/GameData/SO/WeaponData.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Test/MinG/Shop.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Test/MinG/Shop/[Button] ES Cell_00.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Test/MinG/Shop/[Button] ES Cell_00.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Test/MinG/Shop/[Button] PS Cell_00.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Test/MinG/Shop/[Button] PS Cell_00.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies/Test_Goblin.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies/Test_Goblin.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies/Test_Orc.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies/Test_Orc.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies/Test_Slime.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Enemies/Test_Slime.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/BossDataSO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/BossDataSO.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/CharacterDataSO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/CharacterDataSO.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/EnemyDataSO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/SynergyDataSO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/SynergyDataSO.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/WeaponDataSO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/WeaponDataSO.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/EnemyData.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/EnemyData.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/TestScene.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/New Material 1.mat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/New Material 1.mat.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/New Material 2.mat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/New Material 2.mat.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/New Material.mat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/New Material.mat.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/StageTest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/테스트/StageTest.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6/New Material.mat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6/New Material.mat.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6/New Scene.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6/New Scene.unity.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/DBEditor_ItemEditor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_ItemEditor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/DBEditor_MonsterEditor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_SynergyEditor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/DBEditor_MonsterEditor.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_EnemyEditor.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/DBEditor_StageEditor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_BossEditor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Editor/DBEditor_StageEditor.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Editor/DBEditor_WeaponEditor.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/TestCSVs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/Item.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/Item.csv.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Item.csv.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/Monster.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/Monster.csv.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Boss.csv.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/Stage.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/Stage.csv.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Character.csv.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/testSheet.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CSV/testSheet.csv.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Enemy.csv.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/Container.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/Container.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/ItemData.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/ItemData.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/MonsterData.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/EnemyData.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/MonsterData.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/CharacterData.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/StageData.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/BossData.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/StageData.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/BossData.asset.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Prototype Scene/Prototype Game.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Prototype Scene/Prototype Game.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Test/Eobak/CSVLoadTest.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Test/Eobak/CSVLoadTest.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/DataManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/DataManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/Example/CSVLoadExample.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/Example/LoadCSVExample.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/Example/CSVLoadExample.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/Example/LoadCSVExample.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/Example/LoadDataExample.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/Example/LoadDataExample.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/Example/TestRuntimeData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/Example/TestRuntimeData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/MonsterDataSO.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/MonsterDataSO.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/EnemyDataSO.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/SOContainer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/SOContainer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/StageDataSO.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/ScriptableObjects/StageDataSO.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/Type/IGameData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/Type/IGameData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GamePlay/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GamePlay/GameManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Utilities/Data/CsvDataMapper.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Utilities/Data/CsvDataMapper.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Utilities/GamePlay/Enemies/EnemyAI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Utilities/GamePlay/Enemies/EnemyAI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Utilities/GamePlay/Enemies/EnemySpawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Utilities/GamePlay/Enemies/EnemySpawner.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Oswald Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Oswald Bold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Roboto-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Roboto-Bold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/Enemy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/Enemy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/New Scene.unity" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/New Scene.unity.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/TestScene.unity.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/ObjectPool.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/ObjectPool.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/GameProgressDataManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/GameProgressDataManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/InventorySlot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/InventorySlot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/ShopManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/ShopManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/StageManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/StageManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/패널/상세정보 프리팹에 부착하는 형식/Test_InventoryDetailPopup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/패널/상세정보 프리팹에 부착하는 형식/Test_InventoryDetailPopup.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/패널/상세정보가 나올 패널 셀에 부착할 형식/InventoryItemUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/패널/상세정보가 나올 패널 셀에 부착할 형식/InventoryItemUI.cs" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="2w9WImKcYsD5JOY6M7Kys8W5hWU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "Merging feature/basic/prototype-scene-connect"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6308e63c-0666-4060-bdc5-a61e629f4fb3" name="Changes" comment="" />
+      <created>1745454195917</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1745454195917</updated>
+    </task>
+    <servers />
+  </component>
+</project>

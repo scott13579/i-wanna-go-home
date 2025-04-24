@@ -10,6 +10,7 @@ public class GameUIContext : IUIPanelProvider {
         UIPanelType.WeaponPanel,
         UIPanelType.PauseMenuPanel,
         UIPanelType.GamePanel,
+        UIPanelType.ShopPanel,
         // 여기에만 나열하면 확인 가능
     };
     
@@ -35,6 +36,10 @@ public class GameUIContext : IUIPanelProvider {
             {
                 UIPanelType.PauseMenuPanel,
                 new UIElementInfo("Prefabs/Game/Pause Menu Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+            },
+            {
+                UIPanelType.ShopPanel,
+                new UIElementInfo("Prefabs/Game/Shop Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, false)
             },
         };
 }
