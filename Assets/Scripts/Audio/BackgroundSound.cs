@@ -1,12 +1,14 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BackgroundSound : MonoBehaviour
 {
+    //DEPRECATED: Use AudioManager instead
     private AudioSource audioSource;
 
-    public void Init(SoundMixer mixer)
+    public void Init(AudioMixer mixer)
     {
         Debug.Log(mixer);
         audioSource = gameObject.AddComponent<AudioSource>();
