@@ -5,7 +5,7 @@ using static UnityEditor.PlayerSettings;
 
 public class EnemySpawner : MonoBehaviour
 {
-    private Dictionary<string, ObjectPool<Enemy>> enemyPools = new Dictionary<string, ObjectPool<Enemy>>();
+    private Dictionary<int, ObjectPool<Enemy>> enemyPools = new Dictionary<int, ObjectPool<Enemy>>();
     private Transform enemyParent;
 
     List<EnemyData> defaultEnemyDatas = new List<EnemyData>(); // 스테이지별 기본 적
@@ -17,20 +17,31 @@ public class EnemySpawner : MonoBehaviour
 
     void Awake()
     {
+        EnemyLoad();
+    }
+
+    void EnemyLoad()    // 모든 적 풀링을 위한 로드
+    {     
         enemyParent = new GameObject("EnemyPoolParent").transform;
 
-        string[] enemyNames = { "Test_Slime", "Test_Goblin", "Test_Orc" };
+        List<EnemyData> enemyDataList = DataManager.Instance.SoContainer.enemyData.enemyList;
+        List<int> enemyIDs = new List<int>();
 
-        foreach (var name in enemyNames)
+        foreach (EnemyData enemyData in enemyDataList)
         {
-            Enemy prefab = Resources.Load<Enemy>($"Prefabs/Enemies/{name}");
+            enemyIDs.Add(enemyData.ID);
+        }
+
+        foreach (var id in enemyIDs) // 경로 탐색 후 적 프리팹에 부착된 Enemy 딕셔너리 저장 (ID 키값)
+        {
+            Enemy prefab = Resources.Load<Enemy>($"Prefabs/Enemies/{id}");
             if (prefab != null)
             {
-                enemyPools[name] = new ObjectPool<Enemy>(prefab, enemyPoolMaxNum, enemyParent);
+                enemyPools[id] = new ObjectPool<Enemy>(prefab, enemyPoolMaxNum, enemyParent);
             }
             else
             {
-                Debug.LogWarning($"Could not load prefab for enemy: {name}");
+                Debug.LogWarning($"Could not load prefab for enemy: {id}");
             }
         }
     }
@@ -44,22 +55,7 @@ public class EnemySpawner : MonoBehaviour
         DefaultEnemySet(currentStage);
         PlusEnemySet(gameProgressDataManager);
 
-        // 적 이름별 개수 집계
-        /*
-        Dictionary<string, int> enemySpawnCounts = new Dictionary<string, int>();
-        foreach (var enemyData in spawnEnemyNameList)
-        {
-            if (enemySpawnCounts.ContainsKey(enemyData.enemyName))
-                enemySpawnCounts[enemyData.enemyName]++;
-            else
-                enemySpawnCounts[enemyData.enemyName] = 1;
-        }
 
-        // 각 적에 대해 개별 코루틴 시작
-        foreach (var kvp in enemySpawnCounts)
-        {
-            StartCoroutine(SpawnEnemyRoutine(kvp.Key, kvp.Value));
-        }*/
 
         for (int i = 0; i < spawnEnemyNameList.Count; i++)
         {
@@ -73,16 +69,16 @@ public class EnemySpawner : MonoBehaviour
         while (spawnCount > 0)
         {
             // 풀에 여유가 없다면 대기
-            if (enemyPools[enemyData.Enemy_Name].IsFull())
+            if (enemyPools[enemyData.ID].IsFull())
             {
                 Debug.Log($"No space in pool for {enemyData.Enemy_Name}, waiting...");
-                yield return new WaitUntil(() => !enemyPools[enemyData.Enemy_Name].IsFull()); // 풀에 여유가 생길 때까지 대기
+                yield return new WaitUntil(() => !enemyPools[enemyData.ID].IsFull()); // 풀에 여유가 생길 때까지 대기
             }
 
             // 풀에 여유가 있으면 스폰
             for (int i = 0; i < spawnCount; i++)
             {
-                if (!enemyPools[enemyData.Enemy_Name].IsFull()) // 여유가 있을 경우에만 스폰
+                if (!enemyPools[enemyData.ID].IsFull()) // 여유가 있을 경우에만 스폰
                 {
                     Enemy enemy = SpawnEnemy(enemyData, GetRandomSpawnPoint());
                     Debug.Log($"{enemyData.Enemy_Name} 스폰 완료 (체력:{enemyData.Enemy_Health}, 리스폰 쿨타임:{enemyData.Enemy_Respawn_Interval}초)");
@@ -97,15 +93,15 @@ public class EnemySpawner : MonoBehaviour
     // 풀에서 적 가져오기
     public Enemy SpawnEnemy(EnemyData enemyData, Vector3 position)
     {
-        if (!enemyPools.ContainsKey(enemyData.Enemy_Name))
+        if (!enemyPools.ContainsKey(enemyData.ID))
         {
             Debug.LogError($"No pool found for enemy: {enemyData.Enemy_Name}");
             return null;
         }
 
-        Enemy enemy = enemyPools[enemyData.Enemy_Name].Get(); // 적 생성
+        Enemy enemy = enemyPools[enemyData.ID].Get(); // 아이디로 적 생성, 적 프리팹 Enemy 접근
         enemy.transform.position = position; // 적 위치 지정
-        enemy.Init(enemyData); // TODO SO 데이터 초기화 가능 enemy.Init(EnemyDatabase.Get(enemyName));
+        enemy.Init(enemyData); // 적 스탯 초기화
         enemy.OnSpawn();
         return enemy;
     }
@@ -115,7 +111,7 @@ public class EnemySpawner : MonoBehaviour
 
     Vector3 GetRandomSpawnPoint() // TODO 전체 맵에서 랜덤 좌표 - 맵 크기 유동적
     {
-        return new Vector3(Random.Range(-5f, 5f), 0, Random.Range(-5f, 5f));
+        return new Vector3(Random.Range(-50f, 50f), 0, Random.Range(-50f, 50f));
     }
 
 
@@ -128,19 +124,13 @@ public class EnemySpawner : MonoBehaviour
 
         spawnEnemyNameList.Clear();
 
-        //if (stage == 1)
-        //    spawnEnemyNameList.Add("Test_Slime");
-        //else if (stage == 2)
-        //    spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin" });
-        //else
-        //    spawnEnemyNameList.AddRange(new[] { "Test_Slime", "Test_Goblin", "Test_Orc" });
-
+        
         if (stage == 1)
         {
             defaultEnemyDatas = new List<EnemyData>
     {
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Goblin", Enemy_Info = "테스트 고블린 디폴트", Enemy_Health = 100, Enemy_Attack_Power=10, Enemy_Respawn_Interval = 2f },
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Orc", Enemy_Info = "테스트 오크 디폴트", Enemy_Health = 300, Enemy_Attack_Power=20, Enemy_Respawn_Interval = 3f },
+                DataManager.Instance.SoContainer.enemyData.FindEnemy(3001),
+                DataManager.Instance.SoContainer.enemyData.FindEnemy(3002)
     };
         }
 
@@ -148,9 +138,7 @@ public class EnemySpawner : MonoBehaviour
         {
             defaultEnemyDatas = new List<EnemyData>
     {
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Goblin", Enemy_Info = "테스트 고블린 디폴트", Enemy_Health = 100, Enemy_Attack_Power=10, Enemy_Respawn_Interval = 2f },
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Orc", Enemy_Info = "테스트 오크 디폴트", Enemy_Health = 300, Enemy_Attack_Power=20, Enemy_Respawn_Interval = 3f },
-                new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 디폴트", Enemy_Health = 80, Enemy_Attack_Power=2, Enemy_Respawn_Interval = 1f },
+                 DataManager.Instance.SoContainer.enemyData.FindEnemy(3002)
     };
         }
 
@@ -178,9 +166,10 @@ public class EnemySpawner : MonoBehaviour
 
 
     // 적 디스폰 (보류?)
+    /*
     public void DespawnEnemy(Enemy enemy)
     {
         enemy.OnDespawn();
         enemyPools[enemy.enemyName].ReturnToPool(enemy);
-    }
+    }*/
 }

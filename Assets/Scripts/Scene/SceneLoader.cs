@@ -4,6 +4,16 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 {
+    
+    private void PlaySceneBGM()
+    {
+        string bgmName = SceneBGMMapper.GetBGMForCurrentScene();
+        if (!string.IsNullOrEmpty(bgmName))
+        {
+            AudioManager.PlayBGM(bgmName);
+        }
+    }
+    
     private AsyncOperation preloadOperation;
     private bool preloadDone = false;
     private string preloadedSceneName; // ✅ 프리로드된 씬 이름 저장용
@@ -30,6 +40,8 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 
         // 4. 로딩 UI 닫기
         // LoadingUI.Instance.Hide();
+        
+        PlaySceneBGM();
     }
 
     /// <summary>
@@ -39,6 +51,8 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
     {
         StartCoroutine(LoadSceneAsync(sceneName, GetContextForScene(sceneName)));
     }
+    
+
 
     /// <summary>
     /// 미리 씬 로딩 준비 (씬 전환 없이 백그라운드 로드)
