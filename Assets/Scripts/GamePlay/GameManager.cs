@@ -129,7 +129,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
         // 상점 매니저 생성
-        shopManager = new ShopManager();
+        shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
         shopManager.ShopOpen(gameProgressDataManager); // 상점 열기
     }
 
@@ -138,7 +138,7 @@ public class GameManager : MonoSingleton<GameManager>
         currentState = GameState.Playing;
 
 
-        shopManager = null;
+        DestroyMonoManager(ref shopManager);
 
 
         // 스테이지 전환
