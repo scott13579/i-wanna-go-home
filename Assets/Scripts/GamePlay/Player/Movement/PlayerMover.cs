@@ -11,6 +11,8 @@ public class PlayerMover : MonoBehaviour
 
     private CharacterData characterData;
     
+    Animator playerAnimator;
+    
     public int ID;
     public string Character_Name;
     public string Character_Info;
@@ -42,6 +44,8 @@ public class PlayerMover : MonoBehaviour
     private void FixedUpdate()
     {
         Move();
+        
+
     }
 
     private void Cache()
@@ -52,6 +56,7 @@ public class PlayerMover : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         movementInput = GetComponent<IMovementInput>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+        playerAnimator = GetComponentInChildren<Animator>();
     }
 
     private void Move()
@@ -71,6 +76,12 @@ public class PlayerMover : MonoBehaviour
             rb.MovePosition(rb.position + move);
             
             transform.LookAt(transform.position + move);
+            
+            playerAnimator.SetFloat("Speed_f", inputDir.sqrMagnitude);
+        }
+        else
+        {
+            playerAnimator.SetFloat("Speed_f", 0);
         }
     }
 
