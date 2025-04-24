@@ -8,12 +8,12 @@ public class SFXPlayer : MonoBehaviour
     private Queue<AudioSource> pool = new Queue<AudioSource>();
     private Dictionary<string, int> currentPlayingCounts = new Dictionary<string, int>();
     private AudioMixerGroup outputGroup;
-    private SoundMixer mixer;
+    private AudioMixer mixer;
 
     public int maxConcurrentPerClip = 3; // 동일한 사운드 최대 동시 재생 수
 
     // 초기화 메소드
-    public void Init(SoundMixer mixer)
+    public void Init(AudioMixer mixer)
     {
         this.mixer = mixer;
         outputGroup = mixer.mixer.FindMatchingGroups("SFX")[0];
@@ -37,7 +37,7 @@ public class SFXPlayer : MonoBehaviour
     }
 
     // 사운드 재생
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(AudioClip clip, float pitch = 1f, bool spatial = false)
     {
         if (clip == null) return;
 
