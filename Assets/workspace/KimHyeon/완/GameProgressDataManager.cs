@@ -13,7 +13,7 @@ public class GameProgressDataManager
     public List<InventorySlot> inventoryWeappons { get; private set; } = new(); // 보유 무기
     public List<InventorySlot> inventoryMonsters { get; private set; } = new(); // 보유 적
 
-    public List<EnemyInfoData> placedEnemyDatas { get; private set; } = new(); // 배치한 적 데이터
+    public List<EnemyData> placedEnemyDatas { get; private set; } = new(); // 배치한 적 데이터
 
     #endregion
 

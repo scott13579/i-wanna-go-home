@@ -207,7 +207,10 @@ public class GameManager : MonoSingleton<GameManager>
     public void TestSetEnemyData()
     {
         gameProgressDataManager.placedEnemyDatas.Add(
-            new EnemyInfoData { enemyName = "Test_Slime", maxHp = 200, attackPower = 30, spawnCoolTime = 0.5f }
+            new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 배치 등록", Enemy_Health = 80, Enemy_Attack_Power = 2, Enemy_Respawn_Interval = 1f }
+        );
+        gameProgressDataManager.placedEnemyDatas.Add(
+            new EnemyData { ID = 0000, Enemy_Name = "Test_Slime", Enemy_Info = "테스트 슬라임 배치 등록2", Enemy_Health = 160, Enemy_Attack_Power = 4, Enemy_Respawn_Interval = 0.5f }
         );
     }
 
