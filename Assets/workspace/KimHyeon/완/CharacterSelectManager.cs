@@ -17,9 +17,9 @@ public class CharacterSelectManager : MonoBehaviour
     public void CharacterSelectShow(GameProgressDataManager gameProgressDataManager)
     {
         currentGameProgressDataManager = gameProgressDataManager;
+
+
         // 최초 캐릭터 선택 UI 표기
-
-
         string path = $"Prefabs/Select/Char Select Panel";
         GameObject prefab = Resources.Load<GameObject>(path);
 
@@ -29,7 +29,22 @@ public class CharacterSelectManager : MonoBehaviour
             return;
         }
 
-        GameObject popup = Instantiate(prefab); // 부모 및 위치는 나중에 설정
+        // Canvas 찾기 (Hierarchy 상의 첫 번째 Canvas를 찾음) TODO 최초 DontDestroy인 캔버스가 있다면 해당 캔버스를 전달받아서 사용하는 방식이 좋을듯
+        Canvas canvas = FindObjectOfType<Canvas>();
+        if (canvas == null)
+        {
+            Debug.LogError("Canvas not found in the scene.");
+            return;
+        }
+
+        // Canvas의 자식으로 프리팹 생성
+        GameObject popup = Instantiate(prefab, canvas.transform);
+
+        // 위치 초기화 (원한다면 로컬 위치도 설정)
+        popup.transform.localPosition = Vector3.zero;
+        popup.transform.localScale = Vector3.one;
+
+        CharacterSelectController characterSelectController = popup.GetComponent<CharacterSelectController>();
 
         //var receiver = popup.GetComponent<IDetailPopup>();
         //if (receiver != null)
