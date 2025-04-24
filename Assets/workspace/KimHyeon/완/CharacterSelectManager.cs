@@ -54,8 +54,9 @@ public class CharacterSelectManager : MonoBehaviour
     public void CharacterSelect(CharacterData characterData) // 캐릭터 선택 버튼
     {
         currentGameProgressDataManager.SetCharacter(characterData);
-        
-        Debug.Log($"캐릭터 선택 완료: {currentGameProgressDataManager.characterRuntimeData.charName}");
+
+        Debug.Log($"최종 선택한 캐릭터ID: {characterData.ID}");
+        Debug.Log($"캐릭터 선택 완료: {currentGameProgressDataManager.characterRuntimeData.charName}, 최대 체력: {currentGameProgressDataManager.characterRuntimeData.maxHp}");
     }
 
     //  gameProgressData.difficultyUnlockLevel 승천 난이도 지정
