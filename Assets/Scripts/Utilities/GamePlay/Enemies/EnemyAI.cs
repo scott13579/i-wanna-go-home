@@ -1,19 +1,11 @@
 using UnityEngine;
 
-public enum MonsterType
-{
-    Aggressive,   // 무조건 달려들기
-    Cautious,     // 너무 가까이 붙으면 후퇴
-    Wander        // 탐지 없이 랜덤으로 돌아다니기
-}
-
 public class EnemyAI : MonoBehaviour
 {
     [Header("몬스터 설정")]
-    public MonsterType monsterType;
+    public string monsterType;
 
     [Header("공통 파라미터")]
-    public float detectionRadius = 10f;
     public float chaseSpeed      = 3f;
     public float rotationSpeed   = 5f;
 
@@ -30,13 +22,17 @@ public class EnemyAI : MonoBehaviour
     private Transform player;
     private float wanderTimer;
     private Vector3 wanderTarget;
-
+    private Enemy enemy;
+    
     void Start()
     {
+        enemy = GetComponent<Enemy>();
+        monsterType = enemy.enemy_Type;
+        
         FindPlayer();
         InitializeParameters();
 
-        if (monsterType == MonsterType.Wander)
+        if (monsterType == "MonsterType.Wander")
         {
             wanderTimer = 0f;         // 즉시 목표 갱신
             PickNewWanderTarget();
@@ -45,7 +41,7 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
-        if (monsterType == MonsterType.Wander)
+        if (monsterType == "MonsterType.Wander")
         {
             UpdateWander();
             return;
@@ -72,24 +68,16 @@ public class EnemyAI : MonoBehaviour
     {
         switch (monsterType)
         {
-            case MonsterType.Aggressive:
-                detectionRadius = 12f;
-                chaseSpeed      = 15f;
-                rotationSpeed   = 7f;
+            case "인사팀":
+                chaseSpeed      = enemy.move_Speed * 2;
                 minDistance     = 0f;
                 maxChaseRange   = Mathf.Infinity;
                 break;
 
-            case MonsterType.Cautious:
-                detectionRadius = 8f;
-                chaseSpeed      = 10f;
-                rotationSpeed   = 3f;
+            case "법무팀":
+                chaseSpeed      = enemy.move_Speed * 2;
                 minDistance     = 15f;
                 maxChaseRange   = Mathf.Infinity;
-                break;
-
-            case MonsterType.Wander:
-                // Wander는 플레이어 탐지 무시
                 break;
         }
     }
@@ -123,11 +111,11 @@ public class EnemyAI : MonoBehaviour
     {
         switch (monsterType)
         {
-            case MonsterType.Aggressive:
+            case "인사팀":
                 MoveTowards(player.position);
                 break;
 
-            case MonsterType.Cautious:
+            case "법무팀":
                 if (dist > minDistance) MoveTowards(player.position);
                 else                    MoveTowardsAway(player.position);
                 break;
