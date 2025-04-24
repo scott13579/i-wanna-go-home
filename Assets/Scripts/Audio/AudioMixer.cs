@@ -3,37 +3,31 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class SoundMixer : MonoBehaviour
-{
-    public AudioMixer mixer;
+public class AudioMixer : MonoBehaviour {
+    public UnityEngine.Audio.AudioMixer mixer;
 
     private const string BGM_PARAM = "BGMVolume";
     private const string SFX_PARAM = "SFXVolume";
 
-    private void Awake()
-    {
-        if (mixer == null)
-        {
-            mixer = Resources.Load<AudioMixer>("Audio/MainAudioMixer"); // Resources 폴더 안에 있는 .mixer 파일
+    private void Awake() {
+        if (mixer == null) {
+            mixer = Resources.Load<UnityEngine.Audio.AudioMixer>("Audio/MainAudioMixer"); // Resources 폴더 안에 있는 .mixer 파일
             if (mixer == null)
                 Debug.LogError("AudioMixer not found! Make sure 'MainAudioMixer.mixer' is in the Resources folder.");
         }
     }
 
-    public void SetBGMVolume(float linearVolume)
-    {
+    public void SetBGMVolume(float linearVolume) {
         float dB = Mathf.Log10(Mathf.Clamp(linearVolume, 0.0001f, 1f)) * 20;
         mixer.SetFloat(BGM_PARAM, dB);
     }
 
-    public void SetSFXVolume(float linearVolume)
-    {
+    public void SetSFXVolume(float linearVolume) {
         float dB = Mathf.Log10(Mathf.Clamp(linearVolume, 0.0001f, 1f)) * 20;
         mixer.SetFloat(SFX_PARAM, dB);
     }
 
-    public float GetSFXVolume()
-    {
+    public float GetSFXVolume() {
         mixer.GetFloat(SFX_PARAM, out float dB);
         return Mathf.Pow(10, dB / 20);
     }
