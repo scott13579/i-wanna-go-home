@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CharacterSelectTest : MonoBehaviour
+public class CharacterSelectControllerTest : MonoBehaviour
 {
     [SerializeField] private Button character1Button;
 

@@ -31,7 +31,7 @@ public class GameManager : MonoSingleton<GameManager>
     void GameStart()
     {
         // 게임 초기화
-        characterSelectManager = null; // 캐릭터 선택 매니저 제거
+        DestroyMonoManager(ref characterSelectManager); // 캐릭터 선택 매니저 제거
         gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
         DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
@@ -48,7 +48,7 @@ public class GameManager : MonoSingleton<GameManager>
 
     void CharacterSelectShowBeforeStart() // 캐릭터 선택
     {
-        characterSelectManager = new CharacterSelectManager();
+        characterSelectManager = CreateMonoManagerObject<CharacterSelectManager>("CharacterSelectManager");
 
         characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
     }
