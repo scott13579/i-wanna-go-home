@@ -1,28 +1,32 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameInputHandler : MonoBehaviour
 {
     private void Update()
     {
-        // 일시정지 메뉴 열고 닫기
+        // ESC → 일시정지 메뉴
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            // TODO: 게임 일시정지 시키기
             var pauseMenu = UIManager.Instance.GetPanel<PauseMenuController>(UIPanelType.PauseMenuPanel);
             if (pauseMenu != null)
-            {
-                // TODO: 게임 일시정지
-                pauseMenu.Toggle(); // 열려있으면 닫고, 닫혀있으면 열기
-            }
+                pauseMenu.Toggle();
         }
-        
-        // test용으로 상점 열고 닫기
+
+        // FIXME: Space → 상점
         if (Input.GetKeyDown(KeyCode.Space))
         {
             var shopPanel = UIManager.Instance.GetPanel<ShopPanelController>(UIPanelType.ShopPanel);
             if (shopPanel != null)
-            {
                 shopPanel.Toggle();
-            }
+        }
+
+        // A키 → GameEndScene 로딩 (로딩 씬 경유)
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            SceneTransitionData.NextScene = "End Scene";
+            SceneManager.LoadScene("Loading Scene");
         }
     }
 }

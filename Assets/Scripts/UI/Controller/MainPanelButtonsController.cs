@@ -1,48 +1,21 @@
 ﻿using DG.Tweening;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MainPanelButtonsController : MonoBehaviour
 {
-    // private RectTransform inventoryPanel;
-    // private RectTransform settingsPanel;
-    //
-    //
-    // [SerializeField] private float slideDistance = 2000f;
-    // [SerializeField] private float duration = 0.3f;
-    //
-    // private void Start()
-    // {
-    //     // UIManager로부터 RectTransform 받아오기
-    //     inventoryPanel = UIManager.Instance.GetPanel<RectTransform>(UIPanelType.InventoryPanel);
-    //     settingsPanel = UIManager.Instance.GetPanel<RectTransform>(UIPanelType.SettingsPanel);
-    // }
-    //
-    // public void onClickGameStartButton()
-    // {
-    //     SceneLoader.Instance.LoadScene("TestGameLoadingScene");
-    // }
-    //
-    // public void onClickInventoryButton()
-    // {
-    //     inventoryPanel.DOAnchorPos(Vector2.zero, duration)
-    //         .SetEase(Ease.OutBack, overshoot: 1.0f); // 패널 튕기는 강도 조절
-    // }
-    //
-    // public void onClickSettingsButton()
-    // {
-    //     settingsPanel.DOAnchorPos(Vector2.zero, duration)
-    //         .SetEase(Ease.OutBack, overshoot: 1.0f);
-    // }
-    
     private void Update()
     {
-        // 마우스 or 키보드 어떤 것이든 입력을 받으면 메인 패널 변환
+        // FIXME: 마우스, 키보드, 터치 아무 입력이나 감지 시
         if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.touchCount > 0)
         {
-            // TODO: Touch to Start! --> 메인 메뉴 UI표시
-            // 일단은 LoadingScene이후 게임 씬으로 전환으로 구현
             Debug.Log("씬 전환");
-            SceneLoader.Instance.LoadScene("Prototype Loading");
+
+            // 다음 목적지 설정 (ex: select 씬, game 씬, end 씬)
+            SceneTransitionData.NextScene = "Char Select Scene";
+
+            // 로딩씬 호출
+            SceneManager.LoadScene("Loading Scene");
         }
     }
 }

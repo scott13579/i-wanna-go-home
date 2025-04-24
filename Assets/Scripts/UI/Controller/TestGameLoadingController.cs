@@ -2,16 +2,9 @@
 using UnityEngine.UI;
 using System.Collections;
 
-public static class SceneTransitionData
-{
-    public static string PreviousScene;
-    public static string NextScene;
-}
-
 public class TestGameLoadingController : MonoBehaviour
 {
     [SerializeField] private Image fadeImage;
-
     private string sceneToLoad;
 
     private void Start()
@@ -22,19 +15,14 @@ public class TestGameLoadingController : MonoBehaviour
 
     private void DetermineNextScene()
     {
-        // 이전 씬 기준으로 다음 씬 설정
-        if (SceneTransitionData.PreviousScene == "Prototype Main")
+        if (!string.IsNullOrEmpty(SceneTransitionData.NextScene))
         {
-            sceneToLoad = "Prototype Select";
-        }
-        else if (SceneTransitionData.PreviousScene == "Prototype Select")
-        {
-            sceneToLoad = "Prototype Game";
+            sceneToLoad = SceneTransitionData.NextScene;
         }
         else
         {
-            Debug.LogWarning("이전 씬을 인식할 수 없습니다. 기본 씬으로 이동합니다.");
-            sceneToLoad = "Prototype Main";
+            Debug.LogError("SceneTransitionData.NextScene이 설정되지 않았습니다! 기본 씬으로 이동합니다.");
+            sceneToLoad = "Main Scene"; // fallback
         }
     }
 
@@ -52,6 +40,9 @@ public class TestGameLoadingController : MonoBehaviour
         yield return FadeOut(1.0f);
 
         SceneLoader.Instance.ActivatePreloadedScene();
+
+        // ✅ 다음 이동을 위해 초기화
+        SceneTransitionData.Reset();
     }
 
     private IEnumerator FadeIn(float duration)

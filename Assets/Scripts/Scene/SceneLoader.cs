@@ -8,6 +8,9 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
     private bool preloadDone = false;
     private string preloadedSceneName; // ✅ 프리로드된 씬 이름 저장용
 
+    /// <summary>
+    /// 비동기 씬 전환 + UIContext 세팅
+    /// </summary>
     public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null)
     {
         // 1. 로딩 화면 띄우기
@@ -29,13 +32,17 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         // LoadingUI.Instance.Hide();
     }
 
+    /// <summary>
+    /// 간단한 동기 로딩 → UIContext 자동 적용
+    /// </summary>
     public void LoadScene(string sceneName)
     {
-        // 현재 씬 이름을 저장
-        SceneTransitionData.PreviousScene = SceneManager.GetActiveScene().name;
         StartCoroutine(LoadSceneAsync(sceneName, GetContextForScene(sceneName)));
     }
 
+    /// <summary>
+    /// 미리 씬 로딩 준비 (씬 전환 없이 백그라운드 로드)
+    /// </summary>
     public void PreloadScene(string sceneName)
     {
         if (preloadOperation != null) return;
@@ -60,8 +67,14 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         preloadDone = true;
     }
 
+    /// <summary>
+    /// 외부에서 로딩 완료 여부 확인
+    /// </summary>
     public bool IsPreloadComplete() => preloadDone;
 
+    /// <summary>
+    /// 미리 로드된 씬을 실제로 전환
+    /// </summary>
     public void ActivatePreloadedScene()
     {
         Debug.Log("[SceneLoader] ActivatePreloadedScene 호출됨");
@@ -78,8 +91,7 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
             return;
         }
 
-        // ✅ 자동으로 UIContext 적용
-        var context = GetContextForScene(preloadedSceneName);
+        var context = GetContextForScene(preloadedSceneName); // ✅ 자동으로 UIContext 적용
         StartCoroutine(ActivatePreloadedSceneAsync(context));
     }
 
@@ -107,15 +119,22 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         preloadOperation = null;
         preloadDone = false;
         preloadedSceneName = null;
+
+        // 🔄 구조 정리용: 다음 전환 시 영향 없도록 초기화
+        SceneTransitionData.Reset();
     }
 
+    /// <summary>
+    /// 씬 이름에 따른 UIContext 매핑
+    /// </summary>
     private IUIPanelProvider GetContextForScene(string sceneName)
     {
         return sceneName switch
         {
-            "Prototype Main"   => new LobbyUIContext(),
-            "Prototype Select" => new SelectUIContext(),
-            "Prototype Game"   => new GameUIContext(),
+            "Main Scene"   => new LobbyUIContext(),
+            "Char Select Scene" => new SelectUIContext(),
+            "Game Scene"   => new GameUIContext(),
+            "End Scene" => new EndUIContext(),
             _ => null
         };
     }
