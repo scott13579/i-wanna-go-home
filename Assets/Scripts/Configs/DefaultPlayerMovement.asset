@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af9bd8ffdfd14fcba0a2de0376e24193, type: 3}
   m_Name: DefaultPlayerMovement
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 20
+  jumpForce: 5

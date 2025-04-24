@@ -1,76 +1,194 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
+public enum MonsterType
+{
+    Aggressive,   // 무조건 달려들기
+    Cautious,     // 너무 가까이 붙으면 후퇴
+    Wander        // 탐지 없이 랜덤으로 돌아다니기
+}
 
 public class EnemyAI : MonoBehaviour
 {
-    [Header("감지 및 추적 설정")]
-    [Tooltip("플레이어를 감지하는 반경")]
+    [Header("몬스터 설정")]
+    public MonsterType monsterType;
+
+    [Header("공통 파라미터")]
     public float detectionRadius = 10f;
-    [Tooltip("추적 시 이동 속도")]
-    public float chaseSpeed = 3f;
-    [Tooltip("회전 속도")]
-    public float rotationSpeed = 5f;
-    // 플레이어 Transform 캐싱
+    public float chaseSpeed      = 3f;
+    public float rotationSpeed   = 5f;
+
+    [Header("Cautious/Shooter 전용")]
+    public float minDistance = 0f;         
+    private float maxChaseRange = Mathf.Infinity;
+
+    [Header("Wander Settings")]
+    [Tooltip("랜덤 워크 반경")]
+    public float wanderRadius   = 5f;
+    [Tooltip("목표 지점 변경 주기 (초)")]
+    public float wanderInterval = 3f;
+
     private Transform player;
+    private float wanderTimer;
+    private Vector3 wanderTarget;
 
     void Start()
     {
         FindPlayer();
+        InitializeParameters();
+
+        if (monsterType == MonsterType.Wander)
+        {
+            wanderTimer = 0f;         // 즉시 목표 갱신
+            PickNewWanderTarget();
+        }
     }
 
     void Update()
     {
-        ChasePlayer();
+        if (monsterType == MonsterType.Wander)
+        {
+            UpdateWander();
+            return;
+        }
+
+        if (!IsPlayerAvailable()) return;
+
+        float dist = GetDistanceToPlayer();
+        //if (dist > detectionRadius) return;  // 탐지 범위 밖
+
+        HandleRotationTowards(player.position);
+        HandleMovement(dist);
     }
 
-    void FindPlayer()
+    #region ▶ 초기화 함수들
+    private void FindPlayer()
     {
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
+        var p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null) player = p.transform;
+        else Debug.LogWarning("EnemyAI: 'Player' 태그 오브젝트를 찾지 못했습니다.");
+    }
+
+    private void InitializeParameters()
+    {
+        switch (monsterType)
         {
-            Debug.LogWarning("EnemyAI: 'Player' 태그를 가진 오브젝트를 찾음.");
-            player = playerObj.transform;
+            case MonsterType.Aggressive:
+                detectionRadius = 12f;
+                chaseSpeed      = 15f;
+                rotationSpeed   = 7f;
+                minDistance     = 0f;
+                maxChaseRange   = Mathf.Infinity;
+                break;
+
+            case MonsterType.Cautious:
+                detectionRadius = 8f;
+                chaseSpeed      = 10f;
+                rotationSpeed   = 3f;
+                minDistance     = 15f;
+                maxChaseRange   = Mathf.Infinity;
+                break;
+
+            case MonsterType.Wander:
+                // Wander는 플레이어 탐지 무시
+                break;
+        }
+    }
+    #endregion
+
+    #region ▶ 일반 이동 함수들
+    private bool IsPlayerAvailable()
+    {
+        return player != null;
+    }
+
+    private float GetDistanceToPlayer()
+    {
+        return Vector3.Distance(transform.position, player.position);
+    }
+
+    private void HandleRotationTowards(Vector3 targetPos)
+    {
+        Vector3 dir = (targetPos - transform.position).normalized;
+        if (dir.sqrMagnitude < 0.001f) return;
+
+        Quaternion tgt = Quaternion.LookRotation(dir);
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            tgt,
+            rotationSpeed * Time.deltaTime
+        );
+    }
+
+    private void HandleMovement(float dist)
+    {
+        switch (monsterType)
+        {
+            case MonsterType.Aggressive:
+                MoveTowards(player.position);
+                break;
+
+            case MonsterType.Cautious:
+                if (dist > minDistance) MoveTowards(player.position);
+                else                    MoveTowardsAway(player.position);
+                break;
+        }
+    }
+
+    private void MoveTowards(Vector3 target)
+    {
+        transform.position = Vector3.MoveTowards(transform.position,
+            target,
+            chaseSpeed * Time.deltaTime
+        );
+    }
+
+    private void MoveTowardsAway(Vector3 target)
+    {
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            target,
+            -chaseSpeed * Time.deltaTime
+        );
+    }
+    #endregion
+
+    #region ▶ Wander 전용 함수들
+    private void UpdateWander()
+    {
+        wanderTimer -= Time.deltaTime;
+        if (wanderTimer <= 0f || Vector3.Distance(transform.position, wanderTarget) < 0.2f)
+            PickNewWanderTarget();
+
+        HandleRotationTowards(wanderTarget);
+        MoveTowards(wanderTarget);
+    }
+
+    private void PickNewWanderTarget()
+    {
+        wanderTimer = wanderInterval;
+        Vector2 rand = Random.insideUnitCircle * wanderRadius;
+        wanderTarget = transform.position + new Vector3(rand.x, 0f, rand.y);
+    }
+    #endregion
+
+    // 에디터 상 항상 시각화
+    void OnDrawGizmos()
+    {/*
+        if (monsterType == MonsterType.Wander)
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(transform.position, wanderRadius);
         }
         else
-            Debug.LogWarning("EnemyAI: 'Player' 태그를 가진 오브젝트를 찾지 못했습니다.");
-    }
-
-    void ChasePlayer()
-    {
-        if (player == null) return;
-
-        float distance = Vector3.Distance(transform.position, player.position);
-
-        // 감지 반경 내에 들어오면 무조건 추적
-        if (distance <= detectionRadius)
         {
-            Vector3 direction = player.position - transform.position;
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, detectionRadius);
 
-            // 방향 벡터가 충분히 크면 회전
-            if (direction.sqrMagnitude > 0.001f)
+            if (monsterType == MonsterType.Cautious || monsterType == MonsterType.Shooter)
             {
-                Quaternion targetRot = Quaternion.LookRotation(direction.normalized);
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    targetRot,
-                    rotationSpeed * Time.deltaTime
-                );
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(transform.position, minDistance);
             }
-
-            // 플레이어 위치로 계속 이동
-            transform.position = Vector3.MoveTowards(
-                transform.position,
-                player.position,
-                chaseSpeed * Time.deltaTime
-            );
-        }
-    }
-
-    // 편의용: 에디터에서 감지 반경 확인
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+        }*/
     }
 }
