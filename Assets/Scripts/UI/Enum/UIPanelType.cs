@@ -14,6 +14,10 @@
     // Select UI
     SelectPanel,
     
+    // End UI
+    VictoryPanel,
+    FailPanel,
+    
     
     InventoryPanel,
     
