@@ -4,8 +4,8 @@ using DG.Tweening;
 
 public class PopupPanelController : MonoBehaviour
 {
-    [SerializeField] private float slideDistance = 2000f;
-    [SerializeField] private float duration = 0.3f;
+    [SerializeField] private float scaleDuration = 0.25f;
+    [SerializeField] private float easeOvershoot = 1.2f;
 
     private RectTransform rectTransform;
 
@@ -13,10 +13,25 @@ public class PopupPanelController : MonoBehaviour
     {
         rectTransform = GetComponent<RectTransform>();
     }
-    
-    public void ClosePopup()
+
+    private void OnEnable() => OpenPopup();
+
+    private void OpenPopup()
     {
-        rectTransform.DOAnchorPos(new Vector2(0, -slideDistance), duration)
-            .SetEase(Ease.InBack, overshoot: 1.0f); // 퇴장 시 튕김 적게
+        // 초기 위치 및 크기 설정
+        rectTransform.localScale = Vector3.zero;
+        rectTransform.anchoredPosition = Vector2.zero;
+
+        // 팝업 등장 애니메이션
+        rectTransform.DOScale(Vector3.one, scaleDuration)
+            .SetEase(Ease.OutBack, easeOvershoot);
+    }
+
+    private void ClosePopup()
+    {
+        // 팝업 퇴장 애니메이션
+        rectTransform.DOScale(Vector3.zero, scaleDuration)
+            .SetEase(Ease.InBack, easeOvershoot)
+            .OnComplete(() => gameObject.SetActive(false));
     }
 }
