@@ -7,9 +7,6 @@ public class PlayerGlobalDataManager : MonoSingleton<PlayerGlobalDataManager>
 {
     PlayerGlobalData data = new();
 
-   // string savePath => Path.Combine(Application.persistentDataPath, "playerData.json");
-
-
     private void Start() 
     {
         DontDestroyOnLoad(this);

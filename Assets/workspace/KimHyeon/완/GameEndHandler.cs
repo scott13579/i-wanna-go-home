@@ -22,6 +22,7 @@ public class GameEndHandler
         // SceneLoader.Instance.LoadScene();
         // TODO 클리어 결과창 - 처지 적 종류와 수, 플레이 타임, 보유 템, 스탯 등
         
+        //PlayerGlobalDataManager.Instance.Save
     }
 
     public void RestartGameToSameCharacter()
