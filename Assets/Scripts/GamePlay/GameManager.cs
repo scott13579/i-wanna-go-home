@@ -103,8 +103,8 @@ public class GameManager : MonoSingleton<GameManager>
     {
         if(stageResult) // 스테이지 승리 시
         {
-            RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
-            // TODO 시간 텀이나 버튼 등으로 상점 패널 보이기
+            // RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
+            
             OpenShop();
         }
 
