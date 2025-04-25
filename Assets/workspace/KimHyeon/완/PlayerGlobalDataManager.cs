@@ -1,15 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.IO;
-
 
 
 public class PlayerGlobalDataManager : MonoSingleton<PlayerGlobalDataManager>
 {
     PlayerGlobalData data = new();
 
-    string savePath => Path.Combine(Application.persistentDataPath, "playerData.json");
+   // string savePath => Path.Combine(Application.persistentDataPath, "playerData.json");
 
 
     private void Start() 
@@ -24,54 +22,32 @@ public class PlayerGlobalDataManager : MonoSingleton<PlayerGlobalDataManager>
         // 글로벌 데이터 저장
         data.unlockedCharacterNames = unlockCharName;
         data.gem = gem;
-
-        JsonSaved();
+        JsonDataHandler.Save(data, "playerData");
     }
 
-    void JsonSaved()
-    {
-        string json = JsonUtility.ToJson(data, true); // pretty print
-        File.WriteAllText(savePath, json);
-        Debug.Log($"저장됨: {savePath}");
-    }
 
     // 캐릭터 해금 업데이트
     public void UnlockCharUpdate(string unlockCharName)
     {
         data.unlockedCharacterNames.Add(unlockCharName);
-
-        JsonSaved();
+        JsonDataHandler.Save(data, "playerData");
     }
 
     // 젬 업데이트
     public void GemUpdate(int gem)
     {
         data.gem = gem;
-
-        JsonSaved();
+        JsonDataHandler.Save(data, "playerData");
     }
 
-    
 
-
-
-    public void LoadData() // 게임 처음 시작 시 로드
+    public void LoadData()
     {
-        if (File.Exists(savePath))
+        data = JsonDataHandler.Load<PlayerGlobalData>("playerData");
+        if (data.unlockedCharacterNames.Count == 0)
         {
-            string json = File.ReadAllText(savePath);
-            data = JsonUtility.FromJson<PlayerGlobalData>(json);
-
-            Debug.Log($"불러옴: {savePath}");
-        }
-        else
-        {
-            Debug.LogWarning("저장된 파일이 없습니다. 기본값 사용.");
-            // 기본값 지정
-            
-            List<string> tempUnlockCharName = new List<string>();
-            tempUnlockCharName.Add("Character_Default"); // TODO 기본 캐릭터 이름 확인, 상수화
-            SaveData(tempUnlockCharName);
+            data.unlockedCharacterNames.Add("Character_Default");
+            SaveData(data.unlockedCharacterNames);
         }
     }
 }
