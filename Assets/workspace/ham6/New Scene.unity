@@ -943,7 +943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &384643511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1612,6 +1612,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 100066, guid: 7b10bd239bd6ca94e8fd30395b8a7d93, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 400066, guid: 7b10bd239bd6ca94e8fd30395b8a7d93, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1735,7 +1739,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 84
+  m_Constraints: 116
   m_CollisionDetection: 0
 --- !u!136 &711349969
 CapsuleCollider:
@@ -2877,7 +2881,7 @@ GameObject:
   - component: {fileID: 1375128108}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3072,7 +3076,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   loadCSVGeneric: {fileID: 1634836800}
   soContainer: {fileID: 11400000, guid: 9288852bd85b17c4d80f1a80b50d69ce, type: 2}
-  csvFiles: []
+  csvFiles:
+  - {fileID: 4900000, guid: 0d16d43fe1758d140a467d575c61701f, type: 3}
+  - {fileID: 4900000, guid: 67273cd8e5d72de41b7f5032d4c7d26a, type: 3}
+  - {fileID: 4900000, guid: 25fa1949ec16179458ec8ef2df3ec764, type: 3}
+  - {fileID: 4900000, guid: f1fa4219f747c48448740be75c6277f7, type: 3}
+  - {fileID: 4900000, guid: cf8e5c160884421448641dd886e356f3, type: 3}
+  - {fileID: 4900000, guid: 84bf997cdd74863429c7bba69a8eda54, type: 3}
 --- !u!4 &1634836799
 Transform:
   m_ObjectHideFlags: 0
@@ -3744,7 +3754,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2132535089
 MonoBehaviour:
   m_ObjectHideFlags: 0
