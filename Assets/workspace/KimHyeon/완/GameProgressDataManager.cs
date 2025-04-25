@@ -26,9 +26,7 @@ public class GameProgressDataManager
 
     #region 동적 데이터 : Json 방식 (처음부터 게임 새로 시작 시 초기화)
     public int coin { get; private set; } // 재화
-
-
-   
+       
     public int shopLevel { get; private set; } // 상점 레벨
 
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
@@ -38,13 +36,7 @@ public class GameProgressDataManager
 
     public GameProgressDataManager() 
     {
-        coin = 0;
-        shopLevel = 0;
-        
-
-
-        stageDifficultyLevel = 0;
-
+        // SO 
         dynamicCharacterDataSO = Resources.Load<CharacterDataSO>("DynamicSO/DynamicCharacterDataSO");
         inventoryItemDataSO = Resources.Load<ItemDataSO>("DynamicSO/InventoryItemDataSO");
         inventoryWeaponDataSO = Resources.Load<WeaponDataSO>("DynamicSO/InventoryWeaponDataSO");
@@ -52,12 +44,39 @@ public class GameProgressDataManager
         placedEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/PlacedEnemyDataSO");
 
         // 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
-        CharacterInfoLoad();
+        AllSOInfoLoad();
+
+
+
+        // Json
+        coin = 0;
+        shopLevel = 0;
+        stageDifficultyLevel = 0;
+
     }
 
 
+    #region 데이터 유지 관련 
 
-    #region 동적 데이터 : 플레이어 데이터 세팅 관련 (로드, 저장)
+    public void AllSOInfoLoad()
+    {
+        // TODO 새로운 게임이 아니라면 기존에 다이나믹 csv로 저장된 목록 불러오기
+        
+        // 로드해서 각 SO에 등록
+
+    }
+
+    // 모든 동적 SO 데이터 저장 (변동시) ex) 아이템 구매 등
+    public void AllSOInfoSave()
+    {
+        // TODO 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
+    }
+
+    // TODO (처음 부터 시작 시 초기화 하는 기능 필요)
+
+    #endregion
+
+    #region 동적 데이터 : 플레이어 데이터 세팅
     // 캐릭터 데이터 원본 유지를 위해 다이나믹 SO로 별도 복사해서 사용
     public void SetCharacter(CharacterData characterData)
     {
@@ -84,16 +103,8 @@ public class GameProgressDataManager
 
     }
 
-    public void CharacterInfoSave() // TODO 게임이 완전히 종료되지 않았다면 변동할때마다 저장
-    {
-        // currentCharacterData 익스포트해서 csv에 저장
-    }
+   
 
-    public void CharacterInfoLoad() // TODO 이어할 기록이 있다면 불러오기
-    {
-        // dynamicCharacterDataSO가 로드할 csv 내용이 있다면
-        // 로드해서 currentCharacterData에 등록
-    }
     #endregion
 
 
