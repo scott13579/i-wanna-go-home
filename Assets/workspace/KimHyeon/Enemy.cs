@@ -8,6 +8,10 @@ public class Enemy : MonoBehaviour
     public int maxHp;
     public float attackPower;
     public float spawnCoolTime;
+    public float move_Speed;
+    public float gold_Drop;
+    public string enemy_Type;
+
 
     public void Init(EnemyData enemyData)
     {
@@ -15,6 +19,9 @@ public class Enemy : MonoBehaviour
         maxHp = (int)enemyData.Enemy_Health;
         attackPower = enemyData.Enemy_Attack_Power;   
         spawnCoolTime = enemyData.Enemy_Respawn_Interval;
+        move_Speed = enemyData.Enemy_Move_Speed;
+        gold_Drop = enemyData.Enemy_Gold_Drop;
+        enemy_Type = enemyData.Enemy_Type;
         // 여기서 ScriptableObject 로부터 데이터 초기화할 수도 있음
     }
 

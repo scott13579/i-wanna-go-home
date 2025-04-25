@@ -10,6 +10,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
+    CharacterSelectManager characterSelectManager;  // 최초 캐릭터 선택 객체 생성
     GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
     DetailPopupManager detailPopupManager; // 상세 팝업을 관리할 객체
@@ -17,7 +18,6 @@ public class GameManager : MonoSingleton<GameManager>
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
-    Timer timer; // 하나의 스테이지에서 사용되는 타이머 객체
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
 
     #region 게임 시작과 종료 (하나의 회차)
@@ -30,6 +30,7 @@ public class GameManager : MonoSingleton<GameManager>
     void GameStart()
     {
         // 게임 초기화
+        DestroyMonoManager(ref characterSelectManager); // 캐릭터 선택 매니저 제거
         gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
         DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
@@ -46,7 +47,7 @@ public class GameManager : MonoSingleton<GameManager>
 
     void CharacterSelectShowBeforeStart() // 캐릭터 선택
     {
-        CharacterSelectManager characterSelectManager = new CharacterSelectManager(); // 최초 캐릭터 선택 객체 생성
+        characterSelectManager = CreateMonoManagerObject<CharacterSelectManager>("CharacterSelectManager");
 
         characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
     }
@@ -92,8 +93,7 @@ public class GameManager : MonoSingleton<GameManager>
 
         currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
         
-        timer = CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
-        timer.Init(currentStageManager);
+     
 
         // TODO 게임 씬으로 이동(로딩)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
@@ -116,7 +116,6 @@ public class GameManager : MonoSingleton<GameManager>
         }
 
         DestroyMonoManager(ref currentStageManager); // 스테이지 매니저 제거
-        DestroyMonoManager(ref timer); // 스테이지 타이머 제거
     }
 
     #endregion
@@ -130,7 +129,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 
         // 상점 매니저 생성
-        shopManager = new ShopManager();
+        shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
         shopManager.ShopOpen(gameProgressDataManager); // 상점 열기
     }
 
@@ -139,7 +138,7 @@ public class GameManager : MonoSingleton<GameManager>
         currentState = GameState.Playing;
 
 
-        shopManager = null;
+        DestroyMonoManager(ref shopManager);
 
 
         // 스테이지 전환

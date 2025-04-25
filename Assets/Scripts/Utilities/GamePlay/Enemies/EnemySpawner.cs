@@ -111,7 +111,7 @@ public class EnemySpawner : MonoBehaviour
 
     Vector3 GetRandomSpawnPoint() // TODO 전체 맵에서 랜덤 좌표 - 맵 크기 유동적
     {
-        return new Vector3(Random.Range(-5f, 5f), 0, Random.Range(-5f, 5f));
+        return new Vector3(Random.Range(-50f, 50f), 0, Random.Range(-50f, 50f));
     }
 
 
