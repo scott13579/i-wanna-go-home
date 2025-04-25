@@ -49,6 +49,7 @@ public class GameProgressDataManager
     {
         if (currentCharacterData == null) // 저장된 캐릭터 정보가 없을때
         {
+            // SO 방식 캐릭터 정보 관리 생성
             CharacterData cloneData = new CharacterData
             {
                 ID = characterData.ID,
