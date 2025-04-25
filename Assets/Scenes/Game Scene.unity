@@ -9270,7 +9270,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &392315104
 RectTransform:
   m_ObjectHideFlags: 0
@@ -52032,7 +52032,7 @@ PrefabInstance:
     - target: {fileID: 5140047493430024684, guid: bd358b4405219304ba6be8cfd87878db,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.00020405749
+      value: 0.00032020532
       objectReference: {fileID: 0}
     - target: {fileID: 5144538638718965018, guid: bd358b4405219304ba6be8cfd87878db,
         type: 3}
