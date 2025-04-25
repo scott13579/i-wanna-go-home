@@ -38,7 +38,7 @@ public class GameProgressDataManager
 
         stageDifficultyLevel = 0;
 
-        dynamicCharacterDataSO = Resources.Load<CharacterDataSO>("DynamicSO/DynamicCharacterData");
+        dynamicCharacterDataSO = Resources.Load<CharacterDataSO>("DynamicSO/DynamicCharacterDataSO");
 
         // 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
         CharacterInfoLoad();

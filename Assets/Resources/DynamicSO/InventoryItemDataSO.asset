@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2aea80b5576243ac89b38620e434554a, type: 3}
-  m_Name: DynamicCharacterData
+  m_Script: {fileID: 11500000, guid: beeeb2b68f6a48ebb48458c28a3387ab, type: 3}
+  m_Name: InventoryItemDataSO
   m_EditorClassIdentifier: 
-  characterList: []
+  itemList: []
