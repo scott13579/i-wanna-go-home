@@ -76,7 +76,19 @@ public class GameProgressDataManager
         // TODO 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
     }
 
-    // TODO (처음 부터 시작 시 초기화 하는 기능 필요)
+    // 처음 부터 시작 시 모든 다이나믹 데이터 초기화
+    public void ResetAllDynamicData()
+    {
+        dynamicCharacterDataSO.characterList.Clear();
+        inventoryItemDataSO.itemList.Clear();
+        inventoryWeaponDataSO.weaponList.Clear();
+        inventoryEnemyDataSO.enemyList.Clear();
+        placedEnemyDataSO.enemyList.Clear();
+
+        data = new GameProgressData(); // 진행 데이터 초기화
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
 
     #endregion
 
@@ -149,21 +161,30 @@ public class GameProgressDataManager
     #region 동적 데이터 저장 기능들
     public void ItemCreate_In_Inventory(ItemData itemData)
     {
-        // 아이템을 전용 인벤토리 SO에 추가
-        ItemData cloneData = new ItemData
+        // 아이템 amount 중첩 기능 추가
+        var existing = inventoryItemDataSO.itemList.FirstOrDefault(i => i.ID == itemData.ID);
+        if (existing != null)
         {
-            ID = itemData.ID,
-            Item_Name = itemData.Item_Name,
-            Item_Info = itemData.Item_Info,
-            Item_Base_Price = itemData.Item_Base_Price,
-            Item_Rarity = itemData.Item_Rarity,
-            Item_Stat = itemData.Item_Stat,
-            Item_Effect = itemData.Item_Effect
-        };
+            // TODO amount 해더 추가후 -> existing.Amount += itemData.Amount; // Amount 프로퍼티가 있다면
+        }
+        else
+        {
+            // 아이템을 전용 인벤토리 SO에 추가
+            ItemData cloneData = new ItemData
+            {
+                ID = itemData.ID,
+                Item_Name = itemData.Item_Name,
+                Item_Info = itemData.Item_Info,
+                Item_Base_Price = itemData.Item_Base_Price,
+                Item_Rarity = itemData.Item_Rarity,
+                Item_Stat = itemData.Item_Stat,
+                Item_Effect = itemData.Item_Effect
+            };
 
-        inventoryItemDataSO.itemList.Add(cloneData);
+            inventoryItemDataSO.itemList.Add(cloneData);
+        }
     }
-    // TODO 아이템 amount 중첩 기능 추가
+    
 
     public void WeaponCreate_In_Inventory(WeaponData weaponData)
     {
