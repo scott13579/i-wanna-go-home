@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class GameProgressDataManager
 {
+    // DynamicCharacterData dynamicCharacterData;
+
     #region 보유 아이템 데이터
     // 보유 아이템 데이터
     public int coin { get; private set; } // 재화
@@ -47,19 +49,19 @@ public class GameProgressDataManager
 
         stageDifficultyLevel = 0;
 
-       // allItemList = Resources.LoadAll<ItemData>("Items").ToList(); // 예: Resources/Items 폴더에 있는 모든 아이템 불러오기
-       // 무기와 적도
+        // TODO 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
     }
 
-    // 캐릭터 데이터 원본 유지를 위해 런타임 데이터로 별도 복사
+    // 캐릭터 데이터 원본 유지를 위해 다이나믹 SO로 별도 복사해서 사용
     public void SetCharacter(CharacterData characterData)
     {
-        
-         characterRuntimeData = new CharacterRuntimeData(
-             characterData.Character_Name,
-             (int)characterData.Character_Health,
-             characterData.Character_Attack_Power
-         );
+        //dynamicCharacterData.LoadFrom(characterData); // 복사본에 데이터 저장
+
+        //characterRuntimeData = new CharacterRuntimeData(
+        //    dynamicCharacterData.characterName,
+        //    dynamicCharacterData.health,
+        //    dynamicCharacterData.attackPower
+        //);
     }
 
 
