@@ -49,12 +49,10 @@ public class GameProgressDataManager
         inventoryEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/InventoryEnemyDataSO");
         placedEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/PlacedEnemyDataSO");
 
-        // 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
-        AllSOInfoLoad();
+        // 다이나믹 SO 로드
+        AllSOLoad();
 
-
-
-        // Json
+        // Json 로드
         data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
 
     }
@@ -62,7 +60,7 @@ public class GameProgressDataManager
 
     #region SO 데이터 유지 관련 
 
-    public void AllSOInfoLoad()
+    public void AllSOLoad()
     {
         // TODO 새로운 게임이 아니라면 기존에 다이나믹 csv로 저장된 목록 불러오기
         
@@ -71,7 +69,7 @@ public class GameProgressDataManager
     }
 
     // 모든 동적 SO 데이터 저장 (변동시) ex) 아이템 구매 등
-    public void AllSOInfoSave()
+    public void AllSOSave()
     {
         // TODO 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
     }
@@ -284,6 +282,11 @@ public class GameProgressDataManager
 
     #endregion
 
+
+
+
+    #region Json 동적 데이터 저장
+
     public void ShopLevelUp()
     {
         // 상점 레벨업
@@ -297,7 +300,7 @@ public class GameProgressDataManager
         data.coin += amount;
         JsonDataHandler.Save(data, "gameProgressData");
     }
-
+    #endregion
 }
 
 
