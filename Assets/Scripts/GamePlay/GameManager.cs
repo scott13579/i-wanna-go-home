@@ -216,3 +216,9 @@ public class GameManager : MonoSingleton<GameManager>
     #endregion
 }
 
+public enum StageClearType
+{
+    StageWin,
+    GameWin,
+    Lose
+}
