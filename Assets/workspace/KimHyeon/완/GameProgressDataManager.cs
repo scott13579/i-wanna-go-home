@@ -6,7 +6,9 @@ using UnityEngine;
 
 public class GameProgressDataManager
 {
-    // DynamicCharacterData dynamicCharacterData;
+    // 런타임 캐릭터 정보를 저장할 SO 방식
+    CharacterDataSO dynamicCharacterDataSO;
+    CharacterData currentCharacterData;
 
     #region 보유 아이템 데이터
     // 보유 아이템 데이터
@@ -27,19 +29,6 @@ public class GameProgressDataManager
     #endregion
 
 
-    // 스테이지 데이터
-    //public List<ItemData> allItemList = new();
-    //public List<MonsterData> allMonsterList = new();
-    // 필요에 따라 추가 가능
-
-
-
-
-   
-
-    // 현재 플레이 중인 실시간 데이터 (HP 등)
-    public CharacterRuntimeData characterRuntimeData { get; private set; }
-
     public GameProgressDataManager() 
     {
         coin = 0;
@@ -49,20 +38,78 @@ public class GameProgressDataManager
 
         stageDifficultyLevel = 0;
 
-        // TODO 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
+        // 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
+        CharacterInfoLoad();
     }
 
     // 캐릭터 데이터 원본 유지를 위해 다이나믹 SO로 별도 복사해서 사용
     public void SetCharacter(CharacterData characterData)
     {
-        //dynamicCharacterData.LoadFrom(characterData); // 복사본에 데이터 저장
+        if (currentCharacterData == null) // 저장된 캐릭터 정보가 없을때
+        {
+            CharacterData cloneData = new CharacterData
+            {
+                ID = characterData.ID,
+                Character_Name = characterData.Character_Name,
+                Character_Info = characterData.Character_Info,
+                Character_Health = characterData.Character_Health,
+                Character_Move_Speed = characterData.Character_Move_Speed,
+                Character_Attack_Speed = characterData.Character_Attack_Speed,
+                Character_Attack_Power = characterData.Character_Attack_Power,
+                Character_Range = characterData.Character_Range,
+                Character_Default_Weapon = characterData.Character_Default_Weapon
+            };
 
-        //characterRuntimeData = new CharacterRuntimeData(
-        //    dynamicCharacterData.characterName,
-        //    dynamicCharacterData.health,
-        //    dynamicCharacterData.attackPower
-        //);
+            dynamicCharacterDataSO.characterList.Add(cloneData);
+            currentCharacterData = dynamicCharacterDataSO.FindCharacter(cloneData.ID);
+
+        }
+
+
     }
+
+    public void CharacterInfoSave()
+    {
+        // currentCharacterData 익스포트해서 csv에 저장
+    }
+
+    public void CharacterInfoLoad()
+    {
+        // dynamicCharacterDataSO가 로드할 csv 내용이 있다면
+        // 로드해서 currentCharacterData에 등록
+    }
+
+
+
+    #region 런타임 플레이어 데이터
+
+    // currentCharacterData 직접 수정하는 방식으로 사용
+
+
+    //public void TakeDamage(int damage) // 피해 받기
+    //{
+    //    currentHp = Mathf.Max(0, currentHp - damage);
+    //}
+
+    //public void Heal(int amount) // 회복
+    //{
+    //    currentHp = Mathf.Min(maxHp, currentHp + amount);
+    //}
+
+    //public void UpdateAttackPower(float attackPowerPlus) // 캐릭터 공격력 증가
+    //{
+    //    attackPower += attackPowerPlus;
+    //}
+
+    //public void SetMaxHp(int newMaxHp) // 최대 체력 증가
+    //{
+    //    maxHp = newMaxHp;
+    //    currentHp = Mathf.Min(currentHp, maxHp); // 현재 HP가 maxHp를 초과하지 않도록 설정
+    //}
+
+    #endregion
+
+
 
 
     //ItemData FindItemByName(string itemKey) // 아이템 찾기

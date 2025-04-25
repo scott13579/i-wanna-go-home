@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Serialization;
 
@@ -9,6 +9,7 @@ public class SOContainer : ScriptableObject {
     public ItemDataSO itemData;
     public CharacterDataSO characterData;
     public EnemyDataSO enemyData;
+    public EnemyDataSO dynamicEnemyData;
     public BossDataSO bossData;
     public SynergyDataSO synergyData;
 }
