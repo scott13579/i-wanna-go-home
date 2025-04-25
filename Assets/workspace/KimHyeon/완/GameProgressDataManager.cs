@@ -4,6 +4,15 @@ using System.Linq;
 using UnityEngine;
 
 
+[System.Serializable]
+public class GameProgressData
+{
+    public int coin = 0;
+    public int shopLevel = 1;
+    public int stageDifficultyLevel = 0; // 승천 난이도 레벨
+}
+
+
 public class GameProgressDataManager
 {
     // 런타임 캐릭터 정보를 저장할 SO 
@@ -25,12 +34,9 @@ public class GameProgressDataManager
 
 
     #region 동적 데이터 : Json 방식 (처음부터 게임 새로 시작 시 초기화)
-    public int coin { get; private set; } // 재화
-       
-    public int shopLevel { get; private set; } // 상점 레벨
 
-    public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
-
+    GameProgressData data = new();
+    
     #endregion
 
 
@@ -49,9 +55,7 @@ public class GameProgressDataManager
 
 
         // Json
-        coin = 0;
-        shopLevel = 0;
-        stageDifficultyLevel = 0;
+        data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
 
     }
 
@@ -262,12 +266,15 @@ public class GameProgressDataManager
     public void ShopLevelUp()
     {
         // 상점 레벨업
+        data.shopLevel++;
+        JsonDataHandler.Save(data, "gameProgressData");
     }
 
 
     public void AddCoin(int amount)
     {
-        
+        data.coin += amount;
+        JsonDataHandler.Save(data, "gameProgressData");
     }
 
 }
