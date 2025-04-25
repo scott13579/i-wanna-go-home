@@ -216,6 +216,7 @@ public class GameManager : MonoSingleton<GameManager>
 
 public enum StageClearType
 {
+    None,
     StageWin,
     GameWin,
     Lose
