@@ -71,12 +71,12 @@ public class StageManager : MonoSingleton<StageManager>
 
     #region 스테이지 진행 중 저장 데이터 변동 처리
 
+    // TODO currentGameProgressDataManager 의 함수 사용
     public void CoinPlus(int coinValue) // 스테이지 중 실시간 코인 획득 저장
     {
         currentGameProgressDataManager.AddCoin(coinValue);
     }
 
-    // TODO CoinPlus와 비슷한 방식으로 실시간 데이터 저장 필요시 추가
     #endregion
 
 }

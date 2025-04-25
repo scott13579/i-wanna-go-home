@@ -98,6 +98,14 @@ public class GameProgressDataManager
 
 
     #region 동적 플레이어 데이터 변동 관련 기능들
+
+
+    
+    public CharacterData LoadToDynamicCharacterData() // 캐릭터 정보 로드 (참조방식이라 리턴받아서 수정하면 바로 적용)
+    {
+        return currentCharacterData;
+    }
+
     // currentCharacterData 직접 수정하는 방식으로 사용
 
 
@@ -142,6 +150,7 @@ public class GameProgressDataManager
 
         inventoryItemDataSO.itemList.Add(cloneData);
     }
+    // TODO 아이템 amount 중첩 기능 추가
 
     public void WeaponCreate_In_Inventory(WeaponData weaponData)
     {
@@ -214,9 +223,25 @@ public class GameProgressDataManager
         placedEnemyDataSO.enemyList.Add(cloneData);
     }
 
+    // TODO 제거 기능 추가
     #endregion
 
     #region 동적 데이터 로드 기능들
+
+    public ItemDataSO LoadToInventoryItemSO()
+    {
+        return inventoryItemDataSO;
+    }
+
+    public WeaponDataSO LoadToInventoryWeaponSO()
+    {
+        return inventoryWeaponDataSO;
+    }
+
+    public EnemyDataSO LoadToInventoryEnemySO()
+    {
+        return inventoryEnemyDataSO;
+    }
 
     public EnemyDataSO LoadToPlacedEnemySO()
     {
