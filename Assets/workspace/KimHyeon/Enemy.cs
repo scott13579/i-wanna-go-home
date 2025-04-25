@@ -12,7 +12,6 @@ public class Enemy : MonoBehaviour
     public float gold_Drop;
     public string enemy_Type;
 
-
     public void Init(EnemyData enemyData)
     {
         enemyName = enemyData.Enemy_Name;

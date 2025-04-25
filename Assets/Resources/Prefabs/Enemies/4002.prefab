@@ -13,11 +13,11 @@ GameObject:
   - component: {fileID: 8358226884202128061}
   - component: {fileID: 4364186647724077412}
   - component: {fileID: 111050147234676106}
-  - component: {fileID: 1106128951663748582}
-  - component: {fileID: 8304481848617579167}
-  m_Layer: 0
-  m_Name: 3004
-  m_TagString: Untagged
+  - component: {fileID: -128332929419528387}
+  - component: {fileID: 1974884950149046837}
+  m_Layer: 3
+  m_Name: 4002
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65,7 +65,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 35b1df303eb64e742a4a98a97b116cf1, type: 2}
+  - {fileID: 2100000, guid: d1c3f65dd8d28a6489d2890ded319404, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -120,14 +120,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22a136ede890ea1478bcf42a8bc849c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyName: Test D
+  enemyName: Test B
   maxHp: 0
   attackPower: 0
   spawnCoolTime: 0
   move_Speed: 0
   gold_Drop: 0
   enemy_Type: 
---- !u!114 &1106128951663748582
+--- !u!114 &-128332929419528387
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -139,13 +139,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
   chaseSpeed: 3
   rotationSpeed: 5
   minDistance: 0
   wanderRadius: 5
   wanderInterval: 3
---- !u!54 &8304481848617579167
+--- !u!54 &1974884950149046837
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -129,8 +129,8 @@ public class EnemySpawner : MonoBehaviour
         {
             defaultEnemyDatas = new List<EnemyData>
     {
-                DataManager.Instance.SoContainer.enemyData.FindEnemy(3001),
-                DataManager.Instance.SoContainer.enemyData.FindEnemy(3002)
+                DataManager.Instance.SoContainer.enemyData.FindEnemy(4001),
+                DataManager.Instance.SoContainer.enemyData.FindEnemy(4002)
     };
         }
 
@@ -138,7 +138,7 @@ public class EnemySpawner : MonoBehaviour
         {
             defaultEnemyDatas = new List<EnemyData>
     {
-                 DataManager.Instance.SoContainer.enemyData.FindEnemy(3002)
+                 DataManager.Instance.SoContainer.enemyData.FindEnemy(4002)
     };
         }
 

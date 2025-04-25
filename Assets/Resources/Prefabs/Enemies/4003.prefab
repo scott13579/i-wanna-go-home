@@ -15,9 +15,9 @@ GameObject:
   - component: {fileID: 111050147234676106}
   - component: {fileID: -5129965152403832198}
   - component: {fileID: 7782911441553714983}
-  m_Layer: 0
-  m_Name: 3003
-  m_TagString: Untagged
+  m_Layer: 3
+  m_Name: 4003
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -139,7 +139,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterType: 0
   chaseSpeed: 3
   rotationSpeed: 5
   minDistance: 0

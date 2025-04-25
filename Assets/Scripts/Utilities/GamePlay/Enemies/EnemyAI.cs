@@ -2,16 +2,12 @@ using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
 {
-    [Header("몬스터 설정")]
-    public string monsterType;
-
     [Header("공통 파라미터")]
     public float chaseSpeed      = 3f;
     public float rotationSpeed   = 5f;
 
     [Header("Cautious/Shooter 전용")]
-    public float minDistance = 0f;         
-    private float maxChaseRange = Mathf.Infinity;
+    public float minDistance = 0f;
 
     [Header("Wander Settings")]
     [Tooltip("랜덤 워크 반경")]
@@ -23,25 +19,24 @@ public class EnemyAI : MonoBehaviour
     private float wanderTimer;
     private Vector3 wanderTarget;
     private Enemy enemy;
+
+    private Rigidbody rb;
     
     void Start()
     {
-        enemy = GetComponent<Enemy>();
-        monsterType = enemy.enemy_Type;
-        
         FindPlayer();
         InitializeParameters();
 
-        if (monsterType == "MonsterType.Wander")
+        if (enemy.enemy_Type == "MonsterType.Wander")
         {
             wanderTimer = 0f;         // 즉시 목표 갱신
             PickNewWanderTarget();
         }
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        if (monsterType == "MonsterType.Wander")
+        if (enemy.enemy_Type == "MonsterType.Wander")
         {
             UpdateWander();
             return;
@@ -50,8 +45,7 @@ public class EnemyAI : MonoBehaviour
         if (!IsPlayerAvailable()) return;
 
         float dist = GetDistanceToPlayer();
-        //if (dist > detectionRadius) return;  // 탐지 범위 밖
-
+        
         HandleRotationTowards(player.position);
         HandleMovement(dist);
     }
@@ -66,18 +60,19 @@ public class EnemyAI : MonoBehaviour
 
     private void InitializeParameters()
     {
-        switch (monsterType)
+        enemy = GetComponent<Enemy>();
+        rb = GetComponent<Rigidbody>();
+        
+        chaseSpeed = enemy.move_Speed;
+        
+        switch (enemy.enemy_Type)
         {
             case "인사팀":
-                chaseSpeed      = enemy.move_Speed * 2;
                 minDistance     = 0f;
-                maxChaseRange   = Mathf.Infinity;
                 break;
 
             case "법무팀":
-                chaseSpeed      = enemy.move_Speed * 2;
                 minDistance     = 15f;
-                maxChaseRange   = Mathf.Infinity;
                 break;
         }
     }
@@ -96,20 +91,25 @@ public class EnemyAI : MonoBehaviour
 
     private void HandleRotationTowards(Vector3 targetPos)
     {
-        Vector3 dir = (targetPos - transform.position).normalized;
-        if (dir.sqrMagnitude < 0.001f) return;
+        Vector3 targetDir = targetPos - transform.position;
 
-        Quaternion tgt = Quaternion.LookRotation(dir);
+        // Y축은 고정하고 XZ 평면상의 방향만 사용
+        targetDir.y = 0;
+
+        // 거리가 너무 가까우면 리턴
+        if (targetDir.sqrMagnitude < 0.001f) return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(targetDir);
         transform.rotation = Quaternion.Slerp(
             transform.rotation,
-            tgt,
+            targetRotation,
             rotationSpeed * Time.deltaTime
         );
     }
 
     private void HandleMovement(float dist)
     {
-        switch (monsterType)
+        switch (enemy.enemy_Type)
         {
             case "인사팀":
                 MoveTowards(player.position);
@@ -124,19 +124,27 @@ public class EnemyAI : MonoBehaviour
 
     private void MoveTowards(Vector3 target)
     {
-        transform.position = Vector3.MoveTowards(transform.position,
+        // Y축 고정
+        target.y = rb.position.y;
+
+        Vector3 newPosition = Vector3.MoveTowards(
+            rb.position,
             target,
             chaseSpeed * Time.deltaTime
         );
+
+        rb.MovePosition(newPosition);
     }
 
     private void MoveTowardsAway(Vector3 target)
     {
-        transform.position = Vector3.MoveTowards(
-            transform.position,
-            target,
-            -chaseSpeed * Time.deltaTime
-        );
+        // Y축 고정
+        target.y = rb.position.y;
+
+        Vector3 direction = (target - rb.position).normalized;
+        Vector3 newPosition = rb.position - direction * chaseSpeed * Time.deltaTime;
+
+        rb.MovePosition(newPosition);
     }
     #endregion
 
@@ -158,25 +166,4 @@ public class EnemyAI : MonoBehaviour
         wanderTarget = transform.position + new Vector3(rand.x, 0f, rand.y);
     }
     #endregion
-
-    // 에디터 상 항상 시각화
-    void OnDrawGizmos()
-    {/*
-        if (monsterType == MonsterType.Wander)
-        {
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawWireSphere(transform.position, wanderRadius);
-        }
-        else
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, detectionRadius);
-
-            if (monsterType == MonsterType.Cautious || monsterType == MonsterType.Shooter)
-            {
-                Gizmos.color = Color.yellow;
-                Gizmos.DrawWireSphere(transform.position, minDistance);
-            }
-        }*/
-    }
 }
