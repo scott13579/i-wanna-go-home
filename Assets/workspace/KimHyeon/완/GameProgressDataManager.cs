@@ -255,8 +255,50 @@ public class GameProgressDataManager
         placedEnemyDataSO.enemyList.Add(cloneData);
     }
 
-    // TODO 제거 기능 추가
     #endregion
+
+    #region 동적 데이터 제거 기능들
+
+    public void RemoveItemFromInventory(int index)
+    {
+        if (index < 0 || index >= inventoryItemDataSO.itemList.Count) return;
+
+        inventoryItemDataSO.itemList.RemoveAt(index);
+
+        //// TODO amount 해더 생기면 대체
+        //if (inventoryItemDataSO.itemList[index].Item_Stat.amount > 1)
+        //{
+        //    inventoryItemDataSO.itemList[index].Item_Stat.amount--;
+        //}
+        //else
+        //{
+        //    inventoryItemDataSO.itemList.RemoveAt(index);
+        //}
+    }
+
+    public void RemoveWeaponFromInventory(int index)
+    {
+        if (index < 0 || index >= inventoryWeaponDataSO.weaponList.Count) return;
+
+        inventoryWeaponDataSO.weaponList.RemoveAt(index);
+    }
+
+    public void RemoveEnemyFromInventory(int index)
+    {
+        if (index < 0 || index >= inventoryEnemyDataSO.enemyList.Count) return;
+
+        inventoryEnemyDataSO.enemyList.RemoveAt(index);
+    }
+
+    public void RemovePlacedEnemy(int index)
+    {
+        if (index < 0 || index >= placedEnemyDataSO.enemyList.Count) return;
+
+        placedEnemyDataSO.enemyList.RemoveAt(index);
+    }
+
+    #endregion
+
 
     #region 동적 데이터 로드 기능들
 
