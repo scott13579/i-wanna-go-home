@@ -41,9 +41,30 @@ public class StageManager : MonoBehaviour
        
     }
 
+    public void BossIsDead(Enemy enemy) // 보스 처치 시 실행할 함수
+    {
+        if(enemy.enemyName == "최종보스") // TODO: 최종 보스 할당
+        {
+            EndStage(StageClearType.GameWin);
+        }
 
-    //승리 판정(타이머 내에 보스 처치, 타이머 버티기)
-    //패배 판정(타이머 내에 보스 미처치, 캐릭터 사망)
+        else
+        {
+            EndStage(StageClearType.StageWin);
+        }
+    }
+
+    public void PlayerIsDead() // 캐릭터 사망 시 실행할 함수
+    {
+        EndStage(StageClearType.Lose);
+    }
+
+    // 종료 판정 유형
+    // 타이머 종료 판정 (일반 스테이지 : 승리, 보스 스테이지 : 패배)
+    // 그외 실시간 판정 (보스 처치 : 승리, 캐릭터 사망 : 패배, 최종 보스 처치 : 게임 승리)
+
+
+
 
     // TODO 자원 획득 등으로 인한 currentGameProgressData 값 수정 함수 등 추가
 }
