@@ -1,4 +1,5 @@
-﻿using GamePlay.Player;
+﻿using System;
+using GamePlay.Player;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -38,14 +39,17 @@ public class PlayerMover : MonoBehaviour
     
     private void Awake()
     {
-        Cache();
+       
     }
 
     private void FixedUpdate()
     {
         Move();
-        
+    }
 
+    private void Start()
+    {
+        Cache();
     }
 
     private void Cache()
