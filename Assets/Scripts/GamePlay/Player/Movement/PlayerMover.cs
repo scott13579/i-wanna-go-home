@@ -54,7 +54,7 @@ public class PlayerMover : MonoBehaviour
 
     private void Cache()
     {
-        characterData = DataManager.Instance.SoContainer.characterData.FindCharacter(2001);
+        characterData = DataManager.Instance.SoContainer.characterData.FindCharacter(3001);
         Init(characterData);
 
         rb = GetComponent<Rigidbody>();
@@ -94,6 +94,14 @@ public class PlayerMover : MonoBehaviour
         if (collision.contacts[0].normal.y > 0.5f)
         {
             isGrounded = true;
+        }
+    }
+    
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Item"))
+        {
+            Destroy(other.gameObject);
         }
     }
 }
