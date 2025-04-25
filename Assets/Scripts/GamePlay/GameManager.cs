@@ -206,10 +206,10 @@ public class GameManager : MonoSingleton<GameManager>
     public void TestSetEnemyData()
     {
         gameProgressDataManager.placedEnemyDatas.Add(
-            DataManager.Instance.SoContainer.enemyData.FindEnemy(3003)            
+            DataManager.Instance.SoContainer.enemyData.FindEnemy(4003)            
         );
         gameProgressDataManager.placedEnemyDatas.Add(
-             DataManager.Instance.SoContainer.enemyData.FindEnemy(3004)
+             DataManager.Instance.SoContainer.enemyData.FindEnemy(4004)
         );
     }
 
