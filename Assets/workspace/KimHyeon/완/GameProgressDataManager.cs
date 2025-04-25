@@ -267,7 +267,7 @@ public class GameProgressDataManager
 
     public void AddCoin(int amount)
     {
-        coin += amount;
+        
     }
 
 }
