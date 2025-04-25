@@ -151,7 +151,7 @@ public class EnemySpawner : MonoBehaviour
     void PlusEnemySet(GameProgressDataManager gameProgressDataManager)  // 추가 적 구성(플레이어 선택 기반)
     {
         // 플레이어의 적 기물 배치 목록 불러오기
-        plusEnemyDatas = gameProgressDataManager.placedEnemyDatas;
+        plusEnemyDatas = gameProgressDataManager.LoadToPlacedEnemySO().enemyList;
 
 
         foreach (EnemyData enemyData in plusEnemyDatas)

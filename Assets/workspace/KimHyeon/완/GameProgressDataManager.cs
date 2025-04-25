@@ -125,7 +125,7 @@ public class GameProgressDataManager
     #endregion
 
 
-    #region 동적 데이터 변동 관련 기능들
+    #region 동적 데이터 저장 기능들
     public void ItemCreate_In_Inventory(ItemData itemData)
     {
         // 아이템을 전용 인벤토리 SO에 추가
@@ -214,12 +214,16 @@ public class GameProgressDataManager
         placedEnemyDataSO.enemyList.Add(cloneData);
     }
 
-
-
-
     #endregion
 
+    #region 동적 데이터 로드 기능들
 
+    public EnemyDataSO LoadToPlacedEnemySO()
+    {
+        return placedEnemyDataSO;
+    }
+
+    #endregion
 
     public void ShopLevelUp()
     {
