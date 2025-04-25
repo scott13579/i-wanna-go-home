@@ -47,7 +47,18 @@ public class Timer : MonoBehaviour
 
         if (isRunning && timeLeft <= 0f)
         {
-            stageManager.EndStage(true); // 타임 오버 처리 TODO 보스의 경우 다른 조건 추가
+            if (stageManager.currentStage % 5 == 0) // 5의 배수 스테이지라면
+            {
+                stageManager.EndStage(StageClearType.Lose); // 보스 스테이지는 패배처리
+            }
+
+            else // 일반 스테이지는 버티면 승리
+            {
+                stageManager.EndStage(StageClearType.StageWin); 
+            }
+              
         }
+
+      
     }
 }
