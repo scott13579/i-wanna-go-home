@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;using Unity.VisualScripting;
 using UnityEngine;
 
-public class GameManager : MonoSingleton<GameManager>
+public class GameManager : PersistentMonoSingleton<GameManager>
 {
     public enum GameState { Wait, Playing, Shop, Paused }
     public GameState currentState { get; private set; } = GameState.Wait;
@@ -53,9 +53,9 @@ public class GameManager : MonoSingleton<GameManager>
     }
 
 
-    public void OnGameEnd() // 게임 종료(회차)
+    public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
     {
-        gameEndHandler.SaveRewardAndQuit();
+        gameEndHandler.SaveRewardAndQuit(stageClearType);
 
     }
 
@@ -99,20 +99,18 @@ public class GameManager : MonoSingleton<GameManager>
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
     }
 
-    public void OnStageEnd(bool stageResult) // 스테이지 종료
+    public void OnStageEnd(StageClearType resultType) // 스테이지 종료
     {
-        if(stageResult) // 스테이지 승리 시
+        if(resultType == StageClearType.StageWin)  // 스테이지 승리 시
         {
-            RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
-            // TODO 시간 텀이나 버튼 등으로 상점 패널 보이기
+            // RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
+
             OpenShop();
         }
 
-        // 최종 스테이지 클리어시 상점이 아니라 클리어 판정
-
-        else // 스테이지 패배시
+        else // 게임 승/패
         {
-            OnGameEnd();
+            OnGameEnd(resultType);
         }
 
         DestroyMonoManager(ref currentStageManager); // 스테이지 매니저 제거
@@ -205,14 +203,17 @@ public class GameManager : MonoSingleton<GameManager>
 
     public void TestSetEnemyData()
     {
-        gameProgressDataManager.placedEnemyDatas.Add(
-            DataManager.Instance.SoContainer.enemyData.FindEnemy(4003)            
-        );
-        gameProgressDataManager.placedEnemyDatas.Add(
-             DataManager.Instance.SoContainer.enemyData.FindEnemy(4004)
-        );
+        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4003));
+        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4004));
     }
 
     #endregion
 }
 
+public enum StageClearType
+{
+    None,
+    StageWin,
+    GameWin,
+    Lose
+}

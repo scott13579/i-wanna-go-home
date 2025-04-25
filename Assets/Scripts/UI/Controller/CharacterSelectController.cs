@@ -46,12 +46,15 @@ public class CharacterSelectController : MonoBehaviour
             }
         }
 
+        selectCharacterData = characterDataList[0]; // 디폴트 1번 캐릭터 선택 상태
+
         // TODO: characterDataList 의 데이터를 UI로 표시
     }
 
     private void OnCharacterSelected(CharacterData characterData)
     {
-        // TODO: 선택한 캐릭터 정보 저장 등 추가 가능
+        // 선택한 캐릭터 정보 세팅
+        characterSelectManager.CharacterSelect(characterData);
 
         // 목적지 씬 설정
         SceneTransitionData.NextScene = "Game Scene";

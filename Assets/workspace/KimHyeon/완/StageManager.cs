@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StageManager : MonoBehaviour
+public class StageManager : MonoSingleton<StageManager>
 {
     public int currentStage { get; set; }
 
@@ -11,9 +11,11 @@ public class StageManager : MonoBehaviour
     Timer timer; // 타이머 객체
     EnemySpawner enemySpawner;
 
+    StageClearType clearType; // 상태 저장
 
     public void StartStage(GameProgressDataManager gameProgressDataManager) // 해당 스테이지 시작
     {
+        clearType = StageClearType.None; // 클리어 상태 초기화
         currentGameProgressDataManager = gameProgressDataManager;
 
         timer = GameManager.Instance.CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
@@ -28,12 +30,53 @@ public class StageManager : MonoBehaviour
         
     }
 
-    public void EndStage(bool success) // TODO 플레이어 사망 시 패배 처리(false) 추가
+    #region 스테이지 종료 처리
+
+    public void EndStage(StageClearType stageClearType) // 스테이지 종료 처리와 처리에 필요한 결과 전달
     {
-        GameManager.Instance.DestroyMonoManager(ref timer); // 스테이지 타이머 제거
-        GameManager.Instance.OnStageEnd(success);
+        if(clearType == StageClearType.None) // 클리어 상태 중복 처리 방지
+        {
+            clearType = stageClearType;
+            GameManager.Instance.DestroyMonoManager(ref timer); // 스테이지 타이머 제거
+            GameManager.Instance.OnStageEnd(stageClearType);
+        }
+       
     }
 
+    public void BossIsDead(Enemy enemy) // 보스 처치 시 실행할 함수
+    {
+        if(enemy.enemyName == "최종보스") // TODO: 최종 보스 할당
+        {
+            EndStage(StageClearType.GameWin);
+        }
 
-    // TODO 자원 획득 등으로 인한 currentGameProgressData 값 수정 함수 등 추가
+        else
+        {
+            EndStage(StageClearType.StageWin);
+        }
+    }
+
+    public void PlayerIsDead() // 캐릭터 사망 시 실행할 함수
+    {
+        EndStage(StageClearType.Lose);
+    }
+
+    // 종료 판정 유형
+    // 타이머 종료 판정 (일반 스테이지 : 승리, 보스 스테이지 : 패배)
+    // 그외 실시간 판정 (보스 처치 : 승리, 캐릭터 사망 : 패배, 최종 보스 처치 : 게임 승리)
+
+    #endregion
+
+
+
+    #region 스테이지 진행 중 저장 데이터 변동 처리
+
+    // TODO currentGameProgressDataManager 의 함수 사용
+    public void CoinPlus(int coinValue) // 스테이지 중 실시간 코인 획득 저장
+    {
+        currentGameProgressDataManager.AddCoin(coinValue);
+    }
+
+    #endregion
+
 }
