@@ -15,7 +15,7 @@ public class testscript : MonoBehaviour
 
    private void Start()
    {
-      Debug.Log($"{DataManager.Instance.SoContainer.itemData.FindItem(1001).Item_Name}");
+      Debug.Log($"{DataManager.Instance.SoContainer.itemData.FindItem(2001).Item_Name}");
       Example2();
    }
 
