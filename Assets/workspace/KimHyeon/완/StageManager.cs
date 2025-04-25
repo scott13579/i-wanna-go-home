@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StageManager : MonoBehaviour
+public class StageManager : MonoSingleton<StageManager>
 {
     public int currentStage { get; set; }
 
@@ -29,6 +29,8 @@ public class StageManager : MonoBehaviour
 
         
     }
+
+    #region 스테이지 종료 처리
 
     public void EndStage(StageClearType stageClearType) // 스테이지 종료 처리와 처리에 필요한 결과 전달
     {
@@ -63,8 +65,18 @@ public class StageManager : MonoBehaviour
     // 타이머 종료 판정 (일반 스테이지 : 승리, 보스 스테이지 : 패배)
     // 그외 실시간 판정 (보스 처치 : 승리, 캐릭터 사망 : 패배, 최종 보스 처치 : 게임 승리)
 
+    #endregion
 
 
 
-    // TODO 자원 획득 등으로 인한 currentGameProgressData 값 수정 함수 등 추가
+    #region 스테이지 진행 중 저장 데이터 변동 처리
+
+    public void CoinPlus(int coinValue) // 스테이지 중 실시간 코인 획득 저장
+    {
+        currentGameProgressDataManager.AddCoin(coinValue);
+    }
+
+    // TODO CoinPlus와 비슷한 방식으로 실시간 데이터 저장 필요시 추가
+    #endregion
+
 }

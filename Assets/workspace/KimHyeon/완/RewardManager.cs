@@ -4,19 +4,21 @@ using UnityEngine;
 
 public class RewardManager : MonoBehaviour
 {
-    public static void GiveStageClearReward(GameProgressDataManager gameProgressDataManager) // 게임 진행 데이터 보상
-    {
-        int rewardAmount = 100; // 예시
-       // PlayerData.Instance.AddCoin(rewardAmount);
-        Debug.Log($"Reward {rewardAmount} coins given.");
+    //public static void GiveStageClearReward(GameProgressDataManager gameProgressDataManager) // 게임 진행 데이터 보상
+    //{
+    //    int rewardAmount = 100; // 예시
+        
+    //    Debug.Log($"Reward {rewardAmount} coins given.");
 
-        gameProgressDataManager.AddCoin(rewardAmount);
-    }
+    //    gameProgressDataManager.AddCoin(rewardAmount);
+    //}
 
     public static void GiveGameClearReward() // 플레이어 글로벌 데이터 보상
     {
+        // TODO PlayerGlobalDataManager에서 json 방식으로 저장(해금, 보석 등 상시 유지 정보)
+
         int rewardAmount = 100; // 예시
-                                // PlayerData.Instance.AddCoin(rewardAmount);
+        
         Debug.Log($"Reward {rewardAmount} coins given.");
 
         PlayerGlobalDataManager.Instance.GemUpdate(rewardAmount); // 젬 획득
