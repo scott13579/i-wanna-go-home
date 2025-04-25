@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;using Unity.VisualScripting;
 using UnityEngine;
 
-public class GameManager : MonoSingleton<GameManager>
+public class GameManager : PersistentMonoSingleton<GameManager>
 {
     public enum GameState { Wait, Playing, Shop, Paused }
     public GameState currentState { get; private set; } = GameState.Wait;
