@@ -56,7 +56,7 @@ public class GameProgressDataManager
     }
 
 
-    #region 데이터 유지 관련 
+    #region SO 데이터 유지 관련 
 
     public void AllSOInfoLoad()
     {
@@ -107,7 +107,6 @@ public class GameProgressDataManager
 
     #endregion
 
-
     #region 동적 플레이어 데이터 변동 관련 기능들
 
 
@@ -142,7 +141,6 @@ public class GameProgressDataManager
     //}
 
     #endregion
-
 
     #region 동적 데이터 저장 기능들
     public void ItemCreate_In_Inventory(ItemData itemData)
