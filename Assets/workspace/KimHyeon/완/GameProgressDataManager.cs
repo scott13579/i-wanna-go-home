@@ -6,22 +6,29 @@ using UnityEngine;
 
 public class GameProgressDataManager
 {
-    // 런타임 캐릭터 정보를 저장할 SO 방식
+    // 런타임 캐릭터 정보를 저장할 SO 
     CharacterDataSO dynamicCharacterDataSO;
+    // 플레이어 정보는 접근하기 용이하게 할당
     CharacterData currentCharacterData;
 
-    #region 보유 아이템 데이터
+    #region 동적 데이터 : 인벤토리와 적 배치 SO (처음부터 게임 새로 시작 시 초기화)
     // 보유 아이템 데이터
-    public int coin { get; private set; } // 재화
-    public List<ItemData> inventoryItems { get; private set; } = new(); // 보유 아이템
-    public List<WeaponData> inventoryWeappons { get; private set; } = new(); // 보유 무기
-    public List<EnemyData> inventoryMonsters { get; private set; } = new(); // 보유 적
 
-    public List<EnemyData> placedEnemyDatas { get; private set; } = new(); // 배치한 적 데이터
+    ItemDataSO inventoryItemDataSO;
+    WeaponDataSO inventoryWeaponDataSO;
+    EnemyDataSO inventoryEnemyDataSO;
+    EnemyDataSO placedEnemyDataSO;
+
+
 
     #endregion
 
-    #region 회차 변동 데이터
+
+    #region 동적 데이터 : Json 방식 (처음부터 게임 새로 시작 시 초기화)
+    public int coin { get; private set; } // 재화
+
+
+   
     public int shopLevel { get; private set; } // 상점 레벨
 
     public int stageDifficultyLevel { get; private set; } // 승천 난이도 레벨
@@ -39,11 +46,18 @@ public class GameProgressDataManager
         stageDifficultyLevel = 0;
 
         dynamicCharacterDataSO = Resources.Load<CharacterDataSO>("DynamicSO/DynamicCharacterDataSO");
+        inventoryItemDataSO = Resources.Load<ItemDataSO>("DynamicSO/InventoryItemDataSO");
+        inventoryWeaponDataSO = Resources.Load<WeaponDataSO>("DynamicSO/InventoryWeaponDataSO");
+        inventoryEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/InventoryEnemyDataSO");
+        placedEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/PlacedEnemyDataSO");
 
         // 다이나믹 so캐릭터 정보가 저장되있다면 currentCharacterData에 로드, 런타임 데이터 등록
         CharacterInfoLoad();
     }
 
+
+
+    #region 동적 데이터 : 플레이어 데이터 세팅 관련 (로드, 저장)
     // 캐릭터 데이터 원본 유지를 위해 다이나믹 SO로 별도 복사해서 사용
     public void SetCharacter(CharacterData characterData)
     {
@@ -70,21 +84,20 @@ public class GameProgressDataManager
 
     }
 
-    public void CharacterInfoSave()
+    public void CharacterInfoSave() // TODO 게임이 완전히 종료되지 않았다면 변동할때마다 저장
     {
         // currentCharacterData 익스포트해서 csv에 저장
     }
 
-    public void CharacterInfoLoad()
+    public void CharacterInfoLoad() // TODO 이어할 기록이 있다면 불러오기
     {
         // dynamicCharacterDataSO가 로드할 csv 내용이 있다면
         // 로드해서 currentCharacterData에 등록
     }
+    #endregion
 
 
-
-    #region 런타임 플레이어 데이터
-
+    #region 동적 플레이어 데이터 변동 관련 기능들
     // currentCharacterData 직접 수정하는 방식으로 사용
 
 
@@ -112,12 +125,33 @@ public class GameProgressDataManager
     #endregion
 
 
+    #region 동적 데이터 변동 관련 기능들
+    public void ItemPlus(ItemData itemData)
+    {
+        // SO 방식 아이템 정보 관리 생성
+        ItemData cloneData = new ItemData
+        {
+            ID = itemData.ID,
+            Item_Name = itemData.Item_Name,
+            Item_Info = itemData.Item_Info,
+            Item_Base_Price = itemData.Item_Base_Price,
+            Item_Rarity = itemData.Item_Rarity,
+            Item_Stat = itemData.Item_Stat,
+            Item_Effect = itemData.Item_Effect
+        };
+
+        inventoryItemDataSO.itemList.Add(cloneData);
+    }
 
 
-    //ItemData FindItemByName(string itemKey) // 아이템 찾기
-    //{
-    //    return allItemList.Find(item => item.itemKey == itemKey);
-    //}
+
+
+
+
+
+    #endregion
+
+
 
     public void ShopLevelUp()
     {
