@@ -20,7 +20,7 @@ public class TestIntroLoadingController : MonoBehaviour
         yield return new WaitForSeconds(0.5f); // 살짝 딜레이
 
         // 씬 로딩 시작
-        SceneLoader.Instance.PreloadScene("Prototype Main");
+        SceneLoader.Instance.PreloadScene("Main Scene");
 
         // 로딩 대기
         while (!SceneLoader.Instance.IsPreloadComplete())

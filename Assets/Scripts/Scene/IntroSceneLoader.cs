@@ -6,6 +6,6 @@
 //     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 //     private static void LoadIntroScene()
 //     {
-//         SceneManager.LoadScene("Prototype Intro");
+//         SceneManager.LoadScene("Intro Scene");
 //     }
 // }
