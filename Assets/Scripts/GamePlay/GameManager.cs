@@ -203,12 +203,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void TestSetEnemyData()
     {
-        gameProgressDataManager.placedEnemyDatas.Add(
-            DataManager.Instance.SoContainer.enemyData.FindEnemy(3003)            
-        );
-        gameProgressDataManager.placedEnemyDatas.Add(
-             DataManager.Instance.SoContainer.enemyData.FindEnemy(3004)
-        );
+        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(3003));
+        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(3004));
     }
 
     #endregion

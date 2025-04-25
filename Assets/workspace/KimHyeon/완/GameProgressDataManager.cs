@@ -126,9 +126,9 @@ public class GameProgressDataManager
 
 
     #region 동적 데이터 변동 관련 기능들
-    public void ItemPlus(ItemData itemData)
+    public void ItemCreate_In_Inventory(ItemData itemData)
     {
-        // SO 방식 아이템 정보 관리 생성
+        // 아이템을 전용 인벤토리 SO에 추가
         ItemData cloneData = new ItemData
         {
             ID = itemData.ID,
@@ -143,8 +143,76 @@ public class GameProgressDataManager
         inventoryItemDataSO.itemList.Add(cloneData);
     }
 
+    public void WeaponCreate_In_Inventory(WeaponData weaponData)
+    {
+        // 무기를 전용 인벤토리 SO에 추가
+        WeaponData cloneData = new WeaponData
+        {
+            ID = weaponData.ID,
+            Weapon_Name = weaponData.Weapon_Name,
+            Weapon_Info = weaponData.Weapon_Info,
+            Weapon_Category = weaponData.Weapon_Category,
+            Weapon_Subcategory = weaponData.Weapon_Subcategory,
+            Weapon_Base_Price = weaponData.Weapon_Base_Price,
+            Weapon_Rarity = weaponData.Weapon_Rarity,
+            Weapon_Attack_Multiplier = weaponData.Weapon_Attack_Multiplier,
+            Weapon_Attack_Speed_Multiplier = weaponData.Weapon_Attack_Speed_Multiplier,
+            Weapon_Range_Multiplier = weaponData.Weapon_Range_Multiplier,
+            Weapon_Effect = weaponData.Weapon_Effect
+        };
 
+        inventoryWeaponDataSO.weaponList.Add(cloneData);
+    }
 
+    public void EnemyCreate_In_Inventory(EnemyData enemyData)
+    {
+        // 적을 전용 인벤토리 SO에 추가
+        EnemyData cloneData = new EnemyData
+        {
+            ID = enemyData.ID,
+            Enemy_Name = enemyData.Enemy_Name,
+            Enemy_Info = enemyData.Enemy_Info,
+            Enemy_Rarity = enemyData.Enemy_Rarity,
+            Enemy_Price = enemyData.Enemy_Price,
+            Enemy_Type = enemyData.Enemy_Type,
+            Enemy_Trait = enemyData.Enemy_Trait,
+            Enemy_Effect = enemyData.Enemy_Effect,
+            Enemy_Health = enemyData.Enemy_Health,
+            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
+            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
+            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
+            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
+            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
+            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
+        };
+
+        inventoryEnemyDataSO.enemyList.Add(cloneData);
+    }
+
+    public void EnemyCreate_In_BattlePlaced(EnemyData enemyData)
+    {
+        // 적을 전용 적 배치공간 SO에 추가
+        EnemyData cloneData = new EnemyData
+        {
+            ID = enemyData.ID,
+            Enemy_Name = enemyData.Enemy_Name,
+            Enemy_Info = enemyData.Enemy_Info,
+            Enemy_Rarity = enemyData.Enemy_Rarity,
+            Enemy_Price = enemyData.Enemy_Price,
+            Enemy_Type = enemyData.Enemy_Type,
+            Enemy_Trait = enemyData.Enemy_Trait,
+            Enemy_Effect = enemyData.Enemy_Effect,
+            Enemy_Health = enemyData.Enemy_Health,
+            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
+            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
+            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
+            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
+            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
+            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
+        };
+
+        placedEnemyDataSO.enemyList.Add(cloneData);
+    }
 
 
 
