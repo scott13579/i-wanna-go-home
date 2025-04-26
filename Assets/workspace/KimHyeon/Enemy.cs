@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
 {
     public string enemyName;
     public int maxHp;
+    public int Hp;
     public float attackPower;
     public float spawnCoolTime;
     public float move_Speed;
@@ -27,6 +28,7 @@ public class Enemy : MonoBehaviour
     public void OnSpawn()
     {
         gameObject.SetActive(true);
+        Hp = maxHp;
         // 체력 초기화 등
     }
 
