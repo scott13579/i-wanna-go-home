@@ -4,16 +4,25 @@ using UnityEngine;
 
 public class GameEndHandler
 {
-    public void SaveRewardAndQuit() // 회차 종료
+    public void SaveRewardAndQuit(StageClearType stageClearType) // 회차 종료
     {
         // 플레이어 글로벌 데이터 보상
         RewardManager.GiveGameClearReward();
 
+        switch(stageClearType) // TODO 각각의 경우에 처리
+        {
+            case StageClearType.GameWin:
+                break;
+
+            case StageClearType.Lose:
+                break;
+        }
 
         // TODO 게임 종료 씬 전환
         // SceneLoader.Instance.LoadScene();
         // TODO 클리어 결과창 - 처지 적 종류와 수, 플레이 타임, 보유 템, 스탯 등
         
+        //PlayerGlobalDataManager.Instance.Save
     }
 
     public void RestartGameToSameCharacter()

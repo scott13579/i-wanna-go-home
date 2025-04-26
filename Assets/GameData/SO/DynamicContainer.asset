@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponData: {fileID: 0}
   itemData: {fileID: 0}
-  characterData: {fileID: 0}
+  characterData: {fileID: 11400000, guid: b8f92702af9eaa741b3fc0e4205ee7cf, type: 2}
   enemyData: {fileID: 11400000, guid: 93834d9602a29cf4fa415c0a66f934a2, type: 2}
+  dynamicEnemyData: {fileID: 0}
   bossData: {fileID: 0}
   synergyData: {fileID: 0}

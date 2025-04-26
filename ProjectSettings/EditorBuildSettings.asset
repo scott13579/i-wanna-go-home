@@ -27,7 +27,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Loading Scene.unity
     guid: 38507fe5f239f014c825489369271707
   - enabled: 1
-    path: Assets/Scenes/Game Scene.unity
+    path: Assets/Scenes/Prototype Scene/Prototype Game.unity
     guid: 63c573152c4c42548896aeb089464344
   - enabled: 1
     path: Assets/Scenes/End Scene.unity
