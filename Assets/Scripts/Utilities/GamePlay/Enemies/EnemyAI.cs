@@ -142,7 +142,7 @@ public class EnemyAI : MonoBehaviour
         target.y = rb.position.y;
 
         Vector3 direction = (target - rb.position).normalized;
-        Vector3 newPosition = rb.position - direction * chaseSpeed * Time.deltaTime;
+        Vector3 newPosition = rb.position - direction * (chaseSpeed * Time.deltaTime);
 
         rb.MovePosition(newPosition);
     }

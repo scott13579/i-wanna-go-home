@@ -12,9 +12,11 @@ GameObject:
   - component: {fileID: 7917959601256737237}
   - component: {fileID: 8358226884202128061}
   - component: {fileID: 4364186647724077412}
+  - component: {fileID: 8304481848617579167}
   - component: {fileID: 111050147234676106}
   - component: {fileID: 1106128951663748582}
-  - component: {fileID: 8304481848617579167}
+  - component: {fileID: -7682522446970444533}
+  - component: {fileID: -6409718306414616549}
   m_Layer: 3
   m_Name: 4004
   m_TagString: Enemy
@@ -108,42 +110,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &111050147234676106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328382014859039261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22a136ede890ea1478bcf42a8bc849c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemyName: Test D
-  maxHp: 0
-  attackPower: 0
-  spawnCoolTime: 0
-  move_Speed: 0
-  gold_Drop: 0
-  enemy_Type: 
---- !u!114 &1106128951663748582
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328382014859039261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  chaseSpeed: 3
-  rotationSpeed: 5
-  minDistance: 0
-  wanderRadius: 5
-  wanderInterval: 3
 --- !u!54 &8304481848617579167
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -171,3 +137,64 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
+--- !u!114 &111050147234676106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328382014859039261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22a136ede890ea1478bcf42a8bc849c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyName: Test D
+  maxHp: 0
+  Hp: 0
+  attackPower: 0
+  spawnCoolTime: 0
+  move_Speed: 0
+  gold_Drop: 0
+  enemy_Type: 
+--- !u!114 &1106128951663748582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328382014859039261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d417da9189547a8b2fdb003f1bf8f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chaseSpeed: 3
+  rotationSpeed: 5
+  minDistance: 0
+  wanderRadius: 5
+  wanderInterval: 3
+--- !u!114 &-7682522446970444533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328382014859039261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c013e54ff4baf62408cabf675e97aa58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-6409718306414616549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328382014859039261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c4c31289cf2ccf4a9b4ed70b582417f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
