@@ -20,6 +20,8 @@ public class DataManager : MonoSingleton<DataManager>
     protected override void Awake()
     {
         base.Awake();
+        // ✅ 씬이 바뀌어도 이 오브젝트가 유지되도록 설정
+        DontDestroyOnLoad(this.gameObject);
         Debug.Log("DataManager Awake");
         LoadAllCsvData();
         ApplyDataToSO();
@@ -85,12 +87,12 @@ public class DataManager : MonoSingleton<DataManager>
         
         // ==================================================================================
         // TODO: CSV 파일 데이터를 에디터로 적용하지 않고 런타임 되자마자 바로 SO에 적용되는 방식
-            // LoadWeaponData();
-            // LoadItemData();
-            // LoadCharacterData();
-            // LoadEnemyData();
-            // LoadBossData();
-            // LoadSynergyData();
+            LoadWeaponData();
+            LoadItemData();
+            LoadCharacterData();
+            LoadEnemyData();
+            LoadBossData();
+            LoadSynergyData();
          Debug.Log("[DataManager] 로드된 데이터를 SO에 적용 완료.");
         // ==================================================================================
     }
