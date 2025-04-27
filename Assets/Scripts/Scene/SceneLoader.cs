@@ -18,39 +18,40 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
     private bool preloadDone = false;
     private string preloadedSceneName; // ✅ 프리로드된 씬 이름 저장용
 
+    // 안쓰는것같아서 주석처리
     /// <summary>
     /// 비동기 씬 전환 + UIContext 세팅
     /// </summary>
-    public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null)
-    {
-        // 1. 로딩 화면 띄우기
-        // LoadingUI.Instance.Show();
-
-        // 2. 씬 비동기 로드
-        var async = SceneManager.LoadSceneAsync(sceneName);
-        while (!async.isDone)
-            yield return null;
-
-        // 3. UIContext 적용
-        if (contextToApply != null)
-        {
-            Debug.Log($"[SceneLoader] SetContext: {sceneName}");
-            UIManager.Instance.SetContext(contextToApply);
-        }
-
-        // 4. 로딩 UI 닫기
-        // LoadingUI.Instance.Hide();
-        
-        PlaySceneBGM();
-    }
-
-    /// <summary>
-    /// 간단한 동기 로딩 → UIContext 자동 적용
-    /// </summary>
-    public void LoadScene(string sceneName)
-    {
-        StartCoroutine(LoadSceneAsync(sceneName, GetContextForScene(sceneName)));
-    }
+    // public IEnumerator LoadSceneAsync(string sceneName, IUIPanelProvider contextToApply = null)
+    // {
+    //     // 1. 로딩 화면 띄우기
+    //     // LoadingUI.Instance.Show();
+    //
+    //     // 2. 씬 비동기 로드
+    //     var async = SceneManager.LoadSceneAsync(sceneName);
+    //     while (!async.isDone)
+    //         yield return null;
+    //
+    //     // 3. UIContext 적용
+    //     if (contextToApply != null)
+    //     {
+    //         Debug.Log($"[SceneLoader] SetContext: {sceneName}");
+    //         UIManager.Instance.SetContext(contextToApply);
+    //     }
+    //
+    //     // 4. 로딩 UI 닫기
+    //     // LoadingUI.Instance.Hide();
+    //     
+    //     PlaySceneBGM();
+    // }
+    //
+    // /// <summary>
+    // /// 간단한 동기 로딩 → UIContext 자동 적용
+    // /// </summary>
+    // public void LoadScene(string sceneName)
+    // {
+    //     StartCoroutine(LoadSceneAsync(sceneName, GetContextForScene(sceneName)));
+    // }
     
 
 
