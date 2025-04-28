@@ -13,7 +13,7 @@ public class MainPanelController : MonoBehaviour
 
     private void Start()
     {
-        mainMenuTransform = UIManager.Instance.GetPanel<RectTransform>(UIPanelType.MainMenuPanel);
+        mainMenuTransform = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.MainMenuPanel);
 
         if (mainMenuTransform == null)
         {

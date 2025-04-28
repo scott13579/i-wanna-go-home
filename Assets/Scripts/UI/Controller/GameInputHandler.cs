@@ -9,7 +9,7 @@ public class GameInputHandler : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             // TODO: 게임 일시정지 시키기
-            var pauseMenu = UIManager.Instance.GetPanel<PauseMenuController>(UIPanelType.PauseMenuPanel);
+            var pauseMenu = UIManager.Instance.GetComponentFromPanel<PauseMenuController>(UIPanelType.PauseMenuPanel);
             if (pauseMenu != null)
                 pauseMenu.Toggle();
         }
@@ -17,7 +17,7 @@ public class GameInputHandler : MonoBehaviour
         // FIXME: Space → 상점
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            var shopPanel = UIManager.Instance.GetPanel<ShopPanelController>(UIPanelType.ShopPanel);
+            var shopPanel = UIManager.Instance.GetComponentFromPanel<ShopPanelController>(UIPanelType.ShopPanel);
             if (shopPanel != null)
                 shopPanel.Toggle();
         }
