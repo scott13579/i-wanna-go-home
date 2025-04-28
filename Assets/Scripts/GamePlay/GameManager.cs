@@ -146,6 +146,9 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         // 상점 매니저 생성
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
         shopManager.ShopOpen(gameProgressDataManager); // 상점 열기
+
+        UIManager.Instance.ShowPanel(UIPanelType.ShopPanel);
+
     }
 
     public void CloseShop()
