@@ -45,13 +45,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         currentState = GameState.Playing; // 게임 시작됨
     }
 
-    // void CharacterSelectShowBeforeStart() // 캐릭터 선택
-    // {
-    //     characterSelectManager = CreateMonoManagerObject<CharacterSelectManager>("CharacterSelectManager");
-    //
-    //     characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
-    // }
-
 
     public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
     {
@@ -73,6 +66,11 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         //CharacterSelectShowBeforeStart();
     }
 
+    public void ThisGameIsOver()
+    {
+        // TODO 게임 타이틀로 종료 시 추가로 리셋해야될거 있으면 여기 작성
+        Destroy(gameObject); // 본인 파괴(GameManager)
+    }
 
 
     #endregion

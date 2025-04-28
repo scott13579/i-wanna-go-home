@@ -3,16 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class PlayerGlobalDataManager : MonoSingleton<PlayerGlobalDataManager>
+public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
 {
     PlayerGlobalData data = new();
-
-    private void Start() 
-    {
-        DontDestroyOnLoad(this);
-
-        LoadData();
-    }
 
     void SaveData(List<string> unlockCharName, int gem = 10, int difficultyLevel=1) // 일괄 세이브
     {
