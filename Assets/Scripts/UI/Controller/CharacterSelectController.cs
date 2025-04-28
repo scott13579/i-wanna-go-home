@@ -1,65 +1,99 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
+// TODO: [ADD Header]
 public class CharacterSelectController : MonoBehaviour
 {
     [SerializeField] private Button characterConfirmButton;
-
+    [SerializeField] private Button backButton;
     [SerializeField] private Button[] characterSelectButtons;
 
-    
+    [SerializeField] private TMP_Text characterNameText;
+    [SerializeField] private TMP_Text characterInfoText;
+    [SerializeField] private TMP_Text attackPowerText;
+    [SerializeField] private TMP_Text moveSpeedText;
+    [SerializeField] private TMP_Text attackSpeedText;
+    [SerializeField] private TMP_Text healthText;
+    [SerializeField] private TMP_Text rangeText;
 
     List<CharacterData> characterDataList = new List<CharacterData>();
     CharacterData selectCharacterData;
 
     CharacterSelectManager characterSelectManager;
-
+    
     public void Init(CharacterSelectManager characterSelectManager, List<CharacterData> characterDatas)
     {
+        Debug.Log("[CharacterSelectController] Init 호출됨");
         this.characterSelectManager = characterSelectManager;
         this.characterDataList = characterDatas;
+
+        SetupButtons();
     }
 
-    private void Start()
+    private void SetupButtons()
     {
+        Debug.Log("[CharacterSelectController] SetupButtons 호출됨");
+
         characterConfirmButton.onClick.AddListener(() => OnCharacterSelected(selectCharacterData));
+        backButton.onClick.AddListener(OnClickBackButton);
 
         for (int i = 0; i < characterSelectButtons.Length; i++)
         {
-            int index = i; // 클로저 문제 방지를 위한 지역 변수
+            int index = i;
 
             if (index < characterDataList.Count)
             {
                 characterSelectButtons[i].onClick.AddListener(() =>
                 {
                     selectCharacterData = characterDataList[index];
-                    Debug.Log($"선택 캐릭터 이름: {selectCharacterData.Character_Name}");
+                    Debug.Log($"[CharacterSelectController] 선택 캐릭터: {selectCharacterData.Character_Name}");
+                    UpdateCharacterInfoUI(selectCharacterData);
                 });
             }
             else
             {
-                // 버튼이 더 많을 때는 버튼을 비활성화하거나, 리스너를 비워두는 등 예외 처리
-                characterSelectButtons[i].interactable = false; // 예: 비활성화 처리
-                Debug.LogWarning($"CharacterData가 부족하여 {i + 1}번 버튼은 비활성화됩니다.");
+                characterSelectButtons[i].interactable = false;
+                Debug.LogWarning($"[CharacterSelectController] CharacterData 부족 - 버튼 비활성화 ({i})");
             }
         }
 
-        selectCharacterData = characterDataList[0]; // 디폴트 1번 캐릭터 선택 상태
+        Debug.Log($"[CharacterSelectController] characterDataList.Count: {characterDataList.Count}");
 
-        // TODO: characterDataList 의 데이터를 UI로 표시
+        if (characterDataList.Count > 0)
+        {
+            selectCharacterData = characterDataList[0];
+            UpdateCharacterInfoUI(selectCharacterData);
+            Debug.Log($"[CharacterSelectController] 기본 캐릭터 설정: {selectCharacterData.Character_Name}");
+        }
     }
 
     private void OnCharacterSelected(CharacterData characterData)
     {
-        // 선택한 캐릭터 정보 세팅
-        characterSelectManager.CharacterSelect(characterData);
+        // characterSelectManager.CharacterSelect(characterData);
 
-        // 목적지 씬 설정
         SceneTransitionData.NextScene = "Game Scene";
-
-        // 로딩 씬으로 이동
         SceneManager.LoadScene("Loading Scene");
+    }
+
+    private void OnClickBackButton()
+    {
+        SceneTransitionData.NextScene = "Main Scene";
+        SceneManager.LoadScene("Loading Scene");
+    }
+
+    private void UpdateCharacterInfoUI(CharacterData data)
+    {
+        characterNameText.text = data.Character_Name;
+        characterInfoText.text = data.Character_Info;
+        attackPowerText.text = $"+{data.Character_Attack_Power}";
+        moveSpeedText.text = $"+{data.Character_Move_Speed}";
+        attackSpeedText.text = $"+{data.Character_Attack_Speed}";
+        healthText.text = $"+{data.Character_Health}";
+        rangeText.text = $"+{data.Character_Range}";
+
+        Debug.Log($"[CharacterSelectController] 캐릭터 설명 확인: {data.Character_Info}");
     }
 }

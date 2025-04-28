@@ -2,6 +2,8 @@
     // Lobby UI
     MainPanel,
     LoadingPanel,
+    MainMenuPanel,
+    OptionsPanel,
     
     // Game UI
     ItemPanel,

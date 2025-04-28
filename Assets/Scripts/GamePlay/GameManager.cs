@@ -24,7 +24,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     private void Start() // 메인 메뉴에서 게임 시작 누름 (게임 매니저 객체 생성 필요)
     {
         GameStart();
-        CharacterSelectShowBeforeStart();
+        // CharacterSelectShowBeforeStart();
     }
 
     void GameStart()
@@ -45,12 +45,12 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         currentState = GameState.Playing; // 게임 시작됨
     }
 
-    void CharacterSelectShowBeforeStart() // 캐릭터 선택
-    {
-        characterSelectManager = CreateMonoManagerObject<CharacterSelectManager>("CharacterSelectManager");
-
-        characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
-    }
+    // void CharacterSelectShowBeforeStart() // 캐릭터 선택
+    // {
+    //     characterSelectManager = CreateMonoManagerObject<CharacterSelectManager>("CharacterSelectManager");
+    //
+    //     characterSelectManager.CharacterSelectShow(gameProgressDataManager); // 최초 캐릭터 선택 UI 표기
+    // }
 
 
     public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
@@ -70,7 +70,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void RestartGameToCharacterSelect() // 캐릭터 선택부터 재시작
     {
         GameStart();
-        CharacterSelectShowBeforeStart();
+        //CharacterSelectShowBeforeStart();
     }
 
 

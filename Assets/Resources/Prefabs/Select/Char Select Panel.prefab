@@ -2282,7 +2282,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825"
+  m_text: "\uCCB4\uB825"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 807ff08bd2855e949b44b8d780db3c59, type: 2}
   m_sharedMaterial: {fileID: 7052629637565541314, guid: 807ff08bd2855e949b44b8d780db3c59,
@@ -2539,7 +2539,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825"
+  m_text: "\uACF5\uACA9 \uC18D\uB3C4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 807ff08bd2855e949b44b8d780db3c59, type: 2}
   m_sharedMaterial: {fileID: 7052629637565541314, guid: 807ff08bd2855e949b44b8d780db3c59,
@@ -3949,12 +3949,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterConfirmButton: {fileID: 2744908189674971960}
+  backButton: {fileID: 1273320985368899295}
   characterSelectButtons:
   - {fileID: 3128562537846483617}
   - {fileID: 7284595664259148205}
   - {fileID: 3960656867287813481}
   - {fileID: 8234379385897246933}
   - {fileID: 854114103822746752}
+  characterNameText: {fileID: 8370753025278469358}
+  characterInfoText: {fileID: 4409677985940564336}
+  attackPowerText: {fileID: 7304771389227065068}
+  moveSpeedText: {fileID: 4440454834395028247}
+  attackSpeedText: {fileID: 6560759273625689986}
+  healthText: {fileID: 8756559358582837144}
+  rangeText: {fileID: 4729738748278020838}
 --- !u!1 &5599644958993282615
 GameObject:
   m_ObjectHideFlags: 0
@@ -4352,7 +4360,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825"
+  m_text: "\uC0AC\uAC70\uB9AC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 807ff08bd2855e949b44b8d780db3c59, type: 2}
   m_sharedMaterial: {fileID: 7052629637565541314, guid: 807ff08bd2855e949b44b8d780db3c59,
@@ -5383,7 +5391,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACF5\uACA9\uB825"
+  m_text: "\uC774\uB3D9 \uC18D\uB3C4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 807ff08bd2855e949b44b8d780db3c59, type: 2}
   m_sharedMaterial: {fileID: 7052629637565541314, guid: 807ff08bd2855e949b44b8d780db3c59,
