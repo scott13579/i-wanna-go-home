@@ -88,20 +88,19 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void OnNextStageManagerCreate() // 다음 스테이지 매니저 생성
     {
         currentStage++;
-        OnStageStart(currentStage);
+
+        currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
+        currentStageManager.currentStage = currentStage; // 플레이 하는 스테이지 단계 전달
+
+        OnStageStart();
     }
 
-    void OnStageStart(int stageNum) // 스테이지가 시작됨
+    void OnStageStart() // 스테이지가 시작됨
     {
-        currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
-
-        currentStageManager.currentStage = stageNum; // 플레이 하는 스테이지 단계 전달
-        
-     
-
         // TODO 게임 씬으로 이동(로딩)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
     }
+
 
     public void OnStageEnd(StageClearType resultType) // 스테이지 종료
     {
