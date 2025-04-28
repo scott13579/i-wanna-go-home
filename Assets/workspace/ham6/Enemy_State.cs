@@ -11,7 +11,7 @@ public class Enemy_State : MonoBehaviour
     private void Awake()
     {
         _enemy = GetComponent<Enemy>();
-        material = GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterial;
+        material = GetComponentInChildren<SkinnedMeshRenderer>().material;
         dropMoney = Resources.Load<GameObject>($"Prefabs/InGame/Money");
     }
 

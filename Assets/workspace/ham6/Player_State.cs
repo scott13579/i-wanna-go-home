@@ -10,6 +10,7 @@ public class Player_State : MonoBehaviour
     private void Awake()
     {
         _player = GetComponent<PlayerMover>();
+        //TODO: 사용에 문제가 있음
         material = GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterial;
     }
 
