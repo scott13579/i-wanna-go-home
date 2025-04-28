@@ -20,7 +20,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
 
-    #region 게임 시작과 종료 (하나의 회차)
+    #region 메인 타이틀 -> 게임 시작 초기화 (CharacterSelectManager 에서 최초 생성)
+
     private void Start() // 메인 메뉴에서 게임 시작 누름 (게임 매니저 객체 생성 필요)
     {
         GameStart();
@@ -44,13 +45,9 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         currentState = GameState.Playing; // 게임 시작됨
     }
+    #endregion
 
-
-    public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
-    {
-        gameEndHandler.SaveRewardAndQuit(stageClearType);
-    }
-
+    #region 게임 시작 처리
 
     public void SetSelectedCharacter(CharacterData characterData) // 캐릭터 선택
     {
@@ -58,7 +55,22 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         Debug.Log($"[GameManager] 선택된 캐릭터 설정: {characterData.Character_Name}");
     }
 
+    public void StageSceneLoaded() // 최초 스테이지 씬 로딩 완료
+    {
+        OnNextStageManagerCreate(); // 스테이지 매니저 생성
+    }
 
+    #endregion
+
+
+
+    #region 게임 종료 처리
+
+
+    public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
+    {
+        gameEndHandler.SaveRewardAndQuit(stageClearType);
+    }
 
     public void RestartGameToSameCharacter() // 동일 캐릭터 게임 재시작 -> TODO 비정상 작동 가능성 높음
     {
@@ -97,7 +109,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     void OnStageStart() // 스테이지가 시작됨
     {
-        // TODO 게임 씬으로 이동(로딩)
+        // TODO 게임 씬으로 이동(로딩 필요시 호출 시점 변경)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
     }
 

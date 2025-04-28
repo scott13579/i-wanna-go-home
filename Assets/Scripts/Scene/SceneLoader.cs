@@ -135,6 +135,12 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
 
         // 🔄 구조 정리용: 다음 전환 시 영향 없도록 초기화
         SceneTransitionData.Reset();
+
+
+        if (SceneManager.GetActiveScene().name == "Game Scene")
+        {
+            GameManager.Instance.StageSceneLoaded();
+        }
     }
 
     /// <summary>
