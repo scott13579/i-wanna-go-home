@@ -40,13 +40,21 @@ public class StageManager : MonoSingleton<StageManager>
 
     void StageInit()
     {
-        // TODO 스테이지 생성
+        // TODO 스테이지 생성 - 리소시즈 방식으로
 
         enemySpawnRangeValue = new Vector3(80f, 0, 80f);
     }
 
 
     #region 스테이지 종료 처리
+
+    public void StageDestroy()
+    {
+        //생성된 적 모두 제거
+         //   맵 프리팹 제거
+
+        GameManager.Instance.DestroyMonoManager(ref enemySpawner); // 적 스포너 제거
+    }
 
     public void EndStage(StageClearType stageClearType) // 스테이지 종료 처리와 처리에 필요한 결과 전달
     {
