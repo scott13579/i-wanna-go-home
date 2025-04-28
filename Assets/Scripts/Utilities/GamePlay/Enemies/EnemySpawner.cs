@@ -174,6 +174,8 @@ public class EnemySpawner : MonoBehaviour
 
     public void Cleanup()
     {
+        StopAllCoroutines();
+
         // 모든 풀링된 적 반환 및 클리어
         foreach (var pool in enemyPools.Values)
         {
