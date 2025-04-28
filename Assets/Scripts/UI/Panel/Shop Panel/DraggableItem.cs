@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDragHandler
+public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
     [Header("프리뷰 프리팹 (마우스 오버시 보여줄 것)")]
     public GameObject previewPrefab;
@@ -41,6 +41,9 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (currentDraggingItem != null)
+            return; // 드래그 중이면 프리뷰 만들지 않기
+        
         currentDraggingItem = this; // 자기 자신을 기록
 
         if (previewInstance == null)
@@ -81,10 +84,15 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         // 반드시 중앙 pivot 설정 (매우 중요!!)
         dragRectTransform.pivot = new Vector2(0.5f, 0.5f);
+        
+        // 드래그 인스턴스 안의 모든 Graphic에서 Raycast 막기
+        foreach (var g in dragInstance.GetComponentsInChildren<Graphic>())
+        {
+            g.raycastTarget = false;
+        }
 
         UpdateDragPosition(eventData);
     }
-
     public void OnDrag(PointerEventData eventData)
     {
         UpdateDragPosition(eventData);
@@ -92,12 +100,25 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     
     public void OnEndDrag(PointerEventData eventData)
     {
-        originSlot = null;
-        
+        if (!dropSucceeded)
+        {
+            Debug.Log("[DraggableItem] 드롭 실패 - 드래그 인스턴스 삭제");
+        }
+        else
+        {
+            Debug.Log("[DraggableItem] 드롭 성공 - 드래그 인스턴스 삭제");
+        }
+
         if (dragInstance != null)
         {
             Destroy(dragInstance);
+            dragInstance = null;
+            dragRectTransform = null;
         }
+
+        originSlot = null;
+        currentDraggingItem = null;
+        dropSucceeded = false; // 다음 드래그를 위해 초기화
     }
 
     private void UpdatePreviewPosition(PointerEventData eventData)
@@ -113,18 +134,20 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     
     private void UpdateDragPosition(PointerEventData eventData)
     {
-        Vector2 localPoint;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            canvas.transform as RectTransform,
-            eventData.position,
-            null, 
-            out localPoint);
-
-        if (dragRectTransform != null)
+        Vector3 globalMousePos;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                canvas.transform as RectTransform,
+                eventData.position,
+                null, // Overlay니까 null 유지
+                out globalMousePos))
         {
-            dragRectTransform.anchoredPosition = localPoint;
+            if (dragRectTransform != null)
+            {
+                dragRectTransform.position = globalMousePos;
+            }
         }
     }
+
     
     // 드롭 성공했을 때 호출 (DropTarget에서 호출 예정)
     public void NotifyDropSuccess()
