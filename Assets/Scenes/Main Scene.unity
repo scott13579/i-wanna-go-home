@@ -5807,12 +5807,10 @@ MonoBehaviour:
   - {fileID: 614947911}
   - {fileID: 1644543384}
   - {fileID: 640497499}
-  - {fileID: 615074255}
   SettingPathList:
   - {fileID: 1285883743}
   - {fileID: 1392995754}
   - {fileID: 69753225}
-  - {fileID: 615074255}
 --- !u!1001 &431363985
 PrefabInstance:
   m_ObjectHideFlags: 0
