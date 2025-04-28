@@ -19,19 +19,19 @@ public class ClosestEnemyTracker : MonoBehaviour
     public bool isEnemyInAlertRange;
 
     private Weapon _weapon;
-    private Weapon_State _weapon_State;
+    private WeaponState _weapon_State;
     
     void Awake()
     {
         _weapon = GetComponentInChildren<Weapon>();
-        _weapon_State = GetComponent<Weapon_State>();
+        _weapon_State = GetComponent<WeaponState>();
         //Weapon_Range_Radius = _weapon.Weapon_Range_Multiplier * 플레이어 정보
     }
     
     void Update()
     {
         UpdateNearestEnemy();
-        if (_weapon_State.currentState == Weapon_State.State.Searching)
+        if (_weapon_State.currentState == WeaponState.State.Searching)
         {
             RotateTowardsNearest();
         }

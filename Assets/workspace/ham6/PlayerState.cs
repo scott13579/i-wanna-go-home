@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Player_State : MonoBehaviour
+public class PlayerState : MonoBehaviour
 {
     private PlayerMover _player;
     Material material;

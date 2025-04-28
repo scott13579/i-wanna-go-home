@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Enemy_State : MonoBehaviour
+public class EnemyState : MonoBehaviour
 {
     private Enemy _enemy;
     Material material;
