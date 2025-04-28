@@ -102,7 +102,11 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
         if (panel != null) panel.SetActive(false);
     }
 
-    public T GetPanel<T>(UIPanelType type) where T : Component {
+    public GameObject GetPanel(UIPanelType type) {
+        return repository.GetPanel(type);
+    }
+    
+    public T GetComponentFromPanel<T>(UIPanelType type) where T : Component {
         var panel = repository.GetPanel(type);
         return panel != null ? panel.GetComponent<T>() : null;
     }

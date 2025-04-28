@@ -4,19 +4,30 @@ using UnityEngine.UI;
 
 public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDragHandler
 {
+    [Header("프리뷰 프리팹 (마우스 오버시 보여줄 것)")]
     public GameObject previewPrefab;
-    public GameObject itemPrefabToDrop; // 실제 Content에 들어갈 프리팹
-
-    public static GameObject currentDraggedItem; // 실제 드롭될 대상 전달용
+    
+    [Header("드롭될 실제 아이템 프리팹")]
+    public DraggableItem itemPrefabToDrop; // 실제 Content에 들어갈 프리팹
+    
+    public GameObject dragPrefab; // 드래그할 때 보여줄 프리팹
+    public static DraggableItem currentDraggingItem;
+    public static Transform originSlot;
 
     private GameObject previewInstance;
     private RectTransform previewRect;
     private Canvas canvas;
-    
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
     
+    private GameObject dragInstance; // 드래그 복제본
+    private RectTransform dragRectTransform;
+    
+    private Image itemImage; // 원본 슬롯의 이미지
+    private bool dropSucceeded = false; // 드롭 성공 여부 체크
 
+    private Vector2 dragOffset; // 마우스와 드래그 오브젝트의 오프셋
+    
     void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
@@ -25,15 +36,26 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
+        itemImage = GetComponentInChildren<Image>();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        currentDraggingItem = this; // 자기 자신을 기록
+
         if (previewInstance == null)
         {
             previewInstance = Instantiate(previewPrefab, canvas.transform);
             previewRect = previewInstance.GetComponent<RectTransform>();
             previewRect.pivot = new Vector2(0.5f, 0.5f); // 마우스 중심 기준
+            
+            foreach (var g in previewInstance.GetComponentsInChildren<Graphic>())
+                g.raycastTarget = false; // 프리뷰가 Raycast 막지 않게
+            
+            // 프리뷰의 이미지도 원본과 같게 설정
+            var previewImage = previewInstance.GetComponentInChildren<Image>();
+            if (previewImage != null && itemImage != null)
+                previewImage.sprite = itemImage.sprite;
 
             UpdatePreviewPosition(eventData);
         }
@@ -47,42 +69,35 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             previewInstance = null;
         }
     }
-    
   
     
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (previewInstance != null)
-            previewInstance.SetActive(false); // 프리뷰 숨김
+        originSlot = this.transform.parent; // 드래그 시작할 때 슬롯 저장
 
-        canvasGroup.blocksRaycasts = false;
+        // 프리뷰 프리팹 인스턴스 생성
+        dragInstance = Instantiate(dragPrefab, canvas.transform);
+        dragRectTransform = dragInstance.GetComponent<RectTransform>();
 
-        currentDraggedItem = itemPrefabToDrop; // 드롭할 대상 기억
+        // 반드시 중앙 pivot 설정 (매우 중요!!)
+        dragRectTransform.pivot = new Vector2(0.5f, 0.5f);
+
+        UpdateDragPosition(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            canvas.transform as RectTransform,
-            eventData.position,
-            canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
-            out Vector2 localPos);
-
-        rectTransform.anchoredPosition = localPos;
+        UpdateDragPosition(eventData);
     }
     
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (previewInstance != null)
-        {
-            Destroy(previewInstance);
-            previewInstance = null;
-        }
-
-        currentDraggedItem = null;
+        originSlot = null;
         
-        canvasGroup.blocksRaycasts = true;
-        Debug.Log("드래그 끝");
+        if (dragInstance != null)
+        {
+            Destroy(dragInstance);
+        }
     }
 
     private void UpdatePreviewPosition(PointerEventData eventData)
@@ -90,9 +105,30 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             previewRect.parent as RectTransform,
             eventData.position,
-            null, // Overlay 모드일 땐 camera = null
+            null,
             out Vector2 localPos);
 
         previewRect.anchoredPosition = localPos;
+    }
+    
+    private void UpdateDragPosition(PointerEventData eventData)
+    {
+        Vector2 localPoint;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvas.transform as RectTransform,
+            eventData.position,
+            null, 
+            out localPoint);
+
+        if (dragRectTransform != null)
+        {
+            dragRectTransform.anchoredPosition = localPoint;
+        }
+    }
+    
+    // 드롭 성공했을 때 호출 (DropTarget에서 호출 예정)
+    public void NotifyDropSuccess()
+    {
+        dropSucceeded = true;
     }
 }
