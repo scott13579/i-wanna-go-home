@@ -5,7 +5,7 @@ using UnityEngine;
 public class Timer : MonoBehaviour
 {
     StageManager stageManager;
-    public float roundDuration = 60f;
+    float roundDuration;
     private float timeLeft;
     private bool isRunning = false;
     Coroutine timerCoroutine;
@@ -13,6 +13,7 @@ public class Timer : MonoBehaviour
     public void Init(StageManager stageManager)
     {
         this.stageManager = stageManager;
+        roundDuration = 60f;
     }
 
     public void StartTimer()
