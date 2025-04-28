@@ -5,6 +5,7 @@ using UnityEngine;
 public class StageManager : MonoSingleton<StageManager>
 {
     public int currentStage { get; set; }
+    Vector3 enemySpawnRangeValue;
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
@@ -28,7 +29,7 @@ public class StageManager : MonoSingleton<StageManager>
 
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
-        enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage);
+        enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage, enemySpawnRangeValue);
 
 
 
@@ -41,7 +42,7 @@ public class StageManager : MonoSingleton<StageManager>
     {
         // TODO 스테이지 생성
 
-
+        enemySpawnRangeValue = new Vector3(80f, 0, 80f);
     }
 
 

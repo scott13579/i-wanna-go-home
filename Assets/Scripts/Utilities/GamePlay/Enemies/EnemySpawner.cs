@@ -48,7 +48,7 @@ public class EnemySpawner : MonoBehaviour
 
 
     // 전체 스폰 시작. Default/Plus 세팅과 Coroutine 시작 
-    public void SpawnEnemies(GameProgressDataManager gameProgressDataManager, int currentStage)
+    public void SpawnEnemies(GameProgressDataManager gameProgressDataManager, int currentStage, Vector3 spawnRange)
     {
         Debug.Log($"Spawn enemies for stage {currentStage}");
 
@@ -60,11 +60,11 @@ public class EnemySpawner : MonoBehaviour
         for (int i = 0; i < spawnEnemyNameList.Count; i++)
         {
             EnemyData enemyData = spawnEnemyNameList[i];
-            StartCoroutine(SpawnEnemyRoutine(enemyData, 1)); // 한 개씩 스폰하도록 개수는 1
+            StartCoroutine(SpawnEnemyRoutine(enemyData, 1, spawnRange)); // 한 개씩 스폰하도록 개수는 1
         }
     }
 
-    IEnumerator SpawnEnemyRoutine(EnemyData enemyData, int spawnCount) // 적 이름, 동시 스폰 개수
+    IEnumerator SpawnEnemyRoutine(EnemyData enemyData, int spawnCount, Vector3 spawnRange) // 적 이름, 동시 스폰 개수
     {
         while (spawnCount > 0)
         {
@@ -80,7 +80,7 @@ public class EnemySpawner : MonoBehaviour
             {
                 if (!enemyPools[enemyData.ID].IsFull()) // 여유가 있을 경우에만 스폰
                 {
-                    Enemy enemy = SpawnEnemy(enemyData, GetRandomSpawnPoint());
+                    Enemy enemy = SpawnEnemy(enemyData, GetRandomSpawnPoint(spawnRange));
                     Debug.Log($"{enemyData.Enemy_Name} 스폰 완료 (체력:{enemyData.Enemy_Health}, 리스폰 쿨타임:{enemyData.Enemy_Respawn_Interval}초)");
                 }
             }
@@ -109,7 +109,7 @@ public class EnemySpawner : MonoBehaviour
 
 
 
-    Vector3 GetRandomSpawnPoint() // TODO 전체 맵에서 랜덤 좌표 - 맵 크기 유동적
+    Vector3 GetRandomSpawnPoint(Vector3 spawnRange) // TODO 전체 맵에서 랜덤 좌표 - 맵 크기 유동적
     {
         return new Vector3(Random.Range(-50f, 50f), 0, Random.Range(-50f, 50f));
     }
