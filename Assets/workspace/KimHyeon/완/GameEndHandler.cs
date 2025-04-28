@@ -37,8 +37,8 @@ public class GameEndHandler
         GameManager.Instance.RestartGameToCharacterSelect();
     }
 
-    public void GoToTitle() // 메인 화면으로 돌아가기(게임 첫 화면)
+    public void GoToTitle() 
     {
-        GameManager.Instance.ThisGameIsOver();
+        GameManager.Instance.ThisGameIsOver(); // 메인 화면으로 돌아가기 전 초기화
     }
 }

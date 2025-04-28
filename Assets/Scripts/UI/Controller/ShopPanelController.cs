@@ -1,5 +1,6 @@
-﻿using DG.Tweening;
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -8,12 +9,22 @@ public class ShopPanelController : MonoBehaviour
 
     private bool isOpen = false;
 
+    ShopManager shopManager;
+    [SerializeField] Button nextStageButton;
+
     private void Awake()
     {
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
         gameObject.SetActive(false); // 확실히 꺼두기
+    }
+
+    public void Init(ShopManager shopManager)
+    {
+        this.shopManager = shopManager;
+        nextStageButton.onClick.RemoveAllListeners();
+        nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
     }
 
     public void Open()

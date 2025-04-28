@@ -8,9 +8,24 @@ public class ShopManager : MonoBehaviour
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
+    ShopPanelController shopPanelController;
+
+    public void Init(ShopPanelController shopPanelController)
+    {
+        this.shopPanelController = shopPanelController;
+
+        this.shopPanelController.Init(this);
+    }
+
+
     public void ShopOpen(GameProgressDataManager gameProgressDataManager)
     {
         currentGameProgressDataManager = gameProgressDataManager;
+
+        // 상점 패널 열기        
+        if (shopPanelController != null)
+            shopPanelController.Open();
+
 
         // currentGameProgressData에 따라 자원, 현재 정보 표기
         // 상점 레벨에 따라 품목 결정
@@ -18,6 +33,10 @@ public class ShopManager : MonoBehaviour
 
     public void ShopClose()
     {
+        // 상점 패널 닫기
+        if (shopPanelController != null)
+            shopPanelController.Close();
+
         GameManager.Instance.CloseShop();
     }
 

@@ -87,6 +87,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void ThisGameIsOver()
     {
         // TODO 게임 타이틀로 종료 시 추가로 리셋해야될거 있으면 여기 작성
+        Debug.Log("게임 매니저 초기화");
         Destroy(gameObject); // 본인 파괴(GameManager)
     }
 
@@ -143,14 +144,12 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void OpenShop()
     {
         currentState = GameState.Shop;
-
+        
 
         // 상점 매니저 생성
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
+        shopManager.Init(UIManager.Instance.GetComponentFromPanel<ShopPanelController>(UIPanelType.ShopPanel));
         shopManager.ShopOpen(gameProgressDataManager); // 상점 열기
-
-        UIManager.Instance.ShowPanel(UIPanelType.ShopPanel);
-
     }
 
     public void CloseShop()
@@ -210,6 +209,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void DestroyMonoManager<T>(ref T manager) where T : Component
     {
+        Debug.Log($"{manager}오브젝트 제거");
         if (manager != null)
         {
             Destroy(manager.gameObject);
