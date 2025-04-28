@@ -5640,7 +5640,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 5408282878920784716}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.999638
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -7184,7 +7184,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00000076323937}
+  m_AnchoredPosition: {x: 0, y: 0.00001859665}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5992438729783502103
@@ -17933,6 +17933,7 @@ GameObject:
   - component: {fileID: 4130318852110255436}
   - component: {fileID: 8673189137642666557}
   - component: {fileID: 5019660117629181012}
+  - component: {fileID: 1915041959694749585}
   m_Layer: 0
   m_Name: '[Button] Player'
   m_TagString: Untagged
@@ -18042,6 +18043,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1915041959694749585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7808364538567414195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd3d10b9b8ac054f8dd0d14c941f0b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerStatPreviewPrefab: {fileID: 5712400853600435369, guid: 827a8018d5bb7fc4883e5398a98aeee2,
+    type: 3}
 --- !u!1 &7820399533386799406
 GameObject:
   m_ObjectHideFlags: 0
@@ -24346,6 +24361,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2184337526593277640}
     m_Modifications:
+    - target: {fileID: 3125871206019125895, guid: f26a99534ec3c7b45a6186957b887977,
+        type: 3}
+      propertyPath: m_RaycastTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4275941849956196973, guid: f26a99534ec3c7b45a6186957b887977,
         type: 3}
       propertyPath: m_Pivot.x
@@ -24750,6 +24770,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -1962518547, guid: a31430ef6a66f724a9ce84eacac292b5,
         type: 3}
+    - target: {fileID: 3125871206019125895, guid: f26a99534ec3c7b45a6186957b887977,
+        type: 3}
+      propertyPath: m_RaycastTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4275941849956196973, guid: f26a99534ec3c7b45a6186957b887977,
         type: 3}
       propertyPath: m_Pivot.x

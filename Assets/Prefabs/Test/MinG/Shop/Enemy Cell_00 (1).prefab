@@ -89,10 +89,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e79c53c4057f33544922d3704375af6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPreviewPrefab: {fileID: 5724874381099300653, guid: c32412843547104429856b5f339309fb,
+  previewPrefab: {fileID: 5724874381099300653, guid: c32412843547104429856b5f339309fb,
     type: 3}
-  enemyItemPrefabToDrop: {fileID: 6496673121560280891}
-  enemyDragPrefab: {fileID: 6729104157944849629, guid: d23f07680abd0c14e99d88f7ad37c29a,
+  itemPrefabToDrop: {fileID: 6496673121560280891}
+  dragPrefab: {fileID: 6729104157944849629, guid: d23f07680abd0c14e99d88f7ad37c29a,
+    type: 3}
+  dragInstance: {fileID: 6729104157944849629, guid: d23f07680abd0c14e99d88f7ad37c29a,
+    type: 3}
+  dragRectTransform: {fileID: 7070819973243841508, guid: d23f07680abd0c14e99d88f7ad37c29a,
     type: 3}
 --- !u!1 &7883439856891324376
 GameObject:

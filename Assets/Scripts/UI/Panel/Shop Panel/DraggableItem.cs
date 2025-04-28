@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
@@ -19,9 +20,9 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     private Canvas canvas;
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
-    
-    private GameObject dragInstance; // 드래그 복제본
-    private RectTransform dragRectTransform;
+
+    public GameObject dragInstance; // 드래그 복제본
+    public RectTransform dragRectTransform;
     
     private Image itemImage; // 원본 슬롯의 이미지
     private bool dropSucceeded = false; // 드롭 성공 여부 체크
@@ -100,26 +101,29 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (!dropSucceeded)
-        {
-            Debug.Log("[DraggableItem] 드롭 실패 - 드래그 인스턴스 삭제");
-        }
-        else
-        {
-            Debug.Log("[DraggableItem] 드롭 성공 - 드래그 인스턴스 삭제");
-        }
+        ClearDragInstance();
 
+        originSlot = null;
+        currentDraggingItem = null;
+        dropSucceeded = false;
+    }
+    
+    private void ClearDragInstance()
+    {
         if (dragInstance != null)
         {
+            if (returnTween != null && returnTween.IsActive())
+            {
+                returnTween.Kill();
+                returnTween = null;
+            }
+
             Destroy(dragInstance);
             dragInstance = null;
             dragRectTransform = null;
         }
-
-        originSlot = null;
-        currentDraggingItem = null;
-        dropSucceeded = false; // 다음 드래그를 위해 초기화
     }
+
 
     private void UpdatePreviewPosition(PointerEventData eventData)
     {
@@ -153,5 +157,31 @@ public class DraggableItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public void NotifyDropSuccess()
     {
         dropSucceeded = true;
+    }
+    
+    private Tween returnTween; // 트윈 객체 저장용
+    
+    // 드롭 실패시, 인스턴스 Cell이 원래 자리로 되돌아가는 애니메이션 재생 후 파괴
+    private void ReturnToOriginAndDestroy()
+    {
+
+        if (dragInstance == null || originSlot == null)
+        {
+            if (dragInstance != null)
+                Destroy(dragInstance);
+            return;
+        }
+
+        returnTween = dragInstance.transform.DOMove(originSlot.position, 0.3f)
+            .SetEase(Ease.InOutQuad)
+            .OnComplete(() =>
+            {
+                if (dragInstance != null)
+                {
+                    Destroy(dragInstance);
+                    dragInstance = null;
+                    dragRectTransform = null;
+                }
+            });
     }
 }

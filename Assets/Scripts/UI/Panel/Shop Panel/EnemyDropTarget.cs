@@ -6,14 +6,14 @@ public class EnemyDropTarget : MonoBehaviour, IDropHandler
 {
     public void OnDrop(PointerEventData eventData)
     {
-        if (EnemyDraggableItem.currentEnemyDraggingItem != null)
+        if (EnemyDraggableItem.currentDraggingItem != null)
         {
-            GameObject draggedObject = EnemyDraggableItem.currentEnemyDraggingItem.gameObject;
+            GameObject draggedObject = EnemyDraggableItem.currentDraggingItem.gameObject;
 
-            // 드래그한 Enemy Item Cell_00의 첫 번째 이미지
+            // 드래그한 Item Cell_00의 첫 번째 이미지
             Image draggedFirstImage = draggedObject.GetComponent<Image>();
 
-            // 드래그한 Enemy Item Cell_00의 하위 첫 번째 자식 이미지
+            // 드래그한 Item Cell_00의 하위 첫 번째 자식 이미지
             Image draggedSecondImage = null;
             if (draggedObject.transform.childCount > 0)
             {
@@ -21,7 +21,7 @@ public class EnemyDropTarget : MonoBehaviour, IDropHandler
                 draggedSecondImage = child.GetComponent<Image>();
             }
 
-            // 드롭된 Enemy Item Cell 내부 구조
+            // 드롭된 Item Cell 내부 구조
             Transform itemCell00 = null; // Item Cell 하위의 Item Cell_00
             Image targetFirstImage = null;
 
@@ -46,7 +46,7 @@ public class EnemyDropTarget : MonoBehaviour, IDropHandler
             }
 
             // 같은 슬롯으로 드롭했는지 체크
-            bool isSameSlot = (EnemyDraggableItem.enemyOriginSlot == this.transform);
+            bool isSameSlot = (EnemyDraggableItem.originSlot == this.transform);
 
             if (isSameSlot)
             {
@@ -57,7 +57,7 @@ public class EnemyDropTarget : MonoBehaviour, IDropHandler
                 if (draggedSecondImage != null)
                     draggedSecondImage.enabled = true;
 
-                Debug.Log("[EnemyDropTarget] 같은 슬롯에 드롭해서 원본 복구 완료!");
+                Debug.Log("같은 슬롯에 드롭해서 원본 복구 완료!");
                 return;
             }
 
@@ -105,7 +105,17 @@ public class EnemyDropTarget : MonoBehaviour, IDropHandler
                 draggedItemCell00.gameObject.SetActive(false);
             }
 
-            Debug.Log("[EnemyDropTarget] 다른 슬롯에 드롭해서 서로 스프라이트 교환 완료!");
+            // dragInstance 무조건 삭제
+            if (EnemyDraggableItem.currentDraggingItem.dragInstance != null)
+            {
+                Destroy(EnemyDraggableItem.currentDraggingItem.dragInstance);
+                EnemyDraggableItem.currentDraggingItem.dragInstance = null;
+                EnemyDraggableItem.currentDraggingItem.dragRectTransform = null;
+            }
+
+            Debug.Log("다른 슬롯에 드롭해서 서로 스프라이트 교환 완료!");
+
+            EnemyDraggableItem.currentDraggingItem.NotifyDropSuccess();
         }
     }
 }
