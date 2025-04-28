@@ -10,6 +10,7 @@ public class MainMenuButtonsController : MonoBehaviour
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button continueButton;
     [SerializeField] private Button optionsButton;
+    [SerializeField] private Button backButton;
 
     private RectTransform optionsPanelRect;
     private PopupPanelController optionsPanel;
@@ -36,8 +37,15 @@ public class MainMenuButtonsController : MonoBehaviour
         newGameButton.onClick.AddListener(OnNewGameClickedWithCamera);
         continueButton.onClick.AddListener(OnContinueClickedWithCamera);
         optionsButton.onClick.AddListener(OnOptionsClickedWithCamera);
+        backButton.onClick.AddListener(OnClickBackButton);
 
         Debug.Log("OptionsPanel 정상 연결됨");
+    }
+    
+    private void OnClickBackButton()
+    {
+        SceneTransitionData.NextScene = "Main Scene";
+        SceneManager.LoadScene("Loading Scene");
     }
 
     private void OnNewGameClicked()
@@ -79,6 +87,8 @@ public class MainMenuButtonsController : MonoBehaviour
     {
         PlayCameraPathOrImmediately(OnOptionsClicked, CameraProductionController.Instance?.SettingPathList);
     }
+    
+    
     
     private void PlayCameraPathOrImmediately(System.Action callback, List<Transform> pathList)
     {
