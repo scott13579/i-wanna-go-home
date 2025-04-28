@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -32,9 +33,9 @@ public class MainMenuButtonsController : MonoBehaviour
         }
 
         // 버튼 리스너 등록
-        newGameButton.onClick.AddListener(OnNewGameClicked);
-        continueButton.onClick.AddListener(OnContinueClicked);
-        optionsButton.onClick.AddListener(OnOptionsClicked);
+        newGameButton.onClick.AddListener(OnNewGameClickedWithCamera);
+        continueButton.onClick.AddListener(OnContinueClickedWithCamera);
+        optionsButton.onClick.AddListener(OnOptionsClickedWithCamera);
 
         Debug.Log("OptionsPanel 정상 연결됨");
     }
@@ -61,4 +62,45 @@ public class MainMenuButtonsController : MonoBehaviour
 
         optionsPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
+    
+    
+    // 카메라이동 후 이벤트 호출
+    private void OnNewGameClickedWithCamera()
+    {
+        PlayCameraPathOrImmediately(OnNewGameClicked, CameraProductionController.Instance?.GameStartPathList);
+    }
+
+    private void OnContinueClickedWithCamera()
+    {
+        PlayCameraPathOrImmediately(OnContinueClicked, CameraProductionController.Instance?.GameStartPathList);
+    }
+
+    private void OnOptionsClickedWithCamera()
+    {
+        PlayCameraPathOrImmediately(OnOptionsClicked, CameraProductionController.Instance?.SettingPathList);
+    }
+    
+    private void PlayCameraPathOrImmediately(System.Action callback, List<Transform> pathList)
+    {
+        CameraProductionController cameraController = FindObjectOfType<CameraProductionController>();
+        if (cameraController != null && pathList != null && pathList.Count > 0)
+        {
+            // 경로가 있다면 카메라 이동 후 콜백 호출
+            cameraController.OnPathFinished -= callback;
+            cameraController.OnPathFinished += callback;
+
+            cameraController.PlayPath(pathList);
+        }
+        else
+        {
+            // 경로가 없으면 즉시 콜백 호출
+            Debug.Log("경로가 없어서 카메라 이동 없이 바로 콜백 실행");
+            callback?.Invoke();
+        }
+    }
+    
+    
+
+
+
 }

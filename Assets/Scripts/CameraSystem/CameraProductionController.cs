@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CameraProductionController : MonoBehaviour {
+public class CameraProductionController : MonoSingleton<CameraProductionController>
+{
     public float moveSpeed = 2f;
     public float rotateSpeed = 5f;
 
@@ -13,8 +15,10 @@ public class CameraProductionController : MonoBehaviour {
     private Transform currentTarget;
     private bool isMoving = false;
 
+    public event Action OnPathFinished;
 
-    public void Reset() {
+    public void Reset()
+    {
         transform.position = defaultPosition.position;
         transform.rotation = defaultPosition.rotation;
 
@@ -23,48 +27,96 @@ public class CameraProductionController : MonoBehaviour {
         isMoving = false;
     }
 
-    public void PlayGameStartPath() {
-        if (GameStartPathList.Count == 0) return;
-
-        currentPathList = new List<Transform>(GameStartPathList); // 리스트 복사
-        MoveToNextPoint();
-    }
-
-    public void PlaySettingPath() {
-        if (SettingPathList.Count == 0) return;
-
-        currentPathList = new List<Transform>(SettingPathList); // 리스트 복사
-        MoveToNextPoint();
-    }
-
-    private void MoveToNextPoint() {
-        if (currentPathList.Count == 0) {
-            isMoving = false;
+    public void PlayGameStartPath()
+    {
+        if (GameStartPathList.Count == 0)
+        {
+            EndPathImmediately();
             return;
         }
 
-        currentTarget = currentPathList[0]; // 첫 번째 타겟을 선택
-        currentPathList.RemoveAt(0); // 첫 번째 타겟 제거
+        currentPathList = new List<Transform>(GameStartPathList);
+        MoveToNextPoint();
+    }
+
+    public void PlaySettingPath()
+    {
+        if (SettingPathList.Count == 0)
+        {
+            EndPathImmediately();
+            return;
+        }
+
+        currentPathList = new List<Transform>(SettingPathList);
+        MoveToNextPoint();
+    }
+
+    private void EndPathImmediately()
+    {
+        Debug.Log("EndPathImmediately: 이동 종료 처리");
+
+        // currentTarget이 있으면 정확히 맞춰주고
+        if (currentTarget != null)
+        {
+            transform.position = currentTarget.position;
+            transform.rotation = currentTarget.rotation;
+        }
+
+        // currentTarget이 없으면 현재 위치 유지
+        currentTarget = null;
+        currentPathList.Clear();
+        isMoving = false; // 확실히 이동 중지
+
+        OnPathFinished?.Invoke();
+        OnPathFinished = null;
+    }
+
+
+    public void PlayPath(List<Transform> pathList)
+    {
+        if (pathList == null || pathList.Count == 0)
+        {
+            EndPathImmediately();
+            return;
+        }
+
+        currentPathList = new List<Transform>(pathList);
+        MoveToNextPoint();
+    }
+
+
+    private void MoveToNextPoint()
+    {
+        if (currentPathList.Count == 0)
+        {
+            EndPathImmediately();
+            return;
+        }
+
+        currentTarget = currentPathList[0];
+        currentPathList.RemoveAt(0);
         isMoving = true;
     }
 
-    void Update() {
+    private void Update()
+    {
         if (!isMoving || currentTarget == null) return;
 
         transform.position = Vector3.Lerp(transform.position, currentTarget.position, Time.deltaTime * moveSpeed);
         transform.rotation = Quaternion.Slerp(transform.rotation, currentTarget.rotation, Time.deltaTime * rotateSpeed);
 
-        // 마지막 위치에 도달했을 때 멈추기
-        if (Vector3.Distance(transform.position, currentTarget.position) < 0.01f &&
-            Quaternion.Angle(transform.rotation, currentTarget.rotation) < 1f) {
+        if (HasReachedTarget())
+        {
             transform.position = currentTarget.position;
             transform.rotation = currentTarget.rotation;
-            MoveToNextPoint();
 
-            // 리스트가 비었을 때 완전히 멈추기
-            if (currentPathList.Count == 0) {
-                isMoving = false;
-            }
+            MoveToNextPoint();
         }
+    }
+
+    private bool HasReachedTarget()
+    {
+        return Vector3.Distance(transform.position, currentTarget.position) < 0.05f &&
+               Quaternion.Angle(transform.rotation, currentTarget.rotation) < 5f;
     }
 }
