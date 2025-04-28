@@ -11,7 +11,7 @@ public class WeaponAttack : MonoBehaviour
     
     private ClosestEnemyTracker _tracker;
     private Weapon _weapon;
-    private Weapon_State _weapon_State;
+    private WeaponState _weapon_State;
     public float cooldownTimer;
     
     [SerializeField]
@@ -22,7 +22,7 @@ public class WeaponAttack : MonoBehaviour
     {
         _tracker = transform.parent.GetComponent<ClosestEnemyTracker>();
         _weapon = GetComponent<Weapon>();
-        _weapon_State = transform.parent.GetComponent<Weapon_State>();
+        _weapon_State = transform.parent.GetComponent<WeaponState>();
     }
     
     void Start()
@@ -39,7 +39,7 @@ public class WeaponAttack : MonoBehaviour
         
         if (target && _tracker.isEnemyInAlertRange && !isAttacking)
         {
-            _weapon_State.currentState = Weapon_State.State.Attacking;
+            _weapon_State.currentState = WeaponState.State.Attacking;
             StartCoroutine(AttackRoutine(target));
         }
     }
@@ -67,7 +67,7 @@ public class WeaponAttack : MonoBehaviour
             yield return null;
         }
         
-        _weapon_State.currentState = Weapon_State.State.Searching;
+        _weapon_State.currentState = WeaponState.State.Searching;
 
         // ▶ 5) 쿨다운
         yield return new WaitForSeconds(attackCooldown);

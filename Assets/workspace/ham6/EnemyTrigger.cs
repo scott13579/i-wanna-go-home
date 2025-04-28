@@ -3,15 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Enemy_Trigger : MonoBehaviour
+public class EnemyTrigger : MonoBehaviour
 {
     private Enemy _enemy;
-    private Enemy_State _enemyState;
+    private EnemyState _enemyState;
     
     private void Awake()
     {
         _enemy = GetComponent<Enemy>();
-        _enemyState = GetComponent<Enemy_State>();
+        _enemyState = GetComponent<EnemyState>();
     }
 
     private void OnTriggerEnter(Collider collision)

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Weapon_State : MonoBehaviour
+public class WeaponState : MonoBehaviour
 {
     public enum State
     {

@@ -359,7 +359,7 @@ PrefabInstance:
     - target: {fileID: 1328382014859039261, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
@@ -824,7 +824,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &477742952
 Transform:
   m_ObjectHideFlags: 0
@@ -909,7 +909,7 @@ PrefabInstance:
     - target: {fileID: 1328382014859039261, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
@@ -1128,6 +1128,7 @@ GameObject:
   - component: {fileID: 527280261}
   - component: {fileID: 527280264}
   - component: {fileID: 527280265}
+  - component: {fileID: 527280266}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1267,6 +1268,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 2273633644304116922}
   offset: {x: 0, y: 15, z: -10}
+--- !u!114 &527280266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527280260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dacb6c5a2524060ab0258bcc7b702ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraStrategy: {fileID: 0}
+  target: {fileID: 2273633644304116922}
 --- !u!1001 &568225852
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1807,7 +1822,7 @@ PrefabInstance:
     - target: {fileID: 1328382014859039261, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
@@ -5524,6 +5539,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9146404efa38b0449869f0b7c8b90c29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  invincibilityTime: 1
 --- !u!114 &8631973343871369854
 MonoBehaviour:
   m_ObjectHideFlags: 0
