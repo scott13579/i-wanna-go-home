@@ -21,6 +21,9 @@ public class StageManager : MonoSingleton<StageManager>
         timer = GameManager.Instance.CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
         timer.Init(this);
 
+        // 스테이지 생성
+        StageInit();
+
         // 프로그래스에 따라 적 생성
 
         // 적 생성
@@ -29,6 +32,14 @@ public class StageManager : MonoSingleton<StageManager>
 
         
     }
+
+    void StageInit()
+    {
+        // TODO 스테이지 생성
+
+
+    }
+
 
     #region 스테이지 종료 처리
 

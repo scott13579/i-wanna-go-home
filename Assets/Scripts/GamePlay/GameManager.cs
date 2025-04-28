@@ -199,7 +199,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     #region 테스트 코드
 
-    public void TestSetEnemyData()
+    public void TestSetEnemyData() // TODO 적 기물 배치 시 이런식으로 사용
     {
         gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4003));
         gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4004));
