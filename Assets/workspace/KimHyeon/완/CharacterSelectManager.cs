@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class CharacterSelectManager : MonoBehaviour
 {
-    private GameProgressDataManager currentGameProgressDataManager;
     private List<CharacterData> characterDataList;
 
     private void Awake()
@@ -16,21 +15,5 @@ public class CharacterSelectManager : MonoBehaviour
     {
         return characterDataList;
     }
-
-    public void CharacterSelect(CharacterData selectedCharacter)
-    {
-        if (currentGameProgressDataManager == null)
-        {
-            Debug.LogError("[CharacterSelectManager] GameProgressDataManager가 설정되지 않았습니다.");
-            return;
-        }
-
-        currentGameProgressDataManager.SetCharacter(selectedCharacter);
-        Debug.Log($"[CharacterSelectManager] 선택한 캐릭터: {selectedCharacter.Character_Name}");
-    }
-
-    public void SetGameProgressData(GameProgressDataManager dataManager)
-    {
-        currentGameProgressDataManager = dataManager;
-    }
+    
 }
