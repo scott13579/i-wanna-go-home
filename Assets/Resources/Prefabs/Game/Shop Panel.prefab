@@ -2033,6 +2033,7 @@ GameObject:
   - component: {fileID: 3218693131936471699}
   - component: {fileID: 5810682311586704851}
   - component: {fileID: 8028051614565886180}
+  - component: {fileID: 9021583324578587132}
   m_Layer: 0
   m_Name: Shop Panel
   m_TagString: Untagged
@@ -2111,6 +2112,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &9021583324578587132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823956606837476093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75075d6a13fe4dda895ffa45412c4e89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 8028051614565886180}
+  duration: 0.25
 --- !u!1 &874445127824472099
 GameObject:
   m_ObjectHideFlags: 0
@@ -7168,7 +7183,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0009471354}
+  m_AnchoredPosition: {x: 0, y: -0.000018432826}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5992438729783502103
@@ -24881,6 +24896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b4b4c9d8f0e5b246a259baf059427d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  contentParent: {fileID: 0}
 --- !u!224 &8324305715516679303 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4275941849956196973, guid: f26a99534ec3c7b45a6186957b887977,
