@@ -11,8 +11,7 @@ public class StageTest : MonoBehaviour
 
     public void TestGameStart()
     {
-        GameManager.Instance.TestSetEnemyData();
-        GameManager.Instance.OnNextStageStart();
+        //GameManager.Instance.OnNextStageStart();
         gameObject.SetActive(false);
     }
 }

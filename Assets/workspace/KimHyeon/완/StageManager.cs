@@ -21,14 +21,29 @@ public class StageManager : MonoSingleton<StageManager>
         timer = GameManager.Instance.CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
         timer.Init(this);
 
-        // 프로그래스에 따라 적 생성
+        // 스테이지 생성
+        StageInit();
+
+        
 
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
         enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage);
 
-        
+
+
+        // 타이머 작동
+        timer.StartTimer();
+
     }
+
+    void StageInit()
+    {
+        // TODO 스테이지 생성
+
+
+    }
+
 
     #region 스테이지 종료 처리
 
