@@ -72,7 +72,8 @@ public class CharacterSelectController : MonoBehaviour
 
     private void OnCharacterSelected(CharacterData characterData)
     {
-        // characterSelectManager.CharacterSelect(characterData);
+        // TODO: characterData 를 GameManager에 전달하는 함수
+        GameManager.Instance.SetSelectedCharacter(characterData);
 
         SceneTransitionData.NextScene = "Game Scene";
         SceneManager.LoadScene("Loading Scene");
