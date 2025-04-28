@@ -75,4 +75,20 @@ public class ObjectPool<T> where T : MonoBehaviour
         // 비활성화된 객체 수를 반환
         return pool.Count(obj => !obj.gameObject.activeSelf);
     }
+
+
+
+    // 풀 전부 초기화
+    public void ClearPool()
+    {
+        while (pool.Count > 0)
+        {
+            T obj = pool.Dequeue();
+            if (obj != null)
+            {
+                GameObject.Destroy(obj.gameObject);
+            }
+        }
+        totalCreated = 0;
+    }
 }

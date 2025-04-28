@@ -171,6 +171,25 @@ public class EnemySpawner : MonoBehaviour
 
 
 
+
+    public void Cleanup()
+    {
+        // 모든 풀링된 적 반환 및 클리어
+        foreach (var pool in enemyPools.Values)
+        {
+            pool.ClearPool();
+        }
+        enemyPools.Clear();
+
+        // 부모 오브젝트 제거
+        if (enemyParent != null)
+        {
+            Destroy(enemyParent.gameObject);
+        }
+    }
+
+
+
     // 적 디스폰 (보류?)
     /*
     public void DespawnEnemy(Enemy enemy)

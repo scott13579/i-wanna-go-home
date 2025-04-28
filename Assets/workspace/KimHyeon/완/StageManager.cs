@@ -50,10 +50,19 @@ public class StageManager : MonoSingleton<StageManager>
 
     public void StageDestroy()
     {
-        //생성된 적 모두 제거
-         //   맵 프리팹 제거
+        // 적 스포너에 풀 정리 요청
+        if (enemySpawner != null)
+        {
+            enemySpawner.Cleanup();
+            GameManager.Instance.DestroyMonoManager(ref enemySpawner);
+        }
 
-        GameManager.Instance.DestroyMonoManager(ref enemySpawner); // 적 스포너 제거
+        // 기타 맵 오브젝트 제거 (추후 추가)
+
+        if (timer != null) // 타이머 제거
+        {
+            GameManager.Instance.DestroyMonoManager(ref timer);
+        }
     }
 
     public void EndStage(StageClearType stageClearType) // 스테이지 종료 처리와 처리에 필요한 결과 전달
@@ -61,7 +70,7 @@ public class StageManager : MonoSingleton<StageManager>
         if(clearType == StageClearType.None) // 클리어 상태 중복 처리 방지
         {
             clearType = stageClearType;
-            GameManager.Instance.DestroyMonoManager(ref timer); // 스테이지 타이머 제거
+            //GameManager.Instance.DestroyMonoManager(ref timer); // 스테이지 타이머 제거
             GameManager.Instance.OnStageEnd(stageClearType);
         }
        

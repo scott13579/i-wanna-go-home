@@ -118,7 +118,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         Debug.Log($"스테이지 결과: {resultType}");
 
-        if(resultType == StageClearType.StageWin)  // 스테이지 승리 시
+        if (resultType == StageClearType.StageWin)  // 스테이지 승리 시
         {
             // RewardManager.GiveStageClearReward(gameProgressDataManager); // 게임 진행 데이터 보상 지급
 
@@ -129,6 +129,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         {
             OnGameEnd(resultType);
         }
+
+        currentStageManager.StageDestroy(); // 스테이지 초기화
 
         DestroyMonoManager(ref currentStageManager); // 스테이지 매니저 제거
     }
