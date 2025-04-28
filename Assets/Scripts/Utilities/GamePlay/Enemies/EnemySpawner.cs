@@ -109,9 +109,15 @@ public class EnemySpawner : MonoBehaviour
 
 
 
-    Vector3 GetRandomSpawnPoint(Vector3 spawnRange) // TODO 전체 맵에서 랜덤 좌표 - 맵 크기 유동적
+    Vector3 GetRandomSpawnPoint(Vector3 spawnRange) // 전체 맵에서 랜덤 좌표
     {
-        return new Vector3(Random.Range(-50f, 50f), 0, Random.Range(-50f, 50f));
+        float safeWallDistance = 1f; // 벽으로부터의 거리 이격
+
+        return new Vector3(
+        Random.Range(-spawnRange.x + safeWallDistance, -safeWallDistance),
+        0,
+        Random.Range(safeWallDistance, spawnRange.z - safeWallDistance)
+        );
     }
 
 
