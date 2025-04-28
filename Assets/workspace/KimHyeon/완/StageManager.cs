@@ -24,13 +24,17 @@ public class StageManager : MonoSingleton<StageManager>
         // 스테이지 생성
         StageInit();
 
-        // 프로그래스에 따라 적 생성
+        
 
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
         enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage);
 
-        
+
+
+        // 타이머 작동
+        timer.StartTimer();
+
     }
 
     void StageInit()
