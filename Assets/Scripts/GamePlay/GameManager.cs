@@ -210,11 +210,9 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     #endregion
     
     
-    public CharacterData SelectedCharacterData { get; private set; }
-
     public void SetSelectedCharacter(CharacterData characterData)
     {
-        SelectedCharacterData = characterData;
+        gameProgressDataManager.SetCharacter(characterData);
         Debug.Log($"[GameManager] 선택된 캐릭터 설정: {characterData.Character_Name}");
     }
 }
