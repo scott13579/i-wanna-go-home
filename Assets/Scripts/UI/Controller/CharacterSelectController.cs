@@ -72,7 +72,7 @@ public class CharacterSelectController : MonoBehaviour
 
     private void OnCharacterSelected(CharacterData characterData)
     {
-        characterSelectManager.CharacterSelect(characterData);
+        // characterSelectManager.CharacterSelect(characterData);
 
         SceneTransitionData.NextScene = "Game Scene";
         SceneManager.LoadScene("Loading Scene");
