@@ -66,6 +66,11 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         //CharacterSelectShowBeforeStart();
     }
 
+    public void ThisGameIsOver()
+    {
+        // TODO 게임 타이틀로 종료 시 추가로 리셋해야될거 있으면 여기 작성
+        Destroy(gameObject); // 본인 파괴(GameManager)
+    }
 
 
     #endregion
