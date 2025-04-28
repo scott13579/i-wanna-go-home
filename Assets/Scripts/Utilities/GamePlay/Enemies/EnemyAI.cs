@@ -22,6 +22,8 @@ public class EnemyAI : MonoBehaviour
 
     private Rigidbody rb;
     
+    Animator animator;
+    
     void Start()
     {
         FindPlayer();
@@ -62,6 +64,7 @@ public class EnemyAI : MonoBehaviour
     {
         enemy = GetComponent<Enemy>();
         rb = GetComponent<Rigidbody>();
+        animator = GetComponentInChildren<Animator>();
         
         chaseSpeed = enemy.move_Speed;
         
@@ -92,6 +95,7 @@ public class EnemyAI : MonoBehaviour
     private void HandleRotationTowards(Vector3 targetPos)
     {
         Vector3 targetDir = targetPos - transform.position;
+        
 
         // Y축은 고정하고 XZ 평면상의 방향만 사용
         targetDir.y = 0;
@@ -99,6 +103,8 @@ public class EnemyAI : MonoBehaviour
         // 거리가 너무 가까우면 리턴
         if (targetDir.sqrMagnitude < 0.001f) return;
 
+        animator.SetFloat("Speed_f", targetDir.sqrMagnitude);
+        
         Quaternion targetRotation = Quaternion.LookRotation(targetDir);
         transform.rotation = Quaternion.Slerp(
             transform.rotation,
