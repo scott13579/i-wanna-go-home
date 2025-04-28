@@ -104,8 +104,12 @@ public class DropTarget : MonoBehaviour, IDropHandler
             {
                 draggedItemCell00.gameObject.SetActive(false);
             }
+            
 
             Debug.Log(" 다른 슬롯에 드롭해서 서로 스프라이트 교환 완료!");
+            
+            DraggableItem.currentDraggingItem.NotifyDropSuccess();
+
         }
     }
 }
