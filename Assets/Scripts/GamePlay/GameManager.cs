@@ -63,7 +63,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void RestartGameToSameCharacter() // 동일 캐릭터 게임 재시작 -> TODO 비정상 작동 가능성 높음
     {
         GameStart();
-        OnNextStageStart();
+        OnNextStageManagerCreate();
     }
 
     public void RestartGameToCharacterSelect() // 캐릭터 선택부터 재시작
@@ -85,7 +85,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     #region 개별 스테이지 시작과 종료
 
-    public void OnNextStageStart() // 다음 스테이지 시작
+    public void OnNextStageManagerCreate() // 다음 스테이지 매니저 생성
     {
         currentStage++;
         OnStageStart(currentStage);
@@ -144,7 +144,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
 
         // 스테이지 전환
-        OnNextStageStart();
+        OnNextStageManagerCreate();
     }
 
 
