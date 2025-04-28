@@ -18,7 +18,7 @@ public class MainMenuButtonsController : MonoBehaviour
 
     private void Start()
     {
-        optionsPanelRect = UIManager.Instance.GetPanel<RectTransform>(UIPanelType.OptionsPanel);
+        optionsPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.OptionsPanel);
         if (optionsPanelRect == null)
         {
             Debug.LogError("UIManager에서 OptionsPanel을 찾을 수 없습니다.");
