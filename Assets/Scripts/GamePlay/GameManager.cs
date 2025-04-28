@@ -49,7 +49,13 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
     {
         gameEndHandler.SaveRewardAndQuit(stageClearType);
+    }
 
+
+    public void SetSelectedCharacter(CharacterData characterData) // 캐릭터 선택
+    {
+        gameProgressDataManager.SetCharacter(characterData);
+        Debug.Log($"[GameManager] 선택된 캐릭터 설정: {characterData.Character_Name}");
     }
 
 
@@ -208,11 +214,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     #endregion
     
     
-    public void SetSelectedCharacter(CharacterData characterData)
-    {
-        gameProgressDataManager.SetCharacter(characterData);
-        Debug.Log($"[GameManager] 선택된 캐릭터 설정: {characterData.Character_Name}");
-    }
+   
 }
 
 public enum StageClearType
