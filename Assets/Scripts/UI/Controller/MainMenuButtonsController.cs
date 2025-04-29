@@ -133,11 +133,10 @@ public class MainMenuButtonsController : MonoBehaviour {
         MainSceneCameraController.Instance.ChangeStrategySettingPath();
         // PlayCameraPathOrImmediately(OnOptionsClicked, CameraProductionController.Instance?.SettingPathList);
     }
-    
-    private void OnMyClickedWithCamera()
-    {
-        PlayCameraPathOrImmediately(OnMyClicked, CameraProductionController.Instance?.GameStartPathList);
 
+    private void OnMyClickedWithCamera() {
+        // PlayCameraPathOrImmediately(OnMyClicked, CameraProductionController.Instance?.GameStartPathList);
+    }
 
     private void OnMainShopClickedWithCamera() {
         // PlayCameraPathOrImmediately(OnMainShopClicked, CameraProductionController.Instance?.SettingPathList);
