@@ -271,22 +271,20 @@ public class ShopManager : MonoBehaviour
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData)
     {
-        // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.
-        // 해당 데이터를 깊은 복사해서 동적 SO에 추가해야함 -> 구매 기능(아이템 버튼 클릭), 구매 후 정적 SO 재로드 ,빈칸 확인
+        currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
     }
 
     public void WeaponBuy(WeaponData weaponData)
     {
-
+        currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
     }
 
     public void EnemyBuy(EnemyData enemyData)
     {
-
+        currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
     }
 
-    // TODO 구매등으로 인한 currentGameProgressData 값 수정 함수 추가
-
+    
 
     #endregion
 
