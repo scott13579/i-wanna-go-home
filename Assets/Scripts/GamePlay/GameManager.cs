@@ -100,13 +100,20 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void OnNextStageManagerCreate() // 다음 스테이지 매니저 생성
     {
-        currentStage--;
+        if(currentStageManager == null)
+        {
+            currentStage--;
 
-        currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
-        currentStageManager.currentStage = currentStage; // 플레이 하는 스테이지 단계 전달
+            currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
+            currentStageManager.currentStage = currentStage; // 플레이 하는 스테이지 단계 전달
 
-        OnStageStart();
+            OnStageStart();
+        }
 
+        else
+        {
+            Debug.Log("스테이지 제거중...");
+        }
     }
 
     void OnStageStart() // 스테이지가 시작됨
