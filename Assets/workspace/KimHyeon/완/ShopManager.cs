@@ -184,6 +184,53 @@ public class ShopManager : MonoBehaviour
     // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.
     // 해당 데이터를 깊은 복사해서 동적 SO에 추가해야함 -> 구매 기능(아이템 버튼 클릭), 구매 후 정적 SO 재로드 ,빈칸 확인
 
+    public void ShopBuyButton_Item(int index)
+    {
+        var selected = selectedShowItemsList[index];
+
+        switch (selected.sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                ItemData itemData = GetShowItemData(selected.index);
+                Debug.Log($"구매한 아이템 ID: {itemData.ID}");
+                break;
+
+            case ShopManager.SourceType.Weapon:
+                WeaponData weaponData = GetShowWeaponData(selected.index);
+                Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+                break;
+
+            default:
+                Debug.LogWarning("알 수 없는 소스 타입입니다.");
+                break;
+        }
+    }
+
+    public void ShopBuyButton_Enemy(int index)
+    {
+        EnemyData enemyData = GetShowEnemyData(selectedShowEnemysList[index].index);
+
+        Debug.Log($"구매한 적 ID: {enemyData.ID}");
+    }
+
+    public ItemData ItemBuy()
+    {
+        return null;
+    }
+
+    public WeaponData WeaponBuy()
+    {
+        return null;
+    }
+
+    public EnemyData EnemyBuy()
+    {
+        return null;
+    }
+
+
+
+
     // 동적 SO의 셀을 드래그 & 드랍 시 인덱스를 기반으로 동적 SO에서 바꿔치기 후 재로드하는 방식
 
 

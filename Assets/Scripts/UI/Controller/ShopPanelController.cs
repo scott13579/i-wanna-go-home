@@ -171,34 +171,13 @@ public class ShopPanelController : MonoBehaviour
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        var selected = shopManager.selectedShowItemsList[index];
-
-        switch (selected.sourceType)
-        {
-            case ShopManager.SourceType.Item:
-                ItemData itemData = shopManager.GetShowItemData(selected.index);
-                Debug.Log($"구매한 아이템 ID: {itemData.ID}");
-                break;
-
-            case ShopManager.SourceType.Weapon:
-                WeaponData weaponData = shopManager.GetShowWeaponData(selected.index);
-                Debug.Log($"구매한 무기 ID: {weaponData.ID}");
-                break;
-
-            default:
-                Debug.LogWarning("알 수 없는 소스 타입입니다.");
-                break;
-        }
+        shopManager.ShopBuyButton_Item(index);
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        EnemyData enemyData = shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[index].index);
-
-        Debug.Log($"구매한 적 ID: {enemyData.ID}");       
+        shopManager.ShopBuyButton_Enemy(index);
     }
-
-
 
     #endregion
 
