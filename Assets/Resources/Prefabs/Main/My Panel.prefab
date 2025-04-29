@@ -2133,7 +2133,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4955042619453540551}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4275404112345581388}
+        m_TargetAssemblyTypeName: MyPanelController, Assembly-CSharp
+        m_MethodName: ShowAcquisitionPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1036531699542190962
 GameObject:
   m_ObjectHideFlags: 0
@@ -2255,9 +2267,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
-        m_MethodName: Close
+      - m_Target: {fileID: 4275404112345581388}
+        m_TargetAssemblyTypeName: MyPanelController, Assembly-CSharp
+        m_MethodName: ClosePanel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6045,6 +6057,7 @@ GameObject:
   - component: {fileID: 650734018723772353}
   - component: {fileID: 2316670865059135203}
   - component: {fileID: 4275404112345581388}
+  - component: {fileID: -8263649203708954828}
   m_Layer: 0
   m_Name: My Panel
   m_TagString: Untagged
@@ -6141,8 +6154,6 @@ MonoBehaviour:
   enemyPanel: {fileID: 8084622029027431106}
   achievementPanel: {fileID: 494083602738488421}
   etcPanel: {fileID: 4066575058888191943}
-  canvasGroup: {fileID: 2316670865059135203}
-  duration: 0.25
   menuButtons:
   - {fileID: 6838793687668681271}
   - {fileID: 871512218990108691}
@@ -6150,6 +6161,20 @@ MonoBehaviour:
   - {fileID: 7267925723522478270}
   - {fileID: 7006531297964720406}
   - {fileID: 3886445442509903834}
+--- !u!114 &-8263649203708954828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2826708743634632917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a891e5930b844fdbbf94db71b92c8e61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleDuration: 0.25
+  easeOvershoot: 1.2
 --- !u!1 &2868956742061461652
 GameObject:
   m_ObjectHideFlags: 0
@@ -6559,7 +6584,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6034474646899123745}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4275404112345581388}
+        m_TargetAssemblyTypeName: MyPanelController, Assembly-CSharp
+        m_MethodName: ShowEnemyPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3029013084808991053
 GameObject:
   m_ObjectHideFlags: 0
@@ -6966,7 +7003,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 171332434123872321}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4275404112345581388}
+        m_TargetAssemblyTypeName: MyPanelController, Assembly-CSharp
+        m_MethodName: ShowMyCharPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3158895795893923334
 GameObject:
   m_ObjectHideFlags: 0
@@ -7752,7 +7801,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1441140448504429172}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4275404112345581388}
+        m_TargetAssemblyTypeName: MyPanelController, Assembly-CSharp
+        m_MethodName: ShowAchievementPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3500246356812639588
 GameObject:
   m_ObjectHideFlags: 0
@@ -9791,7 +9852,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6676054878759730158}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4275404112345581388}
+        m_TargetAssemblyTypeName: MyPanelController, Assembly-CSharp
+        m_MethodName: ShowEtcPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4501655666809511685
 GameObject:
   m_ObjectHideFlags: 0
