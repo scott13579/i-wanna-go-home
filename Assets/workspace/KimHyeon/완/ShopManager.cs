@@ -13,32 +13,35 @@ public class ShopManager : MonoBehaviour
 
     ShopPanelController shopPanelController;
 
- 
-    public void Init(ShopPanelController shopPanelController, int stageLevel)
+    #region 상점 초기화 및 열고 닫기
+    public void Init(GameProgressDataManager gameProgressDataManager, ShopPanelController shopPanelController, int stageLevel)
     {
+        currentGameProgressDataManager = gameProgressDataManager;
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
 
 
+
+        // TODO currentGameProgressData에 따라 자원, 현재 정보 표기
+        
+
+
         LoadBaseShopLists(); // 등장 가능 목록 설정
-        LoadShopBuyItemList(shopPanelController.GetItemCellLength()); // 실제 등장할 목록 설정
-        LoadShopBuyEnemyList(shopPanelController.GetEnemyCellLength()); // 실제 등장할 목록 설정
+
+        // 실제 등장할 목록 설정
+        selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
+        selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas, shopPanelController.GetEnemyCellLength(), currentStage);
+
 
         this.shopPanelController.Init(this);
     }
 
 
-    public void ShopOpen(GameProgressDataManager gameProgressDataManager)
+    public void ShopOpen()
     {
-        currentGameProgressDataManager = gameProgressDataManager;
-
         // 상점 패널 열기        
         if (shopPanelController != null)
             shopPanelController.Open();
-
-
-        // currentGameProgressData에 따라 자원, 현재 정보 표기
-        // 상점 레벨에 따라 품목 결정
     }
 
     public void ShopClose()
@@ -50,7 +53,7 @@ public class ShopManager : MonoBehaviour
         GameManager.Instance.CloseShop();
     }
 
-
+    #endregion
 
 
     #region 상점 패널 로드 관련
@@ -77,6 +80,7 @@ public class ShopManager : MonoBehaviour
     { floor => floor >= 20, new List<int> { 1 } },
     { floor => floor >= 16 && floor <= 19, new List<int> { 1, 2 } },
     { floor => floor >= 13 && floor <= 15, new List<int> { 1, 2, 3 } },
+    { floor => floor <= 12, new List<int> { 1, 2, 3 } },
     // 추가 규칙 추가 작성 가능
 };
 
@@ -88,10 +92,6 @@ public class ShopManager : MonoBehaviour
         List<int> allowedRarities = new List<int>();
         foreach (var rule in floorRarityRules)
         {
-            Debug.Log($"Checking floor rule for stage {currentStage}: " +
-              $"Key result = {rule.Key(currentStage)}, " +
-              $"Value (allowed rarities) = {string.Join(", ", rule.Value)}");
-
             if (rule.Key(currentStage))
             {
                 allowedRarities = rule.Value;
@@ -124,172 +124,10 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    public void LoadShopBuyItemList(int listCount)
-    {
-        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
-        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
-
-        for (int i = 0; i < itemDatas.Count; i++)
-        {
-            candidates.Add((SourceType.Item, i, itemDatas[i].Item_Rarity));
-        }
-        for (int i = 0; i < weaponDatas.Count; i++)
-        {
-            candidates.Add((SourceType.Weapon, i, weaponDatas[i].Weapon_Rarity));
-        }
-
-        for (int n = 0; n < listCount; n++)
-        {
-            var selected = GetWeightedRandom(candidates, currentStage);
-            Debug.Log($"가중치에 따른 랜덤 선택된 타입: {selected.sourceType}, 인덱스: {selected.index}");
-            selectedItems.Add((selected.sourceType, selected.index));
-        }
-
-        selectedShowItemsList = selectedItems;
-    }
-
-    public void LoadShopBuyEnemyList(int listCount)
-    {
-        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
-        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
-
-        for (int i = 0; i < enemyDatas.Count; i++)
-        {
-            candidates.Add((SourceType.Enemy, i, enemyDatas[i].Enemy_Rarity));
-        }
-
-        for (int n = 0; n < listCount; n++)
-        {
-            var selected = GetWeightedRandom(candidates, currentStage);
-            selectedItems.Add((selected.sourceType, selected.index));
-        }
-
-        selectedShowEnemysList = selectedItems;
-    }
-
-    private (SourceType sourceType, int index) GetWeightedRandom(List<(SourceType sourceType, int index, int rarity)> candidates, int currentFloor)
-    {
-        // 1. 레어도 최대 확률 설정
-        Dictionary<int, float> maxProbability = new Dictionary<int, float>()
-    {
-        {1, 100f},
-        {2, 50f},
-        {3, 50f},
-        {4, 30f},
-        {5, 10f},
-    };
-
-        // 2. 층에 따른 기본 진행도 (0 ~ 1)
-        float rawProgress = Mathf.Clamp01((20f - currentFloor) / 19f);
-
-        // 3. 진행도 커브 조정 (곡선 세기 설정)
-        float curvePower = 1.5f; // <= 이 숫자만 조정하면 됨!
-        float floorProgress = Mathf.Pow(rawProgress, curvePower);
-        // curvePower > 1 : 후반에 급격히 확률 증가
-        // curvePower < 1 : 초반부터 빠르게 확률 증가
-        // curvePower == 1 : 선형(linear)
-
-        // 4. 기본 기대 확률 설정
-        Dictionary<int, float> expectedProbability = new Dictionary<int, float>();
-        for (int rarity = 1; rarity <= 5; rarity++)
-        {
-            expectedProbability[rarity] = floorProgress * rarity * 10f;
-        }
-
-        // 5. 최대치 보정 + 초과분을 아래로 밀기
-        Dictionary<int, float> finalProbability = new Dictionary<int, float>(expectedProbability);
-
-        for (int rarity = 5; rarity >= 1; rarity--)
-        {
-            if (finalProbability[rarity] > maxProbability[rarity])
-            {
-                float overflow = finalProbability[rarity] - maxProbability[rarity];
-                finalProbability[rarity] = maxProbability[rarity];
-
-                if (rarity - 1 >= 1)
-                    finalProbability[rarity - 1] += overflow;
-            }
-        }
-
-        // 6. 디버그 출력 (현재 층수의 레어도별 확률 상태)
-#if UNITY_EDITOR
-        Debug.Log($"[Floor {currentFloor}] 확률 분포:");
-        for (int rarity = 5; rarity >= 1; rarity--)
-        {
-            if (finalProbability.ContainsKey(rarity))
-            {
-                Debug.Log($" - 레어도 {rarity}: {finalProbability[rarity]:F2}%");
-            }
-        }
-#endif
-
-        // 7. 각 후보별 최종 weight 설정
-        List<float> weights = new List<float>();
-        float totalWeight = 0f;
-
-        foreach (var candidate in candidates)
-        {
-            int rarity = candidate.rarity;
-            float weight = finalProbability.ContainsKey(rarity) ? finalProbability[rarity] : 0f;
-            weights.Add(weight);
-            totalWeight += weight;
-        }
-
-        // 8. 랜덤 추첨
-        float randomPoint = UnityEngine.Random.Range(0, totalWeight);
-
-        for (int i = 0; i < candidates.Count; i++)
-        {
-            if (randomPoint < weights[i])
-            {
-                return (candidates[i].sourceType, candidates[i].index);
-            }
-            else
-            {
-                randomPoint -= weights[i];
-            }
-        }
-
-        // 예외 처리 (이건 거의 발생 안 함)
-        return (candidates[0].sourceType, candidates[0].index);
-    }
+ 
 
 
-
-    //public List<(SourceType sourceType, int index)> LoadShopBuyList(ShopDataType shopDataType, int listCount)
-    //{
-    //    List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
-
-    //    if (shopDataType == ShopDataType.Item) // 아이템 패널 목록 
-    //    {
-    //        int totalCount = itemDatas.Count + weaponDatas.Count;
-
-    //        for (int i = 0; i < listCount; i++)
-    //        {
-    //            int randomIndex = UnityEngine.Random.Range(0, totalCount);
-
-    //            if (randomIndex < itemDatas.Count)
-    //            {
-    //                selectedItems.Add((SourceType.Item, randomIndex));
-    //            }
-    //            else
-    //            {
-    //                selectedItems.Add((SourceType.Weapon, randomIndex - itemDatas.Count));
-    //            }
-    //        }
-    //    }
-    //    else if (shopDataType == ShopDataType.Enemy)
-    //    {
-    //        for (int i = 0; i < listCount; i++)
-    //        {
-    //            int randomIndex = UnityEngine.Random.Range(0, enemyDatas.Count);
-    //            selectedItems.Add((SourceType.Enemy, randomIndex));
-    //        }
-    //    }
-
-    //    return selectedItems;
-    //}
-
+    
 
     #endregion
 
