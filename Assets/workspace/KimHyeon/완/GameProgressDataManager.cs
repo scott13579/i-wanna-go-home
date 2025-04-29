@@ -342,6 +342,9 @@ public class GameProgressDataManager
         data.coin += amount;
         JsonDataHandler.Save(data, "gameProgressData");
     }
+
+    public int GetCoin() { return data.coin; }
+
     #endregion
 }
 

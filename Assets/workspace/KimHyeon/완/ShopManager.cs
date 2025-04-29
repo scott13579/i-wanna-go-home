@@ -181,6 +181,32 @@ public class ShopManager : MonoBehaviour
         return placed_EnemyDataSO.enemyList;
     }
 
+
+    public bool BuyCoinCheck((SourceType sourceType, int index) item) // (골드 소지, 인벤 빈칸 확인)
+    {
+        bool coinCheck = true;
+
+        switch (item.sourceType)
+        {
+            case SourceType.Item:
+                if (itemDatas[item.index].Item_Base_Price > currentGameProgressDataManager.GetCoin())
+                    coinCheck = false;
+                break;
+
+            case SourceType.Weapon:
+                if (weaponDatas[item.index].Weapon_Base_Price > currentGameProgressDataManager.GetCoin())
+                    coinCheck = false;
+                break;
+
+            case SourceType.Enemy:
+                if (enemyDatas[item.index].Enemy_Price > currentGameProgressDataManager.GetCoin())
+                    coinCheck = false;
+                break;
+        }
+
+        return coinCheck;
+    }
+
     // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.
     // 해당 데이터를 깊은 복사해서 동적 SO에 추가해야함 -> 구매 기능(아이템 버튼 클릭), 구매 후 정적 SO 재로드 ,빈칸 확인
 
@@ -190,14 +216,16 @@ public class ShopManager : MonoBehaviour
 
         switch (selected.sourceType)
         {
-            case ShopManager.SourceType.Item:
+            case SourceType.Item:
                 ItemData itemData = GetShowItemData(selected.index);
                 Debug.Log($"구매한 아이템 ID: {itemData.ID}");
+                ItemBuy(itemData);
                 break;
 
-            case ShopManager.SourceType.Weapon:
+            case SourceType.Weapon:
                 WeaponData weaponData = GetShowWeaponData(selected.index);
                 Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+                WeaponBuy(weaponData);
                 break;
 
             default:
@@ -211,22 +239,26 @@ public class ShopManager : MonoBehaviour
         EnemyData enemyData = GetShowEnemyData(selectedShowEnemysList[index].index);
 
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
+
+        EnemyBuy(enemyData);
     }
 
-    public ItemData ItemBuy()
+    // 실제 구매 동작
+    public void ItemBuy(ItemData itemData)
     {
-        return null;
+
     }
 
-    public WeaponData WeaponBuy()
+    public void WeaponBuy(WeaponData weaponData)
     {
-        return null;
+
     }
 
-    public EnemyData EnemyBuy()
+    public void EnemyBuy(EnemyData enemyData)
     {
-        return null;
+
     }
+
 
 
 

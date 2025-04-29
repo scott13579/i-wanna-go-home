@@ -171,12 +171,20 @@ public class ShopPanelController : MonoBehaviour
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        shopManager.ShopBuyButton_Item(index);
+        // 코인 체크
+        if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]))
+        {
+            shopManager.ShopBuyButton_Item(index);
+        }        
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        shopManager.ShopBuyButton_Enemy(index);
+        // 코인 체크
+        if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]))
+        {
+            shopManager.ShopBuyButton_Enemy(index);
+        }           
     }
 
     #endregion
