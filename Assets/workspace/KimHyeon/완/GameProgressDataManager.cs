@@ -28,7 +28,8 @@ public class GameProgressDataManager
     EnemyDataSO inventoryEnemyDataSO;
     EnemyDataSO placedEnemyDataSO;
 
-
+    int weaponFullValue; // 보유 무기 최대 개수
+    int enemyFullValue; // 보유 적 최대 개수
 
     #endregion
 
@@ -48,6 +49,9 @@ public class GameProgressDataManager
         inventoryWeaponDataSO = Resources.Load<WeaponDataSO>("DynamicSO/InventoryWeaponDataSO");
         inventoryEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/InventoryEnemyDataSO");
         placedEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/PlacedEnemyDataSO");
+
+        weaponFullValue = 6;
+        enemyFullValue = 10;
 
         // 다이나믹 SO 로드
         AllSOLoad();
@@ -322,6 +326,16 @@ public class GameProgressDataManager
         return placedEnemyDataSO;
     }
 
+    public bool InventoryFullCheck_Weapon()
+    {
+        return weaponFullValue <= inventoryWeaponDataSO.weaponList.Count;
+    }
+
+    public bool InventoryFullCheck_Enemy()
+    {
+        return enemyFullValue <= inventoryEnemyDataSO.enemyList.Count;
+    }
+
     #endregion
 
 
@@ -342,6 +356,9 @@ public class GameProgressDataManager
         data.coin += amount;
         JsonDataHandler.Save(data, "gameProgressData");
     }
+
+    public int GetCoin() { return data.coin; }
+
     #endregion
 }
 

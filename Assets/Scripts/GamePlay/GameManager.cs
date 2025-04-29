@@ -44,6 +44,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");
 
         currentState = GameState.Playing; // 게임 시작됨
+
+        TestCoinPlus(); //TODO 테스트 코드 제거
     }
     #endregion
 
@@ -235,6 +237,11 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4003));
         gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4004));
+    }
+
+    void TestCoinPlus() // TODO 테스트 코드 코인증가
+    {
+        gameProgressDataManager.AddCoin(500);
     }
 
     #endregion

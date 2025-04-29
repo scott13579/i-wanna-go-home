@@ -7,11 +7,27 @@ using static ShopManager;
 
 public class ShopManager : MonoBehaviour
 {
+    [Header("상점 구매 가능 목록에 나올 수 있는 후보")]
+    List<ItemData> itemDatas = new List<ItemData>();
+    List<WeaponData> weaponDatas = new List<WeaponData>();
+    List<EnemyData> enemyDatas = new List<EnemyData>();
+
+    [Header("상점 구매 가능 목록에 실제로 나올 후보의 인덱스")]
+    public List<(SourceType sourceType, int index)> selectedShowItemsList;
+    public List<(SourceType sourceType, int index)> selectedShowEnemysList;
+
+    [Header("동적 SO 참조용")]
+    ItemDataSO inventory_ItemDataSO;
+    WeaponDataSO inventory_WeaponDataSO;
+    EnemyDataSO inventory_EnemyDataSO;
+    EnemyDataSO placed_EnemyDataSO;
+
     public int currentStage { get; set; }
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
     ShopPanelController shopPanelController;
+
 
     #region 상점 초기화 및 열고 닫기
     public void Init(GameProgressDataManager gameProgressDataManager, ShopPanelController shopPanelController, int stageLevel)
@@ -32,6 +48,7 @@ public class ShopManager : MonoBehaviour
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
         selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas, shopPanelController.GetEnemyCellLength(), currentStage);
 
+        LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
         this.shopPanelController.Init(this);
     }
@@ -54,26 +71,17 @@ public class ShopManager : MonoBehaviour
     }
 
     #endregion
-
+        
 
     #region 상점 패널 로드 관련
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
-    [Header("상점 구매 가능 목록에 나올 수 있는 목록")]
-    List<ItemData> itemDatas = new List<ItemData>();
-    List<WeaponData> weaponDatas = new List<WeaponData>();
-    List<EnemyData> enemyDatas = new List<EnemyData>();
+   
     public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
 
-    // 실제 등장 가능 목록 타입과 인덱스
-    public List<(SourceType sourceType, int index)> selectedShowItemsList;
-    public List<(SourceType sourceType, int index)> selectedShowEnemysList;
 
-    // 동적 SO에서 무기, 아이템, 적, 적배치 로드하는 함수 -> 접근가능하게만?
-
-
-
+    
     // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 키값(아이템=레어도)
     Dictionary<Func<int, bool>, List<int>> floorRarityRules = new Dictionary<Func<int, bool>, List<int>>()
 {
@@ -123,6 +131,20 @@ public class ShopManager : MonoBehaviour
 
     }
 
+   
+
+    void LoadDynamicInfo() // 최신 동적 SO 상태 로드
+    {
+        inventory_ItemDataSO = currentGameProgressDataManager.LoadToInventoryItemSO(); // 아이템 인벤토리
+        inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
+        inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
+        placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
+    }
+
+    #endregion
+
+
+    #region 정적, 동적 SO 접근
     public ItemData GetShowItemData(int index)
     {
         return itemDatas[index];
@@ -138,21 +160,142 @@ public class ShopManager : MonoBehaviour
         return enemyDatas[index];
     }
 
-    // 아이템, 무기, 적을 공통적으로 처리할 수 있는 메서드 (공통화)
-    public object GetShowData(ShopManager.SourceType sourceType, int index)
+
+    // 동적 SO 각 상태 읽기
+    public List<ItemData> GetInventoryList_Item()
     {
-        switch (sourceType)
+        return inventory_ItemDataSO.itemList;
+    }
+
+    public List<WeaponData> GetInventoryList_Weapon()
+    {
+        return inventory_WeaponDataSO.weaponList;
+    }
+
+    public List<EnemyData> GetInventoryList_Enemy()
+    {
+        return inventory_EnemyDataSO.enemyList;
+    }
+
+    public List<EnemyData> GetPlacedList_Enemy()
+    {
+        return placed_EnemyDataSO.enemyList;
+    }
+    #endregion
+
+
+    #region 상점 구매 조건
+    public bool BuyCoinCheck((SourceType sourceType, int index) item) // 골드 소지
+    {
+        bool coinCheck = true;
+
+        switch (item.sourceType)
         {
-            case ShopManager.SourceType.Item:
-                return GetShowItemData(index);
-            case ShopManager.SourceType.Weapon:
-                return GetShowWeaponData(index);
-            case ShopManager.SourceType.Enemy:
-                return GetShowEnemyData(index);
+            case SourceType.Item:
+                if (itemDatas[item.index].Item_Base_Price > currentGameProgressDataManager.GetCoin())
+                    coinCheck = false;
+                break;
+
+            case SourceType.Weapon:
+                if (weaponDatas[item.index].Weapon_Base_Price > currentGameProgressDataManager.GetCoin())
+                    coinCheck = false;
+                break;
+
+            case SourceType.Enemy:
+                if (enemyDatas[item.index].Enemy_Price > currentGameProgressDataManager.GetCoin())
+                    coinCheck = false;
+                break;
+        }
+
+        return coinCheck;
+    }
+
+    public bool BuyInventoryEmptyCheck((SourceType sourceType, int index) item) // 인벤 빈칸 확인
+    {
+        bool emptyCheck = true;
+
+        // TODO 중복 승급 조건 추가 필요
+        switch (item.sourceType)
+        {
+            case SourceType.Weapon:
+                if (currentGameProgressDataManager.InventoryFullCheck_Weapon())
+                    emptyCheck = false;
+                break;
+
+            case SourceType.Enemy:
+                if (currentGameProgressDataManager.InventoryFullCheck_Enemy())
+                    emptyCheck = false;
+                break;
+        }
+
+        return emptyCheck;
+    }
+    #endregion
+
+
+    #region 상점 구매 로직
+
+    public void ShopBuyButton_Item(int index)
+    {
+        var selected = selectedShowItemsList[index];
+
+        switch (selected.sourceType)
+        {
+            case SourceType.Item:
+                ItemData itemData = GetShowItemData(selected.index);
+                Debug.Log($"구매한 아이템 ID: {itemData.ID}");
+                ItemBuy(itemData, index);
+                break;
+
+            case SourceType.Weapon:
+                WeaponData weaponData = GetShowWeaponData(selected.index);
+                Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+                WeaponBuy(weaponData, index);
+                break;
+
             default:
-                return null; // 예외 처리
+                Debug.LogWarning("알 수 없는 소스 타입입니다.");
+                break;
         }
     }
+
+    public void ShopBuyButton_Enemy(int index)
+    {
+        EnemyData enemyData = GetShowEnemyData(selectedShowEnemysList[index].index);
+
+        Debug.Log($"구매한 적 ID: {enemyData.ID}");
+
+        EnemyBuy(enemyData, index);
+    }
+
+    // 실제 구매 동작
+    public void ItemBuy(ItemData itemData, int index)
+    {
+        currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
+        selectedShowItemsList.RemoveAt(index);
+    }
+
+    public void WeaponBuy(WeaponData weaponData, int index)
+    {
+        currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
+        selectedShowItemsList.RemoveAt(index);
+    }
+
+    public void EnemyBuy(EnemyData enemyData, int index)
+    {
+        currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
+        selectedShowEnemysList.RemoveAt(index);
+    }
+
+    
+
+    #endregion
+
+
+
+    #region 드래그 & 드랍
+
+    // 동적 SO의 셀을 드래그 & 드랍 시 인덱스를 기반으로 동적 SO에서 바꿔치기 후 재로드하는 방식
 
 
     #endregion
@@ -160,7 +303,5 @@ public class ShopManager : MonoBehaviour
 
 
 
-    // TODO 구매등으로 인한 currentGameProgressData 값 수정 함수 추가
-
-    // 무기/아이템 구매 및 판매, 적 구매 및 판매, 무기 장착 및 적 배치, 팝업등 관리
+    // 상세 팝업?
 }
