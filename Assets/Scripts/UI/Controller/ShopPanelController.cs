@@ -2,7 +2,6 @@ using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using static ShopManager;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -46,11 +45,22 @@ public class ShopPanelController : MonoBehaviour
         nextStageButton.onClick.RemoveAllListeners();
         nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
 
-       // List<(SourceType sourceType, int index)> showList = shopManager.LoadShopBuyList(ShopManager.ShopDataType.Item, itemCell_ImageArray.Length);
-
         for(int i=0; i< itemCell_ImageArray.Length; i++)
         {
-            
+            switch (shopManager.selectedShowItemsList[i].sourceType)
+            {
+                case ShopManager.SourceType.Item:
+                    Debug.Log($"상단 패널 {i}번 목록 아이템 ID: {shopManager.GetShowItemData(shopManager.selectedShowItemsList[i].index).ID}");
+                    break;
+
+                case ShopManager.SourceType.Weapon:
+                    Debug.Log($"상단 패널 {i}번 목록 무기 ID: {shopManager.GetShowWeaponData(shopManager.selectedShowItemsList[i].index).ID}");
+                    break;
+
+                case ShopManager.SourceType.Enemy:
+                    Debug.Log($"적 패널 {i}번 목록 적 ID: {shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[i].index).ID}");
+                    break;
+            }         
         }
         
 

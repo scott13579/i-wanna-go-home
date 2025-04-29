@@ -60,9 +60,9 @@ public class ShopManager : MonoBehaviour
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
     [Header("상점 구매 가능 목록에 나올 수 있는 목록")]
-    public List<ItemData> itemDatas = new List<ItemData>();
-    public List<WeaponData> weaponDatas = new List<WeaponData>();
-    public List<EnemyData> enemyDatas = new List<EnemyData>();
+    List<ItemData> itemDatas = new List<ItemData>();
+    List<WeaponData> weaponDatas = new List<WeaponData>();
+    List<EnemyData> enemyDatas = new List<EnemyData>();
     public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
 
@@ -124,10 +124,22 @@ public class ShopManager : MonoBehaviour
     }
 
 
- 
+    public ItemData GetShowItemData(int index)
+    {
+        return itemDatas[index];
+    }
+
+    public WeaponData GetShowWeaponData(int index)
+    {
+        return weaponDatas[index];
+    }
+
+    public EnemyData GetShowEnemyData(int index)
+    {
+        return enemyDatas[index];
+    }
 
 
-    
 
     #endregion
 
