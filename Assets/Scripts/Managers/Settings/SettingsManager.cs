@@ -7,25 +7,44 @@ namespace Managers.Settings {
         private SettingsData settingsData;
         public SettingsData Settings => settingsData;
 
+        private AudioSettings audioSettings;
+        public AudioSettings AudioSettings => audioSettings;
+
         private void Awake() {
             LoadSettings();
+            InitAudioSettings();
+            ApplySettings();
         }
 
         private void LoadSettings() {
             settingsData = SettingsLoader.Load();
-            ApplySettings();
+        }
+
+        private void InitAudioSettings()
+        {
+            var root = new GameObject("AudioSettingsRoot");
+            var mixer = root.AddComponent<AudioMixer>();
+            var bgmPlayer = root.AddComponent<BackgroundSound>();
+            var sfxPlayer = root.AddComponent<SFXPlayer>();
+
+            bgmPlayer.Init(mixer);
+            sfxPlayer.Init(mixer);
+
+            audioSettings = new AudioSettings(mixer, bgmPlayer, sfxPlayer);
         }
 
         private void ApplySettings() {
             AudioListener.volume = settingsData.soundSettings.masterVolume;
-            // 그래픽 설정 적용도 여기 추가 가능
+            audioSettings.SetBGMVolume(settingsData.soundSettings.bgmVolume);
+            audioSettings.SetSFXVolume(settingsData.soundSettings.sfxVolume);
+            audioSettings.ApplyMuteSetting(settingsData.soundSettings.muteAll);
         }
+
 
         public void SaveSettings() {
             SettingsSaver.Save(settingsData);
         }
 
-        // 예시 - 마스터 볼륨 바꿀 때
         public void SetMasterVolume(float volume) {
             settingsData.soundSettings.masterVolume = volume;
             AudioListener.volume = volume;
