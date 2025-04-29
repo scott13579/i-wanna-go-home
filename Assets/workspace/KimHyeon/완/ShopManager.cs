@@ -147,7 +147,7 @@ public class ShopManager : MonoBehaviour
     }
 
     // 아이템, 무기, 적을 공통적으로 처리할 수 있는 메서드 (공통화)
-    public object GetShowData(ShopManager.SourceType sourceType, int index)
+    public object GetShowData(SourceType sourceType, int index)
     {
         switch (sourceType)
         {
@@ -162,6 +162,42 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+
+    // 아이템, 무기, 적의 이름을 반환하는 메서드
+    public string GetItemName((SourceType sourceType, int index) item)
+    {
+        switch (item.sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return GetShowItemData(item.index).Item_Name;
+            case ShopManager.SourceType.Weapon:
+                return GetShowWeaponData(item.index).Weapon_Name;
+            default:
+                return "Unknown"; // 예외 처리
+        }
+    }
+
+    public int GetItemImageId((SourceType sourceType, int index) item)
+    {
+        switch (item.sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return GetShowItemData(item.index).ID;
+            case ShopManager.SourceType.Weapon:
+                return GetShowWeaponData(item.index).ID;
+            default:
+                return 0;
+        }
+    }
+
+    // Resources에서 스프라이트 로드
+    public Sprite LoadSpriteFromResources(string path)
+    {
+        var sprite = Resources.Load<Sprite>(path);
+        if (sprite == null)
+            Debug.LogWarning($"Sprite not found at path: {path}");
+        return sprite;
+    }
 
     #endregion
 

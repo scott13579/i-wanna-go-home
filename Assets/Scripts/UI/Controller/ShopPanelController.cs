@@ -73,10 +73,10 @@ public class ShopPanelController : MonoBehaviour
         for (int i = 0; i < items.Count; i++)
         {
             var item = items[i];
-            string itemName = GetItemName(item);
+            string itemName = shopManager.GetItemName(item);
             shop_ItemNameTextArray[i].text = itemName;
             // TODO 이미지 설정 (ID를 이용하여 Resources에서 찾기)
-            int imageId = GetItemImageId(item);
+            int imageId = shopManager.GetItemImageId(item);
             //shop_Item_ImageArray[i].sprite = LoadSpriteFromResources("Images/ShopItems/" + imageId);
         }
     }
@@ -97,41 +97,7 @@ public class ShopPanelController : MonoBehaviour
         }
     }
 
-    // 아이템, 무기, 적의 이름을 반환하는 메서드
-    private string GetItemName((ShopManager.SourceType sourceType, int index) item)
-    {
-        switch (item.sourceType)
-        {
-            case ShopManager.SourceType.Item:
-                return shopManager.GetShowItemData(item.index).Item_Name;
-            case ShopManager.SourceType.Weapon:
-                return shopManager.GetShowWeaponData(item.index).Weapon_Name;
-            default:
-                return "Unknown"; // 예외 처리
-        }
-    }
-
-    private int GetItemImageId((ShopManager.SourceType sourceType, int index) item)
-    {
-        switch (item.sourceType)
-        {
-            case ShopManager.SourceType.Item:
-                return shopManager.GetShowItemData(item.index).ID;
-            case ShopManager.SourceType.Weapon:
-                return shopManager.GetShowWeaponData(item.index).ID;
-            default:
-                return 0;
-        }
-    }
-
-    // Resources에서 스프라이트 로드
-    private Sprite LoadSpriteFromResources(string path)
-    {
-        var sprite = Resources.Load<Sprite>(path);
-        if (sprite == null)
-            Debug.LogWarning($"Sprite not found at path: {path}");
-        return sprite;
-    }
+  
     #endregion
 
     #region 동적 SO
