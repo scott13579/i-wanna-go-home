@@ -5,7 +5,8 @@ public class LobbyUIContext : IUIPanelProvider {
         UIPanelType.MainPanel,
         UIPanelType.MainMenuPanel,
         UIPanelType.OptionsPanel,
-        
+        UIPanelType.MyPanel,
+        UIPanelType.MainShopPanel,
         
     };
 
@@ -24,5 +25,13 @@ public class LobbyUIContext : IUIPanelProvider {
                 UIPanelType.OptionsPanel,
                 new UIElementInfo("Prefabs/Main/Options Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
             },
+            {
+                UIPanelType.MyPanel,
+                new UIElementInfo("Prefabs/Main/My Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+            },
+            {
+                UIPanelType.MainShopPanel,
+                new UIElementInfo("Prefabs/Main/Main Shop Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+            }
         };
 }

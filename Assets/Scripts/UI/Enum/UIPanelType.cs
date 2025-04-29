@@ -4,6 +4,8 @@
     LoadingPanel,
     MainMenuPanel,
     OptionsPanel,
+    MyPanel,
+    MainShopPanel,
     
     // Game UI
     ItemPanel,
@@ -24,4 +26,5 @@
     InventoryPanel,
     
     // ... 필요한 만큼 추가
+    
 }
