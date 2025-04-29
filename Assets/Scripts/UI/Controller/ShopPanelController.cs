@@ -56,13 +56,13 @@ public class ShopPanelController : MonoBehaviour
                 case ShopManager.SourceType.Weapon:
                     Debug.Log($"상단 패널 {i}번 목록 무기 ID: {shopManager.GetShowWeaponData(shopManager.selectedShowItemsList[i].index).ID}");
                     break;
-
-                case ShopManager.SourceType.Enemy:
-                    Debug.Log($"적 패널 {i}번 목록 적 ID: {shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[i].index).ID}");
-                    break;
             }         
         }
-        
+
+        for (int i = 0; i < enemyCell_ImageArray.Length; i++)
+        {
+            Debug.Log($"적 패널 {i}번 목록 적 ID: {shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[i].index).ID}");
+        }
 
     }
 
