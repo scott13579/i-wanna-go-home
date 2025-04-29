@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using static UnityEditor.Progress;
+using System;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -76,12 +77,30 @@ public class ShopPanelController : MonoBehaviour
     {
         for (int i = 0; i < items.Count; i++)
         {
-            var item = items[i];
-            string itemName = shopManager.GetItemName(item);
-            shop_ItemNameTextArray[i].text = itemName;
-            // TODO 이미지 설정 (ID를 이용하여 Resources에서 찾기)
-            int imageId = shopManager.GetItemImageId(item);
-            //shop_Item_ImageArray[i].sprite = LoadSpriteFromResources("Images/ShopItems/" + imageId);
+            switch (items[i].sourceType)
+            {
+                case ShopManager.SourceType.Item:
+                    ItemData itemData = shopManager.GetShowItemData(items[i].index);
+                    Debug.Log($"아이템 ID: {itemData.ID}");
+
+                    shop_ItemNameTextArray[i].text = itemData.Item_Name;
+                    // TODO 이미지 설정 
+                    //shop_Item_ImageArray[i].sprite = (itemData.ID를 이용하여 Resources에서 찾기);
+                    break;
+
+                case ShopManager.SourceType.Weapon:
+                    WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
+                    Debug.Log($"무기 ID: {weaponData.ID}");
+
+                    shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
+                    // TODO 이미지 설정 
+                    //shop_Item_ImageArray[i].sprite = (weaponData.ID를 이용하여 Resources에서 찾기);
+                    break;
+
+                default:
+                    Debug.LogWarning("알 수 없는 소스 타입입니다.");
+                    break;
+            }
         }
     }
 
@@ -96,8 +115,8 @@ public class ShopPanelController : MonoBehaviour
 
             shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
 
-            // TODO 이미지 설정 (ID를 이용하여 Resources에서 찾기)
-            //shop_Enemy_ImageArray[i].sprite = LoadSpriteFromResources("Images/Enemies/" + enemyData.ID);
+            // TODO 이미지 설정 
+            //shop_Enemy_ImageArray[i].sprite = (enemyData.ID를 이용하여 Resources에서 찾기);
         }
     }
 
