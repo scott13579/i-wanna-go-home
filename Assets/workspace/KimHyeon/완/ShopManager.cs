@@ -131,6 +131,20 @@ public class ShopManager : MonoBehaviour
 
     }
 
+   
+
+    void LoadDynamicInfo() // 최신 동적 SO 상태 로드
+    {
+        inventory_ItemDataSO = currentGameProgressDataManager.LoadToInventoryItemSO(); // 아이템 인벤토리
+        inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
+        inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
+        placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
+    }
+
+    #endregion
+
+
+    #region 정적, 동적 SO 접근
     public ItemData GetShowItemData(int index)
     {
         return itemDatas[index];
@@ -146,21 +160,8 @@ public class ShopManager : MonoBehaviour
         return enemyDatas[index];
     }
 
-   
-   
 
-    #endregion
-
-
-    void LoadDynamicInfo() // 최신 동적 SO 상태 로드
-    {
-        inventory_ItemDataSO = currentGameProgressDataManager.LoadToInventoryItemSO(); // 아이템 인벤토리
-        inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
-        inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
-        placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
-    }
-
-    // 각 상태 읽기
+    // 동적 SO 각 상태 읽기
     public List<ItemData> GetInventoryList_Item()
     {
         return inventory_ItemDataSO.itemList;
@@ -180,8 +181,10 @@ public class ShopManager : MonoBehaviour
     {
         return placed_EnemyDataSO.enemyList;
     }
+    #endregion
 
 
+    #region 상점 구매 조건
     public bool BuyCoinCheck((SourceType sourceType, int index) item) // 골드 소지
     {
         bool coinCheck = true;
@@ -227,9 +230,10 @@ public class ShopManager : MonoBehaviour
 
         return emptyCheck;
     }
+    #endregion
 
-    // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.
-    // 해당 데이터를 깊은 복사해서 동적 SO에 추가해야함 -> 구매 기능(아이템 버튼 클릭), 구매 후 정적 SO 재로드 ,빈칸 확인
+
+    #region 상점 구매 로직
 
     public void ShopBuyButton_Item(int index)
     {
@@ -267,7 +271,8 @@ public class ShopManager : MonoBehaviour
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData)
     {
-
+        // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.
+        // 해당 데이터를 깊은 복사해서 동적 SO에 추가해야함 -> 구매 기능(아이템 버튼 클릭), 구매 후 정적 SO 재로드 ,빈칸 확인
     }
 
     public void WeaponBuy(WeaponData weaponData)
@@ -280,18 +285,22 @@ public class ShopManager : MonoBehaviour
 
     }
 
+    // TODO 구매등으로 인한 currentGameProgressData 값 수정 함수 추가
+
+
+    #endregion
 
 
 
+    #region 드래그 & 드랍
 
     // 동적 SO의 셀을 드래그 & 드랍 시 인덱스를 기반으로 동적 SO에서 바꿔치기 후 재로드하는 방식
 
 
+    #endregion
 
 
 
 
-    // TODO 구매등으로 인한 currentGameProgressData 값 수정 함수 추가
-
-    // 무기/아이템 구매 및 판매, 적 구매 및 판매, 무기 장착 및 적 배치, 팝업등 관리
+    // 상세 팝업?
 }
