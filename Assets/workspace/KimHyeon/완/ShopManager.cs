@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static ShopManager;
 
 public class ShopManager : MonoBehaviour
 {
@@ -18,9 +19,12 @@ public class ShopManager : MonoBehaviour
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
 
-        this.shopPanelController.Init(this);
 
-        LoadBaseShopLists();
+        LoadBaseShopLists(); // 등장 가능 목록 설정
+        LoadShopBuyItemList(shopPanelController.GetItemCellLength()); // 실제 등장할 목록 설정
+        LoadShopBuyEnemyList(shopPanelController.GetEnemyCellLength()); // 실제 등장할 목록 설정
+
+        this.shopPanelController.Init(this);
     }
 
 
@@ -53,13 +57,15 @@ public class ShopManager : MonoBehaviour
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
     [Header("상점 구매 가능 목록에 나올 수 있는 목록")]
-    List<ItemData> itemDatas = new List<ItemData>();
-    List<WeaponData> weaponDatas = new List<WeaponData>();
-    List<EnemyData> enemyDatas = new List<EnemyData>();
+    public List<ItemData> itemDatas = new List<ItemData>();
+    public List<WeaponData> weaponDatas = new List<WeaponData>();
+    public List<EnemyData> enemyDatas = new List<EnemyData>();
     public enum ShopDataType { Item, Enemy } // 패널 선택용
-    public enum SourceType { Item, Weapon, Enemy } // 반환할 타입 구분용
+    public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
 
-    // 목록에서 상점 패널 5종에 등장 가능한 확률 조정
+    // 실제 등장 가능 목록 타입과 인덱스
+    public List<(SourceType sourceType, int index)> selectedShowItemsList;
+    public List<(SourceType sourceType, int index)> selectedShowEnemysList;
 
     // 동적 SO에서 무기, 아이템, 적, 적배치 로드하는 함수 -> 접근가능하게만?
 
@@ -82,6 +88,10 @@ public class ShopManager : MonoBehaviour
         List<int> allowedRarities = new List<int>();
         foreach (var rule in floorRarityRules)
         {
+            Debug.Log($"Checking floor rule for stage {currentStage}: " +
+              $"Key result = {rule.Key(currentStage)}, " +
+              $"Value (allowed rarities) = {string.Join(", ", rule.Value)}");
+
             if (rule.Key(currentStage))
             {
                 allowedRarities = rule.Value;
@@ -94,45 +104,39 @@ public class ShopManager : MonoBehaviour
             Debug.LogWarning($"No rarity rule matched for floor {currentStage}");
         }
 
+        Debug.Log($"아이템 등장 가능 목록 원본 개수: {DataManager.Instance.SoContainer.itemData.itemList.Count}");
         // 레어도 조건에 맞는 것들만 추가
         itemDatas = DataManager.Instance.SoContainer.itemData.itemList
              .Where(item => allowedRarities.Contains(item.Item_Rarity))
              .ToList();
+        Debug.Log($"아이템 등장 가능 목록 개수: {itemDatas.Count}");
 
         weaponDatas = DataManager.Instance.SoContainer.weaponData.weaponList
              .Where(weapon => allowedRarities.Contains(weapon.Weapon_Rarity))
              .ToList();
+        Debug.Log($"무기 등장 가능 목록 개수: {weaponDatas.Count}");
+
 
         enemyDatas = DataManager.Instance.SoContainer.enemyData.enemyList
              .Where(enemy => allowedRarities.Contains(enemy.Enemy_Rarity))
              .ToList();
+        Debug.Log($"적 등장 가능 목록 개수: {enemyDatas.Count}");
 
     }
 
 
-    public List<(SourceType sourceType, int index)> LoadShopBuyList(ShopDataType shopDataType, int listCount)
+    public void LoadShopBuyItemList(int listCount)
     {
         List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
-
         List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
 
-        if (shopDataType == ShopDataType.Item)
+        for (int i = 0; i < itemDatas.Count; i++)
         {
-            for (int i = 0; i < itemDatas.Count; i++)
-            {
-                candidates.Add((SourceType.Item, i, itemDatas[i].Item_Rarity));
-            }
-            for (int i = 0; i < weaponDatas.Count; i++)
-            {
-                candidates.Add((SourceType.Weapon, i, weaponDatas[i].Weapon_Rarity));
-            }
+            candidates.Add((SourceType.Item, i, itemDatas[i].Item_Rarity));
         }
-        else if (shopDataType == ShopDataType.Enemy)
+        for (int i = 0; i < weaponDatas.Count; i++)
         {
-            for (int i = 0; i < enemyDatas.Count; i++)
-            {
-                candidates.Add((SourceType.Enemy, i, enemyDatas[i].Enemy_Rarity));
-            }
+            candidates.Add((SourceType.Weapon, i, weaponDatas[i].Weapon_Rarity));
         }
 
         for (int n = 0; n < listCount; n++)
@@ -141,7 +145,28 @@ public class ShopManager : MonoBehaviour
             selectedItems.Add((selected.sourceType, selected.index));
         }
 
-        return selectedItems;
+        selectedShowItemsList = selectedItems;
+        Debug.Log($"아이템 패널 실제 등장 개수: {selectedShowItemsList.Count}");
+    }
+
+    public void LoadShopBuyEnemyList(int listCount)
+    {
+        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
+        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
+
+        for (int i = 0; i < enemyDatas.Count; i++)
+        {
+            candidates.Add((SourceType.Enemy, i, enemyDatas[i].Enemy_Rarity));
+        }
+
+        for (int n = 0; n < listCount; n++)
+        {
+            var selected = GetWeightedRandom(candidates, currentStage);
+            selectedItems.Add((selected.sourceType, selected.index));
+        }
+
+        selectedShowEnemysList = selectedItems;
+        Debug.Log($"적 패널 실제 등장 개수: {selectedShowEnemysList.Count}");
     }
 
     private (SourceType sourceType, int index) GetWeightedRandom(List<(SourceType sourceType, int index, int rarity)> candidates, int currentFloor)

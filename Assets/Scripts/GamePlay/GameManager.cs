@@ -35,7 +35,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
         DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
-        currentStage = 0; // 스테이지 진행도 초기화
+        currentStage = 20; // 스테이지 진행도 초기화
 
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
@@ -100,12 +100,12 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void OnNextStageManagerCreate() // 다음 스테이지 매니저 생성
     {
-        currentStage++;
-
         currentStageManager = CreateMonoManagerObject<StageManager>("StageManager");  // 해당 스테이지 매니저 생성
         currentStageManager.currentStage = currentStage; // 플레이 하는 스테이지 단계 전달
 
         OnStageStart();
+
+        currentStage--;
     }
 
     void OnStageStart() // 스테이지가 시작됨
