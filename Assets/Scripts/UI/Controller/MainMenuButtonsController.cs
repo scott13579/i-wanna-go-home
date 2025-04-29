@@ -11,9 +11,12 @@ public class MainMenuButtonsController : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button backButton;
+    [SerializeField] private Button myButton;
 
     private RectTransform optionsPanelRect;
     private PopupPanelController optionsPanel;
+    private RectTransform myPanelRect;
+    private PopupPanelController myPanel;
 
     [SerializeField] private float slideDistance = 2000f;
     [SerializeField] private float duration = 0.3f;
@@ -32,12 +35,27 @@ public class MainMenuButtonsController : MonoBehaviour
         {
             Debug.LogWarning("OptionsPanel에 PopupPanelController가 없습니다.");
         }
+        
+        myPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.MyPanel);
+        if (myPanelRect == null)
+        {
+            Debug.LogError("UIManager에서 MyPanel을 찾을 수 없습니다.");
+            return;
+        }
+        
+        myPanel = myPanelRect.GetComponent<PopupPanelController>();
+        if (myPanel == null)
+        {
+            Debug.LogWarning("MyPanel에 PopupPanelController가 없습니다.");
+        }
+        
 
         // 버튼 리스너 등록
         newGameButton.onClick.AddListener(OnNewGameClickedWithCamera);
         continueButton.onClick.AddListener(OnContinueClickedWithCamera);
         optionsButton.onClick.AddListener(OnOptionsClickedWithCamera);
         backButton.onClick.AddListener(OnClickBackButton);
+        myButton.onClick.AddListener(OnMyClickedWithCamera);
 
         Debug.Log("OptionsPanel 정상 연결됨");
     }
@@ -70,6 +88,17 @@ public class MainMenuButtonsController : MonoBehaviour
 
         optionsPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
+
+    private void OnMyClicked()
+    {
+        if (myPanel == null)
+        {
+            Debug.LogWarning("myPanel이 null입니다.");
+            return;
+        }
+
+        myPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
+    }
     
     
     // 카메라이동 후 이벤트 호출
@@ -86,6 +115,11 @@ public class MainMenuButtonsController : MonoBehaviour
     private void OnOptionsClickedWithCamera()
     {
         PlayCameraPathOrImmediately(OnOptionsClicked, CameraProductionController.Instance?.SettingPathList);
+    }
+    
+    private void OnMyClickedWithCamera()
+    {
+        PlayCameraPathOrImmediately(OnMyClicked, CameraProductionController.Instance?.SettingPathList);
     }
     
     
