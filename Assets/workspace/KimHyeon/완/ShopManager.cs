@@ -104,23 +104,22 @@ public class ShopManager : MonoBehaviour
             Debug.LogWarning($"No rarity rule matched for floor {currentStage}");
         }
 
-        Debug.Log($"아이템 등장 가능 목록 원본 개수: {DataManager.Instance.SoContainer.itemData.itemList.Count}");
         // 레어도 조건에 맞는 것들만 추가
         itemDatas = DataManager.Instance.SoContainer.itemData.itemList
              .Where(item => allowedRarities.Contains(item.Item_Rarity))
              .ToList();
-        Debug.Log($"아이템 등장 가능 목록 개수: {itemDatas.Count}");
+        Debug.Log($"아이템 등장 가능 목록 개수: {itemDatas.Count}, 0번 아이템 아이디: {itemDatas[0].ID}");
 
         weaponDatas = DataManager.Instance.SoContainer.weaponData.weaponList
              .Where(weapon => allowedRarities.Contains(weapon.Weapon_Rarity))
              .ToList();
-        Debug.Log($"무기 등장 가능 목록 개수: {weaponDatas.Count}");
+        Debug.Log($"무기 등장 가능 목록 개수: {weaponDatas.Count}, 0번 무기 아이디: {weaponDatas[0].ID}");
 
 
         enemyDatas = DataManager.Instance.SoContainer.enemyData.enemyList
              .Where(enemy => allowedRarities.Contains(enemy.Enemy_Rarity))
              .ToList();
-        Debug.Log($"적 등장 가능 목록 개수: {enemyDatas.Count}");
+        Debug.Log($"적 등장 가능 목록 개수: {enemyDatas.Count}, 0번 적 아이디: {enemyDatas[0].ID}");
 
     }
 
@@ -142,11 +141,11 @@ public class ShopManager : MonoBehaviour
         for (int n = 0; n < listCount; n++)
         {
             var selected = GetWeightedRandom(candidates, currentStage);
+            Debug.Log($"가중치에 따른 랜덤 선택된 타입: {selected.sourceType}, 인덱스: {selected.index}");
             selectedItems.Add((selected.sourceType, selected.index));
         }
 
         selectedShowItemsList = selectedItems;
-        Debug.Log($"아이템 패널 실제 등장 개수: {selectedShowItemsList.Count}");
     }
 
     public void LoadShopBuyEnemyList(int listCount)
@@ -166,7 +165,6 @@ public class ShopManager : MonoBehaviour
         }
 
         selectedShowEnemysList = selectedItems;
-        Debug.Log($"적 패널 실제 등장 개수: {selectedShowEnemysList.Count}");
     }
 
     private (SourceType sourceType, int index) GetWeightedRandom(List<(SourceType sourceType, int index, int rarity)> candidates, int currentFloor)
@@ -182,7 +180,7 @@ public class ShopManager : MonoBehaviour
     };
 
         // 2. 층에 따른 기본 진행도 (0 ~ 1)
-        float rawProgress = (20 - currentFloor) / 19f;
+        float rawProgress = Mathf.Clamp01((20f - currentFloor) / 19f);
 
         // 3. 진행도 커브 조정 (곡선 세기 설정)
         float curvePower = 1.5f; // <= 이 숫자만 조정하면 됨!
