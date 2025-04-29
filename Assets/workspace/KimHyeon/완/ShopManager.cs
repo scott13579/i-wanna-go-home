@@ -244,13 +244,13 @@ public class ShopManager : MonoBehaviour
             case SourceType.Item:
                 ItemData itemData = GetShowItemData(selected.index);
                 Debug.Log($"구매한 아이템 ID: {itemData.ID}");
-                ItemBuy(itemData);
+                ItemBuy(itemData, index);
                 break;
 
             case SourceType.Weapon:
                 WeaponData weaponData = GetShowWeaponData(selected.index);
                 Debug.Log($"구매한 무기 ID: {weaponData.ID}");
-                WeaponBuy(weaponData);
+                WeaponBuy(weaponData, index);
                 break;
 
             default:
@@ -265,23 +265,26 @@ public class ShopManager : MonoBehaviour
 
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-        EnemyBuy(enemyData);
+        EnemyBuy(enemyData, index);
     }
 
     // 실제 구매 동작
-    public void ItemBuy(ItemData itemData)
+    public void ItemBuy(ItemData itemData, int index)
     {
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
+        selectedShowItemsList.RemoveAt(index);
     }
 
-    public void WeaponBuy(WeaponData weaponData)
+    public void WeaponBuy(WeaponData weaponData, int index)
     {
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
+        selectedShowItemsList.RemoveAt(index);
     }
 
-    public void EnemyBuy(EnemyData enemyData)
+    public void EnemyBuy(EnemyData enemyData, int index)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
+        selectedShowEnemysList.RemoveAt(index);
     }
 
     

@@ -75,31 +75,40 @@ public class ShopPanelController : MonoBehaviour
     // Shop 아이템 이름과 이미지를 업데이트하는 공통 메서드
     private void UpdateShopItemDisplay(List<(ShopManager.SourceType sourceType, int index)> items)
     {
-        for (int i = 0; i < items.Count; i++)
+        for (int i = 0; i < shop_Item_ImageArray.Length; i++)
         {
-            switch (items[i].sourceType)
+            if (i < items.Count)
             {
-                case ShopManager.SourceType.Item:
-                    ItemData itemData = shopManager.GetShowItemData(items[i].index);
-                    Debug.Log($"로드된 아이템 ID: {itemData.ID}");
+                switch (items[i].sourceType)
+                {
+                    case ShopManager.SourceType.Item:
+                        ItemData itemData = shopManager.GetShowItemData(items[i].index);
+                        Debug.Log($"로드된 아이템 ID: {itemData.ID}");
 
-                    shop_ItemNameTextArray[i].text = itemData.Item_Name;
-                    // TODO 이미지 설정 
-                    //shop_Item_ImageArray[i].sprite = (itemData.ID를 이용하여 Resources에서 찾기);
-                    break;
+                        shop_ItemNameTextArray[i].text = itemData.Item_Name;
+                        // TODO 이미지 설정 
+                        //shop_Item_ImageArray[i].sprite = (itemData.ID를 이용하여 Resources에서 찾기);
+                        break;
 
-                case ShopManager.SourceType.Weapon:
-                    WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
-                    Debug.Log($"로드된 무기 ID: {weaponData.ID}");
+                    case ShopManager.SourceType.Weapon:
+                        WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
+                        Debug.Log($"로드된 무기 ID: {weaponData.ID}");
 
-                    shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
-                    // TODO 이미지 설정 
-                    //shop_Item_ImageArray[i].sprite = (weaponData.ID를 이용하여 Resources에서 찾기);
-                    break;
+                        shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
+                        // TODO 이미지 설정 
+                        //shop_Item_ImageArray[i].sprite = (weaponData.ID를 이용하여 Resources에서 찾기);
+                        break;
 
-                default:
-                    Debug.LogWarning("알 수 없는 소스 타입입니다.");
-                    break;
+                    default:
+                        Debug.LogWarning("알 수 없는 소스 타입입니다.");
+                        break;
+                }
+            }
+
+            else
+            {
+                // 칸 비우기
+                shop_ItemNameTextArray[i].text = null;
             }
         }
     }
@@ -107,17 +116,26 @@ public class ShopPanelController : MonoBehaviour
     // 적 이름을 업데이트하는 메서드
     private void UpdateShopEnemyDisplay(List<(ShopManager.SourceType sourceType, int index)> enemies)
     {
-        for (int i = 0; i < enemies.Count; i++)
+        for (int i = 0; i < shop_Enemy_ImageArray.Length; i++)
         {
-            var enemy = enemies[i];
+            if (i < enemies.Count)
+            {
+                var enemy = enemies[i];
 
-            var enemyData = shopManager.GetShowEnemyData(enemy.index);
+                var enemyData = shopManager.GetShowEnemyData(enemy.index);
 
-            Debug.Log($"로드된 적 ID: {enemyData.ID}");
-            shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
+                Debug.Log($"로드된 적 ID: {enemyData.ID}");
+                shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
 
-            // TODO 이미지 설정 
-            //shop_Enemy_ImageArray[i].sprite = (enemyData.ID를 이용하여 Resources에서 찾기);
+                // TODO 이미지 설정 
+                //shop_Enemy_ImageArray[i].sprite = (enemyData.ID를 이용하여 Resources에서 찾기);
+            }
+
+            else
+            {
+                // 칸 비우기
+                shop_EnemyNameTextArray[i].text = null;
+            }
         }
     }
 
@@ -172,40 +190,48 @@ public class ShopPanelController : MonoBehaviour
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        // 코인 체크 & 인벤 빈칸 체크
-        if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]) &&
+        if (index < shopManager.selectedShowItemsList.Count)
+        {
+            // 코인 체크 & 인벤 빈칸 체크
+            if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]) &&
             shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
-        {
-            shopManager.ShopBuyButton_Item(index);
+            {
+                shopManager.ShopBuyButton_Item(index);
 
-            // 정보 리로드
-            ShopItemListShowInit();
-            ShopDynamicDataShowInit();
-        }
+                // 정보 리로드
+                ShopItemListShowInit();
+                ShopDynamicDataShowInit();
+            }
 
-        else
-        {
-            Debug.Log("구매 조건 불만족");
+            else
+            {
+                Debug.Log("구매 조건 불만족");
+            }
         }
+          
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        // 코인 체크 & 인벤 빈칸 체크
-        if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
-            shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
+        if (index < shopManager.selectedShowEnemysList.Count)
         {
-            shopManager.ShopBuyButton_Enemy(index);
+            // 코인 체크 & 인벤 빈칸 체크
+            if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
+                shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
+            {
+                shopManager.ShopBuyButton_Enemy(index);
 
-            // 정보 리로드
-            ShopItemListShowInit();
-            ShopDynamicDataShowInit();
-        }
+                // 정보 리로드
+                ShopItemListShowInit();
+                ShopDynamicDataShowInit();
+            }
 
-        else
-        {
-            Debug.Log("구매 조건 불만족");
+            else
+            {
+                Debug.Log("구매 조건 불만족");
+            }
         }
+       
     }
 
     #endregion
