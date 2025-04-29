@@ -11,13 +11,20 @@ public class AudioSettingsTest : MonoBehaviour
         SettingsManager.Instance.AudioSettings.PlayBGM("TestBGM");
 
         // SFX 테스트
-        SettingsManager.Instance.AudioSettings.PlaySFX(AudioClipType.CharacterHit);
+        // SettingsManager.Instance.AudioSettings.PlaySFX(AudioClipType.CharacterHit);
 
         // 볼륨 조절 테스트
-        SettingsManager.Instance.AudioSettings.SetBGMVolume(0.5f);
-        SettingsManager.Instance.AudioSettings.SetSFXVolume(0.5f);
+        // SettingsManager.Instance.AudioSettings.SetBGMVolume(0.5f);
+        // SettingsManager.Instance.AudioSettings.SetSFXVolume(0.5f);
         
         // Mute 테스트
         // SettingsManager.Instance.AudioSettings.ApplyMuteSetting(true);
+        
+
+    }
+
+    public void TestSFX()
+    {
+        SettingsManager.Instance.AudioSettings.PlaySFX(AudioClipType.CharacterDeath);
     }
 }
