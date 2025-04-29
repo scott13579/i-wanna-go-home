@@ -81,7 +81,7 @@ public class ShopPanelController : MonoBehaviour
             {
                 case ShopManager.SourceType.Item:
                     ItemData itemData = shopManager.GetShowItemData(items[i].index);
-                    Debug.Log($"아이템 ID: {itemData.ID}");
+                    Debug.Log($"로드된 아이템 ID: {itemData.ID}");
 
                     shop_ItemNameTextArray[i].text = itemData.Item_Name;
                     // TODO 이미지 설정 
@@ -90,7 +90,7 @@ public class ShopPanelController : MonoBehaviour
 
                 case ShopManager.SourceType.Weapon:
                     WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
-                    Debug.Log($"무기 ID: {weaponData.ID}");
+                    Debug.Log($"로드된 무기 ID: {weaponData.ID}");
 
                     shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
                     // TODO 이미지 설정 
@@ -113,6 +113,7 @@ public class ShopPanelController : MonoBehaviour
 
             var enemyData = shopManager.GetShowEnemyData(enemy.index);
 
+            Debug.Log($"로드된 적 ID: {enemyData.ID}");
             shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
 
             // TODO 이미지 설정 
@@ -176,7 +177,16 @@ public class ShopPanelController : MonoBehaviour
             shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
         {
             shopManager.ShopBuyButton_Item(index);
-        }        
+
+            // 정보 리로드
+            ShopItemListShowInit();
+            ShopDynamicDataShowInit();
+        }
+
+        else
+        {
+            Debug.Log("구매 조건 불만족");
+        }
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
@@ -186,7 +196,16 @@ public class ShopPanelController : MonoBehaviour
             shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
         {
             shopManager.ShopBuyButton_Enemy(index);
-        }           
+
+            // 정보 리로드
+            ShopItemListShowInit();
+            ShopDynamicDataShowInit();
+        }
+
+        else
+        {
+            Debug.Log("구매 조건 불만족");
+        }
     }
 
     #endregion
