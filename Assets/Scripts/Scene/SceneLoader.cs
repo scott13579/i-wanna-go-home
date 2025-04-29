@@ -1,4 +1,5 @@
 using System.Collections;
+using Managers.Settings;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +11,7 @@ public class SceneLoader : PersistentMonoSingleton<SceneLoader>
         string bgmName = SceneBGMMapper.GetBGMForCurrentScene();
         if (!string.IsNullOrEmpty(bgmName))
         {
-            AudioManager.PlayBGM(bgmName);
+            SettingsManager.Instance.AudioSettings.PlayBGM(bgmName);
         }
     }
     
