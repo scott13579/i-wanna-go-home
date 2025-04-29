@@ -12,6 +12,13 @@ public class ShopPanelController : MonoBehaviour
     ShopManager shopManager;
     [SerializeField] Button nextStageButton;
 
+
+    [Header("정적 데이터")]
+    [SerializeField] Image cell;
+
+    [Header("동적 데이터")]
+    [SerializeField] Image cell2;
+
     private void Awake()
     {
         canvasGroup.alpha = 0f;
