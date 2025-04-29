@@ -7,11 +7,27 @@ using static ShopManager;
 
 public class ShopManager : MonoBehaviour
 {
+    [Header("상점 구매 가능 목록에 나올 수 있는 후보")]
+    List<ItemData> itemDatas = new List<ItemData>();
+    List<WeaponData> weaponDatas = new List<WeaponData>();
+    List<EnemyData> enemyDatas = new List<EnemyData>();
+
+    [Header("상점 구매 가능 목록에 실제로 나올 후보의 인덱스")]
+    public List<(SourceType sourceType, int index)> selectedShowItemsList;
+    public List<(SourceType sourceType, int index)> selectedShowEnemysList;
+
+    [Header("동적 SO 참조용")]
+    ItemDataSO inventory_ItemDataSO;
+    WeaponDataSO inventory_WeaponDataSO;
+    EnemyDataSO inventory_EnemyDataSO;
+    EnemyDataSO placed_EnemyDataSO;
+
     public int currentStage { get; set; }
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
     ShopPanelController shopPanelController;
+
 
     #region 상점 초기화 및 열고 닫기
     public void Init(GameProgressDataManager gameProgressDataManager, ShopPanelController shopPanelController, int stageLevel)
@@ -32,6 +48,7 @@ public class ShopManager : MonoBehaviour
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
         selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas, shopPanelController.GetEnemyCellLength(), currentStage);
 
+        LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
         this.shopPanelController.Init(this);
     }
@@ -54,26 +71,17 @@ public class ShopManager : MonoBehaviour
     }
 
     #endregion
-
+        
 
     #region 상점 패널 로드 관련
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
-    [Header("상점 구매 가능 목록에 나올 수 있는 목록")]
-    List<ItemData> itemDatas = new List<ItemData>();
-    List<WeaponData> weaponDatas = new List<WeaponData>();
-    List<EnemyData> enemyDatas = new List<EnemyData>();
+   
     public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
 
-    // 실제 등장 가능 목록 타입과 인덱스
-    public List<(SourceType sourceType, int index)> selectedShowItemsList;
-    public List<(SourceType sourceType, int index)> selectedShowEnemysList;
 
-    // 동적 SO에서 무기, 아이템, 적, 적배치 로드하는 함수 -> 접근가능하게만?
-
-
-
+    
     // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 키값(아이템=레어도)
     Dictionary<Func<int, bool>, List<int>> floorRarityRules = new Dictionary<Func<int, bool>, List<int>>()
 {
@@ -156,6 +164,43 @@ public class ShopManager : MonoBehaviour
 
 
     #endregion
+
+
+    void LoadDynamicInfo() // 최신 동적 SO 상태 로드
+    {
+        inventory_ItemDataSO = currentGameProgressDataManager.LoadToInventoryItemSO(); // 아이템 인벤토리
+        inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
+        inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
+        placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
+    }
+
+    // 각 상태 읽기
+    public List<ItemData> GetInventoryList_Item()
+    {
+        return inventory_ItemDataSO.itemList;
+    }
+
+    public List<WeaponData> GetInventoryList_Weapon()
+    {
+        return inventory_WeaponDataSO.weaponList;
+    }
+
+    public List<EnemyData> GetInventoryList_Enemy()
+    {
+        return inventory_EnemyDataSO.enemyList;
+    }
+
+    public List<EnemyData> GetPlacedList_Enemy()
+    {
+        return placed_EnemyDataSO.enemyList;
+    }
+
+    // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.
+    // 해당 데이터를 깊은 복사해서 동적 SO에 추가해야함 -> 구매 기능(아이템 버튼 클릭), 구매 후 정적 SO 재로드 ,빈칸 확인
+
+    // 동적 SO의 셀을 드래그 & 드랍 시 인덱스를 기반으로 동적 SO에서 바꿔치기 후 재로드하는 방식
+
+
 
 
 

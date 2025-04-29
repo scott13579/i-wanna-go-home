@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using static UnityEditor.Progress;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -24,7 +25,11 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text[] shop_EnemyNameTextArray;
 
     [Header("동적 데이터")]
-    [SerializeField] Image cell2;
+    [SerializeField] Image[] inventory_Item_ImageArray;
+    [SerializeField] TMP_Text[] inventory_Item_AmountTextArray;
+    [SerializeField] Image[] inventory_Weapon_ImageArray;
+    [SerializeField] Image[] inventory_Enemy_ImageArray;
+    [SerializeField] Image[] placed_Enemy_ImageArray;
 
     private void Awake()
     {
@@ -51,8 +56,10 @@ public class ShopPanelController : MonoBehaviour
         nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
 
         ShopItemListShowInit();
+        ShopDynamicDataShowInit();
     }
 
+    #region 정적 SO
     public void ShopItemListShowInit()
     {
         // 아이템, 무기, 적의 데이터를 업데이트하는 코드
@@ -125,7 +132,38 @@ public class ShopPanelController : MonoBehaviour
             Debug.LogWarning($"Sprite not found at path: {path}");
         return sprite;
     }
+    #endregion
 
+    #region 동적 SO
+    public void ShopDynamicDataShowInit()
+    {
+        for (int i = 0; i < inventory_Item_ImageArray.Length; i++)
+        {
+            //inventory_Item_ImageArray[i].sprite = shopManager.GetInventoryList_Item()[i].ID 를 기반으로 Resources에서 찾기;
+            Debug.Log($"아이템 인벤토리 {i}번에 표시될 아이템 ID: {shopManager.GetInventoryList_Item()[i].ID}");
+        }
+
+        for (int i = 0; i < inventory_Weapon_ImageArray.Length; i++)
+        {
+            //inventory_Weapon_ImageArray[i].sprite = ID 를 기반으로 Resources에서 찾기;
+            Debug.Log($"무기 인벤토리 {i}번에 표시될 무기 ID: {shopManager.GetInventoryList_Weapon()[i].ID}");
+        }
+
+        for (int i = 0; i < inventory_Enemy_ImageArray.Length; i++)
+        {
+            //inventory_Weapon_ImageArray[i].sprite = ID 를 기반으로 Resources에서 찾기;
+            Debug.Log($"적 인벤토리 {i}번에 표시될 적 ID: {shopManager.GetInventoryList_Enemy()[i].ID}");
+        }
+
+        for (int i = 0; i < placed_Enemy_ImageArray.Length; i++)
+        {
+            //placed_Enemy_ImageArray[i].sprite = ID 를 기반으로 Resources에서 찾기;
+            Debug.Log($"적 배치 {i}번에 표시될 적 ID: {shopManager.GetPlacedList_Enemy()[i].ID}");
+        }
+    }
+
+
+    #endregion
 
     public void Open()
     {
