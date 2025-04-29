@@ -12746,7 +12746,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &937780238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30652,7 +30652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.159787
+      value: -19.98
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -30660,11 +30660,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 40.09992
+      value: 34.78
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.29165542
+      value: -0.23942977
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalRotation.x
@@ -30672,7 +30672,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.9565235
+      value: -0.9709137
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalRotation.z
@@ -30684,7 +30684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -146.086
+      value: -207.706
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 441cc2cee42d7f24ab1c9c65cf41464b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -34142,6 +34142,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Main Shop Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7667378849894260028, guid: 75a1052e2a7b223488acf3b32151e410,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8274180117190045579, guid: 75a1052e2a7b223488acf3b32151e410,
         type: 3}
