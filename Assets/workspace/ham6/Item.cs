@@ -10,11 +10,6 @@ public class Item : MonoBehaviour
     public float rotationSpeed = 10f;          // 속도
     
     private Vector3 originalPosition;
-    
-    void Start()
-    {
-        
-    }
 
     void Update()
     {
@@ -23,8 +18,11 @@ public class Item : MonoBehaviour
         transform.Rotate(Vector3.up * (Time.deltaTime * rotationSpeed));  
     }
 
-    private void OnEnable()
+    public void OnEnable()
     {
         originalPosition = transform.position;
+    }
+    public void OnDisable()
+    {
     }
 }

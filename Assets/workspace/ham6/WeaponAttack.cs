@@ -53,6 +53,7 @@ public class WeaponAttack : MonoBehaviour
         Vector3 dir = (target.position - ownerPos).normalized;
         Vector3 attackPos = ownerPos + dir * attackRange;
 
+        transform.tag = "Bullet";
         // ▶ 1) 앞으로 이동
         while (Vector3.Distance(transform.position, attackPos) > 0.01f)
         {
@@ -66,6 +67,8 @@ public class WeaponAttack : MonoBehaviour
             transform.localPosition = Vector3.MoveTowards(transform.localPosition, initialLocalPos, 100 * Time.deltaTime);
             yield return null;
         }
+        
+        transform.tag = "Untagged";
         
         _weapon_State.currentState = WeaponState.State.Searching;
 
