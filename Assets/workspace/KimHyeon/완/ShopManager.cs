@@ -147,16 +147,16 @@ public class ShopManager : MonoBehaviour
     }
 
     // 아이템, 무기, 적을 공통적으로 처리할 수 있는 메서드 (공통화)
-    public object GetShowData(SourceType sourceType, int index)
+    public object GetShowData((SourceType sourceType, int index) item)
     {
-        switch (sourceType)
+        switch (item.sourceType)
         {
             case ShopManager.SourceType.Item:
-                return GetShowItemData(index);
+                return GetShowItemData(item.index);
             case ShopManager.SourceType.Weapon:
-                return GetShowWeaponData(index);
+                return GetShowWeaponData(item.index);
             case ShopManager.SourceType.Enemy:
-                return GetShowEnemyData(index);
+                return GetShowEnemyData(item.index);
             default:
                 return null; // 예외 처리
         }

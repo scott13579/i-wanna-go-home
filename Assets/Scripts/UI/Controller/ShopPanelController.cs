@@ -17,10 +17,12 @@ public class ShopPanelController : MonoBehaviour
 
     // 상점 매니저에서 로드된 SO들을 출력해주는 함수
     [Header("정적 데이터-상단 패널")]
+    [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Image[] shop_Item_ImageArray;
     [SerializeField] TMP_Text[] shop_ItemNameTextArray;
 
     [Header("정적 데이터-하단 패널")]
+    [SerializeField] Button[] shop_Enemy_BuyButtonArray;
     [SerializeField] Image[] shop_Enemy_ImageArray;
     [SerializeField] TMP_Text[] shop_EnemyNameTextArray;
 
@@ -57,6 +59,8 @@ public class ShopPanelController : MonoBehaviour
 
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
+
+        ButtonInit();
     }
 
     #region 정적 SO
@@ -127,6 +131,54 @@ public class ShopPanelController : MonoBehaviour
             Debug.Log($"적 배치 {i}번에 표시될 적 ID: {shopManager.GetPlacedList_Enemy()[i].ID}");
         }
     }
+
+    // 상점 구매 동작
+    void ButtonInit()
+    {
+        for (int i = 0; i < shop_Item_BuyButtonArray.Length; i++)
+        {
+            int capturedIndex = i; // 클로저 방지
+            shop_Item_BuyButtonArray[i].onClick.RemoveAllListeners();
+            shop_Item_BuyButtonArray[i].onClick.AddListener(() => { OnClick_ShopBuyButton_Item(capturedIndex); });
+        }
+
+        for (int i = 0; i < shop_Enemy_BuyButtonArray.Length; i++)
+        {
+            int capturedIndex = i; // 클로저 방지
+            shop_Enemy_BuyButtonArray[i].onClick.RemoveAllListeners();
+            shop_Enemy_BuyButtonArray[i].onClick.AddListener(() => { OnClick_ShopBuyButton_Enemy(capturedIndex); });
+        }
+    }
+
+    public void OnClick_ShopBuyButton_Item(int index)
+    {
+        var selected = shopManager.selectedShowItemsList[index];
+
+        switch (selected.sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                ItemData itemData = shopManager.GetShowItemData(selected.index);
+                Debug.Log($"구매한 아이템 ID: {itemData.ID}");
+                break;
+
+            case ShopManager.SourceType.Weapon:
+                WeaponData weaponData = shopManager.GetShowWeaponData(selected.index);
+                Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+                break;
+
+            default:
+                Debug.LogWarning("알 수 없는 소스 타입입니다.");
+                break;
+        }
+    }
+
+    public void OnClick_ShopBuyButton_Enemy(int index)
+    {
+        EnemyData enemyData = shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[index].index);
+
+        Debug.Log($"구매한 적 ID: {enemyData.ID}");       
+    }
+
 
 
     #endregion
