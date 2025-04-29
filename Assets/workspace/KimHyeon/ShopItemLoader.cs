@@ -1,0 +1,227 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using static ShopManager;
+
+public class ShopItemLoader
+{
+    const int minRarity = 1;
+    const int maxRarity = 5;
+
+    private static readonly Dictionary<int, float> StartProbability = new()
+{
+    {1, 95f}, {2, 5f}, {3, 0f}, {4, 0f}, {5, 0f}   // 희귀도별 20층 확률
+};
+
+    private static readonly Dictionary<int, float> EndProbability = new()
+{
+    {1, 30f}, {2, 30f}, {3, 20f}, {4, 15f}, {5, 5f}   // 희귀도별 1층 확률
+};
+
+
+
+    // 확률 로그를 출력했는지 여부를 추적할 변수
+    private static HashSet<int> printedStages = new HashSet<int>();
+
+
+    public static List<(SourceType sourceType, int index)> LoadShopBuyItemList(List<ItemData> itemDatas, List<WeaponData> weaponDatas, int listCount, int currentStage)
+    {
+        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
+        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
+
+        for (int i = 0; i < itemDatas.Count; i++)
+        {
+            candidates.Add((SourceType.Item, i, itemDatas[i].Item_Rarity));
+        }
+        for (int i = 0; i < weaponDatas.Count; i++)
+        {
+            candidates.Add((SourceType.Weapon, i, weaponDatas[i].Weapon_Rarity));
+        }
+
+        // 층별로 한 번만 로그 출력하도록 처리
+        if (!printedStages.Contains(currentStage))
+        {
+            printedStages.Add(currentStage);
+            LogProbability(currentStage, candidates);
+        }
+
+        for (int n = 0; n < listCount; n++)
+        {
+            var selected = GetWeightedRandom(candidates, currentStage);
+            Debug.Log($"가중치에 따른 랜덤 선택된 타입: {selected.sourceType}, 인덱스: {selected.index}");
+            selectedItems.Add((selected.sourceType, selected.index));
+        }
+
+        return selectedItems;
+    }
+
+    public static List<(SourceType sourceType, int index)> LoadShopBuyEnemyList(List<EnemyData> enemyDatas, int listCount, int currentStage)
+    {
+        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
+        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
+
+        for (int i = 0; i < enemyDatas.Count; i++)
+        {
+            candidates.Add((SourceType.Enemy, i, enemyDatas[i].Enemy_Rarity));
+        }
+
+        // 층별로 한 번만 로그 출력하도록 처리
+        if (!printedStages.Contains(currentStage))
+        {
+            printedStages.Add(currentStage);
+            LogProbability(currentStage, candidates);
+        }
+
+        for (int n = 0; n < listCount; n++)
+        {
+            var selected = GetWeightedRandom(candidates, currentStage);
+            Debug.Log($"가중치에 따른 랜덤 선택된 적 인덱스: {selected.index}");
+            selectedItems.Add((selected.sourceType, selected.index));
+        }
+
+        return selectedItems;
+    }
+
+
+   
+    
+
+    // 후보 리스트에서 확률에 따라 가중치를 계산하여 랜덤으로 선택된 소스 타입과 인덱스를 반환
+    private static (SourceType sourceType, int index) GetWeightedRandom(List<(SourceType sourceType, int index, int rarity)> candidates, int currentFloor)
+    {
+        var finalProbability = CalculateAdjustedProbability(currentFloor);
+
+        List<float> weights = new();
+        float totalWeight = 0f;
+
+        foreach (var candidate in candidates)
+        {
+            float weight = finalProbability.TryGetValue(candidate.rarity, out var prob) ? prob : 0f;
+            weights.Add(weight);
+            totalWeight += weight;
+        }
+
+        float randomPoint = UnityEngine.Random.Range(0, totalWeight);
+
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            if (randomPoint < weights[i])
+                return (candidates[i].sourceType, candidates[i].index);
+
+            randomPoint -= weights[i];
+        }
+
+        return (candidates[0].sourceType, candidates[0].index); // fallback
+    }
+
+    // 주어진 층에 대한 선형 보간 확률 값을 반환
+    private static Dictionary<int, float> CalculateAdjustedProbability(int currentFloor)
+    {
+        var finalProbability = CalculateInterpolatedProbability(currentFloor);
+        //AdjustProbabilityOverflow(finalProbability);
+        return finalProbability;
+    }
+      
+    // 층에 따른 진행도를 기반으로 희귀도별 확률을 선형 보간하여 계산
+    private static Dictionary<int, float> CalculateInterpolatedProbability(int currentFloor)
+    {
+        float floorProgress = Mathf.Pow((20 - currentFloor) / 19f, 1f); // Curve power = 1
+
+        var result = new Dictionary<int, float>();
+        for (int rarity = minRarity; rarity <= maxRarity; rarity++)
+        {
+            result[rarity] = Mathf.Lerp(StartProbability[rarity], EndProbability[rarity], floorProgress);
+        }
+        return result;
+    }
+
+    // 확률 로그 출력
+    private static void LogProbability(int currentFloor, List<(SourceType sourceType, int index, int rarity)> candidates)
+    {
+        var finalProbability = CalculateInterpolatedProbability(currentFloor);
+
+        string log = $"[Floor {currentFloor}] 확률 분포:";
+
+        for (int rarity = maxRarity; rarity >= minRarity; rarity--)
+        {
+            if (finalProbability.TryGetValue(rarity, out var value))
+            {
+                string color = rarity switch
+                {
+                    5 => "Orange",
+                    4 => "#D3A1E0",
+                    3 => "Cyan",
+                    2 => "#90EE90",
+                    1 => "White",
+                    _ => "#FFFFFF"
+                };
+                log += $" <color={color}>레어도 {rarity}: {value:F2}%</color>";
+            }
+        }
+
+        Debug.Log(log);
+    }
+
+
+
+
+
+
+
+    // 희귀도별 최대 확률 제한
+    //    private static readonly Dictionary<int, float> MaxProbability = new()
+    //{
+    //    {1, 100f}, {2, 50f}, {3, 50f}, {4, 30f}, {5, 10f}
+    //};
+
+
+    /* //확률 밀어내기 함수
+     private static void AdjustProbabilityOverflow(Dictionary<int, float> probability)
+     {
+         const int maxIterations = 10;
+         int iterations = 0;
+
+         // 1차: 상위 레어도에서 바로 아래로 넘치기
+         for (int rarity = 5; rarity >= 1; rarity--)
+         {
+             if (probability[rarity] > MaxProbability[rarity])
+             {
+                 float overflow = probability[rarity] - MaxProbability[rarity];
+                 probability[rarity] = MaxProbability[rarity];
+
+                 if (rarity - 1 >= minRarity)
+                     probability[rarity - 1] += overflow;
+             }
+         }
+
+         // 2차: 반복 검증
+         bool adjusted;
+         do
+         {
+             adjusted = false;
+
+             for (int rarity = 5; rarity >= 1; rarity--)
+             {
+                 if (probability[rarity] > MaxProbability[rarity])
+                 {
+                     float overflow = probability[rarity] - MaxProbability[rarity];
+                     probability[rarity] = MaxProbability[rarity];
+
+                     if (rarity - 1 >= minRarity)
+                     {
+                         probability[rarity - 1] += overflow;
+                         adjusted = true;
+                     }
+                 }
+             }
+
+             iterations++;
+             if (iterations >= maxIterations)
+             {
+                 Debug.LogError("최대 반복 횟수에 도달했습니다. 확률 분포가 정상적으로 조정되지 않았을 수 있습니다.");
+                 break;
+             }
+
+         } while (adjusted);
+     }*/
+}

@@ -834,7 +834,7 @@ Transform:
   m_GameObject: {fileID: 477742951}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalPosition: {x: -40, y: 0, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -987,7 +987,7 @@ GameObject:
   - component: {fileID: 486004186}
   m_Layer: 0
   m_Name: Bat
-  m_TagString: Bullet
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1128,7 +1128,6 @@ GameObject:
   - component: {fileID: 527280261}
   - component: {fileID: 527280264}
   - component: {fileID: 527280265}
-  - component: {fileID: 527280266}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1268,20 +1267,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 2273633644304116922}
   offset: {x: 0, y: 15, z: -10}
---- !u!114 &527280266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 527280260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3dacb6c5a2524060ab0258bcc7b702ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cameraStrategy: {fileID: 0}
-  target: {fileID: 2273633644304116922}
 --- !u!1001 &568225852
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1371,7 +1356,7 @@ GameObject:
   - component: {fileID: 607466261}
   m_Layer: 0
   m_Name: Bat
-  m_TagString: Bullet
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2018,6 +2003,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1304229493}
   m_CullTransparentMesh: 1
+--- !u!1 &1504272203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1504272205}
+  - component: {fileID: 1504272204}
+  m_Layer: 0
+  m_Name: Item
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1504272204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504272203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556b5d0831bca004cb4da752d4744572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1504272205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1504272203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1509948885
 GameObject:
   m_ObjectHideFlags: 0
@@ -2034,7 +2063,7 @@ GameObject:
   - component: {fileID: 1509948891}
   m_Layer: 0
   m_Name: Bat
-  m_TagString: Bullet
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2456,8 +2485,8 @@ Transform:
   m_GameObject: {fileID: 1707447831}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: -0.25}
-  m_LocalScale: {x: 10, y: 10, z: 10}
+  m_LocalPosition: {x: -40, y: 0, z: 40}
+  m_LocalScale: {x: 10, y: 1, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2478,7 +2507,7 @@ GameObject:
   - component: {fileID: 1725919198}
   m_Layer: 0
   m_Name: Bat
-  m_TagString: Bullet
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2750,7 +2779,7 @@ GameObject:
   - component: {fileID: 2130977251}
   m_Layer: 0
   m_Name: Bat
-  m_TagString: Bullet
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3619,7 +3648,7 @@ Transform:
   m_GameObject: {fileID: 5742322517412519218}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalPosition: {x: -40, y: 0, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5216,7 +5245,7 @@ GameObject:
   - component: {fileID: 7925452253152408474}
   m_Layer: 0
   m_Name: Bat
-  m_TagString: Bullet
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5622,3 +5651,4 @@ SceneRoots:
   - {fileID: 7659777}
   - {fileID: 918920781}
   - {fileID: 834114950}
+  - {fileID: 1504272205}

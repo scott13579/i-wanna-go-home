@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerTrigger : MonoBehaviour
@@ -16,7 +17,16 @@ public class PlayerTrigger : MonoBehaviour
         _player = GetComponent<PlayerMover>();
         _playerState = GetComponent<PlayerState>();
     }
-
+    
+    private void OnTriggerEnter(Collider collision)
+    {
+        if (collision.CompareTag("Item"))
+        {
+            //TODO:아이템 획득시 코드 추가
+            collision.gameObject.SetActive(false);
+        }
+    }
+    
     private void OnTriggerStay(Collider collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
