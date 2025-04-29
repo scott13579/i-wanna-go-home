@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -14,9 +15,13 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Button nextStageButton;
 
     // 상점 매니저에서 로드된 SO들을 출력해주는 함수
-    [Header("정적 데이터")]
-    [SerializeField] Image[] itemCell_ImageArray;
-    [SerializeField] Image[] enemyCell_ImageArray;
+    [Header("정적 데이터-상단 패널")]
+    [SerializeField] Image[] shop_Item_ImageArray;
+    [SerializeField] TMP_Text[] shop_ItemNameTextArray;
+
+    [Header("정적 데이터-하단 패널")]
+    [SerializeField] Image[] shop_Enemy_ImageArray;
+    [SerializeField] TMP_Text[] shop_EnemyNameTextArray;
 
     [Header("동적 데이터")]
     [SerializeField] Image cell2;
@@ -31,12 +36,12 @@ public class ShopPanelController : MonoBehaviour
 
     public int GetItemCellLength()
     {
-        return itemCell_ImageArray.Length; 
+        return shop_Item_ImageArray.Length; 
     }
 
     public int GetEnemyCellLength()
     {
-        return enemyCell_ImageArray.Length;
+        return shop_Enemy_ImageArray.Length;
     }
 
     public void Init(ShopManager shopManager)
@@ -45,26 +50,82 @@ public class ShopPanelController : MonoBehaviour
         nextStageButton.onClick.RemoveAllListeners();
         nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
 
-        for(int i=0; i< itemCell_ImageArray.Length; i++)
-        {
-            switch (shopManager.selectedShowItemsList[i].sourceType)
-            {
-                case ShopManager.SourceType.Item:
-                    Debug.Log($"상단 패널 {i}번 목록 아이템 ID: {shopManager.GetShowItemData(shopManager.selectedShowItemsList[i].index).ID}");
-                    break;
-
-                case ShopManager.SourceType.Weapon:
-                    Debug.Log($"상단 패널 {i}번 목록 무기 ID: {shopManager.GetShowWeaponData(shopManager.selectedShowItemsList[i].index).ID}");
-                    break;
-            }         
-        }
-
-        for (int i = 0; i < enemyCell_ImageArray.Length; i++)
-        {
-            Debug.Log($"적 패널 {i}번 목록 적 ID: {shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[i].index).ID}");
-        }
-
+        ShopItemListShowInit();
     }
+
+    public void ShopItemListShowInit()
+    {
+        // 아이템, 무기, 적의 데이터를 업데이트하는 코드
+        UpdateShopItemDisplay(shopManager.selectedShowItemsList);
+        UpdateShopEnemyDisplay(shopManager.selectedShowEnemysList);
+    }
+
+    // Shop 아이템 이름과 이미지를 업데이트하는 공통 메서드
+    private void UpdateShopItemDisplay(List<(ShopManager.SourceType sourceType, int index)> items)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            string itemName = GetItemName(item);
+            shop_ItemNameTextArray[i].text = itemName;
+            // TODO 이미지 설정 (ID를 이용하여 Resources에서 찾기)
+            int imageId = GetItemImageId(item);
+            //shop_Item_ImageArray[i].sprite = LoadSpriteFromResources("Images/ShopItems/" + imageId);
+        }
+    }
+
+    // 적 이름을 업데이트하는 메서드
+    private void UpdateShopEnemyDisplay(List<(ShopManager.SourceType sourceType, int index)> enemies)
+    {
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            var enemy = enemies[i];
+
+            var enemyData = shopManager.GetShowEnemyData(enemy.index);
+
+            shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
+
+            // TODO 이미지 설정 (ID를 이용하여 Resources에서 찾기)
+            //shop_Enemy_ImageArray[i].sprite = LoadSpriteFromResources("Images/Enemies/" + enemyData.ID);
+        }
+    }
+
+    // 아이템, 무기, 적의 이름을 반환하는 메서드
+    private string GetItemName((ShopManager.SourceType sourceType, int index) item)
+    {
+        switch (item.sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return shopManager.GetShowItemData(item.index).Item_Name;
+            case ShopManager.SourceType.Weapon:
+                return shopManager.GetShowWeaponData(item.index).Weapon_Name;
+            default:
+                return "Unknown"; // 예외 처리
+        }
+    }
+
+    private int GetItemImageId((ShopManager.SourceType sourceType, int index) item)
+    {
+        switch (item.sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return shopManager.GetShowItemData(item.index).ID;
+            case ShopManager.SourceType.Weapon:
+                return shopManager.GetShowWeaponData(item.index).ID;
+            default:
+                return 0;
+        }
+    }
+
+    // Resources에서 스프라이트 로드
+    private Sprite LoadSpriteFromResources(string path)
+    {
+        var sprite = Resources.Load<Sprite>(path);
+        if (sprite == null)
+            Debug.LogWarning($"Sprite not found at path: {path}");
+        return sprite;
+    }
+
 
     public void Open()
     {

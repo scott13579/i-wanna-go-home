@@ -4,7 +4,7 @@ using UnityEngine;
 using static ShopManager;
 
 public class ShopItemLoader
-{ 
+{
     const int minRarity = 1;
     const int maxRarity = 5;
 

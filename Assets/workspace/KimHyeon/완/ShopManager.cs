@@ -123,7 +123,6 @@ public class ShopManager : MonoBehaviour
 
     }
 
-
     public ItemData GetShowItemData(int index)
     {
         return itemDatas[index];
@@ -139,6 +138,21 @@ public class ShopManager : MonoBehaviour
         return enemyDatas[index];
     }
 
+    // 아이템, 무기, 적을 공통적으로 처리할 수 있는 메서드 (공통화)
+    public object GetShowData(ShopManager.SourceType sourceType, int index)
+    {
+        switch (sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return GetShowItemData(index);
+            case ShopManager.SourceType.Weapon:
+                return GetShowWeaponData(index);
+            case ShopManager.SourceType.Enemy:
+                return GetShowEnemyData(index);
+            default:
+                return null; // 예외 처리
+        }
+    }
 
 
     #endregion
