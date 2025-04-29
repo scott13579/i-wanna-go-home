@@ -182,7 +182,7 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    public bool BuyCoinCheck((SourceType sourceType, int index) item) // (골드 소지, 인벤 빈칸 확인)
+    public bool BuyCoinCheck((SourceType sourceType, int index) item) // 골드 소지
     {
         bool coinCheck = true;
 
@@ -205,6 +205,27 @@ public class ShopManager : MonoBehaviour
         }
 
         return coinCheck;
+    }
+
+    public bool BuyInventoryEmptyCheck((SourceType sourceType, int index) item) // 인벤 빈칸 확인
+    {
+        bool emptyCheck = true;
+
+        // TODO 중복 승급 조건 추가 필요
+        switch (item.sourceType)
+        {
+            case SourceType.Weapon:
+                if (currentGameProgressDataManager.InventoryFullCheck_Weapon())
+                    emptyCheck = false;
+                break;
+
+            case SourceType.Enemy:
+                if (currentGameProgressDataManager.InventoryFullCheck_Enemy())
+                    emptyCheck = false;
+                break;
+        }
+
+        return emptyCheck;
     }
 
     // 패널에는 상점에서 해당 인덱스 값을 기반으로 가능 리스트에 접근해서 각 데이터를 읽을 수 있음.

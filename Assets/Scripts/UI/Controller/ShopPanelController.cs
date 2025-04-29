@@ -171,8 +171,9 @@ public class ShopPanelController : MonoBehaviour
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        // 코인 체크
-        if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]))
+        // 코인 체크 & 인벤 빈칸 체크
+        if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]) &&
+            shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
         {
             shopManager.ShopBuyButton_Item(index);
         }        
@@ -180,8 +181,9 @@ public class ShopPanelController : MonoBehaviour
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        // 코인 체크
-        if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]))
+        // 코인 체크 & 인벤 빈칸 체크
+        if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
+            shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
         {
             shopManager.ShopBuyButton_Enemy(index);
         }           
