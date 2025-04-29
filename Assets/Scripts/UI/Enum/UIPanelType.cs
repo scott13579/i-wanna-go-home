@@ -5,6 +5,7 @@
     MainMenuPanel,
     OptionsPanel,
     MyPanel,
+    MainShopPanel,
     
     // Game UI
     ItemPanel,

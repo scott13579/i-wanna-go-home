@@ -939,6 +939,7 @@ MonoBehaviour:
   optionsButton: {fileID: 7369824407621471196}
   backButton: {fileID: 406161774122377378}
   myButton: {fileID: 7851740574920388556}
+  mainShopButton: {fileID: 7237510500841931246}
   slideDistance: 2000
   duration: 0.3
 --- !u!1 &2486918199338503023
