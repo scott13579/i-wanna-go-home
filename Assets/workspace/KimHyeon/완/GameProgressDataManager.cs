@@ -8,7 +8,7 @@ using UnityEngine;
 public class GameProgressData
 {
     public int coin = 0;
-    public int shopLevel = 1;
+    public int shopLevel = 10;
     public int stageDifficultyLevel = 0; // 승천 난이도 레벨
 }
 
@@ -27,6 +27,7 @@ public class GameProgressDataManager
     WeaponDataSO inventoryWeaponDataSO;
     EnemyDataSO inventoryEnemyDataSO;
     EnemyDataSO placedEnemyDataSO;
+    EnemyDataSO DefaultEnemyDataSO;
 
     int weaponFullValue; // 보유 무기 최대 개수
     int enemyFullValue; // 보유 적 최대 개수
@@ -49,6 +50,7 @@ public class GameProgressDataManager
         inventoryWeaponDataSO = Resources.Load<WeaponDataSO>("DynamicSO/InventoryWeaponDataSO");
         inventoryEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/InventoryEnemyDataSO");
         placedEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/PlacedEnemyDataSO");
+        DefaultEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/DefaultEnemyDataSO");
 
         weaponFullValue = 6;
         enemyFullValue = 10;
@@ -258,7 +260,118 @@ public class GameProgressDataManager
 
         placedEnemyDataSO.enemyList.Add(cloneData);
     }
+    public void EnemyCreate_In_DefaultEnemy(EnemyData enemyData)
+    {
+        // 적을 전용 적 배치공간 SO에 추가
+        EnemyData cloneData = new EnemyData
+        {
+            ID = enemyData.ID,
+            Enemy_Name = enemyData.Enemy_Name,
+            Enemy_Info = enemyData.Enemy_Info,
+            Enemy_Rarity = enemyData.Enemy_Rarity,
+            Enemy_Price = enemyData.Enemy_Price,
+            Enemy_Type = enemyData.Enemy_Type,
+            Enemy_Trait = enemyData.Enemy_Trait,
+            Enemy_Effect = enemyData.Enemy_Effect,
+            Enemy_Health = enemyData.Enemy_Health,
+            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
+            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
+            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
+            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
+            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
+            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
+        };
 
+        DefaultEnemyDataSO.enemyList.Add(cloneData);
+    }
+   
+    
+    /// <summary>
+    /// shopLevel에 따라 몬스터를 랜덤 뽑아 DefaultEnemyDataSO.enemyList에 추가합니다.
+    /// LINQ 없이 전부 for/foreach로만 구현.
+    /// </summary>
+    public void GetEnemiesForLevel()
+    {
+        // 1) 레벨 클램프
+        data.shopLevel = Mathf.Clamp(data.shopLevel, 1, 10);
+
+        // 2) 개수: 레벨1→2마리, 레벨10→6마리
+        int count = Mathf.RoundToInt(Mathf.Lerp(2, 6, (data.shopLevel - 1) / 9f));
+
+        // 3) enemyDataList 가져오기
+        List<EnemyData> enemyDataList = DataManager.Instance.SoContainer.enemyData.enemyList;
+        
+        // 4) RemoveDefaultEnemy 초기화
+        for (int i = DefaultEnemyDataSO.enemyList.Count - 1; i >= 0; i--)
+            RemoveDefaultEnemy(i);
+
+        // 5) 레어도별 후보 풀 생성
+        var byRarity = new Dictionary<int, List<EnemyData>>();
+        for (int i = 0; i < enemyDataList.Count; i++)
+        {
+            EnemyData e = enemyDataList[i];
+            int r = e.Enemy_Rarity;
+            if (!byRarity.ContainsKey(r))
+                byRarity[r] = new List<EnemyData>();
+            byRarity[r].Add(e);
+        }
+
+        // 6) 뽑힌 몹 ID 기록용 (풀 제거용)
+        var selectedIds = new HashSet<int>();
+
+        // 7) count번 반복
+        for (int i = 0; i < count; i++)
+        {
+            // 4-1) 희귀도 뽑기 (Weighted Random)
+            float roll = Random.value;
+            float cum = 0f;
+            int pickedRarity = 5; // 기본값
+            for (int r = 1; r <= 5; r++)
+            {
+                cum += GameManager.rarityChances[data.shopLevel - 1, r - 1];
+                if (roll < cum)
+                {
+                    pickedRarity = r;
+                    break;
+                }
+            }
+
+            // 4-2) 해당 레어도 후보 풀 가져오기
+            List<EnemyData> pool;
+            if (byRarity.ContainsKey(pickedRarity))
+                pool = byRarity[pickedRarity];
+            else
+                pool = null;
+
+            // 4-3) 뽑아야 할 적이 남아 있는지 체크
+            if (pool == null || pool.Count == 0)
+            {
+                Debug.Log($"희귀도{pickedRarity} 풀에 남은 적이 없습니다.");
+                i--;            // 이 횟수는 건너뛰고
+                continue;      // for문의 다음 루프로
+            }
+
+            // 4-4) 이미 선택된 ID 제거
+            int removed = pool.RemoveAll(e => selectedIds.Contains(e.ID));
+            if (pool.Count == 0)
+            {
+                Debug.Log($"희귀도{pickedRarity} 중복제거 후 풀 소진.");
+                i--;
+                continue;
+            }
+
+            // 4-5) 랜덤으로 한 마리 고르고, 풀에서 영구 제거
+            int idx = Random.Range(0, pool.Count);
+            EnemyData choice = pool[idx];
+            pool.RemoveAt(idx);
+
+            // 4-6) 기록 및 생성 호출
+            selectedIds.Add(choice.ID);
+            Debug.Log($"선택된 적: {choice.Enemy_Name} (Rarity {pickedRarity})");
+            EnemyCreate_In_DefaultEnemy(choice);
+        }
+    }
+    
     #endregion
 
     #region 동적 데이터 제거 기능들
@@ -300,6 +413,16 @@ public class GameProgressDataManager
 
         placedEnemyDataSO.enemyList.RemoveAt(index);
     }
+    
+    public void RemoveDefaultEnemy(int index)
+    {
+        if (index < 0 || index >= DefaultEnemyDataSO.enemyList.Count)
+        {
+            return;
+        }
+
+        DefaultEnemyDataSO.enemyList.RemoveAt(index);
+    }
 
     #endregion
 
@@ -324,6 +447,11 @@ public class GameProgressDataManager
     public EnemyDataSO LoadToPlacedEnemySO()
     {
         return placedEnemyDataSO;
+    }
+    
+    public EnemyDataSO LoadToDefaultEnemyDataSO()
+    {
+        return DefaultEnemyDataSO;
     }
 
     public bool InventoryFullCheck_Weapon()
