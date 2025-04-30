@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using static UnityEditor.Progress;
 using System;
+using System.Linq;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -29,10 +30,27 @@ public class ShopPanelController : MonoBehaviour
 
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
+    int[] itemInventoryIndex;
     [SerializeField] TMP_Text[] inventory_Item_AmountTextArray;
     [SerializeField] Image[] inventory_Weapon_ImageArray;
     [SerializeField] Image[] inventory_Enemy_ImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
+
+    // 아이템 스크롤 뷰 매니저
+    [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
+
+    
+    public class DragContainer 
+    {
+        public Sprite dragSprite;
+        public int dragIndex; // 드래그 & 드랍을 위한 인데스
+        public int soIndex; // 데이터를 불러올 SO의 인덱스
+        public ShopManager.SourceType type; // 드래그 & 드랍 영역을 구분하기 위한 타입
+    }
+
+    public DragContainer dragContainer; // 드래그 시작 시 참조되는 컨테이너
+
+
 
     private void Awake()
     {
@@ -62,7 +80,13 @@ public class ShopPanelController : MonoBehaviour
         ShopDynamicDataShowInit();
 
         ButtonInit();
+        scrollContentLayoutManager.Init(this);
+        itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
+
+        scrollContentLayoutManager.StageSelectPopSet(100, inventory_Item_ImageArray);
     }
+
+   
 
     #region 정적 SO
     public void ShopItemListShowInit()
@@ -101,12 +125,15 @@ public class ShopPanelController : MonoBehaviour
                         Debug.LogWarning("알 수 없는 소스 타입입니다.");
                         break;
                 }
+
+                shopManager.ImageShow(shop_Item_ImageArray[i]);
             }
 
             else
             {
                 // 칸 비우기
                 shop_ItemNameTextArray[i].text = null;
+                shopManager.ImageHide(shop_Item_ImageArray[i]);             
             }
         }
     }
@@ -126,48 +153,102 @@ public class ShopPanelController : MonoBehaviour
 
                 shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
                 shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
+
+                shopManager.ImageShow(shop_Enemy_ImageArray[i]);
             }
 
             else
             {
                 // 칸 비우기
                 shop_EnemyNameTextArray[i].text = null;
+                shopManager.ImageHide(shop_Enemy_ImageArray[i]);
             }
         }
     }
 
-  
+
     #endregion
 
+
     #region 동적 SO
+
+    List<(ShopManager.SourceType sourceType, int id)> itemList;
+
+    // 최초 초기화
     public void ShopDynamicDataShowInit()
     {
-        for (int i = 0; i < inventory_Item_ImageArray.Length; i++)
-        {
-            //inventory_Item_ImageArray[i].sprite = shopManager.GetInventoryList_Item()[i].ID 를 기반으로 Resources에서 찾기;
-            Debug.Log($"아이템 인벤토리 {i}번에 표시될 아이템 ID: {shopManager.GetInventoryList_Item()[i].ID}");
-        }
+        itemList = shopManager.GetInventoryList_Item()
+                          .Select(item => (ShopManager.SourceType.Item, item.ID))
+                          .ToList();
 
-        for (int i = 0; i < inventory_Weapon_ImageArray.Length; i++)
-        {
-            //inventory_Weapon_ImageArray[i].sprite = ID 를 기반으로 Resources에서 찾기;
-            Debug.Log($"무기 인벤토리 {i}번에 표시될 무기 ID: {shopManager.GetInventoryList_Weapon()[i].ID}");
-        }
+        UpdateInventoryImages(
+            inventory_Item_ImageArray,
+            itemList
+        ); // 아이템 인벤토리 로드
 
-        for (int i = 0; i < inventory_Enemy_ImageArray.Length; i++)
-        {
-            //inventory_Weapon_ImageArray[i].sprite = ID 를 기반으로 Resources에서 찾기;
-            Debug.Log($"적 인벤토리 {i}번에 표시될 적 ID: {shopManager.GetInventoryList_Enemy()[i].ID}");
-        }
+        UpdateInventoryImages(
+            inventory_Weapon_ImageArray,
+            shopManager.GetInventoryList_Weapon().Select(weapon => (ShopManager.SourceType.Weapon, weapon.ID)).ToList()
+        ); // 무기 인벤토리 로드
 
-        for (int i = 0; i < placed_Enemy_ImageArray.Length; i++)
+        UpdateInventoryImages(
+            inventory_Enemy_ImageArray,
+            shopManager.GetInventoryList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
+        ); // 적 인벤토리 로드
+
+        UpdateInventoryImages(
+            placed_Enemy_ImageArray,
+            shopManager.GetPlacedList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
+        ); // 적 배치 로드
+    }
+
+    // 스크롤로 인한 로드
+    public void ItemInventoryImageSet(int startIndex, int index)
+    {
+        int displayIndex = startIndex + index; // 실제 셀 번호 (0~99 중 하나)
+        itemInventoryIndex[index] = displayIndex;
+
+        //Debug.Log($"ItemInventoryImageSet | Pool Index: {index}, Display Index: {displayIndex}");
+
+        
+        if (displayIndex < itemList.Count)
         {
-            //placed_Enemy_ImageArray[i].sprite = ID 를 기반으로 Resources에서 찾기;
-            Debug.Log($"적 배치 {i}번에 표시될 적 ID: {shopManager.GetPlacedList_Enemy()[i].ID}");
+            var (sourceType, id) = itemList[displayIndex];
+            inventory_Item_ImageArray[index].sprite = shopManager.LoadSprite(sourceType, id);
+            shopManager.ImageShow(inventory_Item_ImageArray[index]);
+        }
+        else
+        {
+            shopManager.ImageHide(inventory_Item_ImageArray[index]);
         }
     }
 
-    // 상점 구매 동작
+    private void UpdateInventoryImages(Image[] imageArray, List<(ShopManager.SourceType sourceType, int id)> dataList)
+    {
+        for (int i = 0; i < imageArray.Length; i++)
+        {
+            if (i < dataList.Count)
+            {
+                var (sourceType, id) = dataList[i];
+                imageArray[i].sprite = shopManager.LoadSprite(sourceType, id);
+                shopManager.ImageShow(imageArray[i]);
+            }
+            else
+            {
+                shopManager.ImageHide(imageArray[i]);
+            }
+        }
+    }
+
+
+
+    #endregion
+
+
+
+
+    #region 버튼 동작 관련
+
     void ButtonInit()
     {
         for (int i = 0; i < shop_Item_BuyButtonArray.Length; i++)
@@ -231,6 +312,7 @@ public class ShopPanelController : MonoBehaviour
        
     }
 
+
     #endregion
 
     public void Open()
@@ -259,3 +341,71 @@ public class ShopPanelController : MonoBehaviour
         else Open();
     }
 }
+
+
+
+
+//public void ShopDynamicDataShowInit()
+//{
+//    for (int i = 0; i < inventory_Item_ImageArray.Length; i++)
+//    {
+//        if (i < shopManager.GetInventoryList_Item().Count)
+//        {
+//            inventory_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Item, shopManager.GetInventoryList_Item()[i].ID);
+//            //Debug.Log($"아이템 인벤토리 {i}번에 표시될 아이템 ID: {shopManager.GetInventoryList_Item()[i].ID}");
+//            shopManager.ImageShow(inventory_Item_ImageArray[i]);
+//        }
+
+//        else
+//        {
+//            shopManager.ImageHide(inventory_Item_ImageArray[i]);
+//        }
+//    }
+
+//    for (int i = 0; i < inventory_Weapon_ImageArray.Length; i++)
+//    {
+//        if (i < shopManager.GetInventoryList_Weapon().Count)
+//        {
+//            inventory_Weapon_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Weapon, shopManager.GetInventoryList_Weapon()[i].ID);
+//            //Debug.Log($"무기 인벤토리 {i}번에 표시될 무기 ID: {shopManager.GetInventoryList_Weapon()[i].ID}");
+//            shopManager.ImageShow(inventory_Weapon_ImageArray[i]);
+//        }
+
+//        else
+//        {
+//            shopManager.ImageHide(inventory_Weapon_ImageArray[i]);
+//        }
+//    }
+
+//    for (int i = 0; i < inventory_Enemy_ImageArray.Length; i++)
+//    {
+//        if (i < shopManager.GetInventoryList_Enemy().Count)
+//        {
+//            inventory_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, shopManager.GetInventoryList_Enemy()[i].ID);
+//            //Debug.Log($"적 인벤토리 {i}번에 표시될 적 ID: {shopManager.GetInventoryList_Enemy()[i].ID}");
+//            shopManager.ImageShow(inventory_Enemy_ImageArray[i]);
+//        }
+
+//        else
+//        {
+//            shopManager.ImageHide(inventory_Enemy_ImageArray[i]);
+//        }
+//    }
+
+//    for (int i = 0; i < placed_Enemy_ImageArray.Length; i++)
+//    {
+//        if (i < shopManager.GetPlacedList_Enemy().Count)
+//        {
+//            placed_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, shopManager.GetPlacedList_Enemy()[i].ID);
+//            //Debug.Log($"적 배치 {i}번에 표시될 적 ID: {shopManager.GetPlacedList_Enemy()[i].ID}");
+//            shopManager.ImageShow(placed_Enemy_ImageArray[i]);
+//        }
+
+//        else
+//        {
+//            shopManager.ImageHide(placed_Enemy_ImageArray[i]);
+//        }
+//    }
+//}
+
+// 상점 구매 동작
