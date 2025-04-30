@@ -12,8 +12,6 @@ public class GameStartPanelController : MonoBehaviour
     [SerializeField] private Button continueButton;
     [SerializeField] private Button backButton;
     
-    [SerializeField] private MainMenuButtonsController mainMenuButtonsController;
-
 
     private void Start()
     {
@@ -36,7 +34,7 @@ public class GameStartPanelController : MonoBehaviour
     {
         gameObject.SetActive(false);
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
-        mainMenuButtonsController.ShowMainMenuPanelFromRight();
+        MainMenuButtonsController.Instance?.ShowMainMenuPanelFromRight();
     }
     
 }

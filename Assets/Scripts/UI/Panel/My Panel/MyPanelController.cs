@@ -21,7 +21,6 @@ public class MyPanelController : MonoBehaviour
     private Color selectedTextColor = Color.white;
     private Color unselectedTextColor = new Color32(0x5D, 0x56, 0x6A, 0xFF); // #5D566A
     
-    [SerializeField] private MainMenuButtonsController mainMenuButtonsController;
 
     void OnEnable()
     {
@@ -86,8 +85,7 @@ public class MyPanelController : MonoBehaviour
         
         // 카메라 포지션 처음으로 초기화
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
-        
-        mainMenuButtonsController.ShowMainMenuPanelFromRight();
+        MainMenuButtonsController.Instance?.ShowMainMenuPanelFromRight();
     }
 
     private void HighlightButton(Button selectedBtn)

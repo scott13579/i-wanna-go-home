@@ -27,12 +27,29 @@ public class MainMenuButtonsController : MonoBehaviour {
     [SerializeField] private RectTransform mainMenuPanelRect;
 
     private Vector2 mainMenuPanelOriginalPos;
+    
+    public static MainMenuButtonsController Instance { get; private set; }
 
     private void Awake() {
         if (mainMenuPanelRect == null)
             Debug.LogError("MainMenuPanel RectTransform이 연결되지 않았습니다.");
         else
             mainMenuPanelOriginalPos = mainMenuPanelRect.anchoredPosition;
+        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // 중복 방지
+            return;
+        }
+
+        Instance = this;
+    }
+    
+    private void OnDestroy()
+    {
+        // 씬 전환 시 싱글톤 초기화
+        if (Instance == this)
+            Instance = null;
     }
 
     private void Start() {
@@ -75,7 +92,8 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnClickBackButton() {
-        MainSceneCameraController.Instance.MoveToInitialCameraPosition();
+        SceneTransitionData.NextScene = "Main Scene";
+        SceneManager.LoadScene("Loading Scene");
     }
 
     private void OnNewGameClicked() {
