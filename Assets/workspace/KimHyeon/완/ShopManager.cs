@@ -80,8 +80,7 @@ public class ShopManager : MonoBehaviour
    
    // public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
-    public enum DragSourceType { Item, Weapon, Enemy, PlacedEnemy } // 드래그 & 드랍 구분
-
+    
 
 
     // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 키값(아이템=레어도)

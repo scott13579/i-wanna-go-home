@@ -164,52 +164,74 @@ public class ScrollContentLayoutManager : MonoBehaviour
             RectTransform rect = pool[i].GetComponent<RectTransform>();
             rect.anchoredPosition = new Vector2(xPos, yPos);
             pool[i].SetActive(true); // 초기 화면에 보이도록 활성화
+
+
+
+            DragZone dragZone = pool[i].GetComponentInChildren<DragZone>(); // 드래그 관리를 위해
+            if (dragZone != null)
+                dragZone.Init(shopPanelController);
+            DropZone dropZone = pool[i].GetComponentInChildren<DropZone>(); // 드랍 관리
+            if (dropZone != null)
+                dropZone.Init(shopPanelController);
         }
     }
 
 
-  
+
 
     private void OnScroll(Vector2 scrollPos)
     {
+        // 기존의 시작 인덱스 계산 방식을 그대로 유지
         var startIndex = GetStartIndex();
 
-        if (startIndex > lastStartIndex) // 아래로 생성
-        {
-            for (int i = 0; i < cellRowCount; i++)
-            {
-                // 풀 시작 1행을 맨 끝으로 이동
-                GameObject stageObj = pool[0];
-                pool.RemoveAt(0);
-                pool.Add(stageObj);
-            }
+        // 이전 인덱스와 같으면 아무 것도 하지 않음
+        if (startIndex == lastStartIndex)
+            return;
 
-            CellPositionSet(startIndex / cellRowCount);
-
-            UpdateStages(startIndex); // 셀 위치에 따른 추가 조정
-        }
-
-        else if (startIndex < lastStartIndex) // 위로 생성
-        {
-            // 풀 끝 1행을 맨 위로 이동
-            for (int i = 0; i < cellRowCount; i++)
-            {
-                GameObject stageObj = pool[pool.Count - 1];
-                pool.RemoveAt(pool.Count - 1);
-                pool.Insert(0, stageObj);
-            }
-
-            CellPositionSet(startIndex / cellRowCount);
-
-            UpdateStages(startIndex); // 셀 위치에 따른 추가 조정
-        }
+        // 항상 풀 전체를 재배치 - 셀 하나씩 이동시키지 않고 항상 전체 재배치
+        ResetPoolLayout(startIndex);
 
         lastStartIndex = startIndex;
     }
 
+    // 풀 전체를 해당 시작 인덱스에 맞게 재배치하는 단순 메서드
+    private void ResetPoolLayout(int startIndex)
+    {
+        int startRow = startIndex / cellRowCount;
+
+        // 각 셀을 직접 배치
+        for (int i = 0; i < pool.Count; i++)
+        {
+            int globalIndex = startIndex + i;
+            int row = (globalIndex) / cellRowCount;
+            int col = (globalIndex) % cellRowCount;
+
+            float xPos = col * (cellWidth + spacing);
+            float yPos = -row * (cellHeight + spacing);
+
+            RectTransform rect = pool[i].GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(xPos, yPos);
+
+            // 셀 내용 업데이트
+            GameObject stageObj = pool[i];
+
+            if (globalIndex >= totalCells)
+            {
+                stageObj.SetActive(false);
+            }
+            else
+            {
+                stageObj.SetActive(true);
+                shopPanelController.ItemInventoryImageSet(startIndex, i);
+                shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), i);
+            }
+        }
+    }
 
     int GetStartIndex() // 보일 셀 시작 인덱스 얻기
     {
+        // 기존 코드 그대로 유지
+
         // 보이는 영역의 Rect
         Rect visibleRect = new Rect(
             scrollRect.content.anchoredPosition.x,
@@ -218,15 +240,11 @@ public class ScrollContentLayoutManager : MonoBehaviour
             contentRectTransform.rect.height
         );
 
-
-
         // 셀 높이와 간격을 반영하여 보이는 영역에서 몇 번째 셀부터 시작하는지 계산
-        float totalCellHeight = cellHeight + spacing; // 셀 높이 + 간격
-        var startIndex = Mathf.FloorToInt(visibleRect.y / totalCellHeight); // 전체 셀 높이 기준으로 시작 인덱스 계산
+        float totalCellHeight = cellHeight + spacing;
+        var startIndex = Mathf.FloorToInt(visibleRect.y / totalCellHeight);
 
-
-
-        // 셀의 시작 인덱스를 stagesPerRow에 맞게 조정
+        // 셀의 시작 인덱스를 cellRowCount에 맞게 조정
         startIndex = startIndex * cellRowCount;
 
         // 맨 위가 아니면 위쪽 버퍼 1줄을 반영 (시작 인덱스 조정)
@@ -237,10 +255,11 @@ public class ScrollContentLayoutManager : MonoBehaviour
         int maxStartIndex = Mathf.Max(0, (totalRows - (createCell_ImageArray.Length / cellRowCount)) * cellRowCount);
         startIndex = Mathf.Min(startIndex, maxStartIndex);
 
-
         return startIndex;
     }
 
+
+    
 
     private void UpdateStages(int startIndex)
     {
@@ -259,13 +278,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
             stageObj.SetActive(true); // 현재 스테이지는 활성화
 
             shopPanelController.ItemInventoryImageSet(startIndex, i);
-
-            DragZone dragZone = stageObj.GetComponentInChildren<DragZone>(); // 드래그 관리를 위해
-            if (dragZone != null)
-                dragZone.Init(shopPanelController);
-            DropZone dropZone = stageObj.GetComponentInChildren<DropZone>(); // 드랍 관리
-            if (dropZone != null)
-                dropZone.Init(shopPanelController);
+            shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), i);
         }
     }
 

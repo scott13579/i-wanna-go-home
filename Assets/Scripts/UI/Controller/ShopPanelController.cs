@@ -6,6 +6,7 @@ using TMPro;
 using static UnityEditor.Progress;
 using System;
 using System.Linq;
+using static ShopManager;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -30,7 +31,7 @@ public class ShopPanelController : MonoBehaviour
 
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
-    int[] itemInventoryIndex;
+    public int[] itemInventoryIndex;
     [SerializeField] TMP_Text[] inventory_Item_AmountTextArray;
     [SerializeField] Image[] inventory_Weapon_ImageArray;
     [SerializeField] Image[] inventory_Enemy_ImageArray;
@@ -75,11 +76,15 @@ public class ShopPanelController : MonoBehaviour
 
         dragContainer = new DragContainer();
 
+
+
+        InitDragAndDropZones(); // 드래그 동작 초기화
+
         ButtonInit();
         scrollContentLayoutManager.Init(this);
         itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
 
-        scrollContentLayoutManager.StageSelectPopSet(100, inventory_Item_ImageArray);
+        scrollContentLayoutManager.StageSelectPopSet(40, inventory_Item_ImageArray);
     }
 
    
@@ -204,19 +209,28 @@ public class ShopPanelController : MonoBehaviour
         int displayIndex = startIndex + index; // 실제 셀 번호 (0~99 중 하나)
         itemInventoryIndex[index] = displayIndex;
 
-        //Debug.Log($"ItemInventoryImageSet | Pool Index: {index}, Display Index: {displayIndex}");
-
+        Debug.Log(startIndex);
         
         if (displayIndex < itemList.Count)
         {
             var (sourceType, id) = itemList[displayIndex];
-            inventory_Item_ImageArray[index].sprite = shopManager.LoadSprite(sourceType, id);
+
+            if(shopManager.LoadSprite(sourceType, id) != null)
+            {
+                inventory_Item_ImageArray[index].sprite = shopManager.LoadSprite(sourceType, id);
+            }
+          
             shopManager.ImageShow(inventory_Item_ImageArray[index]);
         }
         else
         {
             shopManager.ImageHide(inventory_Item_ImageArray[index]);
         }
+    }
+
+    public void ImageArrayReOrder(Image image, int index) // 이미지 재 매핑
+    {
+        inventory_Item_ImageArray[index] = image;   
     }
 
     private void UpdateInventoryImages(Image[] imageArray, List<(ShopManager.SourceType sourceType, int id)> dataList)
@@ -237,37 +251,77 @@ public class ShopPanelController : MonoBehaviour
     }
 
 
-    // 셀 인덱스 찾기
-    public (int index, ShopManager.DragSourceType dragSourceType) ImageToFindIndexAndType(ShopManager.SourceType sourceType, Image image)
-    {
-        switch (sourceType)
-        {
-            case ShopManager.SourceType.Item:
-                return (Array.IndexOf(inventory_Item_ImageArray, image), ShopManager.DragSourceType.Item);
-            case ShopManager.SourceType.Weapon:
-                return (Array.IndexOf(inventory_Weapon_ImageArray, image), ShopManager.DragSourceType.Weapon);
-            case ShopManager.SourceType.Enemy:
-                int index = Array.IndexOf(inventory_Enemy_ImageArray, image);
-                if (index != -1)
-                    return (index, ShopManager.DragSourceType.Enemy);
-
-                index = Array.IndexOf(placed_Enemy_ImageArray, image);
-                return (index, ShopManager.DragSourceType.PlacedEnemy);
-
-        }
-
-        return (0, ShopManager.DragSourceType.Item);
-    }
-
-    public int GetItemInventorySOIndex(Image image) // 아이템 인벤 실제 SO 참조할 인덱스 찾기
-    {
-        return itemInventoryIndex[Array.IndexOf(inventory_Item_ImageArray, image)];
-    }
-
 
     #endregion
 
 
+
+    #region 드래그 동작 관련
+
+    void InitDragAndDropZones()
+    {
+        InitZonesForArray(inventory_Weapon_ImageArray);
+        InitZonesForArray(inventory_Enemy_ImageArray);
+        InitZonesForArray(placed_Enemy_ImageArray);
+    }
+
+    void InitZonesForArray(Image[] imageArray)
+    {
+        foreach (var image in imageArray)
+        {
+            if (image == null) continue;
+
+            var dragZone = image.transform.parent.GetComponent<DragZone>();
+            if (dragZone != null)
+                dragZone.Init(this);
+
+            var dropZone = image.transform.parent.GetComponentInParent<DropZone>();
+            if (dropZone != null)
+                dropZone.Init(this);
+        }
+    }
+
+    // 셀 인덱스 찾기
+    public (int index, DragSourceType dragSourceType) ImageToFindIndexAndType(ShopManager.SourceType sourceType, Image image)
+    {
+        switch (sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return (Array.IndexOf(inventory_Item_ImageArray, image), DragSourceType.Item);
+            case ShopManager.SourceType.Weapon:
+                return (Array.IndexOf(inventory_Weapon_ImageArray, image), DragSourceType.Weapon);
+            case ShopManager.SourceType.Enemy:
+                int index = Array.IndexOf(inventory_Enemy_ImageArray, image);
+                if (index != -1)
+                    return (index, DragSourceType.Enemy);
+
+                index = Array.IndexOf(placed_Enemy_ImageArray, image);
+                return (index, DragSourceType.PlacedEnemy);
+
+        }
+
+        return (0, DragSourceType.Item);
+    }
+
+    public int GetItemInventorySOIndex(DragSourceType dragSourceType, Image image) // 아이템 인벤 실제 SO 참조할 인덱스 찾기
+    {
+        switch (dragSourceType)
+        {
+            case DragSourceType.Item:
+                return itemInventoryIndex[Array.IndexOf(inventory_Item_ImageArray, image)];
+            case DragSourceType.Weapon:
+                return Array.IndexOf(inventory_Weapon_ImageArray, image);
+            case DragSourceType.Enemy:
+                return Array.IndexOf(inventory_Enemy_ImageArray, image);
+            case DragSourceType.PlacedEnemy:
+                return Array.IndexOf(placed_Enemy_ImageArray, image);
+
+        }
+        return 0;
+       
+    }
+
+    #endregion
 
 
     #region 버튼 동작 관련
