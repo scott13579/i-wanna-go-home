@@ -28,64 +28,42 @@ public class MainMenuButtonsController : MonoBehaviour {
 
 
     private void Start() {
+
         optionsPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.OptionsPanel);
         if (optionsPanelRect == null) {
             Debug.LogError("UIManager에서 OptionsPanel을 찾을 수 없습니다.");
-            return;
+        } else {
+            optionsPanel = optionsPanelRect.GetComponent<PopupPanelController>();
+            if (optionsPanel == null)
+                Debug.LogWarning("OptionsPanel에 PopupPanelController가 없습니다.");
         }
-
-        optionsPanel = optionsPanelRect.GetComponent<PopupPanelController>();
-        if (optionsPanel == null) {
-            Debug.LogWarning("OptionsPanel에 PopupPanelController가 없습니다.");
-        }
-
+        
         myPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.MyPanel);
         if (myPanelRect == null) {
             Debug.LogError("UIManager에서 MyPanel을 찾을 수 없습니다.");
-            return;
-        }
-
-        myPanel = myPanelRect.GetComponent<PopupPanelController>();
-        if (myPanel == null) {
-            Debug.LogWarning("MyPanel에 PopupPanelController가 없습니다.");
-            return;
+        } else {
+            myPanel = myPanelRect.GetComponent<PopupPanelController>();
         }
 
         mainShopPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.MainShopPanel);
         if (mainShopPanelRect == null) {
             Debug.LogWarning("UIManager에서 MainShopPanel을 찾을 수 없습니다.");
-            return;
+        } else {
+            mainShopPanel = mainShopPanelRect.GetComponent<PopupPanelController>();
         }
 
-        mainShopPanel = mainShopPanelRect.GetComponent<PopupPanelController>();
-        if (mainShopPanel == null) {
-            Debug.LogWarning("MainShopPanel에 PopupPanelController가 없습니다.");
-            return;
-        }
-        
         gameStartPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.GameStartPanel);
-        if (gameStartPanel == null)
-        {
+        if (gameStartPanelRect == null) {
             Debug.LogWarning("UIManager에서 GameStartPanel을 찾을 수 없습니다.");
-            return;
-        }
-        
-        gameStartPanel = gameStartPanelRect.GetComponent<PopupPanelController>();
-        if (gameStartPanel == null)
-        {
-            Debug.LogWarning("GameStartPanel에 PopupPanelController가 없습니다.");
-            return;
+        } else {
+            gameStartPanel = gameStartPanelRect.GetComponent<PopupPanelController>();
         }
 
-
-        // 버튼 리스너 등록
         gameStartButton.onClick.AddListener(OnGameStartClickedWithCamera);
         optionsButton.onClick.AddListener(OnOptionsClickedWithCamera);
         backButton.onClick.AddListener(OnClickBackButton);
         myButton.onClick.AddListener(OnMyClickedWithCamera);
         mainShopButton.onClick.AddListener(OnMainShopClickedWithCamera);
-
-        Debug.Log("OptionsPanel 정상 연결됨");
     }
 
     private void OnClickBackButton() {
