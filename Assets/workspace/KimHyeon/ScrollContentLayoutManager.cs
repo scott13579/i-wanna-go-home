@@ -23,6 +23,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
     [Header("필수 입력")]
     [SerializeField, Tooltip("가로 셀 개수")] int cellRowCount;
+    [SerializeField, Tooltip("세로 줄 개수")] int cellColCount;
     [SerializeField] float spacing;     // 셀 간의 간격
 
     int totalCells;
@@ -50,6 +51,9 @@ public class ScrollContentLayoutManager : MonoBehaviour
         scrollRect.verticalNormalizedPosition = 1f;
 
         totalCells = maxCellNum;
+
+        createCellCount = cellColCount * cellRowCount;
+
 
         if (totalCells > 0)
         {
@@ -102,6 +106,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
         int totalRows = Mathf.CeilToInt((float)totalCells / cellRowCount);
         contentHeight = (cellHeight + spacing) * totalRows - spacing; // 마지막 줄 아래쪽에 불필요한 spacing 제거
 
+
         // content 상단 정렬
         contentRectTransform.anchorMin = new Vector2(0.5f, 1);
         contentRectTransform.anchorMax = new Vector2(0.5f, 1);
@@ -112,13 +117,12 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
 
 
-        createCellCount = Mathf.CeilToInt(contentRectTransform.sizeDelta.y / (cellHeight + spacing)) * cellRowCount;
-
         if (createCellCount > totalCells) // 생성 셀 개수 보정
         {
             createCellCount = totalCells;
         }
 
+        
 
         InitPool();
     }
