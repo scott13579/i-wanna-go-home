@@ -34,7 +34,15 @@ public class GameStartPanelController : MonoBehaviour
     {
         gameObject.SetActive(false);
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
-        MainMenuButtonsController.Instance?.ShowMainMenuPanelFromRight();
+        var mainMenu = FindObjectOfType<MainMenuButtonsController>();
+        if (mainMenu != null)
+        {
+            mainMenu.ShowMainMenuPanelFromRight();
+        }
+        else
+        {
+            Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
+        }
     }
     
 }
