@@ -102,6 +102,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy Cell_00 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 115384487997285776, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4936433139045248825, guid: 1fe4da7c1302c0248a476cd8371ea68d,
         type: 3}
       propertyPath: m_Pivot.x
@@ -201,6 +206,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6496673121560280891, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: dragPrefab
+      value: 
+      objectReference: {fileID: 6729104157944849629}
+    - target: {fileID: 6496673121560280891, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: dragInstance
+      value: 
+      objectReference: {fileID: 6729104157944849629}
+    - target: {fileID: 6496673121560280891, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: dragRectTransform
+      value: 
+      objectReference: {fileID: 7070819973243841508}
+    - target: {fileID: 7883439856891324376, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8975160499446640058, guid: 1fe4da7c1302c0248a476cd8371ea68d,
         type: 3}
