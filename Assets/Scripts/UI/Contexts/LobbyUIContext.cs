@@ -7,6 +7,7 @@ public class LobbyUIContext : IUIPanelProvider {
         UIPanelType.OptionsPanel,
         UIPanelType.MyPanel,
         UIPanelType.MainShopPanel,
+        UIPanelType.GameStartPanel
         
     };
 
@@ -32,6 +33,10 @@ public class LobbyUIContext : IUIPanelProvider {
             {
                 UIPanelType.MainShopPanel,
                 new UIElementInfo("Prefabs/Main/Main Shop Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+            },
+            {
+                UIPanelType.GameStartPanel,
+                new UIElementInfo("Prefabs/Main/Game Start Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
             }
         };
 }
