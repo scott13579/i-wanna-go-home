@@ -1,18 +1,33 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class DragZone : MonoBehaviour
+public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    // Start is called before the first frame update
-    void Start()
+    ShopPanelController shopPanelController;
+
+    ShopPanelController.DragContainer dragContainer;
+
+    public void Init(ShopPanelController shopPanelController)
     {
-        
+        this.shopPanelController = shopPanelController;
+        dragContainer = shopPanelController.dragContainer;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnBeginDrag(PointerEventData eventData)
     {
-        
+        Debug.Log("드래그 시작");
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        Debug.Log("드래그 중");
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        Debug.Log("드래그 끝");
     }
 }

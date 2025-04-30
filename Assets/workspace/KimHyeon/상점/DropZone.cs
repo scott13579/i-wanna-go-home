@@ -1,18 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class DropZone : MonoBehaviour
+public class DropZone : MonoBehaviour, IDropHandler
 {
-    // Start is called before the first frame update
-    void Start()
+    ShopPanelController shopPanelController;
+
+    ShopPanelController.DragContainer dragContainer;
+
+    public void Init(ShopPanelController shopPanelController)
     {
-        
+        this.shopPanelController = shopPanelController;
+        dragContainer = shopPanelController.dragContainer;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnDrop(PointerEventData eventData)
     {
-        
+        Debug.Log("드랍");
     }
 }

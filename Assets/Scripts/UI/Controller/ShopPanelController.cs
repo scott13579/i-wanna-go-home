@@ -36,8 +36,20 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] inventory_Enemy_ImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
 
-
+    // 아이템 스크롤 뷰 매니저
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
+
+    
+    public class DragContainer 
+    {
+        public Sprite dragSprite;
+        public int dragIndex; // 드래그 & 드랍을 위한 인데스
+        public int soIndex; // 데이터를 불러올 SO의 인덱스
+        public ShopManager.SourceType type; // 드래그 & 드랍 영역을 구분하기 위한 타입
+    }
+
+    public DragContainer dragContainer; // 드래그 시작 시 참조되는 컨테이너
+
 
 
     private void Awake()

@@ -36,6 +36,8 @@ public class ScrollContentLayoutManager : MonoBehaviour
     int lastStartIndex;
 
 
+    
+
     [Header("추가 필요 정보")]
     ShopPanelController shopPanelController;
     bool needMore;
@@ -257,7 +259,13 @@ public class ScrollContentLayoutManager : MonoBehaviour
             stageObj.SetActive(true); // 현재 스테이지는 활성화
 
             shopPanelController.ItemInventoryImageSet(startIndex, i);
-           
+
+            DragZone dragZone = stageObj.GetComponentInChildren<DragZone>(); // 드래그 관리를 위해
+            if (dragZone != null)
+                dragZone.Init(shopPanelController);
+            DropZone dropZone = stageObj.GetComponentInChildren<DropZone>(); // 드랍 관리
+            if (dropZone != null)
+                dropZone.Init(shopPanelController);
         }
     }
 
