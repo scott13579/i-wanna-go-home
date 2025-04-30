@@ -101,12 +101,15 @@ public class ShopPanelController : MonoBehaviour
                         Debug.LogWarning("알 수 없는 소스 타입입니다.");
                         break;
                 }
+
+                shopManager.ImageShow(shop_Item_ImageArray[i]);
             }
 
             else
             {
                 // 칸 비우기
                 shop_ItemNameTextArray[i].text = null;
+                shopManager.ImageHide(shop_Item_ImageArray[i]);             
             }
         }
     }
@@ -126,12 +129,15 @@ public class ShopPanelController : MonoBehaviour
 
                 shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
                 shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
+
+                shopManager.ImageShow(shop_Enemy_ImageArray[i]);
             }
 
             else
             {
                 // 칸 비우기
                 shop_EnemyNameTextArray[i].text = null;
+                shopManager.ImageHide(shop_Enemy_ImageArray[i]);
             }
         }
     }
