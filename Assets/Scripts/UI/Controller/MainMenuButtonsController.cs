@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
+using UnityEngine.Serialization;
 
 public class MainMenuButtonsController : MonoBehaviour {
     [Header("Buttons")]
-    [SerializeField] private Button newGameButton;
-    [SerializeField] private Button continueButton;
+    [SerializeField] private Button gameStartButton;
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button backButton;
     [SerializeField] private Button myButton;
@@ -19,6 +19,8 @@ public class MainMenuButtonsController : MonoBehaviour {
     private PopupPanelController myPanel;
     private RectTransform mainShopPanelRect;
     private PopupPanelController mainShopPanel;
+    private RectTransform gameStartPanelRect;
+    private PopupPanelController gameStartPanel;
 
     [SerializeField] private float slideDistance = 2000f;
     [SerializeField] private float duration = 0.3f;
@@ -60,15 +62,28 @@ public class MainMenuButtonsController : MonoBehaviour {
             Debug.LogWarning("MainShopPanel에 PopupPanelController가 없습니다.");
             return;
         }
+        
+        gameStartPanelRect = UIManager.Instance.GetComponentFromPanel<RectTransform>(UIPanelType.GameStartPanel);
+        if (gameStartPanel == null)
+        {
+            Debug.LogWarning("UIManager에서 GameStartPanel을 찾을 수 없습니다.");
+            return;
+        }
+        
+        gameStartPanel = gameStartPanelRect.GetComponent<PopupPanelController>();
+        if (gameStartPanel == null)
+        {
+            Debug.LogWarning("GameStartPanel에 PopupPanelController가 없습니다.");
+            return;
+        }
 
 
         // 버튼 리스너 등록
-        newGameButton.onClick.AddListener(OnNewGameClickedWithCamera);
-        continueButton.onClick.AddListener(OnContinueClickedWithCamera);
+        gameStartButton.onClick.AddListener(OnGameStartClickedWithCamera);
         optionsButton.onClick.AddListener(OnOptionsClickedWithCamera);
         backButton.onClick.AddListener(OnClickBackButton);
-        // myButton.onClick.AddListener(OnMyClickedWithCamera);
-        // mainShopButton.onClick.AddListener(OnMainShopClickedWithCamera);
+        myButton.onClick.AddListener(OnMyClickedWithCamera);
+        mainShopButton.onClick.AddListener(OnMainShopClickedWithCamera);
 
         Debug.Log("OptionsPanel 정상 연결됨");
     }
@@ -79,14 +94,14 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnNewGameClicked() {
-        SceneTransitionData.NextScene = "Char Select Scene";
-        SceneManager.LoadScene("Loading Scene");
-    }
+        if (gameStartPanel == null) {
+            Debug.LogWarning("gameStartPanel이 null입니다.");
+            return;
+        }
 
-    private void OnContinueClicked() {
-        SceneTransitionData.NextScene = "Char Select Scene";
-        SceneManager.LoadScene("Loading Scene");
+        gameStartPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
+    
 
     private void OnOptionsClicked() {
         if (optionsPanel == null) {
@@ -117,48 +132,37 @@ public class MainMenuButtonsController : MonoBehaviour {
 
 
     // 카메라이동 후 이벤트 호출
-    private void OnNewGameClickedWithCamera() {
-        MainSceneCameraController.Instance.ChangeStrategygameStartPath();
+    private void OnGameStartClickedWithCamera() {
+        var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
+        strategy.SetPath(MainSceneCameraController.Instance.GameStartPath);
+        strategy.OnPathFinished = OnNewGameClicked;
 
-        // PlayCameraPathOrImmediately(OnNewGameClicked, MainSceneCameraController.Instance?.GameStartPathList);
-    }
-
-    private void OnContinueClickedWithCamera() {
-        MainSceneCameraController.Instance.ChangeStrategygameStartPath();
-
-        // PlayCameraPathOrImmediately(OnContinueClicked, CameraProductionController.Instance?.GameStartPathList);
+        CameraManager.Instance.SetStrategy(strategy);
     }
 
     private void OnOptionsClickedWithCamera() {
-        MainSceneCameraController.Instance.ChangeStrategySettingPath();
-        // PlayCameraPathOrImmediately(OnOptionsClicked, CameraProductionController.Instance?.SettingPathList);
+        var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
+        strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
+        strategy.OnPathFinished = OnOptionsClicked;
+
+        CameraManager.Instance.SetStrategy(strategy);
     }
 
+
     private void OnMyClickedWithCamera() {
-        // PlayCameraPathOrImmediately(OnMyClicked, CameraProductionController.Instance?.GameStartPathList);
+        var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
+        strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
+        strategy.OnPathFinished = OnMyClicked;
+
+        CameraManager.Instance.SetStrategy(strategy);
     }
 
     private void OnMainShopClickedWithCamera() {
-        // PlayCameraPathOrImmediately(OnMainShopClicked, CameraProductionController.Instance?.SettingPathList);
+        var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
+        strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
+        strategy.OnPathFinished = OnMainShopClicked;
+
+        CameraManager.Instance.SetStrategy(strategy);
     }
-
-
-
-    // private void PlayCameraPathOrImmediately(System.Action callback, List<Transform> pathList)
-    // {
-    //     CameraProductionController cameraController = FindObjectOfType<CameraProductionController>();
-    //     if (cameraController != null && pathList != null && pathList.Count > 0)
-    //     {
-    //         // 경로가 있다면 카메라 이동 후 콜백 호출
-    //         cameraController.OnPathFinished -= callback;
-    //         cameraController.OnPathFinished += callback;
-    //
-    //         cameraController.PlayPath(pathList);
-    //     }
-    //     else
-    //     {
-    //         // 경로가 없으면 즉시 콜백 호출
-    //         Debug.Log("경로가 없어서 카메라 이동 없이 바로 콜백 실행");
-    //         callback?.Invoke();
-    //     }
+    
 }

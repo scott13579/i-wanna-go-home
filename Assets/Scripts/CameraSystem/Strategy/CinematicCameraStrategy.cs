@@ -12,6 +12,8 @@ public class CinematicCameraStrategy : CameraStrategy {
 
     private int currentIndex = 0; // 현재 타겟 인덱스
     private Transform currentTarget; // 현재 타겟
+    
+    public System.Action OnPathFinished; // 콜백 등록
 
     public override void UpdateCamera(Transform cameraTransform, Transform unusedTarget) {
         if (pathList.Count == 0 || currentIndex >= pathList.Count) return;
@@ -29,6 +31,12 @@ public class CinematicCameraStrategy : CameraStrategy {
 
             // 경로의 끝에 도달하면 멈춤
             currentIndex++;
+            
+            // 마지막 타겟까지 도달했으면 콜백 실행
+            if (currentIndex >= pathList.Count && OnPathFinished != null) {
+                OnPathFinished.Invoke();
+                OnPathFinished = null; // 중복 호출 방지
+            }
         }
     }
 
@@ -37,6 +45,8 @@ public class CinematicCameraStrategy : CameraStrategy {
         return Vector3.Distance(cameraTransform.position, currentTarget.position) < 0.05f &&
                Quaternion.Angle(cameraTransform.rotation, currentTarget.rotation) < 5f;
     }
+    
+    
 }
 
 
