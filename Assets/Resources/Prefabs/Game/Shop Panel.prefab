@@ -2161,34 +2161,7 @@ MonoBehaviour:
   - {fileID: 6436010821387593956}
   - {fileID: 8201327164925487534}
   - {fileID: 278898338422406547}
-  inventory_Item_ImageArray:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  inventory_Item_ImageArray: []
   inventory_Item_AmountTextArray: []
   inventory_Weapon_ImageArray:
   - {fileID: 5214558513714687502}
@@ -2218,6 +2191,7 @@ MonoBehaviour:
   - {fileID: 8467645557018514146}
   - {fileID: 7200167528471967103}
   - {fileID: 977190384021529210}
+  scrollContentLayoutManager: {fileID: 5863049089869916200}
 --- !u!114 &5863049089869916200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7280,7 +7254,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000030287352}
+  m_AnchoredPosition: {x: 0, y: -0.000003894231}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5992438729783502103

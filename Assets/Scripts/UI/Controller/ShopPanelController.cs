@@ -108,14 +108,14 @@ public class ShopPanelController : MonoBehaviour
                         break;
                 }
 
-                shopManager.ImageShow(shop_Item_ImageArray[i]);
+               // shopManager.ImageShow(shop_Item_ImageArray[i]);
             }
 
             else
             {
                 // 칸 비우기
                 shop_ItemNameTextArray[i].text = null;
-                shopManager.ImageHide(shop_Item_ImageArray[i]);             
+               // shopManager.ImageHide(shop_Item_ImageArray[i]);             
             }
         }
     }
