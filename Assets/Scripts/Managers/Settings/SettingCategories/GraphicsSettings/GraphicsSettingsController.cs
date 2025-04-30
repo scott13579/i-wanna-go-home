@@ -47,16 +47,17 @@ public class GraphicsSettingsController
 
     public void SetQualityLevel(int level)
     {
-        // TODO: 그래픽 품질 조절
         graphicsSettings.qualityLevel = level;
         QualitySettings.SetQualityLevel(level);
         SettingsManager.Instance.SaveSettings();
     }
 
+    // 변경부분
     public void SetTargetFrameRate(int fps)
     {
-        // TODO: 프레임 조절
+        graphicsSettings.targetFrameRate = fps;
         Application.targetFrameRate = fps;
-        // TODO: settings에 frameRate 필드 추가 시 SaveSettings도 함께 처리 가능
+        Debug.Log($"[Graphics] FrameRate Set: {fps}");
+        SettingsManager.Instance.SaveSettings();
     }
 }

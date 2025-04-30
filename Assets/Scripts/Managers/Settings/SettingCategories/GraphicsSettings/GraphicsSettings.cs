@@ -10,6 +10,7 @@ namespace Managers.Settings.SettingCategories
         public bool isFullScreen = true;
         public FullScreenMode screenMode = FullScreenMode.FullScreenWindow;
         public int qualityLevel = 2; // 0=Low, 1=Medium, 2=High
-        // 필요 시 frameRate, brightness 등 필드 확장 가능
+        
+        public int targetFrameRate = 60; // 기본값 60FPS
     }
 }
