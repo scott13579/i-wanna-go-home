@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using static ShopManager;
 
 public class ShopManager : MonoBehaviour
@@ -169,6 +170,17 @@ public class ShopManager : MonoBehaviour
 
         return sprite;
     }
+
+    public void ImageShow(Image image)
+    {
+        image.color = new Color32(255, 255, 255, 255);
+    }
+
+    public void ImageHide(Image image)
+    {
+        image.color = new Color32(255, 255, 255, 0);
+    }
+
 
     #endregion
 
