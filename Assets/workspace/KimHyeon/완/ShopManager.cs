@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using static ShopManager;
 
 public class ShopManager : MonoBehaviour
@@ -140,6 +141,52 @@ public class ShopManager : MonoBehaviour
         inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
         placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
     }
+
+
+    // 스프라이트 찾기
+    public Sprite LoadSprite(SourceType sourceType, int id)
+    {
+        string type = null;
+
+        switch (sourceType)
+        {
+            case SourceType.Item:
+                type = "Item";
+                break;
+            case SourceType.Weapon:
+                type = "Weapon";
+                break;
+            case SourceType.Enemy:
+                type = "Enemy";
+                break;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>($"Sprites/{type}/{id}");
+
+        if (sprite == null)
+        {
+            Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/{type}/{id}");
+        }
+
+        return sprite;
+    }
+
+    public void ImageShow(Image image)
+    {
+        if (image != null)
+            image.color = new Color32(255, 255, 255, 255);
+        else
+            Debug.LogWarning($"{image}가 없습니다");
+    }
+
+    public void ImageHide(Image image)
+    {
+        if (image != null)
+            image.color = new Color32(255, 255, 255, 0);
+        else
+            Debug.LogWarning($"{image}가 없습니다");
+    }
+
 
     #endregion
 

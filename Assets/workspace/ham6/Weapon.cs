@@ -34,7 +34,7 @@ public class Weapon : MonoBehaviour
         var p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) _playerMover = p.transform.GetComponent<PlayerMover>();
         
-        _weaponData = DataManager.Instance.SoContainer.weaponData.weaponList[1];
+        _weaponData = DataManager.Instance.SoContainer.weaponData.weaponList[2];
         Init(_weaponData);
         damage = Weapon_Attack_Multiplier;
         //damage = Weapon_Attack_Multiplier * _playerMover.Character_Attack_Power;
