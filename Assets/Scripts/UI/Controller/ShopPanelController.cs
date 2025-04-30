@@ -40,13 +40,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
 
     
-    public class DragContainer 
-    {
-        public Sprite dragSprite;
-        public int dragIndex; // 드래그 & 드랍을 위한 인데스
-        public int soIndex; // 데이터를 불러올 SO의 인덱스
-        public ShopManager.SourceType type; // 드래그 & 드랍 영역을 구분하기 위한 타입
-    }
+   
 
     public DragContainer dragContainer; // 드래그 시작 시 참조되는 컨테이너
 
@@ -78,6 +72,8 @@ public class ShopPanelController : MonoBehaviour
 
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
+
+        dragContainer = new DragContainer();
 
         ButtonInit();
         scrollContentLayoutManager.Init(this);
@@ -240,6 +236,33 @@ public class ShopPanelController : MonoBehaviour
         }
     }
 
+
+    // 셀 인덱스 찾기
+    public (int index, ShopManager.DragSourceType dragSourceType) ImageToFindIndexAndType(ShopManager.SourceType sourceType, Image image)
+    {
+        switch (sourceType)
+        {
+            case ShopManager.SourceType.Item:
+                return (Array.IndexOf(inventory_Item_ImageArray, image), ShopManager.DragSourceType.Item);
+            case ShopManager.SourceType.Weapon:
+                return (Array.IndexOf(inventory_Weapon_ImageArray, image), ShopManager.DragSourceType.Weapon);
+            case ShopManager.SourceType.Enemy:
+                int index = Array.IndexOf(inventory_Enemy_ImageArray, image);
+                if (index != -1)
+                    return (index, ShopManager.DragSourceType.Enemy);
+
+                index = Array.IndexOf(placed_Enemy_ImageArray, image);
+                return (index, ShopManager.DragSourceType.PlacedEnemy);
+
+        }
+
+        return (0, ShopManager.DragSourceType.Item);
+    }
+
+    public int GetItemInventorySOIndex(Image image) // 아이템 인벤 실제 SO 참조할 인덱스 찾기
+    {
+        return itemInventoryIndex[Array.IndexOf(inventory_Item_ImageArray, image)];
+    }
 
 
     #endregion

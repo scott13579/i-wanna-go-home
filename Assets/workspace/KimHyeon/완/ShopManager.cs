@@ -78,11 +78,12 @@ public class ShopManager : MonoBehaviour
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
    
-    public enum ShopDataType { Item, Enemy } // 패널 선택용
+   // public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
+    public enum DragSourceType { Item, Weapon, Enemy, PlacedEnemy } // 드래그 & 드랍 구분
 
 
-    
+
     // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 키값(아이템=레어도)
     Dictionary<Func<int, bool>, List<int>> floorRarityRules = new Dictionary<Func<int, bool>, List<int>>()
 {

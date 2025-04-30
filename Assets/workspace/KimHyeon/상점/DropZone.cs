@@ -8,7 +8,7 @@ public class DropZone : MonoBehaviour, IDropHandler
 {
     ShopPanelController shopPanelController;
 
-    ShopPanelController.DragContainer dragContainer;
+    DragContainer dragContainer;
 
     public void Init(ShopPanelController shopPanelController)
     {
