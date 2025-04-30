@@ -27,6 +27,9 @@ public class MainPanelController : MonoBehaviour
 
     private void Update()
     {
+        if (isTransitioning) return;
+        if (mainMenuPanelObject.activeSelf) return; // 이미 켜져 있으면 무시
+        
         if (!isTransitioning && (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.touchCount > 0))
         {
             Debug.Log("UI 애니메이션 시작");
@@ -50,4 +53,5 @@ public class MainPanelController : MonoBehaviour
             });
         }
     }
+
 }

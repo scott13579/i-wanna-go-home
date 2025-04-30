@@ -4079,6 +4079,8 @@ MonoBehaviour:
   menuButtons:
   - {fileID: 4259889498270110779}
   - {fileID: 3082988209631151354}
+  mainMenuButtonsController: {fileID: 5426955195025260440, guid: 70b67288c57db6e438c43a57d02615c3,
+    type: 3}
 --- !u!1 &8028135252977406748
 GameObject:
   m_ObjectHideFlags: 0

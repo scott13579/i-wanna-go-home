@@ -6448,6 +6448,8 @@ MonoBehaviour:
   - {fileID: 7267925723522478270}
   - {fileID: 7006531297964720406}
   - {fileID: 3886445442509903834}
+  mainMenuButtonsController: {fileID: 5426955195025260440, guid: 70b67288c57db6e438c43a57d02615c3,
+    type: 3}
 --- !u!114 &-8263649203708954828
 MonoBehaviour:
   m_ObjectHideFlags: 0

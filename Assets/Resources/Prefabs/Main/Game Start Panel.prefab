@@ -404,6 +404,8 @@ MonoBehaviour:
   newGameButton: {fileID: 6367054615271027774}
   continueButton: {fileID: 4231446026281086967}
   backButton: {fileID: 8362760199639034720}
+  mainMenuButtonsController: {fileID: 5426955195025260440, guid: 70b67288c57db6e438c43a57d02615c3,
+    type: 3}
 --- !u!1 &2235013904031075425
 GameObject:
   m_ObjectHideFlags: 0

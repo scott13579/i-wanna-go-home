@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 using UnityEngine.Serialization;
+using DG.Tweening;
 
 public class MainShopPanelController : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class MainShopPanelController : MonoBehaviour
     private Color unselectedButtonColor = Color.white;
     private Color selectedTextColor = Color.white;
     private Color unselectedTextColor = new Color32(0x5D, 0x56, 0x6A, 0xFF); // #5D566A
+    
+    [SerializeField] private MainMenuButtonsController mainMenuButtonsController;
     
     void OnEnable()
     {
@@ -42,6 +45,11 @@ public class MainShopPanelController : MonoBehaviour
     public void ClosePanel()
     {
         gameObject.SetActive(false);
+        
+        // 카메라 포지션 처음으로 초기화
+        MainSceneCameraController.Instance.MoveToInitialCameraPosition();
+        
+        mainMenuButtonsController.ShowMainMenuPanelFromRight();
     }
 
     private void HighlightButton(Button selectedBtn)
