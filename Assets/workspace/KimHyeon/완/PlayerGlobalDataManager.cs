@@ -23,6 +23,10 @@ public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
         JsonDataHandler.Save(data, "playerData");
     }
 
+    public void AddGem(int gem) {
+        data.gem += gem;
+    }
+
     // 젬 업데이트
     public void GemUpdate(int gem)
     {

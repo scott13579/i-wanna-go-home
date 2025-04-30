@@ -206,13 +206,14 @@ GameObject:
   - component: {fileID: 30132286}
   - component: {fileID: 30132287}
   - component: {fileID: 30132288}
-  m_Layer: 6
+  - component: {fileID: 30132289}
+  m_Layer: 0
   m_Name: WepanSlot5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &30132286
 Transform:
   m_ObjectHideFlags: 0
@@ -226,7 +227,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 486004181}
+  - {fileID: 728154105}
   m_Father: {fileID: 477742952}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!114 &30132287
@@ -259,6 +260,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
+--- !u!114 &30132289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30132285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 10
+  attackCooldown: 1
+  damage: 20
+  windupDuration: 0.2
+  windDownDuration: 0.2
+  swingDuration: 0.3
+  swingAngle: 180
+  cooldownTimer: 0
+  handRadius: 0
+  dir: {x: 0, y: 0, z: 0}
 --- !u!1 &128660990
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,13 +293,14 @@ GameObject:
   - component: {fileID: 128660991}
   - component: {fileID: 128660992}
   - component: {fileID: 128660993}
-  m_Layer: 6
+  - component: {fileID: 128660994}
+  m_Layer: 0
   m_Name: WepanSlot3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &128660991
 Transform:
   m_ObjectHideFlags: 0
@@ -290,7 +314,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1509948886}
+  - {fileID: 1214807060}
   m_Father: {fileID: 477742952}
   m_LocalEulerAnglesHint: {x: 0, y: 135, z: 0}
 --- !u!114 &128660992
@@ -323,6 +347,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
+--- !u!114 &128660994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128660990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 10
+  attackCooldown: 1
+  damage: 20
+  windupDuration: 0.2
+  windDownDuration: 0.2
+  swingDuration: 0.3
+  swingAngle: 180
+  cooldownTimer: 0
+  handRadius: 0
+  dir: {x: 0, y: 0, z: 0}
 --- !u!1001 &149736255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -334,12 +380,12 @@ PrefabInstance:
     - target: {fileID: 111050147234676106, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: Hp
-      value: 100
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 111050147234676106, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: maxHp
-      value: 100
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 111050147234676106, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
@@ -359,12 +405,12 @@ PrefabInstance:
     - target: {fileID: 1328382014859039261, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.12
+      value: -25.52
       objectReference: {fileID: 0}
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
@@ -374,7 +420,7 @@ PrefabInstance:
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.24
+      value: 34.42
       objectReference: {fileID: 0}
     - target: {fileID: 1783755827858294525, guid: 05322b34deda3434c8227e2045a2d935,
         type: 3}
@@ -984,7 +1030,6 @@ GameObject:
   - component: {fileID: 486004184}
   - component: {fileID: 486004183}
   - component: {fileID: 486004182}
-  - component: {fileID: 486004186}
   m_Layer: 0
   m_Name: Bat
   m_TagString: Untagged
@@ -1000,12 +1045,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 486004180}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1.2}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 30132286}
+  m_Father: {fileID: 728154105}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &486004182
 MonoBehaviour:
@@ -1098,23 +1143,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 486004180}
   m_Mesh: {fileID: 4300000, guid: 7a408eb0f0505e948872a3f8406cb0e9, type: 3}
---- !u!114 &486004186
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 486004180}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attackRange: 10
-  attackCooldown: 1
-  damage: 20
-  cooldownTimer: 0
-  initialLocalPos: {x: 0, y: 0, z: 0}
 --- !u!1 &527280260
 GameObject:
   m_ObjectHideFlags: 0
@@ -1353,7 +1381,6 @@ GameObject:
   - component: {fileID: 607466259}
   - component: {fileID: 607466258}
   - component: {fileID: 607466257}
-  - component: {fileID: 607466261}
   m_Layer: 0
   m_Name: Bat
   m_TagString: Untagged
@@ -1374,7 +1401,7 @@ Transform:
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1631631598}
+  m_Father: {fileID: 1666011361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &607466257
 MonoBehaviour:
@@ -1467,23 +1494,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 607466255}
   m_Mesh: {fileID: 4300000, guid: 7a408eb0f0505e948872a3f8406cb0e9, type: 3}
---- !u!114 &607466261
-MonoBehaviour:
+--- !u!1 &728154104
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 607466255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attackRange: 10
-  attackCooldown: 1
-  damage: 20
-  cooldownTimer: 0
-  initialLocalPos: {x: 0, y: 0, z: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 728154105}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &728154105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 728154104}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 486004181}
+  m_Father: {fileID: 30132286}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &742968214
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1869,6 +1911,70 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05322b34deda3434c8227e2045a2d935, type: 3}
+--- !u!1 &1214807059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1214807060}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1214807060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214807059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1509948886}
+  m_Father: {fileID: 128660991}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1234146059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1234146060}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1234146060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234146059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1725919193}
+  m_Father: {fileID: 1811907912}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1304229493
 GameObject:
   m_ObjectHideFlags: 0
@@ -2060,7 +2166,6 @@ GameObject:
   - component: {fileID: 1509948889}
   - component: {fileID: 1509948888}
   - component: {fileID: 1509948887}
-  - component: {fileID: 1509948891}
   m_Layer: 0
   m_Name: Bat
   m_TagString: Untagged
@@ -2081,7 +2186,7 @@ Transform:
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 128660991}
+  m_Father: {fileID: 1214807060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1509948887
 MonoBehaviour:
@@ -2174,23 +2279,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1509948885}
   m_Mesh: {fileID: 4300000, guid: 7a408eb0f0505e948872a3f8406cb0e9, type: 3}
---- !u!114 &1509948891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1509948885}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attackRange: 10
-  attackCooldown: 1
-  damage: 20
-  cooldownTimer: 0
-  initialLocalPos: {x: 0, y: 0, z: 0}
 --- !u!1 &1568604828
 GameObject:
   m_ObjectHideFlags: 0
@@ -2202,13 +2290,14 @@ GameObject:
   - component: {fileID: 1568604829}
   - component: {fileID: 1568604830}
   - component: {fileID: 1568604831}
-  m_Layer: 6
+  - component: {fileID: 1568604832}
+  m_Layer: 0
   m_Name: WepanSlot4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1568604829
 Transform:
   m_ObjectHideFlags: 0
@@ -2222,7 +2311,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2130977246}
+  - {fileID: 2120503365}
   m_Father: {fileID: 477742952}
   m_LocalEulerAnglesHint: {x: 0, y: 225, z: 0}
 --- !u!114 &1568604830
@@ -2255,6 +2344,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
+--- !u!114 &1568604832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1568604828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 10
+  attackCooldown: 1
+  damage: 20
+  windupDuration: 0.2
+  windDownDuration: 0.2
+  swingDuration: 0.3
+  swingAngle: 180
+  cooldownTimer: 0
+  handRadius: 0
+  dir: {x: 0, y: 0, z: 0}
 --- !u!1 &1631631597
 GameObject:
   m_ObjectHideFlags: 0
@@ -2266,7 +2377,8 @@ GameObject:
   - component: {fileID: 1631631598}
   - component: {fileID: 1631631599}
   - component: {fileID: 1631631600}
-  m_Layer: 6
+  - component: {fileID: 1631631601}
+  m_Layer: 0
   m_Name: WepanSlot1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2286,7 +2398,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 607466256}
+  - {fileID: 1666011361}
   m_Father: {fileID: 477742952}
   m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!114 &1631631599
@@ -2319,6 +2431,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
+--- !u!114 &1631631601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631631597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 10
+  attackCooldown: 1
+  damage: 20
+  windupDuration: 1
+  windDownDuration: 1
+  swingDuration: 1
+  swingAngle: 150
+  cooldownTimer: 0
+  handRadius: 0
+  dir: {x: 0, y: 0, z: 0}
 --- !u!1 &1634836797
 GameObject:
   m_ObjectHideFlags: 0
@@ -2385,6 +2519,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b45864b2674633843b7b5c18043eb39b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1666011360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1666011361}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1666011361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666011360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 607466256}
+  m_Father: {fileID: 1631631598}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1707447831
 GameObject:
   m_ObjectHideFlags: 0
@@ -2504,7 +2670,6 @@ GameObject:
   - component: {fileID: 1725919196}
   - component: {fileID: 1725919195}
   - component: {fileID: 1725919194}
-  - component: {fileID: 1725919198}
   m_Layer: 0
   m_Name: Bat
   m_TagString: Untagged
@@ -2520,12 +2685,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1725919192}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1.2}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1811907912}
+  m_Father: {fileID: 1234146060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1725919194
 MonoBehaviour:
@@ -2618,23 +2783,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1725919192}
   m_Mesh: {fileID: 4300000, guid: 7a408eb0f0505e948872a3f8406cb0e9, type: 3}
---- !u!114 &1725919198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1725919192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attackRange: 10
-  attackCooldown: 1
-  damage: 20
-  cooldownTimer: 0
-  initialLocalPos: {x: 0, y: 0, z: 0}
 --- !u!1 &1811907911
 GameObject:
   m_ObjectHideFlags: 0
@@ -2646,13 +2794,14 @@ GameObject:
   - component: {fileID: 1811907912}
   - component: {fileID: 1811907913}
   - component: {fileID: 1811907914}
-  m_Layer: 6
+  - component: {fileID: 1811907915}
+  m_Layer: 0
   m_Name: WepanSlot6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1811907912
 Transform:
   m_ObjectHideFlags: 0
@@ -2666,7 +2815,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1725919193}
+  - {fileID: 1234146060}
   m_Father: {fileID: 477742952}
   m_LocalEulerAnglesHint: {x: 0, y: -45, z: 0}
 --- !u!114 &1811907913
@@ -2699,6 +2848,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
+--- !u!114 &1811907915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811907911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 10
+  attackCooldown: 1
+  damage: 20
+  windupDuration: 0.2
+  windDownDuration: 0.2
+  swingDuration: 0.3
+  swingAngle: 180
+  cooldownTimer: 0
+  handRadius: 0
+  dir: {x: 0, y: 0, z: 0}
 --- !u!1 &1971439812
 GameObject:
   m_ObjectHideFlags: 0
@@ -2710,13 +2881,14 @@ GameObject:
   - component: {fileID: 1971439813}
   - component: {fileID: 1971439814}
   - component: {fileID: 1971439815}
-  m_Layer: 6
+  - component: {fileID: 1971439816}
+  m_Layer: 0
   m_Name: WepanSlot2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1971439813
 Transform:
   m_ObjectHideFlags: 0
@@ -2730,7 +2902,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7925452253151915959}
+  - {fileID: 2110437855}
   m_Father: {fileID: 477742952}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &1971439814
@@ -2763,6 +2935,92 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentState: 0
+--- !u!114 &1971439816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971439812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 10
+  attackCooldown: 1
+  damage: 20
+  windupDuration: 0.2
+  windDownDuration: 0.2
+  swingDuration: 0.3
+  swingAngle: 180
+  cooldownTimer: 0
+  handRadius: 0
+  dir: {x: 0, y: 0, z: 0}
+--- !u!1 &2110437854
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2110437855}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2110437855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110437854}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7925452253151915959}
+  m_Father: {fileID: 1971439813}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2120503364
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2120503365}
+  m_Layer: 0
+  m_Name: Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2120503365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120503364}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2130977246}
+  m_Father: {fileID: 1568604829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2130977245
 GameObject:
   m_ObjectHideFlags: 0
@@ -2776,7 +3034,6 @@ GameObject:
   - component: {fileID: 2130977249}
   - component: {fileID: 2130977248}
   - component: {fileID: 2130977247}
-  - component: {fileID: 2130977251}
   m_Layer: 0
   m_Name: Bat
   m_TagString: Untagged
@@ -2797,7 +3054,7 @@ Transform:
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1568604829}
+  m_Father: {fileID: 2120503365}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2130977247
 MonoBehaviour:
@@ -2890,23 +3147,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2130977245}
   m_Mesh: {fileID: 4300000, guid: 7a408eb0f0505e948872a3f8406cb0e9, type: 3}
---- !u!114 &2130977251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2130977245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attackRange: 10
-  attackCooldown: 1
-  damage: 20
-  cooldownTimer: 0
-  initialLocalPos: {x: 0, y: 0, z: 0}
 --- !u!1 &2132535088
 GameObject:
   m_ObjectHideFlags: 0
@@ -2925,7 +3165,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2132535089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5227,7 +5467,7 @@ Transform:
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1971439813}
+  m_Father: {fileID: 2110437855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7925452253152408471
 GameObject:
@@ -5242,7 +5482,6 @@ GameObject:
   - component: {fileID: 7925452253150145879}
   - component: {fileID: 7925452253152408473}
   - component: {fileID: 7925452253152408472}
-  - component: {fileID: 7925452253152408474}
   m_Layer: 0
   m_Name: Bat
   m_TagString: Untagged
@@ -5291,23 +5530,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14581421, y: 2.5, z: 1.5228617}
   m_Center: {x: 0, y: -0.5, z: -0.00000008940697}
---- !u!114 &7925452253152408474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7925452253152408471}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5158f87a4a9d1944cb24ccb6e81aec6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attackRange: 10
-  attackCooldown: 1
-  damage: 20
-  cooldownTimer: 0
-  initialLocalPos: {x: 0, y: 0, z: 0}
 --- !u!1 &7984169879761975155
 GameObject:
   m_ObjectHideFlags: 0
