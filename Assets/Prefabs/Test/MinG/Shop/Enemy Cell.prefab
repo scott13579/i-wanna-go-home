@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7070819973243841508}
   - component: {fileID: 5683623789752042100}
   - component: {fileID: 2859031416227196534}
-  - component: {fileID: -8797014940285963545}
   m_Layer: 0
   m_Name: Enemy Cell
   m_TagString: Untagged
@@ -77,18 +76,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &-8797014940285963545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6729104157944849629}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4613a6634ae9b8a4a9952a4ba3297422, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1623967966515817996
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -232,7 +219,8 @@ PrefabInstance:
       propertyPath: dragPrefab
       value: 
       objectReference: {fileID: 6729104157944849629}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6496673121560280891, guid: 1fe4da7c1302c0248a476cd8371ea68d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
