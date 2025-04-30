@@ -35,6 +35,10 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] inventory_Enemy_ImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
 
+
+    [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
+
+
     private void Awake()
     {
         canvasGroup.alpha = 0f;
@@ -63,6 +67,7 @@ public class ShopPanelController : MonoBehaviour
         ShopDynamicDataShowInit();
 
         ButtonInit();
+        scrollContentLayoutManager.StageSelectPopSet(100);
     }
 
     #region 정적 SO
