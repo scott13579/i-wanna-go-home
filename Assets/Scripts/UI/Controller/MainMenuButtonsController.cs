@@ -24,8 +24,33 @@ public class MainMenuButtonsController : MonoBehaviour {
 
     [SerializeField] private float slideDistance = 2000f;
     [SerializeField] private float duration = 0.3f;
+    [SerializeField] private RectTransform mainMenuPanelRect;
 
+    private Vector2 mainMenuPanelOriginalPos;
+    
+    public static MainMenuButtonsController Instance { get; private set; }
 
+    private void Awake() {
+        if (mainMenuPanelRect == null)
+            Debug.LogError("MainMenuPanel RectTransform이 연결되지 않았습니다.");
+        else
+            mainMenuPanelOriginalPos = mainMenuPanelRect.anchoredPosition;
+        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // 중복 방지
+            return;
+        }
+
+        Instance = this;
+    }
+    
+    private void OnDestroy()
+    {
+        // 씬 전환 시 싱글톤 초기화
+        if (Instance == this)
+            Instance = null;
+    }
 
     private void Start() {
 
@@ -72,39 +97,27 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnNewGameClicked() {
-        if (gameStartPanel == null) {
-            Debug.LogWarning("gameStartPanel이 null입니다.");
-            return;
-        }
-
+        if (gameStartPanel == null) return;
+        HideMainMenuPanelToLeft();
         gameStartPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
     
 
     private void OnOptionsClicked() {
-        if (optionsPanel == null) {
-            Debug.LogWarning("optionsPanel이 null입니다.");
-            return;
-        }
-
+        if (optionsPanel == null) return;
+        HideMainMenuPanelToLeft();
         optionsPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
 
     private void OnMyClicked() {
-        if (myPanel == null) {
-            Debug.LogWarning("myPanel이 null입니다.");
-            return;
-        }
-
+        if (myPanel == null) return;
+        HideMainMenuPanelToLeft();
         myPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
 
     private void OnMainShopClicked() {
-        if (mainShopPanel == null) {
-            Debug.LogWarning("mainShopPanel이 null입니다.");
-            return;
-        }
-
+        if (mainShopPanel == null) return;
+        HideMainMenuPanelToLeft();
         mainShopPanel.gameObject.SetActive(true);
     }
 
@@ -141,6 +154,20 @@ public class MainMenuButtonsController : MonoBehaviour {
         strategy.OnPathFinished = OnMainShopClicked;
 
         CameraManager.Instance.SetStrategy(strategy);
+    }
+    
+    private void HideMainMenuPanelToLeft()
+    {
+        mainMenuPanelRect.DOAnchorPosX(-2000f, duration).SetEase(Ease.InOutCubic);
+    }
+
+    public void ShowMainMenuPanelFromRight()
+    {
+        mainMenuPanelRect.anchoredPosition = new Vector2(-1000f, 0);
+
+        mainMenuPanelRect.DOAnchorPos(Vector2.zero, duration)
+            .SetEase(Ease.InOutCubic)
+            .OnComplete(() => Debug.Log("Tween 완료: 중앙 도달"));
     }
     
 }

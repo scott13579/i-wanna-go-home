@@ -965,6 +965,7 @@ MonoBehaviour:
   mainShopButton: {fileID: 7237510500841931246}
   slideDistance: 2000
   duration: 0.3
+  mainMenuPanelRect: {fileID: 9163801351270644531}
 --- !u!1 &2545885227174753989
 GameObject:
   m_ObjectHideFlags: 0
