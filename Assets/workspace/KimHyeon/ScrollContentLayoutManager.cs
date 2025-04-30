@@ -27,6 +27,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
     [SerializeField] float spacing;     // 셀 간의 간격
 
     int totalCells;
+    Image[] createCell_ImageArray;
     int createCellCount;
 
 
@@ -36,6 +37,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
 
     [Header("추가 필요 정보")]
+    ShopPanelController shopPanelController;
     bool needMore;
     // [SerializeField] Sprite normalClear, perfectClear; // 클리어 상태 아이콘
 
@@ -46,14 +48,20 @@ public class ScrollContentLayoutManager : MonoBehaviour
         // StageSelectPopSet(); //테스트
     }
 
-    public void StageSelectPopSet(int maxCellNum) // 최초 외부 호출
+    public void Init(ShopPanelController shopPanelController)
+    {
+        this.shopPanelController = shopPanelController;
+    }
+
+    public void StageSelectPopSet(int maxCellNum, Image[] createCell_ImageArray) // 최초 외부 호출
     {
         scrollRect.verticalNormalizedPosition = 1f;
 
         totalCells = maxCellNum;
 
-        createCellCount = cellColCount * cellRowCount;
-
+        //createCellCount = cellColCount * cellRowCount;
+        this.createCell_ImageArray = createCell_ImageArray;
+        createCellCount = createCell_ImageArray.Length;
 
         if (totalCells > 0)
         {
@@ -90,11 +98,11 @@ public class ScrollContentLayoutManager : MonoBehaviour
             cellRowCount = 1;
         }
 
-        if (createCellCount <= 0)
-        {
-            Debug.LogWarning("CreateCellCount value is 0, Auto Set 1");
-            createCellCount = 1;
-        }
+        //if (createCellCount <= 0)
+        //{
+        //    Debug.LogWarning("CreateCellCount value is 0, Auto Set 1");
+        //    createCellCount = 1;
+        //}
 
         ContentSizeSet(); // 스크롤 사이즈 재적용
     }
@@ -117,10 +125,10 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
 
 
-        if (createCellCount > totalCells) // 생성 셀 개수 보정
-        {
-            createCellCount = totalCells;
-        }
+        //if (createCellCount > totalCells) // 생성 셀 개수 보정
+        //{
+        //    createCellCount = totalCells;
+        //}
 
         
 
@@ -129,9 +137,9 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
     void InitPool()
     {
-        for (int i = 0; i < createCellCount; i++) // 위 1줄 아래 2줄 버퍼
+        for (int i = 0; i < createCell_ImageArray.Length; i++) // 위 1줄 아래 2줄 버퍼
         {
-            GameObject stageObj = Instantiate(cellPrefab, content.transform);
+            GameObject stageObj = createCell_ImageArray[i].transform.parent.parent.gameObject;//Instantiate(cellPrefab, content.transform);
             stageObj.SetActive(false); // 초기에는 비활성화
             pool.Add(stageObj);
         }
@@ -224,7 +232,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
         // 맨 아래가 아니면 아래쪽 버퍼 1줄을 반영
         int totalRows = Mathf.CeilToInt((float)totalCells / cellRowCount);
-        int maxStartIndex = Mathf.Max(0, (totalRows - (createCellCount / cellRowCount)) * cellRowCount);
+        int maxStartIndex = Mathf.Max(0, (totalRows - (createCell_ImageArray.Length / cellRowCount)) * cellRowCount);
         startIndex = Mathf.Min(startIndex, maxStartIndex);
 
 
@@ -248,7 +256,8 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
             stageObj.SetActive(true); // 현재 스테이지는 활성화
 
-           // CellInfoUpdate(stageObj, stageLevel); // 셀정보 업데이트       
+            shopPanelController.ItemInventoryImageSet(startIndex, i);
+           
         }
     }
 
@@ -258,31 +267,4 @@ public class ScrollContentLayoutManager : MonoBehaviour
 
 
 
-
-
-
-    //void CellInfoUpdate(GameObject cell, int cellNum)
-    //{
-    //    CellState state = cell.GetComponent<CellState>();
-
-    //    // UI 업데이트
-    //    state.cellName.text = cellNum.ToString("D3");
-    //    state.cellValue.text = cellNum.ToString("D3"); // 000 형식
-
-
-    //    // 이벤트 리스너 업데이트
-    //    // state.selectButton.onClick.RemoveAllListeners();
-
-    //    // int currentStageIndex = stageLevel;  // 클로저 문제 해결을 위해 현재 인덱스 저장
-    //    // state.selectButton.onClick.AddListener(() => OnStageSelected(currentStageIndex)); // 클로저 문제 해결 필요
-
-    //    // 클리어 상태 설정
-    //    // int stageStars = KeyController.GetStageStars(cellNum);
-    //    // int stageScore = KeyController.GetStageScore(cellNum);
-    //    // SetupStageState(state, stageStars, stageScore, cellNum, normalClear, perfectClear);
-
-    //}
-
-
-   
 }
