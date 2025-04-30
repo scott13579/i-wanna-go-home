@@ -85,7 +85,15 @@ public class MyPanelController : MonoBehaviour
         
         // 카메라 포지션 처음으로 초기화
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
-        MainMenuButtonsController.Instance?.ShowMainMenuPanelFromRight();
+        var mainMenu = FindObjectOfType<MainMenuButtonsController>();
+        if (mainMenu != null)
+        {
+            mainMenu.ShowMainMenuPanelFromRight();
+        }
+        else
+        {
+            Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
+        }
     }
 
     private void HighlightButton(Button selectedBtn)
