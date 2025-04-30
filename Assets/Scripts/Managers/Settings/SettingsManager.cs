@@ -1,3 +1,4 @@
+using Managers.Settings.SettingCategories;
 using Managers.Settings.Utilities;
 using UnityEngine;
 
@@ -10,9 +11,13 @@ namespace Managers.Settings {
         private AudioSettings audioSettings;
         public AudioSettings AudioSettings => audioSettings;
 
+        private GraphicsSettingsController graphicsController;
+        public GraphicsSettingsController GraphicsController => graphicsController;
+
         private void Awake() {
             LoadSettings();
             InitAudioSettings();
+            InitGraphicsSettings();
             ApplySettings();
         }
 
@@ -20,8 +25,7 @@ namespace Managers.Settings {
             settingsData = SettingsLoader.Load();
         }
 
-        private void InitAudioSettings()
-        {
+        private void InitAudioSettings() {
             var root = new GameObject("AudioSettingsRoot");
             var mixer = root.AddComponent<AudioMixer>();
             var bgmPlayer = root.AddComponent<BackgroundSound>();
@@ -33,13 +37,20 @@ namespace Managers.Settings {
             audioSettings = new AudioSettings(mixer, bgmPlayer, sfxPlayer);
         }
 
+        private void InitGraphicsSettings() {
+            graphicsController = new GraphicsSettingsController();
+            graphicsController.ApplyAll();
+        }
+
         private void ApplySettings() {
+            // Audio
             AudioListener.volume = settingsData.soundSettings.masterVolume;
             audioSettings.SetBGMVolume(settingsData.soundSettings.bgmVolume);
             audioSettings.SetSFXVolume(settingsData.soundSettings.sfxVolume);
             audioSettings.ApplyMuteSetting(settingsData.soundSettings.muteAll);
-        }
 
+            // Graphics는 controller에서 ApplyAll로 처리
+        }
 
         public void SaveSettings() {
             SettingsSaver.Save(settingsData);
