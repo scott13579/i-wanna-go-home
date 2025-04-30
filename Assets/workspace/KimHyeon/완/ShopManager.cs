@@ -141,6 +141,35 @@ public class ShopManager : MonoBehaviour
         placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
     }
 
+
+    // 스프라이트 찾기
+    public Sprite LoadSprite(SourceType sourceType, int id)
+    {
+        string type = null;
+
+        switch (sourceType)
+        {
+            case SourceType.Item:
+                type = "Item";
+                break;
+            case SourceType.Weapon:
+                type = "Weapon";
+                break;
+            case SourceType.Enemy:
+                type = "Enemy";
+                break;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>($"Sprites/{type}/{id}");
+
+        if (sprite == null)
+        {
+            Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/{type}/{id}");
+        }
+
+        return sprite;
+    }
+
     #endregion
 
 
