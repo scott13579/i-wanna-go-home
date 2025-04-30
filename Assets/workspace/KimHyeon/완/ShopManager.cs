@@ -173,12 +173,14 @@ public class ShopManager : MonoBehaviour
 
     public void ImageShow(Image image)
     {
-        image.color = new Color32(255, 255, 255, 255);
+        if (image != null)
+            image.color = new Color32(255, 255, 255, 255);
     }
 
     public void ImageHide(Image image)
     {
-        image.color = new Color32(255, 255, 255, 0);
+        if (image != null)
+            image.color = new Color32(255, 255, 255, 0);
     }
 
 
