@@ -5662,6 +5662,7 @@ GameObject:
   - component: {fileID: 430718583}
   - component: {fileID: 430718586}
   - component: {fileID: 430718587}
+  - component: {fileID: 430718588}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5796,19 +5797,29 @@ MonoBehaviour:
   m_GameObject: {fileID: 430718582}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a3252402e4486dbd56eadad60f3514, type: 3}
+  m_Script: {fileID: 11500000, guid: c872e028bd9f404e9386ff5ac3a0b542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 10
-  rotateSpeed: 5
-  defaultPosition: {fileID: 1285883743}
-  GameStartPathList:
+  cameraManager: {fileID: 0}
+--- !u!114 &430718588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430718582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f95fc6ba9f1944a7a2c29c10c1f90f07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GameStartPath:
   - {fileID: 1285883743}
   - {fileID: 614947911}
   - {fileID: 1644543384}
   - {fileID: 640497499}
-  SettingPathList:
-  - {fileID: 1285883743}
+  SettingPath:
+  - {fileID: 251143516}
   - {fileID: 1392995754}
   - {fileID: 69753225}
 --- !u!1001 &431363985

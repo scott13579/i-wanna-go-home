@@ -4,7 +4,7 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "CameraStrategies/CinematicCamera")]
 public class CinematicCameraStrategy : CameraStrategy {
-    public float moveSpeed = 2f; // 이동 속도
+    public float moveSpeed = 10f; // 이동 속도
     public float rotateSpeed = 5f; // 회전 속도
 
     public List<Transform> pathList = new(); // 외부에서 설정 또는 스크립트에서 설정 가능
