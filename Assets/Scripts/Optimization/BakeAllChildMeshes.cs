@@ -5,11 +5,12 @@ using System.IO;
 
 public class BakeAllChildMeshes : MonoBehaviour
 {
-    [ContextMenu("🔧 Bake And Create Prefab (Safe Material Mapping)")]
+    [ContextMenu("🔧 Bake And Create Prefab (Safe Material Mapping + Collider)")]
     public void BakeAndCreatePrefab()
     {
         MeshFilter[] meshFilters = GetComponentsInChildren<MeshFilter>(true);
         Dictionary<Material, List<CombineInstance>> materialToCombines = new();
+        List<CombineInstance> colliderCombines = new(); // MeshCollider 용
 
         foreach (var mf in meshFilters)
         {
@@ -36,6 +37,18 @@ public class BakeAllChildMeshes : MonoBehaviour
 
                 materialToCombines[mat].Add(ci);
             }
+
+            // MeshCollider가 붙어 있으면 collider용 리스트에 추가
+            if (mf.GetComponent<MeshCollider>() != null)
+            {
+                CombineInstance colliderCI = new CombineInstance
+                {
+                    mesh = mf.sharedMesh,
+                    subMeshIndex = 0,
+                    transform = mf.transform.localToWorldMatrix
+                };
+                colliderCombines.Add(colliderCI);
+            }
         }
 
         if (materialToCombines.Count == 0)
@@ -44,7 +57,7 @@ public class BakeAllChildMeshes : MonoBehaviour
             return;
         }
 
-        // 서브메시 단위로 머티리얼 분리하여 병합
+        // 머티리얼별로 메시 병합
         List<CombineInstance> finalCombineList = new();
         List<Material> finalMaterialList = new();
 
@@ -63,7 +76,16 @@ public class BakeAllChildMeshes : MonoBehaviour
 
         Mesh combinedMesh = new Mesh();
         combinedMesh.name = gameObject.name + "_Combined";
-        combinedMesh.CombineMeshes(finalCombineList.ToArray(), false, false); // false: 서브메쉬 분리 유지
+        combinedMesh.CombineMeshes(finalCombineList.ToArray(), false, false); // 서브메시 유지
+
+        // 콜라이더 메시 병합
+        Mesh colliderMesh = null;
+        if (colliderCombines.Count > 0)
+        {
+            colliderMesh = new Mesh();
+            colliderMesh.name = gameObject.name + "_Collider";
+            colliderMesh.CombineMeshes(colliderCombines.ToArray(), true, true);
+        }
 
         // 저장
         string folder = "Assets/Models";
@@ -73,12 +95,28 @@ public class BakeAllChildMeshes : MonoBehaviour
         string meshPath = $"{folder}/{combinedMesh.name}.asset";
         AssetDatabase.CreateAsset(combinedMesh, meshPath);
 
+        if (colliderMesh != null)
+        {
+            string colliderPath = $"{folder}/{colliderMesh.name}.asset";
+            AssetDatabase.CreateAsset(colliderMesh, colliderPath);
+        }
+
         GameObject bakedGO = new GameObject(combinedMesh.name);
+        bakedGO.transform.position = transform.position;
+
         var mfFinal = bakedGO.AddComponent<MeshFilter>();
         var mrFinal = bakedGO.AddComponent<MeshRenderer>();
 
         mfFinal.sharedMesh = combinedMesh;
         mrFinal.sharedMaterials = finalMaterialList.ToArray();
+
+        // 콜라이더 생성
+        if (colliderMesh != null)
+        {
+            var meshCol = bakedGO.AddComponent<MeshCollider>();
+            meshCol.sharedMesh = colliderMesh;
+            meshCol.convex = false; // 필요 시 true로
+        }
 
         string prefabPath = $"{folder}/{combinedMesh.name}.prefab";
         PrefabUtility.SaveAsPrefabAsset(bakedGO, prefabPath);
