@@ -12,4 +12,5 @@ public class SOContainer : ScriptableObject {
     public EnemyDataSO dynamicEnemyData;
     public BossDataSO bossData;
     public SynergyDataSO synergyData;
+    public AchievementDataSO achievementData;
 }
