@@ -13,7 +13,7 @@ public class Timer : MonoBehaviour
     public void Init(StageManager stageManager)
     {
         this.stageManager = stageManager;
-        roundDuration = 60f;
+        roundDuration = 1f;
     }
 
     public void StartTimer()
