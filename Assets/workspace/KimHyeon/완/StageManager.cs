@@ -10,7 +10,11 @@ public class StageManager : MonoSingleton<StageManager>
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
 
     Timer timer; // 타이머 객체
+    
     EnemySpawner enemySpawner;
+    
+    private GameObject currentPlayer;
+    public Transform playerTransform;
 
     StageClearType clearType; // 상태 저장
 
@@ -25,7 +29,6 @@ public class StageManager : MonoSingleton<StageManager>
         // 스테이지 생성
         StageInit();
 
-        
 
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
@@ -42,7 +45,28 @@ public class StageManager : MonoSingleton<StageManager>
     {
         // TODO 스테이지 생성 - 리소시즈 방식으로
 
+        SpawnPlayerPrefab();
+
         enemySpawnRangeValue = new Vector3(80f, 0, 80f);
+    }
+    
+    public void SpawnPlayerPrefab()
+    {
+        // 이미 생성된 플레이어가 있다면 제거
+        if (currentPlayer)
+            Destroy(currentPlayer);
+
+        // Resources 폴더에서 프리팹 로드
+        GameObject playerPrefab = Resources.Load<GameObject>("Prefabs/InGame/Player");
+        if (!playerPrefab)
+        {
+            Debug.LogError("플레이어 프리팹을 찾을 수 없습니다: " + "Prefabs/InGame/Player");
+            return;
+        }
+        
+        // 프리팹을 생성하고 위치 지정
+        currentPlayer = Instantiate(playerPrefab, new Vector3(-40, 0, 40), Quaternion.identity);
+        playerTransform = currentPlayer.GetComponent<Transform>();
     }
 
 
@@ -58,6 +82,7 @@ public class StageManager : MonoSingleton<StageManager>
         }
 
         // 기타 맵 오브젝트 제거 (추후 추가)
+        Destroy(currentPlayer);
 
         if (timer != null) // 타이머 제거
         {
@@ -93,6 +118,8 @@ public class StageManager : MonoSingleton<StageManager>
     {
         EndStage(StageClearType.Lose);
     }
+    
+    
 
     // 종료 판정 유형
     // 타이머 종료 판정 (일반 스테이지 : 승리, 보스 스테이지 : 패배)

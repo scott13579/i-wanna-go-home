@@ -16,7 +16,7 @@ public class Weapon : MonoBehaviour
     public float Weapon_Range_Multiplier;
     public string Weapon_Effect;
     
-    PlayerMover _playerMover;
+    float character_Attack_Power;
     WeaponData _weaponData;
     
     public void Init(WeaponData weaponData)
@@ -31,13 +31,13 @@ public class Weapon : MonoBehaviour
 
     private void Start()
     {
-        var p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) _playerMover = p.transform.GetComponent<PlayerMover>();
+        character_Attack_Power = GameManager.Instance.gameProgressDataManager.LoadToDynamicCharacterData().Character_Attack_Power;
         
+        //TODO : 웨펀데이터를 읽어오기
         _weaponData = DataManager.Instance.SoContainer.weaponData.weaponList[2];
         Init(_weaponData);
-        damage = Weapon_Attack_Multiplier;
-        //damage = Weapon_Attack_Multiplier * _playerMover.Character_Attack_Power;
+        //damage = Weapon_Attack_Multiplier;
+        damage = Weapon_Attack_Multiplier * character_Attack_Power;
     }
 
     private void OnEnable()

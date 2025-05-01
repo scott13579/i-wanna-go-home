@@ -55,9 +55,7 @@ public class EnemyAI : MonoBehaviour
     #region ▶ 초기화 함수들
     private void FindPlayer()
     {
-        var p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) player = p.transform;
-        else Debug.LogWarning("EnemyAI: 'Player' 태그 오브젝트를 찾지 못했습니다.");
+        player = StageManager.Instance.playerTransform;
     }
 
     private void InitializeParameters()
