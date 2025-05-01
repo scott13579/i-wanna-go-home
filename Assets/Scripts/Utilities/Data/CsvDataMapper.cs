@@ -450,6 +450,32 @@ public static class CsvDataMapper
         return synergyList;
     }
     
+    /// <summary>
+    /// List&lt;Dictionary&lt;string, string&gt;&gt; 형태의 CSV 데이터를 AchievementData 리스트로 변환합니다 (CSV Import).
+    /// </summary>
+    /// <param name="csvData">CSV 데이터를 담은 Dictionary 리스트</param>
+    /// <returns>AchievementData 리스트</returns>
+    public static List<AchievementData> MapDictListToAchievementDataList(List<Dictionary<string, string>> csvData)
+    {
+        List<AchievementData> list = new List<AchievementData>();
+
+        foreach (var row in csvData)
+        {
+            AchievementData data = new AchievementData();
+            data.ID = int.Parse(row["ID"]);
+            data.Achievement_name = row["Achievement_name"];
+            data.Description = row["Description"];
+            data.Type = Enum.Parse<AchievementType>(row["Type"]);
+            data.Goals = int.Parse(row["Goals"]);
+            data.RewardType = Enum.Parse<RewardType>(row["RewardType"]);
+            data.RewardValue = int.Parse(row["RewardValue"]);
+            list.Add(data);
+        }
+
+        return list;
+    }
+
+    
     #endregion
 
     // ============== 특정 데이터 타입 매핑 메서드 (Export용: Class -> Dict) ==============
@@ -629,6 +655,36 @@ public static class CsvDataMapper
         }
         return dictList;
     }
+    
+    /// <summary>
+    /// AchievementData 리스트를 List&lt;Dictionary&lt;string, string&gt;&gt; 형태로 변환합니다 (CSV Export).
+    /// </summary>
+    /// <param name="achievementList">AchievementData 리스트</param>
+    /// <returns>CSV 저장용 Dictionary 리스트</returns>
+    public static List<Dictionary<string, string>> MapAchievementDataListToDictList(List<AchievementData> achievementList)
+    {
+        List<Dictionary<string, string>> dictList = new List<Dictionary<string, string>>();
+        if (achievementList == null) return dictList;
+
+        foreach (var achievement in achievementList)
+        {
+            Dictionary<string, string> row = new Dictionary<string, string>();
+
+            // TODO: [Add Header-Achievement] 새로운 필드가 생기면 여기에 추가
+            row["ID"] = achievement.ID.ToString();
+            row["Achievement_name"] = achievement.Achievement_name ?? "";
+            row["Description"] = achievement.Description ?? "";
+            row["Type"] = achievement.Type.ToString();
+            row["Goals"] = achievement.Goals.ToString();
+            row["RewardType"] = achievement.RewardType.ToString();
+            row["RewardValue"] = achievement.RewardValue.ToString();
+
+            dictList.Add(row);
+        }
+
+        return dictList;
+    }
+
 
     #endregion
 }

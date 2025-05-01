@@ -99,3 +99,34 @@ public class SynergyData
     public string Synergy_Effect_On_Enemy { get; set; }
     public string Synergy_Effect_On_Player { get; set; }
 }
+
+#region AchievementData
+
+[System.Serializable]
+public class AchievementData
+{
+    public int ID { get; set; }
+    public string Achievement_name { get; set; }
+    public string Description { get; set; }
+    public AchievementType Type { get; set; }
+    public int Goals { get; set; }
+    public RewardType RewardType { get; set; }
+    public int RewardValue { get; set; }
+}
+
+public enum AchievementType
+{
+    KillCount,
+    CollectItem,
+    PlayTime
+}
+
+public enum RewardType
+{
+    Gold,
+    Gem,
+    Item,
+    UnlockCharacter
+}
+
+#endregion

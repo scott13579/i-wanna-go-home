@@ -93,6 +93,7 @@ public class DataManager : MonoSingleton<DataManager>
             LoadEnemyData();
             LoadBossData();
             LoadSynergyData();
+            LoadAchievementData();
          Debug.Log("[DataManager] 로드된 데이터를 SO에 적용 완료.");
         // ==================================================================================
     }
@@ -283,4 +284,37 @@ public class DataManager : MonoSingleton<DataManager>
             Debug.LogWarning("[DataManager] '_loadedCsvData'에 'Synergy' 키가 없습니다. 'Synergy.csv' 파일이 로드되지 않았거나 이름이 잘못되었습니다.");
         }
     }
+    
+    /// <summary>
+    /// 로드된 원본 CSV 데이터에서 Achievement 데이터를 추출하여 AchievementDataSO에 적용합니다.
+    /// CsvDataMapper를 사용하여 변환합니다.
+    /// </summary>
+    private void LoadAchievementData()
+    {
+        // SOContainer에 해당 데이터 SO가 할당되어 있는지 확인
+        if (soContainer.achievementData == null)
+        {
+            Debug.LogWarning("[DataManager] AchievementDataSO가 soContainer에 할당되지 않았습니다. Achievement 데이터 로드 스킵.");
+            return;
+        }
+
+        // _loadedCsvData에서 "Achievement" 키에 해당하는 원본 Dictionary 리스트를 가져옵니다.
+        if (_loadedCsvData.TryGetValue("Achievement", out List<Dictionary<string, string>> achievementCsvData))
+        {
+            Debug.Log("[DataManager] Achievement 데이터 매핑 및 적용 시작...");
+
+            // CsvDataMapper를 사용하여 Dictionary 리스트를 AchievementData 리스트로 변환합니다.
+            List<AchievementData> achievementList = CsvDataMapper.MapDictListToAchievementDataList(achievementCsvData);
+
+            // 변환된 AchievementData 리스트를 AchievementDataSO에 할당합니다.
+            soContainer.achievementData.achievementList = achievementList;
+
+            Debug.Log($"[DataManager] Achievement 데이터 매핑 및 적용 완료. 총 {achievementList.Count}개 업적.");
+        }
+        else
+        {
+            Debug.LogWarning("[DataManager] '_loadedCsvData'에 'Achievement' 키가 없습니다. 'Achievement.csv' 파일이 로드되지 않았거나 이름이 잘못되었습니다.");
+        }
+    }
+
 }
