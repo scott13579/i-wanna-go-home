@@ -109,7 +109,7 @@ public class ShopPanelController : MonoBehaviour
                 {
                     case ShopManager.SourceType.Item:
                         ItemData itemData = shopManager.GetShowItemData(items[i].index);
-                        //Debug.Log($"로드된 아이템 ID: {itemData.ID}");
+                        Debug.Log($"로드된 아이템 ID: {itemData.ID}");
 
                         shop_ItemNameTextArray[i].text = itemData.Item_Name;
                         shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Item, itemData.ID);
@@ -117,7 +117,7 @@ public class ShopPanelController : MonoBehaviour
 
                     case ShopManager.SourceType.Weapon:
                         WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
-                        //Debug.Log($"로드된 무기 ID: {weaponData.ID}");
+                        Debug.Log($"로드된 무기 ID: {weaponData.ID}");
 
                         shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
                         shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Weapon, weaponData.ID);

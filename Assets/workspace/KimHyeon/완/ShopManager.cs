@@ -111,8 +111,8 @@ public class ShopManager : MonoBehaviour
     Dictionary<Func<int, bool>, List<int>> shopLevelRarityRules = new Dictionary<Func<int, bool>, List<int>>()
 {
     { level => level <= 1, new List<int> { 1 } },
-    { level => level <= 2 && level >= 3, new List<int> { 1, 2 } },
-    { level => level <= 4 && level >= 5, new List<int> { 1, 2, 3 } },
+    { level => level >= 2 && level <= 3, new List<int> { 1, 2 } },
+    { level => level >= 4 && level <= 5, new List<int> { 1, 2, 3 } },
     { level => level >= 6, new List<int> { 1, 2, 3 } },
     // 추가 규칙 추가 작성 가능
 };
@@ -177,7 +177,6 @@ public class ShopManager : MonoBehaviour
         enemyDatas = DataManager.Instance.SoContainer.enemyData.enemyList
              .Where(enemy => allowedRarities_ShopLevel.Contains(enemy.Enemy_Rarity))
              .ToList();
-        
 
         foreach (var enemy in enemyDatas)
         {
@@ -192,7 +191,9 @@ public class ShopManager : MonoBehaviour
             }
         }
 
-       // 보유한 적 기물만큼 다시 빼기
+        
+
+        // 보유한 적 기물만큼 다시 빼기
 
         // 로그 확인
         GetRemainEnemyInfo();
@@ -415,10 +416,15 @@ public class ShopManager : MonoBehaviour
         GetRemainEnemyInfo();
     }
 
-    
+
 
     #endregion
 
+    #region 상점 구매 로직
+
+    
+
+    #endregion
 
 
     #region 드래그 & 드랍

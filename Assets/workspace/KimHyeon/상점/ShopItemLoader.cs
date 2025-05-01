@@ -9,22 +9,39 @@ public class ShopItemLoader
     const int minRarity = 1;
     const int maxRarity = 5;
 
-    private static readonly Dictionary<int, float> StartProbability = new()
+    // 최소/최대 Stage 정의
+    const int minStageLevel = 1;
+    const int maxStageLevel = 20;
+
+    // 최소/최대 Shop Level 정의
+    const int minShopLevel = 1;
+    const int maxShopLevel = 10;
+
+    #region 아이템 & 무기 희귀도 별 최저 최대 확률 설정
+    private static readonly Dictionary<int, float> StartProbability_Item = new()
 {
-    {1, 95f}, {2, 5f}, {3, 0f}, {4, 0f}, {5, 0f}   // 희귀도별 20층 확률
+    {1, 95f}, {2, 5f}, {3, 0f}, {4, 0f}, {5, 0f}   // 희귀도별 최저 상태 확률
 };
 
-    private static readonly Dictionary<int, float> EndProbability = new()
+    private static readonly Dictionary<int, float> EndProbability_Item = new()
 {
-    {1, 30f}, {2, 30f}, {3, 20f}, {4, 15f}, {5, 5f}   // 희귀도별 1층 확률
+    {1, 30f}, {2, 30f}, {3, 20f}, {4, 15f}, {5, 5f}   // 희귀도별 최고 상태 확률
+};
+    #endregion
+
+    #region 적 희귀도 별 최저 최대 확률 설정
+    private static readonly Dictionary<int, float> StartProbability_Enemy = new()
+{
+    {1, 95f}, {2, 5f}, {3, 0f}, {4, 0f}, {5, 0f}   // 희귀도별 최저 상태 확률
 };
 
+    private static readonly Dictionary<int, float> EndProbability_Enemy = new()
+{
+    {1, 30f}, {2, 30f}, {3, 20f}, {4, 15f}, {5, 5f}   // 희귀도별 최고 상태 확률
+};
+    #endregion
 
-
-    // 확률 로그를 출력했는지 여부를 추적할 변수
-    private static HashSet<int> printedStages = new HashSet<int>();
-
-
+    #region 아이템 & 무기 실제 등장 목록 로더
     public static List<(SourceType sourceType, int index)> LoadShopBuyItemList(List<ItemData> itemDatas, List<WeaponData> weaponDatas, int listCount, int currentStage)
     {
         List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
@@ -39,58 +56,23 @@ public class ShopItemLoader
             candidates.Add((SourceType.Weapon, i, weaponDatas[i].Weapon_Rarity));
         }
 
-        // 층별로 한 번만 로그 출력하도록 처리
-        if (!printedStages.Contains(currentStage))
-        {
-            printedStages.Add(currentStage);
-            LogProbability(currentStage, candidates);
-        }
+
+        LogProbability(currentStage, candidates);
 
         for (int n = 0; n < listCount; n++)
         {
             var selected = GetWeightedRandom_Item(candidates, currentStage);
-            Debug.Log($"가중치에 따른 랜덤 선택된 타입: {selected.sourceType}, 인덱스: {selected.index}");
+           // Debug.Log($"가중치에 따른 랜덤 선택된 타입: {selected.sourceType}, 인덱스: {selected.index}");
             selectedItems.Add((selected.sourceType, selected.index));
         }
 
         return selectedItems;
     }
-
-    public static List<(SourceType sourceType, int index)> LoadShopBuyEnemyList(List<EnemyData> enemyDatasLimit, int listCount, int currentShopLevel)
-    {
-        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
-        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
-
-        for (int i = 0; i < enemyDatasLimit.Count; i++)
-        {
-            candidates.Add((SourceType.Enemy, i, enemyDatasLimit[i].Enemy_Rarity));
-        }
-
-        // 층별로 한 번만 로그 출력하도록 처리
-        if (!printedStages.Contains(currentShopLevel))
-        {
-            printedStages.Add(currentShopLevel);
-            LogProbability_Enemy(currentShopLevel, candidates);
-        }
-
-        for (int n = 0; n < listCount; n++)
-        {
-            var selected = GetWeightedRandom_Enemy(candidates, currentShopLevel);
-            Debug.Log($"가중치에 따른 랜덤 선택된 적 ID: {enemyDatasLimit[selected.index].ID}");
-            selectedItems.Add((selected.sourceType, selected.index));
-        }
-
-        return selectedItems;
-    }
-
-
-   
-    
 
     // 후보 리스트에서 확률에 따라 가중치를 계산하여 랜덤으로 선택된 소스 타입과 인덱스를 반환
     private static (SourceType sourceType, int index) GetWeightedRandom_Item(List<(SourceType sourceType, int index, int rarity)> candidates, int currentFloor)
     {
-        var finalProbability = CalculateAdjustedProbability(currentFloor);
+        var finalProbability = CalculateInterpolatedProbability(currentFloor);
 
         List<float> weights = new();
         float totalWeight = 0f;
@@ -114,24 +96,16 @@ public class ShopItemLoader
 
         return (candidates[0].sourceType, candidates[0].index); // fallback
     }
-
-    // 주어진 층에 대한 선형 보간 확률 값을 반환
-    private static Dictionary<int, float> CalculateAdjustedProbability(int currentFloor)
-    {
-        var finalProbability = CalculateInterpolatedProbability(currentFloor);
-        //AdjustProbabilityOverflow(finalProbability);
-        return finalProbability;
-    }
-      
+          
     // 층에 따른 진행도를 기반으로 희귀도별 확률을 선형 보간하여 계산
     private static Dictionary<int, float> CalculateInterpolatedProbability(int currentFloor)
     {
-        float floorProgress = Mathf.Pow((20 - currentFloor) / 19f, 1f); // Curve power = 1
+        float floorProgress = (maxStageLevel - currentFloor) / (float)(maxStageLevel - minStageLevel);
 
         var result = new Dictionary<int, float>();
         for (int rarity = minRarity; rarity <= maxRarity; rarity++)
         {
-            result[rarity] = Mathf.Lerp(StartProbability[rarity], EndProbability[rarity], floorProgress);
+            result[rarity] = Mathf.Lerp(StartProbability_Item[rarity], EndProbability_Item[rarity], floorProgress);
         }
         return result;
     }
@@ -163,27 +137,44 @@ public class ShopItemLoader
         Debug.Log(log);
     }
 
+    #endregion
 
 
+    #region 적 실제 등장 목록 로더
+    public static List<(SourceType sourceType, int index)> LoadShopBuyEnemyList(List<EnemyData> enemyDatasLimit, int listCount, int currentShopLevel)
+    {
+        List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
+        List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
 
+        for (int i = 0; i < enemyDatasLimit.Count; i++)
+        {
+            candidates.Add((SourceType.Enemy, i, enemyDatasLimit[i].Enemy_Rarity));
+        }
+
+
+        LogProbability_Enemy(currentShopLevel, candidates);
+
+        for (int n = 0; n < listCount; n++)
+        {
+            var selected = GetWeightedRandom_Enemy(candidates, currentShopLevel);
+           // Debug.Log($"가중치에 따른 랜덤 선택된 적 ID: {enemyDatasLimit[selected.index].ID}");
+            selectedItems.Add((selected.sourceType, selected.index));
+        }
+
+        return selectedItems;
+    }
 
     static (SourceType sourceType, int index) GetWeightedRandom_Enemy(List<(SourceType sourceType, int index, int rarity)> candidates, int shopLevel)
     {
-        // 1. 상점 레벨별 희귀도 가중치 테이블 (임의 예시)
-        Dictionary<int, int> rarityWeights;
-        switch (shopLevel)
-        {
-            case <= 1: rarityWeights = new() { { 1, 100 } }; break;
-            case <= 3: rarityWeights = new() { { 1, 70 }, { 2, 30 } }; break;
-            case <= 5: rarityWeights = new() { { 1, 50 }, { 2, 30 }, { 3, 20 } }; break;
-            default: rarityWeights = new() { { 1, 40 }, { 2, 30 }, { 3, 20 }, { 4, 10 } }; break;
-        }
+        // 1. 상점 레벨별 희귀도 확률 계산
+        var finalProbability = CalculateInterpolatedProbabilityByShopLevel(shopLevel);
 
-        // 2. 후보에서 실제 존재하는 희귀도만 필터링
+
+        // 2. 후보에서 실제 존재하는 희귀도만 필터링하고 확률을 가중치로 사용
         var weightedCandidates = candidates
-            .Where(c => rarityWeights.ContainsKey(c.rarity))
-            .Select(c => (c.sourceType, c.index, weight: rarityWeights[c.rarity]))
-            .ToList();
+        .Where(c => finalProbability.ContainsKey(c.rarity))
+        .Select(c => (c.sourceType, c.index, weight: finalProbability[c.rarity]))
+        .ToList();
 
         if (weightedCandidates.Count == 0)
         {
@@ -192,9 +183,9 @@ public class ShopItemLoader
         }
 
         // 3. 전체 가중치 합 계산
-        int totalWeight = weightedCandidates.Sum(c => c.weight);
-        int rand = UnityEngine.Random.Range(0, totalWeight);
-        int cumulative = 0;
+        float totalWeight = weightedCandidates.Sum(c => c.weight);
+        float rand = UnityEngine.Random.Range(0f, totalWeight);
+        float cumulative = 0f;
 
         // 4. 가중치 기반 랜덤 선택
         foreach (var c in weightedCandidates)
@@ -210,10 +201,23 @@ public class ShopItemLoader
         return (weightedCandidates[0].sourceType, weightedCandidates[0].index);
     }
 
+    private static Dictionary<int, float> CalculateInterpolatedProbabilityByShopLevel(int shopLevel)
+    {
+        // 예시: ShopLevel이 1~10이라면 0~1 범위로 정규화
+        float levelProgress = Mathf.Clamp01((shopLevel - minShopLevel) / (float)(maxShopLevel - minShopLevel));
+
+        var result = new Dictionary<int, float>();
+        for (int rarity = minRarity; rarity <= maxRarity; rarity++)
+        {
+            result[rarity] = Mathf.Lerp(StartProbability_Enemy[rarity], EndProbability_Enemy[rarity], levelProgress);
+        }
+
+        return result;
+    }
 
     private static void LogProbability_Enemy(int currentShopLevel, List<(SourceType sourceType, int index, int rarity)> candidates)
     {
-        var finalProbability = CalculateInterpolatedProbabilityByShopLevel(currentShopLevel); // 이 함수도 shop level 기준으로 작동해야 함
+        var finalProbability = CalculateInterpolatedProbabilityByShopLevel(currentShopLevel);
 
         string log = $"[Shop Level {currentShopLevel}] 확률 분포:";
 
@@ -237,22 +241,7 @@ public class ShopItemLoader
         Debug.Log(log);
     }
 
-    // 최소/최대 Shop Level 정의
-    const int minShopLevel = 1;
-    const int maxShopLevel = 10;
-    private static Dictionary<int, float> CalculateInterpolatedProbabilityByShopLevel(int shopLevel)
-    {
-        // 예시: ShopLevel이 1~10이라면 0~1 범위로 정규화
-        float levelProgress = Mathf.Clamp01((shopLevel - minShopLevel) / (float)(maxShopLevel - minShopLevel));
-
-        var result = new Dictionary<int, float>();
-        for (int rarity = minRarity; rarity <= maxRarity; rarity++)
-        {
-            result[rarity] = Mathf.Lerp(StartProbability[rarity], EndProbability[rarity], levelProgress);
-        }
-
-        return result;
-    }
+    #endregion
 
     // 희귀도별 최대 확률 제한
     //    private static readonly Dictionary<int, float> MaxProbability = new()
