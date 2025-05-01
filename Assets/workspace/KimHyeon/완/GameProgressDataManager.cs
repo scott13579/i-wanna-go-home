@@ -341,7 +341,7 @@ public class GameProgressDataManager
 
 
 
-    #region Json 동적 데이터 저장
+    #region Json 동적 데이터 관련
 
     public void ShopLevelUp()
     {
@@ -358,6 +358,9 @@ public class GameProgressDataManager
     }
 
     public int GetCoin() { return data.coin; }
+
+    public int GetShopLevel() { return data.shopLevel; }
+
 
     #endregion
 }

@@ -210,8 +210,6 @@ public class ShopPanelController : MonoBehaviour
         int displayIndex = startIndex + index; // 실제 셀 번호 (0~99 중 하나)
         itemInventoryIndex[index] = displayIndex;
 
-        Debug.Log(startIndex);
-        
         if (displayIndex < itemList.Count)
         {
             var (sourceType, id) = itemList[displayIndex];

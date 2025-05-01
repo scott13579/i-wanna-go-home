@@ -55,7 +55,7 @@ public class ShopItemLoader
         return selectedItems;
     }
 
-    public static List<(SourceType sourceType, int index)> LoadShopBuyEnemyList(List<EnemyData> enemyDatas, int listCount, int currentStage)
+    public static List<(SourceType sourceType, int index)> LoadShopBuyEnemyList(List<EnemyData> enemyDatas, int listCount, int currentShopLevel)
     {
         List<(SourceType sourceType, int index)> selectedItems = new List<(SourceType sourceType, int index)>();
         List<(SourceType sourceType, int index, int rarity)> candidates = new List<(SourceType, int, int)>();
@@ -66,15 +66,15 @@ public class ShopItemLoader
         }
 
         // 층별로 한 번만 로그 출력하도록 처리
-        if (!printedStages.Contains(currentStage))
+        if (!printedStages.Contains(currentShopLevel))
         {
-            printedStages.Add(currentStage);
-            LogProbability(currentStage, candidates);
+            printedStages.Add(currentShopLevel);
+            LogProbability(currentShopLevel, candidates);
         }
 
         for (int n = 0; n < listCount; n++)
         {
-            var selected = GetWeightedRandom(candidates, currentStage);
+            var selected = GetWeightedRandom(candidates, currentShopLevel);
             Debug.Log($"가중치에 따른 랜덤 선택된 적 인덱스: {selected.index}");
             selectedItems.Add((selected.sourceType, selected.index));
         }
