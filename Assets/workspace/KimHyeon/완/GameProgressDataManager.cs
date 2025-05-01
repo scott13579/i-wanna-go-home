@@ -57,7 +57,7 @@ public class GameProgressDataManager
         AllSOLoad();
 
         // Json 로드
-        data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
+        RunTimeDataLoadJson();
 
     }
 
@@ -357,9 +357,14 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public int GetCoin() { return data.coin; }
+    public int GetCoin() { RunTimeDataLoadJson();  return data.coin; }
 
-    public int GetShopLevel() { return data.shopLevel; }
+    public int GetShopLevel() { RunTimeDataLoadJson(); return data.shopLevel; }
+
+    void RunTimeDataLoadJson()
+    {
+        data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
+    }
 
 
     #endregion
