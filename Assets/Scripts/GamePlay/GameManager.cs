@@ -166,6 +166,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         currentState = GameState.Playing;
 
+        shopManager.ShopDestroy(); // 상점 초기화
 
         DestroyMonoManager(ref shopManager);
 

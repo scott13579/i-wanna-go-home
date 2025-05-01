@@ -132,13 +132,13 @@ public class ScrollContentLayoutManager : MonoBehaviour
         //    createCellCount = totalCells;
         //}
 
-        
-
         InitPool();
     }
 
     void InitPool()
     {
+        pool.Clear();
+
         for (int i = 0; i < createCell_ImageArray.Length; i++) // 위 1줄 아래 2줄 버퍼
         {
             GameObject stageObj = createCell_ImageArray[i].transform.parent.parent.gameObject;//Instantiate(cellPrefab, content.transform);

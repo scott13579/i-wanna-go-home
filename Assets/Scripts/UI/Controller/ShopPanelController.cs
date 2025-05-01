@@ -151,7 +151,7 @@ public class ShopPanelController : MonoBehaviour
 
                 var enemyData = shopManager.GetShowEnemyData(enemy.index);
 
-                //Debug.Log($"로드된 적 ID: {enemyData.ID}");
+                Debug.Log($"로드된 적 ID: {enemyData.ID}");
 
                 shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
                 shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
@@ -208,6 +208,7 @@ public class ShopPanelController : MonoBehaviour
     public void ItemInventoryImageSet(int startIndex, int index)
     {
         int displayIndex = startIndex + index; // 실제 셀 번호 (0~99 중 하나)
+        
         itemInventoryIndex[index] = displayIndex;
 
         if (displayIndex < itemList.Count)

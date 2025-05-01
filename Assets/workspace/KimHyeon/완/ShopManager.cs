@@ -51,7 +51,7 @@ public class ShopManager : MonoBehaviour
         // 실제 등장할 목록 설정
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
 
-        selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas, shopPanelController.GetEnemyCellLength(), currentStage);
+        selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
@@ -75,14 +75,24 @@ public class ShopManager : MonoBehaviour
         GameManager.Instance.CloseShop();
     }
 
+    public void ShopDestroy()
+    {
+        itemDatas.Clear();
+        weaponDatas.Clear();
+        enemyDatas.Clear();
+        enemyDatas_Limit.Clear();
+        selectedShowItemsList.Clear();
+        selectedShowEnemysList.Clear();
+    }
+
     #endregion
-        
+
 
     #region 상점 패널 로드 관련
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
-   
-   // public enum ShopDataType { Item, Enemy } // 패널 선택용
+
+    // public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
     
 
@@ -135,7 +145,7 @@ public class ShopManager : MonoBehaviour
         List<int> allowedRarities_ShopLevel = new List<int>();
         foreach (var rule in shopLevelRarityRules)
         {
-            if (rule.Key(currentStage))
+            if (rule.Key(currentGameProgressDataManager.GetShopLevel()))
             {
                 allowedRarities_ShopLevel = rule.Value;
                 break;
@@ -182,18 +192,10 @@ public class ShopManager : MonoBehaviour
             }
         }
 
+       // 보유한 적 기물만큼 다시 빼기
+
         // 로그 확인
-        var grouped = enemyDatas_Limit
-     .GroupBy(enemy => new { enemy.Enemy_Rarity, enemy.ID })
-     .ToDictionary(g => g.Key, g => g.Count());
-
-        foreach (var pair in grouped)
-        {
-            Debug.Log($"희귀도 <color=white>{pair.Key.Enemy_Rarity}</color>, ID {pair.Key.ID}의 남은 수: <color=white>{pair.Value}</color>");
-        }
-
-
-
+        GetRemainEnemyInfo();
     }
 
 
@@ -204,6 +206,19 @@ public class ShopManager : MonoBehaviour
         inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
         inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
         placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
+    }
+
+
+    void GetRemainEnemyInfo()
+    {
+        var grouped = enemyDatas_Limit
+     .GroupBy(enemy => new { enemy.Enemy_Rarity, enemy.ID })
+     .ToDictionary(g => g.Key, g => g.Count());
+
+        foreach (var pair in grouped)
+        {
+            Debug.Log($"희귀도 <color=white>{pair.Key.Enemy_Rarity}</color>, ID {pair.Key.ID}의 남은 수: <color=white>{pair.Value}</color>");
+        }
     }
 
 
@@ -268,7 +283,7 @@ public class ShopManager : MonoBehaviour
 
     public EnemyData GetShowEnemyData(int index)
     {
-        return enemyDatas[index];
+        return enemyDatas_Limit[index];
     }
 
 
@@ -313,7 +328,7 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case SourceType.Enemy:
-                if (enemyDatas[item.index].Enemy_Price > currentGameProgressDataManager.GetCoin())
+                if (enemyDatas_Limit[item.index].Enemy_Price > currentGameProgressDataManager.GetCoin())
                     coinCheck = false;
                 break;
         }
@@ -376,7 +391,7 @@ public class ShopManager : MonoBehaviour
 
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-        EnemyBuy(enemyData, index);
+        EnemyBuy(enemyData, index, selectedShowEnemysList[index].index);
     }
 
     // 실제 구매 동작
@@ -392,10 +407,12 @@ public class ShopManager : MonoBehaviour
         selectedShowItemsList.RemoveAt(index);
     }
 
-    public void EnemyBuy(EnemyData enemyData, int index)
+    public void EnemyBuy(EnemyData enemyData, int index, int remainEnemyindex)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
         selectedShowEnemysList.RemoveAt(index);
+        enemyDatas_Limit.RemoveAt(remainEnemyindex);
+        GetRemainEnemyInfo();
     }
 
     
