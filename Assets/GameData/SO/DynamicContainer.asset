@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44a0284f2076db344b36dc7afc046faa, type: 3}
   m_Name: DynamicContainer
   m_EditorClassIdentifier: 
-  weaponData: {fileID: 0}
-  itemData: {fileID: 0}
+  weaponData: {fileID: 11400000, guid: 9c2151ebb2a9d924a91f23961428fafc, type: 2}
+  itemData: {fileID: 11400000, guid: a834037b74314e24eac1e16ea967e991, type: 2}
   characterData: {fileID: 11400000, guid: b8f92702af9eaa741b3fc0e4205ee7cf, type: 2}
-  enemyData: {fileID: 11400000, guid: 93834d9602a29cf4fa415c0a66f934a2, type: 2}
-  dynamicEnemyData: {fileID: 0}
+  enemyData: {fileID: 11400000, guid: dcdd21807ca8ded44940dfa393cf4ee8, type: 2}
+  dynamicEnemyData: {fileID: 11400000, guid: c1edf2b696e318b47831e4eb10eae515, type: 2}
   bossData: {fileID: 0}
   synergyData: {fileID: 0}

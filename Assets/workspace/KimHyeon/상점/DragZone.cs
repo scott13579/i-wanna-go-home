@@ -3,12 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static ShopManager;
 
 public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     ShopPanelController shopPanelController;
 
-    ShopPanelController.DragContainer dragContainer;
+    DragContainer dragContainer;
+
+    [SerializeField] ShopManager.SourceType sourceType;
+    [SerializeField] Image this_Image;
+    
 
     public void Init(ShopPanelController shopPanelController)
     {
@@ -18,12 +23,19 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        Debug.Log("드래그 시작");
+        Debug.Log(dragContainer);
+        Debug.Log(this_Image);
+        dragContainer.dragSprite = this_Image.sprite;
+        (dragContainer.dragIndex, dragContainer.type) = shopPanelController.ImageToFindIndexAndType(sourceType, this_Image);
+        dragContainer.soIndex = shopPanelController.GetItemInventorySOIndex(dragContainer.type, this_Image);
+
+        Debug.Log($"드래그 시작 셀 인덱스: {dragContainer.dragIndex}, 타입: {dragContainer.type}, SO 접근 인덱스: {dragContainer.soIndex}");
+
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        Debug.Log("드래그 중");
+        
     }
 
     public void OnEndDrag(PointerEventData eventData)

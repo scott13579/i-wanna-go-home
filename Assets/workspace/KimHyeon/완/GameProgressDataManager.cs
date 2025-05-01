@@ -53,13 +53,13 @@ public class GameProgressDataManager
         DefaultEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/DefaultEnemyDataSO");
 
         weaponFullValue = 6;
-        enemyFullValue = 10;
+        enemyFullValue = 9;
 
         // 다이나믹 SO 로드
         AllSOLoad();
 
         // Json 로드
-        data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
+        RunTimeDataLoadJson();
 
     }
 
@@ -328,7 +328,7 @@ public class GameProgressDataManager
             int pickedRarity = 5; // 기본값
             for (int r = 1; r <= 5; r++)
             {
-                cum += GameManager.rarityChances[data.shopLevel - 1, r - 1];
+                cum += ShopItemLoader.rarityChances[data.shopLevel - 1, r - 1];
                 if (roll < cum)
                 {
                     pickedRarity = r;
@@ -469,7 +469,7 @@ public class GameProgressDataManager
 
 
 
-    #region Json 동적 데이터 저장
+    #region Json 동적 데이터 관련
 
     public void ShopLevelUp()
     {
@@ -485,7 +485,15 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public int GetCoin() { return data.coin; }
+    public int GetCoin() { RunTimeDataLoadJson();  return data.coin; }
+
+    public int GetShopLevel() { RunTimeDataLoadJson(); return data.shopLevel; }
+
+    void RunTimeDataLoadJson()
+    {
+        data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
+    }
+
 
     #endregion
 }

@@ -13,6 +13,9 @@ public class ShopManager : MonoBehaviour
     List<WeaponData> weaponDatas = new List<WeaponData>();
     List<EnemyData> enemyDatas = new List<EnemyData>();
 
+    [Header("상점 구매 가능 목록에 나올 수 있는 후보(수량 제한)")]
+    List<EnemyData> enemyDatas_Limit = new List<EnemyData>();
+
     [Header("상점 구매 가능 목록에 실제로 나올 후보의 인덱스")]
     public List<(SourceType sourceType, int index)> selectedShowItemsList;
     public List<(SourceType sourceType, int index)> selectedShowEnemysList;
@@ -47,7 +50,8 @@ public class ShopManager : MonoBehaviour
 
         // 실제 등장할 목록 설정
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
-        selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas, shopPanelController.GetEnemyCellLength(), currentStage);
+
+        selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
@@ -71,19 +75,29 @@ public class ShopManager : MonoBehaviour
         GameManager.Instance.CloseShop();
     }
 
+    public void ShopDestroy()
+    {
+        itemDatas.Clear();
+        weaponDatas.Clear();
+        enemyDatas.Clear();
+        enemyDatas_Limit.Clear();
+        selectedShowItemsList.Clear();
+        selectedShowEnemysList.Clear();
+    }
+
     #endregion
-        
+
 
     #region 상점 패널 로드 관련
 
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
-   
-    public enum ShopDataType { Item, Enemy } // 패널 선택용
+
+    // public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
-
-
     
-    // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 키값(아이템=레어도)
+
+
+    // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 아이템 희귀도
     Dictionary<Func<int, bool>, List<int>> floorRarityRules = new Dictionary<Func<int, bool>, List<int>>()
 {
     { floor => floor >= 20, new List<int> { 1 } },
@@ -93,46 +107,126 @@ public class ShopManager : MonoBehaviour
     // 추가 규칙 추가 작성 가능
 };
 
-    
+    // 상점 레벨별 허용 레어도 규칙 - n레벨부터 n레벨 까지 등장 가능한 적 희귀도
+    Dictionary<Func<int, bool>, List<int>> shopLevelRarityRules = new Dictionary<Func<int, bool>, List<int>>()
+{
+    { level => level <= 1, new List<int> { 1 } },
+    { level => level >= 2 && level <= 3, new List<int> { 1, 2 } },
+    { level => level >= 4 && level <= 5, new List<int> { 1, 2, 3 } },
+    { level => level >= 6, new List<int> { 1, 2, 3 } },
+    // 추가 규칙 추가 작성 가능
+};
+
+    // 적 희귀도별 구매 가능한 최대 개수
+    Dictionary<int, int> enemyBuyAbleMaxCount = new Dictionary<int, int>()
+    {
+        {1,15 },
+        {2,15 },
+        {3,15 },
+        {4,15 },
+        {5,15 }
+    };
+
 
     void LoadBaseShopLists() // 구매 가능 목록 리스트 로드
     {
         // 현재 층수에 맞는 레어도 찾기
-        List<int> allowedRarities = new List<int>();
+        List<int> allowedRarities_Floor = new List<int>();
         foreach (var rule in floorRarityRules)
         {
             if (rule.Key(currentStage))
             {
-                allowedRarities = rule.Value;
+                allowedRarities_Floor = rule.Value;
                 break;
             }
         }
 
-        if (allowedRarities.Count == 0)
+        // 현재 상점 레벨에 맞는 레어도 찾기
+        List<int> allowedRarities_ShopLevel = new List<int>();
+        foreach (var rule in shopLevelRarityRules)
+        {
+            if (rule.Key(currentGameProgressDataManager.GetShopLevel()))
+            {
+                allowedRarities_ShopLevel = rule.Value;
+                break;
+            }
+        }
+
+        if (allowedRarities_Floor.Count == 0)
         {
             Debug.LogWarning($"No rarity rule matched for floor {currentStage}");
         }
 
+        if (allowedRarities_ShopLevel.Count == 0)
+        {
+            Debug.LogWarning($"No rarity rule matched for Shop Level {currentGameProgressDataManager.GetShopLevel()}");
+        }
+
         // 레어도 조건에 맞는 것들만 추가
         itemDatas = DataManager.Instance.SoContainer.itemData.itemList
-             .Where(item => allowedRarities.Contains(item.Item_Rarity))
+             .Where(item => allowedRarities_Floor.Contains(item.Item_Rarity))
              .ToList();
-        Debug.Log($"아이템 등장 가능 목록 개수: {itemDatas.Count}, 0번 아이템 아이디: {itemDatas[0].ID}");
+        Debug.Log($"아이템 등장 가능 목록 개수: {itemDatas.Count}, 0번 아이템 아이디 확인 체크: {itemDatas[0].ID}");
 
         weaponDatas = DataManager.Instance.SoContainer.weaponData.weaponList
-             .Where(weapon => allowedRarities.Contains(weapon.Weapon_Rarity))
+             .Where(weapon => allowedRarities_Floor.Contains(weapon.Weapon_Rarity))
              .ToList();
-        Debug.Log($"무기 등장 가능 목록 개수: {weaponDatas.Count}, 0번 무기 아이디: {weaponDatas[0].ID}");
+        Debug.Log($"무기 등장 가능 목록 개수: {weaponDatas.Count}, 0번 무기 아이디 확인 체크: {weaponDatas[0].ID}");
 
 
         enemyDatas = DataManager.Instance.SoContainer.enemyData.enemyList
-             .Where(enemy => allowedRarities.Contains(enemy.Enemy_Rarity))
+             .Where(enemy => allowedRarities_ShopLevel.Contains(enemy.Enemy_Rarity))
              .ToList();
-        Debug.Log($"적 등장 가능 목록 개수: {enemyDatas.Count}, 0번 적 아이디: {enemyDatas[0].ID}");
 
+        foreach (var enemy in enemyDatas)
+        {
+            int rarity = enemy.Enemy_Rarity;
+
+            if (enemyBuyAbleMaxCount.TryGetValue(rarity, out int maxCount))
+            {
+                for (int i = 0; i < maxCount; i++)
+                {
+                    enemyDatas_Limit.Add(enemy);
+                }
+            }
+        }
+
+        // 보유 중 + 배치된 적 ID 목록 만들기 (각 ID별로 제거할 개수 세기)
+        var ownedEnemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
+        var placedEnemies = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList;
+
+        Dictionary<int, int> removeCountDict = new();
+
+        void AddToRemoveDict(List<EnemyData> list)
+        {
+            foreach (var enemy in list)
+            {
+                if (removeCountDict.ContainsKey(enemy.ID))
+                    removeCountDict[enemy.ID]++;
+                else
+                    removeCountDict[enemy.ID] = 1;
+            }
+        }
+
+        AddToRemoveDict(ownedEnemies);
+        AddToRemoveDict(placedEnemies);
+
+        // 뒤에서부터 순회하며 ID별로 필요한 만큼만 제거
+        for (int i = enemyDatas_Limit.Count - 1; i >= 0; i--)
+        {
+            int id = enemyDatas_Limit[i].ID;
+            if (removeCountDict.TryGetValue(id, out int count) && count > 0)
+            {
+                enemyDatas_Limit.RemoveAt(i);
+                removeCountDict[id]--;
+            }
+        }
+
+        // 로그 확인
+        GetRemainEnemyInfo();
     }
 
-   
+
 
     void LoadDynamicInfo() // 최신 동적 SO 상태 로드
     {
@@ -140,6 +234,19 @@ public class ShopManager : MonoBehaviour
         inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
         inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
         placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
+    }
+
+
+    void GetRemainEnemyInfo()
+    {
+        var grouped = enemyDatas_Limit
+     .GroupBy(enemy => new { enemy.Enemy_Rarity, enemy.ID })
+     .ToDictionary(g => g.Key, g => g.Count());
+
+        foreach (var pair in grouped)
+        {
+            Debug.Log($"희귀도 <color=white>{pair.Key.Enemy_Rarity}</color>, ID {pair.Key.ID}의 남은 수: <color=white>{pair.Value}</color>");
+        }
     }
 
 
@@ -204,7 +311,7 @@ public class ShopManager : MonoBehaviour
 
     public EnemyData GetShowEnemyData(int index)
     {
-        return enemyDatas[index];
+        return enemyDatas_Limit[index];
     }
 
 
@@ -249,7 +356,7 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case SourceType.Enemy:
-                if (enemyDatas[item.index].Enemy_Price > currentGameProgressDataManager.GetCoin())
+                if (enemyDatas_Limit[item.index].Enemy_Price > currentGameProgressDataManager.GetCoin())
                     coinCheck = false;
                 break;
         }
@@ -312,7 +419,7 @@ public class ShopManager : MonoBehaviour
 
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-        EnemyBuy(enemyData, index);
+        EnemyBuy(enemyData, index, selectedShowEnemysList[index].index);
     }
 
     // 실제 구매 동작
@@ -328,16 +435,23 @@ public class ShopManager : MonoBehaviour
         selectedShowItemsList.RemoveAt(index);
     }
 
-    public void EnemyBuy(EnemyData enemyData, int index)
+    public void EnemyBuy(EnemyData enemyData, int index, int remainEnemyindex)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
         selectedShowEnemysList.RemoveAt(index);
+        enemyDatas_Limit.RemoveAt(remainEnemyindex);
+        GetRemainEnemyInfo();
     }
+
+
+
+    #endregion
+
+    #region 상점 구매 로직
 
     
 
     #endregion
-
 
 
     #region 드래그 & 드랍
