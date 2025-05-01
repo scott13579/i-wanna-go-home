@@ -39,7 +39,7 @@ public class ShopPanelController : MonoBehaviour
 
     // 아이템 스크롤 뷰 매니저
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
-
+    int itemInventoryMaxCellCount;
     
    
 
@@ -49,6 +49,7 @@ public class ShopPanelController : MonoBehaviour
 
     private void Awake()
     {
+        itemInventoryMaxCellCount = 100; // 아이템 인벤 최대 개수
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
@@ -84,7 +85,7 @@ public class ShopPanelController : MonoBehaviour
         scrollContentLayoutManager.Init(this);
         itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
 
-        scrollContentLayoutManager.StageSelectPopSet(40, inventory_Item_ImageArray);
+        scrollContentLayoutManager.StageSelectPopSet(itemInventoryMaxCellCount, inventory_Item_ImageArray);
     }
 
    
