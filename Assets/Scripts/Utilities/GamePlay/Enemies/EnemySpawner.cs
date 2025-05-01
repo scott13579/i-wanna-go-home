@@ -15,6 +15,8 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] int enemyPoolMaxNum = 10;
 
+    GameProgressDataManager currentGameProgressDataManager;
+
     void Awake()
     {
         EnemyLoad();
@@ -51,6 +53,7 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnEnemies(GameProgressDataManager gameProgressDataManager, int currentStage, Vector3 spawnRange)
     {
         Debug.Log($"Spawn enemies for stage {currentStage}");
+        currentGameProgressDataManager = gameProgressDataManager;
 
         DefaultEnemySet(currentStage);
         PlusEnemySet(gameProgressDataManager);
@@ -130,25 +133,10 @@ public class EnemySpawner : MonoBehaviour
 
         spawnEnemyNameList.Clear();
 
-        
-        if (stage == 1)
-        {
-            defaultEnemyDatas = new List<EnemyData>
-    {
-                DataManager.Instance.SoContainer.enemyData.FindEnemy(4001),
-                DataManager.Instance.SoContainer.enemyData.FindEnemy(4002)
-    };
-        }
+        defaultEnemyDatas = currentGameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList;
+    
 
-        else
-        {
-            defaultEnemyDatas = new List<EnemyData>
-    {
-                 DataManager.Instance.SoContainer.enemyData.FindEnemy(4002)
-    };
-        }
-
-        foreach(EnemyData enemyData in defaultEnemyDatas)
+        foreach (EnemyData enemyData in defaultEnemyDatas)
         {
             spawnEnemyNameList.Add(enemyData);
         }      

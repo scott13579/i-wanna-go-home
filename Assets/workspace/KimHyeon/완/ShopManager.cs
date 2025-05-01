@@ -238,7 +238,6 @@ public class ShopManager : MonoBehaviour
         inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
         placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
         default_EnemyDataSO = currentGameProgressDataManager.LoadToDefaultEnemyDataSO(); // 디폴트 적 배치
-        Debug.Log(default_EnemyDataSO.enemyList.Count);
     }
 
 
