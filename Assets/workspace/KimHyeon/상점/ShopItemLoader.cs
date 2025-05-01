@@ -39,6 +39,24 @@ public class ShopItemLoader
 {
     {1, 30f}, {2, 30f}, {3, 20f}, {4, 15f}, {5, 5f}   // 희귀도별 최고 상태 확률
 };
+
+
+    public static readonly float[,] rarityChances = new float[10, 5]
+{
+    {1f,   0f,   0f,   0f,   0f},   // Lv1
+    {1f,   0f,   0f,   0f,   0f},   // Lv2
+    {0.75f,0.25f,0f,   0f,   0f},   // Lv3
+    {0.55f,0.30f,0.15f,0f,   0f},   // Lv4
+    {0.45f,0.33f,0.20f,0.02f,0f},   // Lv5
+    {0.30f,0.40f,0.25f,0.05f,0f},   // Lv6
+    {0.19f,0.30f,0.40f,0.10f,0.01f},// Lv7
+    {0.17f,0.24f,0.32f,0.24f,0.03f},// Lv8
+    {0.15f,0.18f,0.25f,0.30f,0.12f},// Lv9
+    {0.05f,0.10f,0.20f,0.40f,0.25f} // Lv10
+};
+
+
+
     #endregion
 
     #region 아이템 & 무기 실제 등장 목록 로더
@@ -167,7 +185,7 @@ public class ShopItemLoader
     static (SourceType sourceType, int index) GetWeightedRandom_Enemy(List<(SourceType sourceType, int index, int rarity)> candidates, int shopLevel)
     {
         // 1. 상점 레벨별 희귀도 확률 계산
-        var finalProbability = CalculateInterpolatedProbabilityByShopLevel(shopLevel);
+        var finalProbability = GetProbabilityFromRarityTable(shopLevel);
 
 
         // 2. 후보에서 실제 존재하는 희귀도만 필터링하고 확률을 가중치로 사용
@@ -201,15 +219,17 @@ public class ShopItemLoader
         return (weightedCandidates[0].sourceType, weightedCandidates[0].index);
     }
 
-    private static Dictionary<int, float> CalculateInterpolatedProbabilityByShopLevel(int shopLevel)
+    private static Dictionary<int, float> GetProbabilityFromRarityTable(int shopLevel)
     {
-        // 예시: ShopLevel이 1~10이라면 0~1 범위로 정규화
-        float levelProgress = Mathf.Clamp01((shopLevel - minShopLevel) / (float)(maxShopLevel - minShopLevel));
-
         var result = new Dictionary<int, float>();
-        for (int rarity = minRarity; rarity <= maxRarity; rarity++)
+
+        int clampedLevel = Mathf.Clamp(shopLevel, 1, 10); // 1~10 제한
+        int levelIndex = clampedLevel - 1;
+
+        for (int rarity = 1; rarity <= 5; rarity++)
         {
-            result[rarity] = Mathf.Lerp(StartProbability_Enemy[rarity], EndProbability_Enemy[rarity], levelProgress);
+            float chance = rarityChances[levelIndex, rarity - 1];
+            result[rarity] = chance * 100f; // 기존 확률 방식에 맞게 %로 변환
         }
 
         return result;
@@ -217,7 +237,7 @@ public class ShopItemLoader
 
     private static void LogProbability_Enemy(int currentShopLevel, List<(SourceType sourceType, int index, int rarity)> candidates)
     {
-        var finalProbability = CalculateInterpolatedProbabilityByShopLevel(currentShopLevel);
+        var finalProbability = GetProbabilityFromRarityTable(currentShopLevel);
 
         string log = $"[Shop Level {currentShopLevel}] 확률 분포:";
 
@@ -300,3 +320,17 @@ public class ShopItemLoader
          } while (adjusted);
      }*/
 }
+
+//private static Dictionary<int, float> CalculateInterpolatedProbabilityByShopLevel(int shopLevel)
+//{
+//    // 예시: ShopLevel이 1~10이라면 0~1 범위로 정규화
+//    float levelProgress = Mathf.Clamp01((shopLevel - minShopLevel) / (float)(maxShopLevel - minShopLevel));
+
+//    var result = new Dictionary<int, float>();
+//    for (int rarity = minRarity; rarity <= maxRarity; rarity++)
+//    {
+//        result[rarity] = Mathf.Lerp(StartProbability_Enemy[rarity], EndProbability_Enemy[rarity], levelProgress);
+//    }
+
+//    return result;
+//}
