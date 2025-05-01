@@ -19,7 +19,7 @@ public class GameProgressDataManager
     CharacterDataSO dynamicCharacterDataSO;
     // 플레이어 정보는 접근하기 용이하게 할당
     CharacterData currentCharacterData;
-
+    
     #region 동적 데이터 : 인벤토리와 적 배치 SO (처음부터 게임 새로 시작 시 초기화)
     // 보유 아이템 데이터
 
@@ -295,8 +295,8 @@ public class GameProgressDataManager
         // 1) 레벨 클램프
         data.shopLevel = Mathf.Clamp(data.shopLevel, 1, 10);
 
-        // 2) 개수: 레벨1→2마리, 레벨10→6마리
-        int count = Mathf.RoundToInt(Mathf.Lerp(2, 6, (data.shopLevel - 1) / 9f));
+        // 2) 개수: 3
+        int count = 3;
 
         // 3) enemyDataList 가져오기
         List<EnemyData> enemyDataList = DataManager.Instance.SoContainer.enemyData.enemyList;
