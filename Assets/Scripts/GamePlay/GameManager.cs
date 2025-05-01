@@ -11,7 +11,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     CharacterSelectManager characterSelectManager;  // 최초 캐릭터 선택 객체 생성
-    GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
+    public GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
+    public synergyManager synergyManager; // 한 회차의 게임의 시너지를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
     DetailPopupManager detailPopupManager; // 상세 팝업을 관리할 객체
     int currentStage; // 현재 스테이지 관리
@@ -19,6 +20,22 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
+    
+    //레벨별 기물 출현 확률
+    public static readonly float[,] rarityChances = new float[10,5]
+    {
+        {1f,   0f,   0f,   0f,   0f},   // Lv1
+        {1f,   0f,   0f,   0f,   0f},   // Lv2
+        {0.75f,0.25f,0f,   0f,   0f},   // Lv3
+        {0.55f,0.30f,0.15f,0f,   0f},   // Lv4
+        {0.45f,0.33f,0.20f,0.02f,0f},   // Lv5
+        {0.30f,0.40f,0.25f,0.05f,0f},   // Lv6
+        {0.19f,0.30f,0.40f,0.10f,0.01f},// Lv7
+        {0.17f,0.24f,0.32f,0.24f,0.03f},// Lv8
+        {0.15f,0.18f,0.25f,0.30f,0.12f},// Lv9
+        {0.05f,0.10f,0.20f,0.40f,0.25f} // Lv10
+    };
+    
 
     #region 메인 타이틀 -> 게임 시작 초기화 (CharacterSelectManager 에서 최초 생성)
 
@@ -39,6 +56,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
+        synergyManager = new synergyManager();
+        synergyManager.synergyList = DataManager.Instance.SoContainer.synergyData;
 
         // 상세 팝업 관리자 객체 생성 
         detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");
@@ -122,6 +141,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         // TODO 게임 씬으로 이동(로딩 필요시 호출 시점 변경)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
+        
+        synergyManager.UpdateSynergies(gameProgressDataManager);
     }
 
 
@@ -159,6 +180,9 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         // 상점 매니저 생성
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
         shopManager.Init(gameProgressDataManager, UIManager.Instance.GetComponentFromPanel<ShopPanelController>(UIPanelType.ShopPanel), currentStage);
+
+        //스테이지에 기본으로 배치될 적 세팅
+        gameProgressDataManager.GetEnemiesForLevel();
         shopManager.ShopOpen(); // 상점 열기
     }
 
