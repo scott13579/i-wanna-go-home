@@ -36,6 +36,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] inventory_Weapon_ImageArray;
     [SerializeField] Image[] inventory_Enemy_ImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
+    [SerializeField] Image[] default_Enemy_ImageArray;
 
     // 아이템 스크롤 뷰 매니저
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
@@ -202,6 +203,11 @@ public class ShopPanelController : MonoBehaviour
             placed_Enemy_ImageArray,
             shopManager.GetPlacedList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
         ); // 적 배치 로드
+
+        UpdateInventoryImages(
+            default_Enemy_ImageArray,
+            shopManager.GetDefaultList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
+            ); // 디폴트 적 배치 로드
     }
 
     // 스크롤로 인한 로드

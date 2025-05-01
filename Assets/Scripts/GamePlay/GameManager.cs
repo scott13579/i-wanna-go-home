@@ -166,8 +166,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
         shopManager.Init(gameProgressDataManager, UIManager.Instance.GetComponentFromPanel<ShopPanelController>(UIPanelType.ShopPanel), currentStage);
 
-        //스테이지에 기본으로 배치될 적 세팅
-        gameProgressDataManager.GetEnemiesForLevel();
+        
         shopManager.ShopOpen(); // 상점 열기
     }
 
