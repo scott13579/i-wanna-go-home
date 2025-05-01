@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 
 public class GameStartPanelController : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class GameStartPanelController : MonoBehaviour
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button continueButton;
     [SerializeField] private Button backButton;
+    
 
     private void Start()
     {
@@ -31,8 +33,16 @@ public class GameStartPanelController : MonoBehaviour
     private void OnBackClicked()
     {
         gameObject.SetActive(false);
-        
-        //Todo: 카메라 시점 리셋.
+        MainSceneCameraController.Instance.MoveToInitialCameraPosition();
+        var mainMenu = FindObjectOfType<MainMenuButtonsController>();
+        if (mainMenu != null)
+        {
+            mainMenu.ShowMainMenuPanelFromRight();
+        }
+        else
+        {
+            Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
+        }
     }
     
 }

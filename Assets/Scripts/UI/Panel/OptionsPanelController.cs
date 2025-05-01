@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using DG.Tweening;
 
 public class OptionsPanelController : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class OptionsPanelController : MonoBehaviour
     private Color unselectedButtonColor = Color.white;
     private Color selectedTextColor = Color.white;
     private Color unselectedTextColor = new Color32(0x5D, 0x56, 0x6A, 0xFF); // #5D566A
+
 
     void OnEnable()
     {
@@ -65,6 +67,19 @@ public class OptionsPanelController : MonoBehaviour
     {
         gameObject.SetActive(false);
         HighlightButton(menuButtons[4]);
+        
+        // 카메라 포지션 처음으로 초기화
+        MainSceneCameraController.Instance.MoveToInitialCameraPosition();
+        var mainMenu = FindObjectOfType<MainMenuButtonsController>();
+        if (mainMenu != null)
+        {
+            mainMenu.ShowMainMenuPanelFromRight();
+        }
+        else
+        {
+            Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
+        }
+        
     }
 
     private void HighlightButton(Button selectedBtn)
