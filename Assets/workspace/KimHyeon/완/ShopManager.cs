@@ -191,9 +191,36 @@ public class ShopManager : MonoBehaviour
             }
         }
 
-        
+        // 보유 중 + 배치된 적 ID 목록 만들기 (각 ID별로 제거할 개수 세기)
+        var ownedEnemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
+        var placedEnemies = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList;
 
-        // 보유한 적 기물만큼 다시 빼기
+        Dictionary<int, int> removeCountDict = new();
+
+        void AddToRemoveDict(List<EnemyData> list)
+        {
+            foreach (var enemy in list)
+            {
+                if (removeCountDict.ContainsKey(enemy.ID))
+                    removeCountDict[enemy.ID]++;
+                else
+                    removeCountDict[enemy.ID] = 1;
+            }
+        }
+
+        AddToRemoveDict(ownedEnemies);
+        AddToRemoveDict(placedEnemies);
+
+        // 뒤에서부터 순회하며 ID별로 필요한 만큼만 제거
+        for (int i = enemyDatas_Limit.Count - 1; i >= 0; i--)
+        {
+            int id = enemyDatas_Limit[i].ID;
+            if (removeCountDict.TryGetValue(id, out int count) && count > 0)
+            {
+                enemyDatas_Limit.RemoveAt(i);
+                removeCountDict[id]--;
+            }
+        }
 
         // 로그 확인
         GetRemainEnemyInfo();

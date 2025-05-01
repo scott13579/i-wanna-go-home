@@ -51,7 +51,7 @@ public class GameProgressDataManager
         placedEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/PlacedEnemyDataSO");
 
         weaponFullValue = 6;
-        enemyFullValue = 10;
+        enemyFullValue = 9;
 
         // 다이나믹 SO 로드
         AllSOLoad();
