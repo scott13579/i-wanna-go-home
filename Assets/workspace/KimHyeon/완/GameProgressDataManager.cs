@@ -8,7 +8,7 @@ using UnityEngine;
 public class GameProgressData
 {
     public int coin = 0;
-    public int shopLevel = 10;
+    public int shopLevel = 1;
     public int stageDifficultyLevel = 0; // 승천 난이도 레벨
 }
 
