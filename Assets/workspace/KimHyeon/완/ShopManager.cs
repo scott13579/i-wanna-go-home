@@ -25,6 +25,7 @@ public class ShopManager : MonoBehaviour
     WeaponDataSO inventory_WeaponDataSO;
     EnemyDataSO inventory_EnemyDataSO;
     EnemyDataSO placed_EnemyDataSO;
+    EnemyDataSO default_EnemyDataSO;
 
     public int currentStage { get; set; }
 
@@ -52,6 +53,8 @@ public class ShopManager : MonoBehaviour
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
 
         selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
+
+        currentGameProgressDataManager.GetEnemiesForLevel(); // 디폴트 적 SO 등록
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
@@ -234,6 +237,7 @@ public class ShopManager : MonoBehaviour
         inventory_WeaponDataSO = currentGameProgressDataManager.LoadToInventoryWeaponSO(); // 무기 인벤토리
         inventory_EnemyDataSO = currentGameProgressDataManager.LoadToInventoryEnemySO(); // 적 인벤토리
         placed_EnemyDataSO = currentGameProgressDataManager.LoadToPlacedEnemySO(); // 적 배치        
+        default_EnemyDataSO = currentGameProgressDataManager.LoadToDefaultEnemyDataSO(); // 디폴트 적 배치
     }
 
 
@@ -334,6 +338,11 @@ public class ShopManager : MonoBehaviour
     public List<EnemyData> GetPlacedList_Enemy()
     {
         return placed_EnemyDataSO.enemyList;
+    }
+
+    public List<EnemyData> GetDefaultList_Enemy()
+    {
+        return default_EnemyDataSO.enemyList;
     }
     #endregion
 

@@ -53,7 +53,7 @@ public class GameProgressDataManager
         DefaultEnemyDataSO = Resources.Load<EnemyDataSO>("DynamicSO/DefaultEnemyDataSO");
 
         weaponFullValue = 6;
-        enemyFullValue = 9;
+        enemyFullValue = 10;
 
         // 다이나믹 SO 로드
         AllSOLoad();
