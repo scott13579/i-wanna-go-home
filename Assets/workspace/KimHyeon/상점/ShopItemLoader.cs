@@ -29,18 +29,8 @@ public class ShopItemLoader
 };
     #endregion
 
-    #region 적 희귀도 별 최저 최대 확률 설정
-    private static readonly Dictionary<int, float> StartProbability_Enemy = new()
-{
-    {1, 95f}, {2, 5f}, {3, 0f}, {4, 0f}, {5, 0f}   // 희귀도별 최저 상태 확률
-};
-
-    private static readonly Dictionary<int, float> EndProbability_Enemy = new()
-{
-    {1, 30f}, {2, 30f}, {3, 20f}, {4, 15f}, {5, 5f}   // 희귀도별 최고 상태 확률
-};
-
-
+    #region 적 희귀도 별 확률 설정
+   
     public static readonly float[,] rarityChances = new float[10, 5]
 {
     {1f,   0f,   0f,   0f,   0f},   // Lv1

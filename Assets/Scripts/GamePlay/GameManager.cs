@@ -22,19 +22,19 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
     
     //레벨별 기물 출현 확률
-    public static readonly float[,] rarityChances = new float[10,5]
-    {
-        {1f,   0f,   0f,   0f,   0f},   // Lv1
-        {1f,   0f,   0f,   0f,   0f},   // Lv2
-        {0.75f,0.25f,0f,   0f,   0f},   // Lv3
-        {0.55f,0.30f,0.15f,0f,   0f},   // Lv4
-        {0.45f,0.33f,0.20f,0.02f,0f},   // Lv5
-        {0.30f,0.40f,0.25f,0.05f,0f},   // Lv6
-        {0.19f,0.30f,0.40f,0.10f,0.01f},// Lv7
-        {0.17f,0.24f,0.32f,0.24f,0.03f},// Lv8
-        {0.15f,0.18f,0.25f,0.30f,0.12f},// Lv9
-        {0.05f,0.10f,0.20f,0.40f,0.25f} // Lv10
-    };
+    //public static readonly float[,] rarityChances = new float[10,5]
+    //{
+    //    {1f,   0f,   0f,   0f,   0f},   // Lv1
+    //    {1f,   0f,   0f,   0f,   0f},   // Lv2
+    //    {0.75f,0.25f,0f,   0f,   0f},   // Lv3
+    //    {0.55f,0.30f,0.15f,0f,   0f},   // Lv4
+    //    {0.45f,0.33f,0.20f,0.02f,0f},   // Lv5
+    //    {0.30f,0.40f,0.25f,0.05f,0f},   // Lv6
+    //    {0.19f,0.30f,0.40f,0.10f,0.01f},// Lv7
+    //    {0.17f,0.24f,0.32f,0.24f,0.03f},// Lv8
+    //    {0.15f,0.18f,0.25f,0.30f,0.12f},// Lv9
+    //    {0.05f,0.10f,0.20f,0.40f,0.25f} // Lv10
+    //};
     
 
     #region 메인 타이틀 -> 게임 시작 초기화 (CharacterSelectManager 에서 최초 생성)

@@ -328,7 +328,7 @@ public class GameProgressDataManager
             int pickedRarity = 5; // 기본값
             for (int r = 1; r <= 5; r++)
             {
-                cum += GameManager.rarityChances[data.shopLevel - 1, r - 1];
+                cum += ShopItemLoader.rarityChances[data.shopLevel - 1, r - 1];
                 if (roll < cum)
                 {
                     pickedRarity = r;
