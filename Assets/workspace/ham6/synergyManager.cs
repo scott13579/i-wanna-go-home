@@ -78,26 +78,7 @@ public class synergyManager
             if (best != null)
             {
                 ApplyEffect(best, unitCount);
-                activeSynergies.Add(best.Synergy_Name
-                                   + "(" + best.Synergy_Unit_Count + "단계)");
             }
-        }
-
-        // 5) 발동된 시너지 전체 출력
-        if (activeSynergies.Count > 0)
-        {
-            string outMsg = "=== 발동된 시너지 === ";
-            for (int i = 0; i < activeSynergies.Count; i++)
-            {
-                outMsg += activeSynergies[i];
-                if (i < activeSynergies.Count - 1)
-                    outMsg += ", ";
-            }
-            Debug.Log(outMsg);
-        }
-        else
-        {
-            Debug.Log("=== 발동된 시너지 없음 ===");
         }
     }
 
