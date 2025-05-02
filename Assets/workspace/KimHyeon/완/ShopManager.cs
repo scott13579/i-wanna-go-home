@@ -58,7 +58,7 @@ public class ShopManager : MonoBehaviour
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
-        this.shopPanelController.Init(this);
+        this.shopPanelController.Init(this, gameProgressDataManager);
     }
 
 

@@ -16,6 +16,7 @@ public class ShopPanelController : MonoBehaviour
     private bool isOpen = false;
 
     ShopManager shopManager;
+    GameProgressDataManager currentGameProgressDataManager;
     [SerializeField] Button nextStageButton;
 
     // 상점 매니저에서 로드된 SO들을 출력해주는 함수
@@ -67,9 +68,10 @@ public class ShopPanelController : MonoBehaviour
         return shop_Enemy_ImageArray.Length;
     }
 
-    public void Init(ShopManager shopManager)
+    public void Init(ShopManager shopManager, GameProgressDataManager gameProgressDataManager)
     {
         this.shopManager = shopManager;
+        currentGameProgressDataManager = gameProgressDataManager;
         nextStageButton.onClick.RemoveAllListeners();
         nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
 
@@ -281,7 +283,7 @@ public class ShopPanelController : MonoBehaviour
             if (dragZone != null)
                 dragZone.Init(this);
 
-            var dropZone = image.transform.parent.GetComponentInParent<DropZone>();
+            var dropZone = image.transform.parent.GetComponent<DropZone>();
             if (dropZone != null)
                 dropZone.Init(this);
         }
@@ -306,7 +308,7 @@ public class ShopPanelController : MonoBehaviour
 
         }
 
-        return (0, DragSourceType.Item);
+        return (0, DragSourceType.None);
     }
 
     public int GetItemInventorySOIndex(DragSourceType dragSourceType, Image image) // 아이템 인벤 실제 SO 참조할 인덱스 찾기
@@ -325,6 +327,11 @@ public class ShopPanelController : MonoBehaviour
         }
         return 0;
        
+    }
+
+    public GameProgressDataManager GetGameProgressDataManager()
+    {
+        return currentGameProgressDataManager;
     }
 
     #endregion

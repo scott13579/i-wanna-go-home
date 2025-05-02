@@ -104,6 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37e90a7bda3b31249a9eac1fb7313002, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sourceType: 2
+  this_Image: {fileID: 4569422919291677945}
 --- !u!1 &7883439856891324376
 GameObject:
   m_ObjectHideFlags: 0

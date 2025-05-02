@@ -23,13 +23,18 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        Debug.Log(dragContainer);
-        Debug.Log(this_Image);
         dragContainer.dragSprite = this_Image.sprite;
         (dragContainer.dragIndex, dragContainer.type) = shopPanelController.ImageToFindIndexAndType(sourceType, this_Image);
         dragContainer.soIndex = shopPanelController.GetItemInventorySOIndex(dragContainer.type, this_Image);
 
-        Debug.Log($"드래그 시작 셀 인덱스: {dragContainer.dragIndex}, 타입: {dragContainer.type}, SO 접근 인덱스: {dragContainer.soIndex}");
+        if(dragContainer.dragSprite != null)
+        {
+            Debug.Log(
+          $"드래그 시작 셀 인덱스: <color=cyan>{dragContainer.dragIndex}</color>, " +
+          $"타입: {dragContainer.type}, " +
+          $"SO 접근 인덱스: <color=cyan>{dragContainer.soIndex}</color>");
+        }
+      
 
     }
 
@@ -40,6 +45,9 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        Debug.Log("드래그 끝");
+        Debug.Log("드래그 끝, 드래그 컨테이너 초기화");
+        dragContainer.Reset();
     }
+
+
 }
