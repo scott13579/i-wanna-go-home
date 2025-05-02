@@ -9,7 +9,19 @@ public class synergyManager
     public SynergyDataSO synergyList;
 
     [Header("현재 배치된 몬스터 리스트")]
-    List<EnemyData> plusEnemyDatas = new List<EnemyData>();
+    List<EnemyData> plusEnemyDatas = new ();
+    
+    private Dictionary<string, ISynergyEffect> synergyEffects = new();
+    public List<SynergyData> activeSynergies = new ();
+
+    private List<ISynergyEffect> activeEffects = new();
+    
+    
+    public void Initialize()
+    {
+        synergyEffects["인사팀"] = new AttentionSeekerSynergyEffect();
+        // 더 추가 가능
+    }
 
     // Synergy_Name → 유니크 유닛 수
     private Dictionary<string,int> _counts = new Dictionary<string,int>();
@@ -39,6 +51,7 @@ public class synergyManager
             if (!seenIds.Add(e.ID)) 
                 continue;
             
+            //TODO:오류발생중
             if (_counts.ContainsKey(e.Enemy_Trait))
                 _counts[e.Enemy_Trait]++;
             if (_counts.ContainsKey(e.Enemy_Type))
@@ -52,8 +65,10 @@ public class synergyManager
             Debug.Log(kv.Key + ": " + kv.Value + "개");
         }
 
-        // 4) 각 키별로 적용할 최상위 단계 찾기
-        var activeSynergies = new List<string>();
+        //시너지 적용전 초기화
+        ClearAllEffects();
+        activeSynergies.Clear();
+        // 4) 각 키별로 적용할 최상위 단계 찾고 시너지 적용
         foreach (KeyValuePair<string,int> kv in _counts)
         {
             string key = kv.Key;
@@ -77,19 +92,47 @@ public class synergyManager
             // 적용할 단계가 있으면 효과 호출 및 리스트에 추가
             if (best != null)
             {
-                ApplyEffect(best, unitCount);
+                activeSynergies.Add(best);
             }
         }
-    }
 
-    void ApplyEffect(SynergyData syn, int unitCount)
+        LogActiveSynergies();
+
+    }
+    
+    public void LogActiveSynergies()
     {
-        Debug.Log(
-            $"[SYNERGY] {syn.Synergy_Name}({syn.Synergy_Unit_Count}단계) 발동!\n" +
-            $"- 유닛 수: {unitCount}\n" +
-            $"- 적에게: {syn.Synergy_Effect_On_Enemy}\n" +
-            $"- 플레이어에게: {syn.Synergy_Effect_On_Player}"
-        );
-        // TODO: 실제 게임 로직에 effect 파싱/적용
+        if (activeSynergies == null || activeSynergies.Count == 0)
+        {
+            Debug.Log("🔍 현재 발동 중인 시너지가 없습니다.");
+            return;
+        }
+
+        Debug.Log("=== 🔥 현재 발동 중인 시너지 목록 ===");
+
+        foreach (var synergy in activeSynergies)
+        {
+            Debug.Log($"🧩 시너지 이름: {synergy.Synergy_Name} | " +
+                      $"유닛 수: {synergy.Synergy_Unit_Count} | " +
+                      $"적 효과: {synergy.Synergy_Effect_On_Enemy} | " +
+                      $"플레이어 효과: {synergy.Synergy_Effect_On_Player}");
+        }
+
+        Debug.Log("======================================");
+    }
+    
+    public bool TryGetSynergyEffect(string synergyName, out ISynergyEffect effect)
+    {
+        return synergyEffects.TryGetValue(synergyName, out effect);
+    }
+    
+    public void ClearAllEffects()
+    {
+        foreach (var effect in activeEffects)
+        {
+            effect.Clear();
+        }
+
+        activeEffects.Clear();
     }
 }
