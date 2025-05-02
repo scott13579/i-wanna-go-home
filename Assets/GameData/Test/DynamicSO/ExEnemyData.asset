@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3de5d07c54fe4fd991adda16423c3f57, type: 3}
+  m_Name: ExEnemyData
+  m_EditorClassIdentifier: 
+  enemyList:
+  - ID: 102
+    Enemy_Name: "Enemy \uD14C\uC2A4\uD2B8"
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 0
+    Enemy_Price: 0
+    Enemy_Type: 
+    Enemy_Trait: 
+    Enemy_Effect: 0
+    Enemy_Health: 0
+    Enemy_Move_Speed: 0
+    Enemy_Attack_Power: 0
+    Enemy_Respawn_Interval: 0
+    Enemy_Gold_Drop: 0
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 

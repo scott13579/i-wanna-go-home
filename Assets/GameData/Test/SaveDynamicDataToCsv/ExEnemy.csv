@@ -1,0 +1,3 @@
+ID,Enemy_Name,Enemy_Info,Enemy_Rarity,Enemy_Price,Enemy_Type,Enemy_Trait,Enemy_Effect,Enemy_Health,Enemy_Move_Speed,Enemy_Attack_Power,Enemy_Respawn_Interval,Enemy_Gold_Drop,Enemy_Two_Star_Effect,Enemy_Three_Star_Effect
+3001,A,,1,1,인사팀,관종,False,5,3,1,1,1,,
+3009,I,,4,4,법무팀,관종,False,13,10,20,1,4,,
