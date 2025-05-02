@@ -6,7 +6,7 @@ public static class IntroSceneLoader
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void LoadIntroScene()
     {
-        UIManager.Instance.SetContext();
+        // UIManager.Instance.SetContext();
         SceneManager.LoadScene("Intro Scene");
     }
 }

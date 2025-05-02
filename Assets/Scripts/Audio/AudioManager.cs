@@ -1,57 +1,68 @@
-// using System.Collections;
-// using System.Collections.Generic;
-// using UnityEngine;
-// using UnityEngine.Audio;
-//
-// public class AudioManager : PersistentMonoSingleton<AudioManager> {
-//     public const string testBGM = "TestBGM";
-//     public const string testSFX = "TestSFX";
-//
-//     private static AudioMixer mixer;
-//     private static BackgroundSound bgmPlayer;
-//     private static GameObject root;
-//     private static SFXPlayer sfxPlayer;
-//
-//     static AudioManager() {
-//         root = new GameObject("SoundManagerRoot");
-//
-//         mixer = root.AddComponent<AudioMixer>();
-//         bgmPlayer = root.AddComponent<BackgroundSound>();
-//         bgmPlayer.Init(mixer); // AudioMixer 연결
-//
-//         sfxPlayer = root.AddComponent<SFXPlayer>();
-//         sfxPlayer.Init(mixer);
-//     }
-//
-//
-//     // BGM
-//     public static void PlayBGM(string clipName) {
-//         bgmPlayer.Play(clipName);
-//     }
-//
-//     public static void StopBGM(float fadeTime = 1f) {   
-//         bgmPlayer.Stop();
-//     }
-//
-//     // SFX
-//     public static void PlaySFX(string clipName, float fadeTime = 1f) {
-//         AudioClip clip = Resources.Load<AudioClip>($"Audio/SFX/{clipName}");
-//         if (clip == null) {
-//             Debug.LogWarning($"SFX Clip not found: {clipName}");
-//             return;
-//         }
-//
-//         sfxPlayer.PlaySFX(clip);
-//     }
-//
-//     // 볼륨 조절
-//     public static void SetBGMVolume(float value) {
-//         mixer.SetBGMVolume(value);
-//     }
-//
-//     public static void SetSFXVolume(float value) {
-//         mixer.SetSFXVolume(value);
-//     }
-//
-//
-// }
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Audio;
+using Managers.Settings;
+
+public class AudioManager : PersistentMonoSingleton<AudioManager>
+{
+    [SerializeField] private AudioMixer mixer;
+    [SerializeField] private BackgroundSound bgmPlayer;
+    [SerializeField] private SFXPlayer sfxPlayer;
+
+    private Dictionary<AudioClipType, AudioClip> sfxClips = new();
+    private AudioSettings audioSettings;
+
+    public void Init(AudioSettings settings)
+    {
+        audioSettings = settings;
+
+        LoadSFXClips();
+        ApplySettings(settings);
+
+        settings.OnSettingsChanged += ApplySettings;
+
+        sfxPlayer.Init(mixer);
+    }
+
+    private void ApplySettings(AudioSettings settings)
+    {
+        float bgm = settings.BGMVolume;
+        float sfx = settings.SFXVolume;
+
+        mixer.SetBGMVolume(bgm);
+        mixer.SetSFXVolume(sfx);
+        AudioListener.volume = settings.MasterVolume;
+    }
+
+    private void LoadSFXClips()
+    {
+        LoadClip(AudioClipType.CharacterHit, "Character/Hit");
+        LoadClip(AudioClipType.CharacterDeath, "Character/Death");
+        LoadClip(AudioClipType.WeaponAttack, "Weapon/Attack");
+        LoadClip(AudioClipType.EnemyAttack, "Enemy/Attack");
+        LoadClip(AudioClipType.EnemyHit, "Enemy/Hit");
+        LoadClip(AudioClipType.EnemyDeath, "Enemy/Death");
+        LoadClip(AudioClipType.ItemPickup, "Item/Pickup");
+        LoadClip(AudioClipType.CoinPickup, "Item/CoinPickup");
+    }
+
+    private void LoadClip(AudioClipType type, string path)
+    {
+        var clip = Resources.Load<AudioClip>($"Audio/SFX/{path}");
+        if (clip != null)
+            sfxClips[type] = clip;
+        else
+            Debug.LogWarning($"[AudioManager] AudioClip not found: {type} (path: Audio/SFX/{path})");
+    }
+
+    public void PlayBGM(string clipName) => bgmPlayer.Play(clipName);
+    public void StopBGM() => bgmPlayer.Stop();
+
+    public void PlaySFX(AudioClipType clipType)
+    {
+        if (sfxClips.TryGetValue(clipType, out var clip))
+            sfxPlayer.PlaySFX(clip);
+        else
+            Debug.LogWarning($"[AudioManager] SFX Clip not loaded for: {clipType}");
+    }
+}

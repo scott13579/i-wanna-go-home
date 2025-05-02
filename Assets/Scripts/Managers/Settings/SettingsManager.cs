@@ -8,8 +8,6 @@ namespace Managers.Settings {
         private SettingsData settingsData;
         public SettingsData Settings => settingsData;
 
-        private AudioSettings audioSettings;
-        public AudioSettings AudioSettings => audioSettings;
 
         private GraphicsSettingsController graphicsController;
         public GraphicsSettingsController GraphicsController => graphicsController;
@@ -33,8 +31,6 @@ namespace Managers.Settings {
 
             bgmPlayer.Init(mixer);
             sfxPlayer.Init(mixer);
-
-            audioSettings = new AudioSettings(mixer, bgmPlayer, sfxPlayer);
         }
 
         private void InitGraphicsSettings() {
@@ -44,10 +40,6 @@ namespace Managers.Settings {
 
         private void ApplySettings() {
             // Audio
-            AudioListener.volume = settingsData.soundSettings.masterVolume;
-            audioSettings.SetBGMVolume(settingsData.soundSettings.bgmVolume);
-            audioSettings.SetSFXVolume(settingsData.soundSettings.sfxVolume);
-            audioSettings.ApplyMuteSetting(settingsData.soundSettings.muteAll);
 
             // Graphics는 controller에서 ApplyAll로 처리
         }
@@ -57,7 +49,6 @@ namespace Managers.Settings {
         }
 
         public void SetMasterVolume(float volume) {
-            settingsData.soundSettings.masterVolume = volume;
             AudioListener.volume = volume;
             SaveSettings();
         }

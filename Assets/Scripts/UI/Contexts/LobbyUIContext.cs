@@ -14,10 +14,10 @@ public class LobbyUIContext : IUIPanelProvider {
     public Dictionary<UIPanelType, UIElementInfo> GetPanelDefinitions() =>
         new()
         {
-            {
-                UIPanelType.MainPanel,
-                new UIElementInfo("Prefabs/Main/Main Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
-            },
+            // {
+            //     UIPanelType.MainPanel,
+            //     new UIElementInfo("Prefabs/Main/Main Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+            // },
             {
                 UIPanelType.MainMenuPanel,
                 new UIElementInfo("Prefabs/Main/Main Menu Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)

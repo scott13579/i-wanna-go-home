@@ -6,7 +6,7 @@ namespace Managers.Settings
     [Serializable]
     public class SettingsData
     {
-        public SoundSettings soundSettings = new SoundSettings();
+        public AudioSettings audioSettings = new AudioSettings();
         public GraphicsSettings graphicsSettings = new GraphicsSettings();
         public GameplaySettings gameplaySettings = new GameplaySettings();
         public UISettings uiSettings = new UISettings();
