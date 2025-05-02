@@ -38,7 +38,8 @@ public class StageManager : MonoSingleton<StageManager>
         // 스테이지 생성
         StageInit();
 
-
+        //카메라에 플레이를 넣는다.
+        
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
         enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage, enemySpawnRangeValue);

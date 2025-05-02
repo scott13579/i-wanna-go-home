@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,8 @@ public class EnemyState : MonoBehaviour
     private Enemy _enemy;
     Material material;
     private GameObject dropMoney;
+    
+    public event Action<GameObject> OnDeath;
     
     private void Awake()
     {
@@ -31,6 +34,7 @@ public class EnemyState : MonoBehaviour
     public void Dead()
     {
         material.color = Color.white;
+        OnDeath?.Invoke(gameObject);
         _enemy.OnDespawn();
         
         DropItem();
