@@ -12,7 +12,7 @@ public class CameraHandler : MonoBehaviour {
     private void LateUpdate() {
         var strategy = cameraManager.GetCurrentStrategy();
         if (strategy != null) {
-            strategy.UpdateCamera(transform, cameraManager.GetTarget());
+            strategy.UpdateCamera(transform);
         }
     }
 }

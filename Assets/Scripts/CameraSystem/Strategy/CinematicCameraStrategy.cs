@@ -8,14 +8,14 @@ public class CinematicCameraStrategy : CameraStrategy {
     public float rotateSpeed = 5f; // 회전 속도
 
     public List<Transform> pathList = new(); // 외부에서 설정 또는 스크립트에서 설정 가능
-    public void SetPath(List<Transform> path) => pathList = path;
+    internal void SetPath(List<Transform> path) => pathList = path;
 
     private int currentIndex = 0; // 현재 타겟 인덱스
     private Transform currentTarget; // 현재 타겟
     
     public System.Action OnPathFinished; // 콜백 등록
 
-    public override void UpdateCamera(Transform cameraTransform, Transform unusedTarget) {
+    public override void UpdateCamera(Transform cameraTransform) {
         if (pathList.Count == 0 || currentIndex >= pathList.Count) return;
         // 이동 시작을 위한 초기화 (최초 1번만)
         currentTarget = pathList[currentIndex];

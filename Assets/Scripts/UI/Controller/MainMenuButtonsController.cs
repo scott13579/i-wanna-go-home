@@ -111,7 +111,7 @@ public class MainMenuButtonsController : MonoBehaviour {
         strategy.SetPath(MainSceneCameraController.Instance.GameStartPath);
         strategy.OnPathFinished = OnNewGameClicked;
 
-        CameraManager.Instance.SetStrategy(strategy);
+        CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
 
     private void OnOptionsClickedWithCamera() {
@@ -119,7 +119,7 @@ public class MainMenuButtonsController : MonoBehaviour {
         strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
         strategy.OnPathFinished = OnOptionsClicked;
 
-        CameraManager.Instance.SetStrategy(strategy);
+        CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
 
 
@@ -128,7 +128,7 @@ public class MainMenuButtonsController : MonoBehaviour {
         strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
         strategy.OnPathFinished = OnMyClicked;
 
-        CameraManager.Instance.SetStrategy(strategy);
+        CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
 
     private void OnMainShopClickedWithCamera() {
@@ -136,7 +136,7 @@ public class MainMenuButtonsController : MonoBehaviour {
         strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
         strategy.OnPathFinished = OnMainShopClicked;
 
-        CameraManager.Instance.SetStrategy(strategy);
+        CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
     
     private void HideMainMenuPanelToLeft()
