@@ -185,7 +185,22 @@ public class GameProgressDataManager
                 Item_Effect = itemData.Item_Effect
             };
 
-            inventoryItemDataSO.itemList.Add(cloneData);
+            // ID == 0인 빈칸 찾아서 덮어쓰기
+            bool inserted = false;
+            for (int i = 0; i < inventoryItemDataSO.itemList.Count; i++)
+            {
+                if (inventoryItemDataSO.itemList[i].ID == 0)
+                {
+                    inventoryItemDataSO.itemList[i] = cloneData;
+                    inserted = true;
+                    break;
+                }
+            }
+
+            if (!inserted)
+            {
+                inventoryItemDataSO.itemList.Add(cloneData);
+            }
         }
     }
     
@@ -208,7 +223,21 @@ public class GameProgressDataManager
             Weapon_Effect = weaponData.Weapon_Effect
         };
 
-        inventoryWeaponDataSO.weaponList.Add(cloneData);
+        bool inserted = false;
+        for (int i = 0; i < inventoryWeaponDataSO.weaponList.Count; i++)
+        {
+            if (inventoryWeaponDataSO.weaponList[i].ID == 0)
+            {
+                inventoryWeaponDataSO.weaponList[i] = cloneData;
+                inserted = true;
+                break;
+            }
+        }
+
+        if (!inserted)
+        {
+            inventoryWeaponDataSO.weaponList.Add(cloneData);
+        }
     }
 
     public void EnemyCreate_In_Inventory(EnemyData enemyData)
@@ -233,7 +262,21 @@ public class GameProgressDataManager
             Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
         };
 
-        inventoryEnemyDataSO.enemyList.Add(cloneData);
+        bool inserted = false;
+        for (int i = 0; i < inventoryEnemyDataSO.enemyList.Count; i++)
+        {
+            if (inventoryEnemyDataSO.enemyList[i].ID == 0)
+            {
+                inventoryEnemyDataSO.enemyList[i] = cloneData;
+                inserted = true;
+                break;
+            }
+        }
+
+        if (!inserted)
+        {
+            inventoryEnemyDataSO.enemyList.Add(cloneData);
+        }
     }
 
     public void EnemyCreate_In_BattlePlaced(EnemyData enemyData)
@@ -258,8 +301,23 @@ public class GameProgressDataManager
             Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
         };
 
-        placedEnemyDataSO.enemyList.Add(cloneData);
+        bool inserted = false;
+        for (int i = 0; i < placedEnemyDataSO.enemyList.Count; i++)
+        {
+            if (placedEnemyDataSO.enemyList[i].ID == 0)
+            {
+                placedEnemyDataSO.enemyList[i] = cloneData;
+                inserted = true;
+                break;
+            }
+        }
+
+        if (!inserted)
+        {
+            placedEnemyDataSO.enemyList.Add(cloneData);
+        }
     }
+
     public void EnemyCreate_In_DefaultEnemy(EnemyData enemyData)
     {
         // 적을 전용 적 배치공간 SO에 추가
@@ -456,12 +514,24 @@ public class GameProgressDataManager
 
     public bool InventoryFullCheck_Weapon()
     {
-        return weaponFullValue <= inventoryWeaponDataSO.weaponList.Count;
+        int filledCount = 0;
+        foreach (var weapon in inventoryWeaponDataSO.weaponList)
+        {
+            if (weapon.ID != 0)
+                filledCount++;
+        }
+        return filledCount >= weaponFullValue;
     }
 
     public bool InventoryFullCheck_Enemy()
     {
-        return enemyFullValue <= inventoryEnemyDataSO.enemyList.Count;
+        int filledCount = 0;
+        foreach (var enemy in inventoryEnemyDataSO.enemyList)
+        {
+            if (enemy.ID != 0)
+                filledCount++;
+        }
+        return filledCount >= enemyFullValue;
     }
 
     #endregion
