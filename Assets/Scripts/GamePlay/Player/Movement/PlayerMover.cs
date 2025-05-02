@@ -81,7 +81,7 @@ public class PlayerMover : MonoBehaviour
             inputDir = inputDir.normalized;
 
             // 목표 위치 계산 및 부드럽게 이동
-            Vector3 move = inputDir * movementConfig.moveSpeed * Time.fixedDeltaTime;
+            Vector3 move = inputDir * Character_Move_Speed * Time.fixedDeltaTime;
             rb.MovePosition(rb.position + move);
             
             transform.LookAt(transform.position + move);
