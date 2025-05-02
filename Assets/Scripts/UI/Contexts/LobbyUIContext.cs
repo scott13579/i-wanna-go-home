@@ -2,7 +2,7 @@
 
 public class LobbyUIContext : IUIPanelProvider {
     public static readonly UIPanelType[] SupportedPanels = {
-        UIPanelType.MainPanel,
+        // UIPanelType.MainPanel,
         UIPanelType.MainMenuPanel,
         UIPanelType.OptionsPanel,
         UIPanelType.MyPanel,
