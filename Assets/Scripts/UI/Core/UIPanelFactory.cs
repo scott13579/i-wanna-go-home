@@ -1,40 +1,52 @@
 ﻿using UnityEngine;
+using Managers.Settings;
 
 public static class UIPanelFactory
 {
     public static GameObject Create(UIElementInfo elementInfo, Transform root)
     {
-        // prefabPath로 프리팹 로드
+        // 프리팹 로드
         var prefab = Resources.Load<GameObject>(elementInfo.prefabPath);
         if (prefab == null)
         {
-            Debug.LogError($"Failed to load prefab at path: {elementInfo.prefabPath}");
+            Debug.LogError($"[UIPanelFactory] Failed to load prefab at path: {elementInfo.prefabPath}");
             return null;
         }
 
-        // parentPath로 부모 위치 찾기
+        // 부모 설정
         Transform parentTransform = root;
         if (!string.IsNullOrEmpty(elementInfo.parentPath))
         {
             var found = root.Find(elementInfo.parentPath);
             if (found == null)
             {
-                Debug.LogError($"Parent path '{elementInfo.parentPath}' not found under root.");
+                Debug.LogError($"[UIPanelFactory] Parent path '{elementInfo.parentPath}' not found under root.");
                 return null;
             }
             parentTransform = found;
         }
 
-        // prefab을 parentTransform 아래에 인스턴스화
+        // 프리팹 인스턴스화
         var instance = Object.Instantiate(prefab, parentTransform);
 
-        // 🔹 위치 적용 (AnchorPreset + Offset 기반)
+        // AnchorPreset 적용
         var rt = instance.GetComponent<RectTransform>();
         if (rt != null)
             UIPositionUtil.ApplyUIElementInfo(rt, elementInfo);
 
-        // prefab을 parentTransform 아래에 인스턴스화
-        
+        // ✅ ContentRoot에만 scale 적용
+        float scale = SettingsManager.Instance.Settings.uiSettings.uiScale;
+        var contentRoot = instance.transform.Find("ContentRoot");
+        if (contentRoot != null)
+        {
+            contentRoot.localScale = Vector3.one * Mathf.Clamp(scale, 0.5f, 2.0f);
+            Debug.Log($"[UIPanelFactory] Applied uiScale={scale} to ContentRoot of {elementInfo.prefabPath}");
+        }
+        else
+        {
+            Debug.LogWarning($"[UIPanelFactory] ContentRoot not found in {elementInfo.prefabPath}");
+        }
+
         return instance;
     }
 }

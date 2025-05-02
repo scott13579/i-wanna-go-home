@@ -49,7 +49,8 @@ namespace Managers.Settings {
             audioSettings.SetSFXVolume(settingsData.soundSettings.sfxVolume);
             audioSettings.ApplyMuteSetting(settingsData.soundSettings.muteAll);
 
-            // Graphics는 controller에서 ApplyAll로 처리
+            // Graphics
+            graphicsController.ApplyAll();
         }
 
         public void SaveSettings() {

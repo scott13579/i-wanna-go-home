@@ -23,7 +23,7 @@ public class GameInputHandler : MonoBehaviour
         }
 
         // A키 → GameEndScene 로딩 (로딩 씬 경유)
-        if (Input.GetKeyDown(KeyCode.A))
+        if (Input.GetKeyDown(KeyCode.L))
         {
             SceneTransitionData.NextScene = "End Scene";
             SceneManager.LoadScene("Loading Scene");
