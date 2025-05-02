@@ -472,11 +472,7 @@ public class ShopManager : MonoBehaviour
 
     #endregion
 
-    #region 상점 구매 로직
-
-    
-
-    #endregion
+   
 
 
     #region 드래그 & 드랍
