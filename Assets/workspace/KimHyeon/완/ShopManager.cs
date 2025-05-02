@@ -445,7 +445,7 @@ public class ShopManager : MonoBehaviour
 
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-        EnemyBuy(enemyData, index, selectedShowEnemysList[index].index);
+        EnemyBuy(enemyData, index);
     }
 
     // 실제 구매 동작
@@ -461,11 +461,13 @@ public class ShopManager : MonoBehaviour
         selectedShowItemsList.RemoveAt(index);
     }
 
-    public void EnemyBuy(EnemyData enemyData, int index, int remainEnemyindex)
+    public void EnemyBuy(EnemyData enemyData, int index)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
+
+        enemyDatas_Limit.RemoveAt(selectedShowEnemysList[index].index);
+
         selectedShowEnemysList.RemoveAt(index);
-        enemyDatas_Limit.RemoveAt(remainEnemyindex);
         GetRemainEnemyInfo();
     }
 
