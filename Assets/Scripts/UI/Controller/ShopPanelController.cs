@@ -104,23 +104,15 @@ public class ShopPanelController : MonoBehaviour
     // Shop 아이템 이름과 이미지를 업데이트하는 공통 메서드
     private void UpdateShopItemDisplay(List<(ShopManager.SourceType sourceType, int index)> items)
     {
+
         for (int i = 0; i < shop_Item_ImageArray.Length; i++)
         {
             if (i < items.Count)
             {
-                var item = items[i];
-                if (item.sourceType == ShopManager.SourceType.None || item.index == -1)
-                {
-                    // 빈 칸으로 출력
-                    shop_ItemNameTextArray[i].text = null;
-                    shopManager.ImageHide(shop_Item_ImageArray[i]);
-                    continue;
-                }
-
-                switch (item.sourceType)
+                switch (items[i].sourceType)
                 {
                     case ShopManager.SourceType.Item:
-                        ItemData itemData = shopManager.GetShowItemData(item.index);
+                        ItemData itemData = shopManager.GetShowItemData(items[i].index);
                         Debug.Log($"로드된 아이템 ID: {itemData.ID}");
 
                         shop_ItemNameTextArray[i].text = itemData.Item_Name;
@@ -128,7 +120,7 @@ public class ShopPanelController : MonoBehaviour
                         break;
 
                     case ShopManager.SourceType.Weapon:
-                        WeaponData weaponData = shopManager.GetShowWeaponData(item.index);
+                        WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
                         Debug.Log($"로드된 무기 ID: {weaponData.ID}");
 
                         shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
@@ -142,50 +134,14 @@ public class ShopPanelController : MonoBehaviour
 
                 shopManager.ImageShow(shop_Item_ImageArray[i]);
             }
+
             else
             {
-                // 범위 초과한 나머지 칸은 무조건 비우기
+                // 칸 비우기
                 shop_ItemNameTextArray[i].text = null;
                 shopManager.ImageHide(shop_Item_ImageArray[i]);
             }
         }
-        //for (int i = 0; i < shop_Item_ImageArray.Length; i++)
-        //{
-        //    if (i < items.Count)
-        //    {
-        //        switch (items[i].sourceType)
-        //        {
-        //            case ShopManager.SourceType.Item:
-        //                ItemData itemData = shopManager.GetShowItemData(items[i].index);
-        //                Debug.Log($"로드된 아이템 ID: {itemData.ID}");
-
-        //                shop_ItemNameTextArray[i].text = itemData.Item_Name;
-        //                shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Item, itemData.ID);
-        //                break;
-
-        //            case ShopManager.SourceType.Weapon:
-        //                WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
-        //                Debug.Log($"로드된 무기 ID: {weaponData.ID}");
-
-        //                shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
-        //                shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Weapon, weaponData.ID);
-        //                break;
-
-        //            default:
-        //                Debug.LogWarning("알 수 없는 소스 타입입니다.");
-        //                break;
-        //        }
-
-        //        shopManager.ImageShow(shop_Item_ImageArray[i]);
-        //    }
-
-        //    else
-        //    {
-        //        // 칸 비우기
-        //        shop_ItemNameTextArray[i].text = null;
-        //        shopManager.ImageHide(shop_Item_ImageArray[i]);             
-        //    }
-        //}
     }
 
     // 적 이름을 업데이트하는 메서드
@@ -196,15 +152,9 @@ public class ShopPanelController : MonoBehaviour
             if (i < enemies.Count)
             {
                 var enemy = enemies[i];
-                if (enemy.sourceType == ShopManager.SourceType.None || enemy.index == -1)
-                {
-                    // 빈 칸으로 출력
-                    shop_EnemyNameTextArray[i].text = null;
-                    shopManager.ImageHide(shop_Enemy_ImageArray[i]);
-                    continue;
-                }
 
                 var enemyData = shopManager.GetShowEnemyData(enemy.index);
+
                 Debug.Log($"로드된 적 ID: {enemyData.ID}");
 
                 shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
@@ -212,35 +162,14 @@ public class ShopPanelController : MonoBehaviour
 
                 shopManager.ImageShow(shop_Enemy_ImageArray[i]);
             }
+
             else
             {
+                // 칸 비우기
                 shop_EnemyNameTextArray[i].text = null;
                 shopManager.ImageHide(shop_Enemy_ImageArray[i]);
             }
         }
-        //for (int i = 0; i < shop_Enemy_ImageArray.Length; i++)
-        //{
-        //    if (i < enemies.Count)
-        //    {
-        //        var enemy = enemies[i];
-
-        //        var enemyData = shopManager.GetShowEnemyData(enemy.index);
-
-        //        Debug.Log($"로드된 적 ID: {enemyData.ID}");
-
-        //        shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
-        //        shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
-
-        //        shopManager.ImageShow(shop_Enemy_ImageArray[i]);
-        //    }
-
-        //    else
-        //    {
-        //        // 칸 비우기
-        //        shop_EnemyNameTextArray[i].text = null;
-        //        shopManager.ImageHide(shop_Enemy_ImageArray[i]);
-        //    }
-        //}
     }
 
 

@@ -20,7 +20,6 @@ public class ShopManager : MonoBehaviour
     public List<(SourceType sourceType, int index)> selectedShowItemsList;
     public List<(SourceType sourceType, int index)> selectedShowEnemysList;
     // 판매 패널 빈슬롯 용도
-    static readonly (SourceType sourceType, int index) EmptySlot = (SourceType.None, -1);
 
     [Header("동적 SO 참조용")]
     ItemDataSO inventory_ItemDataSO;
@@ -108,7 +107,7 @@ public class ShopManager : MonoBehaviour
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
 
     // public enum ShopDataType { Item, Enemy } // 패널 선택용
-    public enum SourceType { None, Item, Weapon, Enemy } // 저장 타입 구분용
+    public enum SourceType {  Item, Weapon, Enemy } // 저장 타입 구분용
     
 
 
@@ -453,19 +452,19 @@ public class ShopManager : MonoBehaviour
     public void ItemBuy(ItemData itemData, int index)
     {
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
-        selectedShowItemsList[index] = EmptySlot;
+        selectedShowItemsList.RemoveAt(index);
     }
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
-        selectedShowItemsList[index] = EmptySlot;
+        selectedShowItemsList.RemoveAt(index);
     }
 
     public void EnemyBuy(EnemyData enemyData, int index, int remainEnemyindex)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
-        selectedShowEnemysList[index] = EmptySlot;
+        selectedShowEnemysList.RemoveAt(index);
         enemyDatas_Limit.RemoveAt(remainEnemyindex);
         GetRemainEnemyInfo();
     }
