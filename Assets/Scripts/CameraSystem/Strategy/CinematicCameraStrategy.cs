@@ -4,8 +4,6 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "CameraStrategies/CinematicCamera")]
 public class CinematicCameraStrategy : CameraStrategy {
-    public float moveSpeed = 10f; // 이동 속도
-    public float rotateSpeed = 5f; // 회전 속도
 
     public List<Transform> pathList = new(); // 외부에서 설정 또는 스크립트에서 설정 가능
     internal void SetPath(List<Transform> path) => pathList = path;
@@ -21,8 +19,9 @@ public class CinematicCameraStrategy : CameraStrategy {
         currentTarget = pathList[currentIndex];
 
         // 카메라 이동
-        cameraTransform.position = Vector3.Lerp(cameraTransform.position, currentTarget.position, Time.deltaTime * moveSpeed);
-        cameraTransform.rotation = Quaternion.Slerp(cameraTransform.rotation, currentTarget.rotation, Time.deltaTime * rotateSpeed);
+        cameraTransform.position =
+            Vector3.Lerp(cameraTransform.position, currentTarget.position, Time.deltaTime * CameraManager.Instance.MoveSpeed);
+        cameraTransform.rotation = Quaternion.Slerp(cameraTransform.rotation, currentTarget.rotation, Time.deltaTime * CameraManager.Instance.RotateSpeed);
 
         // 타겟에 도달하면 이동을 멈추고, 마지막 지점에서는 더 이상 이동하지 않음
         if (HasReachedTarget(cameraTransform)) {
