@@ -14,6 +14,8 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     [SerializeField] ShopManager.SourceType sourceType;
     [SerializeField] Image this_Image;
 
+    [SerializeField] private int targetIndex;
+
     GameObject dragObject; // 드래그 중 생성된 오브젝트를 저장
 
     public void Init(ShopPanelController shopPanelController)
@@ -24,6 +26,22 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        // 이미지가 유효한지 확인
+        if (this_Image == null || this_Image.sprite == null)
+        {
+            Debug.LogWarning("유효하지 않은 이미지입니다.");
+            eventData.pointerDrag = null;
+            return;
+        }
+
+        // 해당 이미지가 배열에 있는지 먼저 확인
+        if (!shopPanelController.IsImageInArray(this_Image, sourceType))
+        {
+            Debug.LogError($"이미지 {this_Image.name}가 {sourceType} 배열에 존재하지 않습니다!");
+            eventData.pointerDrag = null;
+            return;
+        }
+
         dragContainer.dragSprite = this_Image.sprite;
         (dragContainer.dragIndex, dragContainer.type) = shopPanelController.ImageToFindIndexAndType(sourceType, this_Image);
         dragContainer.soIndex = shopPanelController.GetItemInventorySOIndex(dragContainer.type, this_Image);
