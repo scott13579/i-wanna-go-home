@@ -10715,7 +10715,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraStrategy: {fileID: 11400000, guid: 1ec5cd82a5324074e83e1267f90003e2, type: 2}
-  target: {fileID: 0}
+  target: {fileID: 5649380438849036746, guid: fdfd2b7bedaac9943bc966ce1bf2ac75, type: 3}
+  moveSpeed: 1
+  rotateSpeed: 1
 --- !u!1001 &431533320
 PrefabInstance:
   m_ObjectHideFlags: 0
