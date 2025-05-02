@@ -48,7 +48,7 @@ public class MainSceneCameraController :MonoSingleton<MainSceneCameraController>
         tempTarget.transform.rotation = initialCameraRotation;
 
         strategy.SetPath(new List<Transform> { tempTarget.transform });
-        CameraManager.Instance.SetStrategy(strategy);
+        CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
     
 }
