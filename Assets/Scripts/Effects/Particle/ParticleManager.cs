@@ -12,7 +12,8 @@ public enum ParticleType {
     Slash,
     Stab,
     Swinging,
-    Throw
+    Throw,
+    Victory
 }
 
 public class ParticleManager : MonoBehaviour
