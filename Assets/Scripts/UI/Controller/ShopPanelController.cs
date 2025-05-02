@@ -183,8 +183,10 @@ public class ShopPanelController : MonoBehaviour
     public void ShopDynamicDataShowInit()
     {
         itemList = shopManager.GetInventoryList_Item()
-                          .Select(item => (ShopManager.SourceType.Item, item.ID))
-                          .ToList();
+                           .Select(item => item == null
+                               ? (ShopManager.SourceType.Item, 0)
+                               : (ShopManager.SourceType.Item, item.ID))
+                           .ToList();
 
         UpdateInventoryImages(
             inventory_Item_ImageArray,
@@ -193,23 +195,35 @@ public class ShopPanelController : MonoBehaviour
 
         UpdateInventoryImages(
             inventory_Weapon_ImageArray,
-            shopManager.GetInventoryList_Weapon().Select(weapon => (ShopManager.SourceType.Weapon, weapon.ID)).ToList()
+            shopManager.GetInventoryList_Weapon().Select(weapon => weapon == null
+                               ? (ShopManager.SourceType.Weapon, 0)
+                               : (ShopManager.SourceType.Weapon, weapon.ID))
+                           .ToList()
         ); // 무기 인벤토리 로드
 
         UpdateInventoryImages(
             inventory_Enemy_ImageArray,
-            shopManager.GetInventoryList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
+            shopManager.GetInventoryList_Enemy().Select(enemy => enemy == null
+                               ? (ShopManager.SourceType.Enemy, 0)
+                               : (ShopManager.SourceType.Enemy, enemy.ID))
+                           .ToList()
         ); // 적 인벤토리 로드
 
         UpdateInventoryImages(
             placed_Enemy_ImageArray,
-            shopManager.GetPlacedList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
+            shopManager.GetPlacedList_Enemy().Select(enemy => enemy == null
+                               ? (ShopManager.SourceType.Enemy, 0)
+                               : (ShopManager.SourceType.Enemy, enemy.ID))
+                           .ToList()
         ); // 적 배치 로드
 
         UpdateInventoryImages(
             default_Enemy_ImageArray,
-            shopManager.GetDefaultList_Enemy().Select(enemy => (ShopManager.SourceType.Enemy, enemy.ID)).ToList()
-            ); // 디폴트 적 배치 로드
+            shopManager.GetDefaultList_Enemy().Select(enemy => enemy == null
+                               ? (ShopManager.SourceType.Enemy, 0)
+                               : (ShopManager.SourceType.Enemy, enemy.ID))
+                           .ToList()
+        ); // 디폴트 적 배치 로드
     }
 
     // 스크롤로 인한 로드
@@ -248,8 +262,14 @@ public class ShopPanelController : MonoBehaviour
             if (i < dataList.Count)
             {
                 var (sourceType, id) = dataList[i];
+                
                 imageArray[i].sprite = shopManager.LoadSprite(sourceType, id);
                 shopManager.ImageShow(imageArray[i]);
+
+                if (imageArray[i].sprite == null)
+                {
+                    shopManager.ImageHide(imageArray[i]);
+                }
             }
             else
             {
