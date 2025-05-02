@@ -42,11 +42,11 @@ public class ShopPanelController : MonoBehaviour
     // 아이템 스크롤 뷰 매니저
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
     int itemInventoryMaxCellCount;
-    
-   
 
+
+    [Header("드래그용")]
     public DragContainer dragContainer; // 드래그 시작 시 참조되는 컨테이너
-
+    [SerializeField] GameObject dragPrefab; // 드래그 시 마우스를 따라다닐 프리팹
 
 
     private void Awake()
@@ -353,6 +353,23 @@ public class ShopPanelController : MonoBehaviour
     {
         return currentGameProgressDataManager;
     }
+
+    public GameObject GetDragPrefab()
+    {
+        return dragPrefab;
+    }
+
+
+    public void ImageShow(Image image)
+    {
+        shopManager?.ImageShow(image);
+    }
+
+    public void ImageHide(Image image)
+    {
+        shopManager?.ImageHide(image);
+    }
+
 
     #endregion
 

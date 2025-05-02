@@ -2226,6 +2226,8 @@ MonoBehaviour:
   - {fileID: 911572011827075395}
   - {fileID: 6584761336207723890}
   scrollContentLayoutManager: {fileID: 5863049089869916200}
+  dragPrefab: {fileID: 6733628134540975408, guid: 1ef6692a9c23dee4d88f989572469016,
+    type: 3}
 --- !u!114 &5863049089869916200
 MonoBehaviour:
   m_ObjectHideFlags: 0
