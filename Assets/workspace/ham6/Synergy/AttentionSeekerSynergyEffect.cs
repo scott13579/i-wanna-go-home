@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AttentionSeekerSynergyEffect : ISynergyEffect
+{
+    private Dictionary<EnemyState, Action<GameObject>> registeredCallbacks = new();
+    
+    private float lastAppliedSpeed = 0f;
+
+    private float cachedDamage = 0f;
+    private float cachedRadius = 0f;
+
+    public void ApplyToPlayer(GameObject player, int unitCount)
+    {
+        var playerStats = player.GetComponent<PlayerMover>();
+
+        if (unitCount >= 5) lastAppliedSpeed = 30f;
+        else if (unitCount >= 3) lastAppliedSpeed = 20f;
+        else if (unitCount >= 1) lastAppliedSpeed = 10f;
+
+        //TODO: 나중에 스탯 대입 방식을 수정 할 수 있음
+        playerStats.Character_Move_Speed += lastAppliedSpeed;
+    }
+
+    public void ApplyToEnemy(GameObject enemy, int unitCount)
+    {
+        var stats = enemy.GetComponent<EnemyState>();
+        if (stats == null || registeredCallbacks.ContainsKey(stats)) return;
+
+        cachedDamage = 10f + unitCount * 5f;
+        cachedRadius = 3f + unitCount * 1f;
+
+        // 죽을 때 폭발시키는 이벤트 콜백 등록
+        Action<GameObject> onDeath = (deadEnemy) =>
+        {
+            Collider[] hits = Physics.OverlapSphere(deadEnemy.transform.position, cachedRadius);
+            foreach (var hit in hits)
+            {
+                if (hit.CompareTag("Enemy") && hit.gameObject != deadEnemy)
+                    hit.GetComponent<Enemy>().Hp -= (int)cachedDamage;
+                else if (hit.CompareTag("Player"))
+                    hit.GetComponent<PlayerMover>().Character_Health -= (int)cachedDamage;
+            }
+
+            Debug.Log("💥 폭발 시너지 발동!");
+        };
+
+        stats.OnDeath += onDeath;
+        registeredCallbacks[stats] = onDeath;
+    }
+
+    public void Clear()
+    {
+        foreach (var kvp in registeredCallbacks)
+        {
+            var stats = kvp.Key;
+            var callback = kvp.Value;
+
+            if (stats)
+                stats.OnDeath -= callback;
+        }
+        
+        var player = GameObject.FindWithTag("Player");
+        var playerStats = player?.GetComponent<PlayerMover>();
+        if (playerStats != null)
+        {
+            playerStats.Character_Move_Speed -= lastAppliedSpeed;
+            lastAppliedSpeed = 0f;
+        }
+
+        registeredCallbacks.Clear();
+    }
+}
