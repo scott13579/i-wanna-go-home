@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class StageManager : MonoSingleton<StageManager>
 {
@@ -23,8 +24,16 @@ public class StageManager : MonoSingleton<StageManager>
         clearType = StageClearType.None; // 클리어 상태 초기화
         currentGameProgressDataManager = gameProgressDataManager;
 
+        var gamePanelController = GameObject.FindObjectOfType<GamePanelController>();
+        if (gamePanelController == null)
+        {
+            Debug.LogError("GamePanelController를 찾을 수 없습니다!");
+            return;
+        }
+        
+        // Timer 생성 및 Init
         timer = GameManager.Instance.CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
-        timer.Init(this);
+        timer.Init(this, gamePanelController.TimerText);
 
         // 스테이지 생성
         StageInit();
