@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b25d81baa1ab5604f9dec5ec89537928, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bba520765bfa173448c29b3e3ebc7623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dragSourceType: 0
+  sourceType: 0
   this_Image: {fileID: 8508444883479429424}
 --- !u!114 &943937511139898019
 MonoBehaviour:
@@ -179,3 +179,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37e90a7bda3b31249a9eac1fb7313002, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sourceType: 0
+  this_Image: {fileID: 8508444883479429424}

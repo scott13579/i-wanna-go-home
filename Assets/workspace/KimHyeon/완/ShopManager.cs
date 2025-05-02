@@ -49,16 +49,26 @@ public class ShopManager : MonoBehaviour
 
         LoadBaseShopLists(); // 등장 가능 목록 설정
 
+        #region 상점 판매 목록 로드
+        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
+
+        #endregion
+
+        #region 상점 판매 목록 생성 및 저장
         // 실제 등장할 목록 설정
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
 
         selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
 
+
+        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
+        #endregion
+
         currentGameProgressDataManager.GetEnemiesForLevel(); // 디폴트 적 SO 등록
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
-        this.shopPanelController.Init(this);
+        this.shopPanelController.Init(this, gameProgressDataManager);
     }
 
 
@@ -204,10 +214,14 @@ public class ShopManager : MonoBehaviour
         {
             foreach (var enemy in list)
             {
-                if (removeCountDict.ContainsKey(enemy.ID))
-                    removeCountDict[enemy.ID]++;
-                else
-                    removeCountDict[enemy.ID] = 1;
+                // ID가 0이 아니면 추가
+                if (enemy.ID != 0)
+                {
+                    if (removeCountDict.ContainsKey(enemy.ID))
+                        removeCountDict[enemy.ID]++;
+                    else
+                        removeCountDict[enemy.ID] = 1;
+                }
             }
         }
 
@@ -218,7 +232,9 @@ public class ShopManager : MonoBehaviour
         for (int i = enemyDatas_Limit.Count - 1; i >= 0; i--)
         {
             int id = enemyDatas_Limit[i].ID;
-            if (removeCountDict.TryGetValue(id, out int count) && count > 0)
+
+            // ID가 0이 아닌 경우에만 처리
+            if (id != 0 && removeCountDict.TryGetValue(id, out int count) && count > 0)
             {
                 enemyDatas_Limit.RemoveAt(i);
                 removeCountDict[id]--;
@@ -274,7 +290,7 @@ public class ShopManager : MonoBehaviour
 
         Sprite sprite = Resources.Load<Sprite>($"Sprites/{type}/{id}");
 
-        if (sprite == null)
+        if (sprite == null && id != 0)
         {
             Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/{type}/{id}");
         }
@@ -456,11 +472,7 @@ public class ShopManager : MonoBehaviour
 
     #endregion
 
-    #region 상점 구매 로직
-
-    
-
-    #endregion
+   
 
 
     #region 드래그 & 드랍

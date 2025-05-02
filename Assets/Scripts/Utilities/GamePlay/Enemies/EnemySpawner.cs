@@ -138,7 +138,8 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (EnemyData enemyData in defaultEnemyDatas)
         {
-            spawnEnemyNameList.Add(enemyData);
+            if (enemyData.ID != 0) // ID가 0인 적 제외
+                spawnEnemyNameList.Add(enemyData);
         }      
     }
 
@@ -150,7 +151,8 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (EnemyData enemyData in plusEnemyDatas)
         {
-            spawnEnemyNameList.Add(enemyData);
+            if (enemyData.ID != 0) // ID가 0인 적 제외
+                spawnEnemyNameList.Add(enemyData);
         }
     }
     #endregion
