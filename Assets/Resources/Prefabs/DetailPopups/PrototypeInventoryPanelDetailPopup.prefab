@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 8104719566856335560}
   - component: {fileID: 8611964569756115843}
   m_Layer: 5
-  m_Name: InventoryPanelDetailPopup
+  m_Name: PrototypeInventoryPanelDetailPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
