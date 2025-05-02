@@ -453,21 +453,18 @@ public class ShopManager : MonoBehaviour
     public void ItemBuy(ItemData itemData, int index)
     {
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
-        //selectedShowItemsList.RemoveAt(index);
         selectedShowItemsList[index] = EmptySlot;
     }
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
-        //selectedShowItemsList.RemoveAt(index);
         selectedShowItemsList[index] = EmptySlot;
     }
 
     public void EnemyBuy(EnemyData enemyData, int index, int remainEnemyindex)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
-        //selectedShowEnemysList.RemoveAt(index);
         selectedShowEnemysList[index] = EmptySlot;
         enemyDatas_Limit.RemoveAt(remainEnemyindex);
         GetRemainEnemyInfo();
