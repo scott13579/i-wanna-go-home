@@ -1,56 +1,44 @@
-using Managers.Settings.SettingCategories;
+using Managers.Settings;
 using Managers.Settings.Utilities;
 using UnityEngine;
 
-namespace Managers.Settings {
-    public class SettingsManager : PersistentMonoSingleton<SettingsManager> {
+public class SettingsManager : PersistentMonoSingleton<SettingsManager>
+{
+    private SettingsData settingsData;
+    public SettingsData Settings => settingsData;
 
-        private SettingsData settingsData;
-        public SettingsData Settings => settingsData;
+    private void Awake()
+    {
+        LoadSettings();
+        InitAudioSettings();
+        InitGraphicsSettings();
+    }
 
+    private void LoadSettings()
+    {
+        settingsData = SettingsLoader.Load();
+    }
 
-        private GraphicsSettingsController graphicsController;
-        public GraphicsSettingsController GraphicsController => graphicsController;
+    private void InitAudioSettings()
+    {
+        var audioManager = AudioManager.Instance;
+        audioManager.Init(settingsData.audioSettings);
+    }
 
-        private void Awake() {
-            LoadSettings();
-            InitAudioSettings();
-            InitGraphicsSettings();
-            ApplySettings();
-        }
+    private void InitGraphicsSettings()
+    {
+        var graphicsManager = GraphicsManager.Instance;
+        graphicsManager.Init(settingsData.graphicsSettings);
+    }
 
-        private void LoadSettings() {
-            settingsData = SettingsLoader.Load();
-        }
+    public void SaveSettings()
+    {
+        SettingsSaver.Save(settingsData);
+    }
 
-        private void InitAudioSettings() {
-            var root = new GameObject("AudioSettingsRoot");
-            var mixer = root.AddComponent<AudioMixer>();
-            var bgmPlayer = root.AddComponent<BackgroundSound>();
-            var sfxPlayer = root.AddComponent<SFXPlayer>();
-
-            bgmPlayer.Init(mixer);
-            sfxPlayer.Init(mixer);
-        }
-
-        private void InitGraphicsSettings() {
-            graphicsController = new GraphicsSettingsController();
-            graphicsController.ApplyAll();
-        }
-
-        private void ApplySettings() {
-            // Audio
-
-            // Graphics는 controller에서 ApplyAll로 처리
-        }
-
-        public void SaveSettings() {
-            SettingsSaver.Save(settingsData);
-        }
-
-        public void SetMasterVolume(float volume) {
-            AudioListener.volume = volume;
-            SaveSettings();
-        }
+    public void SetMasterVolume(float volume)
+    {
+        AudioListener.volume = volume;
+        SaveSettings();
     }
 }
