@@ -9,37 +9,18 @@ public class PlayerMover : MonoBehaviour
     private Rigidbody rb;
 
     private bool isGrounded;[SerializeField]
-    private PlayerMovementConfig movementConfig;
-
+    // private PlayerMovementConfig movementConfig;
 
     private CharacterData characterData;
     
     Animator playerAnimator;
     
     //TODO: 일단 임시로 플레이어 무버에서 데이터를 저장
-    public int ID;
-    public string Character_Name;
-    public string Character_Info;
-    public float Character_FullHealth;
-    public float Character_Health;
     public float Character_Move_Speed;
-    public float Character_Attack_Speed;
-    public float Character_Attack_Power;
-    public float Character_Range;
-    public string Character_Default_Weapon;
     
     public void Init(CharacterData characterData)
     {
-        ID = characterData.ID;
-        Character_Name = characterData.Character_Name;
-        Character_Info = characterData.Character_Info;   
-        Character_FullHealth = characterData.Character_Health;
-        Character_Health = characterData.Character_Health;
         Character_Move_Speed = characterData.Character_Move_Speed;
-        Character_Attack_Speed = characterData.Character_Attack_Speed;
-        Character_Attack_Power = characterData.Character_Attack_Power;
-        Character_Range = characterData.Character_Range;
-        Character_Default_Weapon = characterData.Character_Default_Weapon;
     }
     
     private void Awake()
