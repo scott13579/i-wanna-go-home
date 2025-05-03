@@ -2,7 +2,7 @@
 
 using UnityEngine;
 
-public class TestRuntimeData : MonoBehaviour
+public class TestRuntimeLoadStaticData : MonoBehaviour
 {
     [SerializeField] private DataManager dataManager; // 씬의 DataManager 오브젝트 참조
 
@@ -25,9 +25,12 @@ public class TestRuntimeData : MonoBehaviour
                     {
                         Debug.Log($"[TestRuntimeData] 첫 번째 아이템 정보: " +
                                   $"ID={firstItem.ID}, " +
+                                  $"Item_Name={firstItem.Item_Name}, " +
                                   $"Item_Info={firstItem.Item_Info}, " +
+
                                   $"Item_Base_Price={firstItem.Item_Base_Price}, " +
                                   $"Item_Rarity={firstItem.Item_Rarity}, " +
+                                  $"Item_Amount={firstItem.Item_Amount}, " +
                                   $"Item_Stat={firstItem.Item_Stat}, " +
                                   $"Item_Effect={firstItem.Item_Effect}");
                     }
@@ -41,9 +44,6 @@ public class TestRuntimeData : MonoBehaviour
             {
                 Debug.LogWarning("[TestRuntimeData] ItemDataSO 또는 itemList가 DataManager에서 할당/로드되지 않았습니다.");
             }
-
-            // TODO: MonsterData, StageData 등 다른 SO 데이터도 테스트하려면 여기에 유사한 코드 추가
-
         }
         else
         {
