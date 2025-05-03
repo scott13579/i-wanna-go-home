@@ -2,33 +2,40 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "CameraStrategies/FollowCamera")]
 public class FollowCameraStrategy : CameraStrategy {
-    public Vector3 offset = new Vector3(0, 15, -8); // 카메라와 타겟 사이의 오프셋 
-    public float smoothSpeed = 10f; // 부드럽게 따라가는 속도
+    public Vector3 offset = new Vector3(0, 15, -8);
+    public float smoothTime = 0.4f;
+    public float rotationSmoothTime = 0.2f; // 회전 부드럽기
     public Transform target;
-    
-    // 추가적인 부드러운 이동을 위한 속도
+
     private Vector3 currentVelocity = Vector3.zero;
-    
+    private Quaternion currentRotationVelocity;
+
     public override void UpdateCamera(Transform cameraTransform) {
         if (target == null) return;
 
-        // 타겟 위치에 오프셋을 더한 원하는 카메라 위치
+        // 위치 계산
         Vector3 desiredPosition = target.position + offset;
-
-        // 부드럽게 카메라를 이동시킴 (SmoothDamp 사용)
         cameraTransform.position = Vector3.SmoothDamp(
-            cameraTransform.position, 
-            desiredPosition, 
-            ref currentVelocity, 
-            smoothSpeed * Time.deltaTime
+            cameraTransform.position,
+            desiredPosition,
+            ref currentVelocity,
+            smoothTime
         );
 
-        // 카메라가 타겟을 부드럽게 바라보도록 회전 (Slerp 사용)
-        Quaternion desiredRotation = Quaternion.LookRotation(target.position - cameraTransform.position);
-        cameraTransform.rotation = Quaternion.Slerp(cameraTransform.rotation, desiredRotation, smoothSpeed * Time.deltaTime);
+        // 회전 방향 계산
+        Vector3 directionToTarget = target.position - cameraTransform.position;
+        if (directionToTarget.sqrMagnitude > 0.001f) {
+            Quaternion targetRotation = Quaternion.LookRotation(directionToTarget.normalized);
+            cameraTransform.rotation = Quaternion.Slerp(
+                cameraTransform.rotation,
+                targetRotation,
+                Time.deltaTime / rotationSmoothTime
+            );
+        }
     }
 
-    public void SetTarget(Transform newTarget) {
-        target = newTarget;   
+    public void SetTarget(Transform target)
+    {
+        this.target = target;
     }
 }

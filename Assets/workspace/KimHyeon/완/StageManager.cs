@@ -77,6 +77,7 @@ public class StageManager : MonoSingleton<StageManager>
         // 프리팹을 생성하고 위치 지정
         currentPlayer = Instantiate(playerPrefab, new Vector3(-40, 0, 40), Quaternion.identity);
         playerTransform = currentPlayer.GetComponent<Transform>();
+        CameraManager.Instance.SetStrategy(new FollowCameraStrategy(), playerTransform);
     }
 
 
