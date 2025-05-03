@@ -12,4 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aea80b5576243ac89b38620e434554a, type: 3}
   m_Name: CharacterData
   m_EditorClassIdentifier: 
-  characterList: []
+  characterList:
+  - ID: 2001
+    Character_Name: "\uC2E0\uC785"
+    Character_Info: 
+    Character_Health: 5
+    Character_HP_Regeneration: 0
+    Character_Move_Speed: 5
+    Character_Attack_Speed: 1
+    Character_Attack_Power: 10
+    Character_Range: 10
+    Character_Default_Weapon: "\uD050\uB300"
