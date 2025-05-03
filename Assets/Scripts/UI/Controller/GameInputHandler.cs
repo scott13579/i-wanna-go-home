@@ -22,11 +22,5 @@ public class GameInputHandler : MonoBehaviour
                 shopPanel.Toggle();
         }
 
-        // A키 → GameEndScene 로딩 (로딩 씬 경유)
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            SceneTransitionData.NextScene = "End Scene";
-            SceneManager.LoadScene("Loading Scene");
-        }
     }
 }
