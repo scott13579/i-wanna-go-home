@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FakeFloorSpawner : MonoBehaviour
+public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
 {
     [Header("층 프리팹")]
     [SerializeField] private GameObject floorPrefab;

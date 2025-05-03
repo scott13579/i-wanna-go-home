@@ -99,6 +99,9 @@ public class StageManager : MonoSingleton<StageManager>
         {
             GameManager.Instance.DestroyMonoManager(ref timer);
         }
+        
+        // 한 층 내리기: 비쥬얼 -> 나중에 다른 코드로 권한 이전
+        FakeFloorSpawner.Instance.RemoveOneFloor();
     }
 
     public void EndStage(StageClearType stageClearType) // 스테이지 종료 처리와 처리에 필요한 결과 전달
