@@ -53,20 +53,19 @@ public class PlayerMover : MonoBehaviour
     {
         if (movementInput == null) return;
 
-        // 방향 입력 가져오기
         Vector3 inputDir = movementInput.GetInputDirection();
 
-        // 방향 벡터가 0이 아닐 때만 이동
         if (inputDir.sqrMagnitude > 0.01f)
         {
             inputDir = inputDir.normalized;
 
-            // 목표 위치 계산 및 부드럽게 이동
             Vector3 move = inputDir * Character_Move_Speed * Time.fixedDeltaTime;
             rb.MovePosition(rb.position + move);
-            
-            transform.LookAt(transform.position + move);
-            
+
+            // 부드러운 회전 처리
+            Quaternion targetRotation = Quaternion.LookRotation(move, Vector3.up);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.fixedDeltaTime);
+
             playerAnimator.SetFloat("Speed_f", inputDir.sqrMagnitude);
         }
         else
@@ -74,6 +73,7 @@ public class PlayerMover : MonoBehaviour
             playerAnimator.SetFloat("Speed_f", 0);
         }
     }
+
 
     private void OnCollisionEnter(Collision collision)
     {

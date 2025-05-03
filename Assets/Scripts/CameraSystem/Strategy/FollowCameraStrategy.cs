@@ -2,7 +2,7 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "CameraStrategies/FollowCamera")]
 public class FollowCameraStrategy : CameraStrategy {
-    public Vector3 offset = new Vector3(0, 15, -8);
+    public Vector3 offset = new Vector3(0, 15, -15);
     // 수치 높은게 더 몰입감있어보여서 다시 올림 
     public float smoothTime = 1f;
     public float rotationSmoothTime = 0.2f; // 회전 부드럽기
