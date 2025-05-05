@@ -43,6 +43,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
         synergyManager = new synergyManager();
         synergyManager.synergyList = DataManager.Instance.SoContainer.synergyData;
+        synergyManager.Initialize();
 
         // 상세 팝업 관리자 객체 생성 
         detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");
@@ -129,6 +130,13 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         // TODO 게임 씬으로 이동(로딩 필요시 호출 시점 변경)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
+        
+        for (int i = gameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count-1; i >= 0; i--)
+        {
+            gameProgressDataManager.RemovePlacedEnemy(i);
+        }
+        
+        TestSetEnemyData();
         
         synergyManager.UpdateSynergies(gameProgressDataManager);
     }
@@ -247,8 +255,18 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void TestSetEnemyData() // TODO 적 기물 배치 시 이런식으로 사용
     {
-        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4003));
-        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4004));
+        
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4001));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4002));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4003));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4004));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4005));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4006));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4007));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4008));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4009));
+       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4010));
+       
     }
 
     void TestCoinPlus() // TODO 테스트 코드 코인증가

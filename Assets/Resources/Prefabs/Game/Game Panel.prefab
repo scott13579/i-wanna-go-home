@@ -2746,6 +2746,7 @@ GameObject:
   - component: {fileID: 6686325358038090228}
   - component: {fileID: 6444923121362250388}
   - component: {fileID: 3312052547847446997}
+  - component: {fileID: 1509045212683860413}
   m_Layer: 0
   m_Name: Game Panel
   m_TagString: Untagged
@@ -2812,6 +2813,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1509045212683860413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6424763974966590945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c78d7c69a6aad64d9ee58cf4ecc1cdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timerText: {fileID: 3916728601680143210}
 --- !u!1 &6434163682216347504
 GameObject:
   m_ObjectHideFlags: 0

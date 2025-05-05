@@ -19,6 +19,8 @@ public class ShopManager : MonoBehaviour
     [Header("상점 구매 가능 목록에 실제로 나올 후보의 인덱스")]
     public List<(SourceType sourceType, int index)> selectedShowItemsList;
     public List<(SourceType sourceType, int index)> selectedShowEnemysList;
+    // 판매 패널 빈슬롯 용도
+    public static readonly (SourceType sourceType, int index) EmptySlot = (SourceType.None, -1);
 
     [Header("동적 SO 참조용")]
     ItemDataSO inventory_ItemDataSO;
@@ -49,16 +51,26 @@ public class ShopManager : MonoBehaviour
 
         LoadBaseShopLists(); // 등장 가능 목록 설정
 
+        #region 상점 판매 목록 로드
+        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
+
+        #endregion
+
+        #region 상점 판매 목록 생성 및 저장
         // 실제 등장할 목록 설정
         selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
 
         selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
 
+
+        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
+        #endregion
+
         currentGameProgressDataManager.GetEnemiesForLevel(); // 디폴트 적 SO 등록
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
 
-        this.shopPanelController.Init(this);
+        this.shopPanelController.Init(this, gameProgressDataManager);
     }
 
 
@@ -96,7 +108,7 @@ public class ShopManager : MonoBehaviour
     // 정적 SO에서 아이템, 무기, 적 리스트 현재 스테이지에 맞춰서 로드하는 함수 -> 정적 SO에 접근해서 등록해야함
 
     // public enum ShopDataType { Item, Enemy } // 패널 선택용
-    public enum SourceType { Item, Weapon, Enemy } // 저장 타입 구분용
+    public enum SourceType { Item, Weapon, Enemy, None} // 저장 타입 구분용
     
 
 
@@ -204,10 +216,14 @@ public class ShopManager : MonoBehaviour
         {
             foreach (var enemy in list)
             {
-                if (removeCountDict.ContainsKey(enemy.ID))
-                    removeCountDict[enemy.ID]++;
-                else
-                    removeCountDict[enemy.ID] = 1;
+                // ID가 0이 아니면 추가
+                if (enemy.ID != 0)
+                {
+                    if (removeCountDict.ContainsKey(enemy.ID))
+                        removeCountDict[enemy.ID]++;
+                    else
+                        removeCountDict[enemy.ID] = 1;
+                }
             }
         }
 
@@ -218,7 +234,9 @@ public class ShopManager : MonoBehaviour
         for (int i = enemyDatas_Limit.Count - 1; i >= 0; i--)
         {
             int id = enemyDatas_Limit[i].ID;
-            if (removeCountDict.TryGetValue(id, out int count) && count > 0)
+
+            // ID가 0이 아닌 경우에만 처리
+            if (id != 0 && removeCountDict.TryGetValue(id, out int count) && count > 0)
             {
                 enemyDatas_Limit.RemoveAt(i);
                 removeCountDict[id]--;
@@ -274,7 +292,7 @@ public class ShopManager : MonoBehaviour
 
         Sprite sprite = Resources.Load<Sprite>($"Sprites/{type}/{id}");
 
-        if (sprite == null)
+        if (sprite == null && id != 0)
         {
             Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/{type}/{id}");
         }
@@ -417,38 +435,51 @@ public class ShopManager : MonoBehaviour
                 break;
 
             default:
-                Debug.LogWarning("알 수 없는 소스 타입입니다.");
+                Debug.LogWarning("빈 슬롯 입니다.");
                 break;
         }
     }
 
-    public void ShopBuyButton_Enemy(int index)
+    public void ShopBuyButton_Enemy((SourceType sourceType, int index) enemy, int index)
     {
-        EnemyData enemyData = GetShowEnemyData(selectedShowEnemysList[index].index);
+        if(enemy != EmptySlot)
+        {
+            EnemyData enemyData = GetShowEnemyData(enemy.index);
 
-        Debug.Log($"구매한 적 ID: {enemyData.ID}");
+            Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-        EnemyBuy(enemyData, index, selectedShowEnemysList[index].index);
+            EnemyBuy(enemyData, index);
+        }
+
+        else
+        {
+            Debug.LogWarning("빈 슬롯 입니다.");
+        }
     }
 
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData, int index)
     {
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
-        selectedShowItemsList.RemoveAt(index);
+        //selectedShowItemsList.RemoveAt(index);
+        selectedShowItemsList[index] = EmptySlot;
     }
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
-        selectedShowItemsList.RemoveAt(index);
+        //selectedShowItemsList.RemoveAt(index);
+        selectedShowItemsList[index] = EmptySlot;
     }
 
-    public void EnemyBuy(EnemyData enemyData, int index, int remainEnemyindex)
+    public void EnemyBuy(EnemyData enemyData, int index)
     {
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
-        selectedShowEnemysList.RemoveAt(index);
-        enemyDatas_Limit.RemoveAt(remainEnemyindex);
+
+        enemyDatas_Limit.RemoveAt(selectedShowEnemysList[index].index);
+
+        //selectedShowEnemysList.RemoveAt(index);
+        selectedShowEnemysList[index] = EmptySlot;
         GetRemainEnemyInfo();
     }
 
@@ -456,11 +487,7 @@ public class ShopManager : MonoBehaviour
 
     #endregion
 
-    #region 상점 구매 로직
-
-    
-
-    #endregion
+   
 
 
     #region 드래그 & 드랍

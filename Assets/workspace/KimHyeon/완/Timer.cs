@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Timer : MonoBehaviour
 {
@@ -9,10 +10,12 @@ public class Timer : MonoBehaviour
     private float timeLeft;
     private bool isRunning = false;
     Coroutine timerCoroutine;
-
-    public void Init(StageManager stageManager)
+    private TextMeshProUGUI timerText;
+    
+    public void Init(StageManager stageManager, TextMeshProUGUI text)
     {
         this.stageManager = stageManager;
+        this.timerText = text;
         roundDuration = 60f;
     }
 
@@ -41,9 +44,10 @@ public class Timer : MonoBehaviour
         {
             yield return new WaitForSeconds(1f);
             timeLeft -= 1f;
-
-            // 디버그 출력하거나, UI에 시간 갱신할 수도 있음
-            Debug.Log($"[Timer] 남은 시간: {timeLeft}초");
+            
+            // 텍스트 갱신
+            if (timerText != null)
+                timerText.text = $"남은 시간:{Mathf.CeilToInt(timeLeft)}초";
         }
 
         if (isRunning && timeLeft <= 0f)
@@ -59,7 +63,11 @@ public class Timer : MonoBehaviour
             }
               
         }
-
-      
+        
+    }
+    
+    public void SetTextComponent(TextMeshProUGUI text)
+    {
+        timerText = text;
     }
 }

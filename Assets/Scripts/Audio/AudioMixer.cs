@@ -31,4 +31,5 @@ public class AudioMixer : MonoBehaviour {
         mixer.GetFloat(SFX_PARAM, out float dB);
         return Mathf.Pow(10, dB / 20);
     }
+
 }

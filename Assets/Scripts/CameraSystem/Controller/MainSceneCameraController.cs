@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 public class MainSceneCameraController :MonoSingleton<MainSceneCameraController> {
-    
-    //컨트롤러를 외부(UI)에서 제어하기 위해서 Singleton으로의 수정의 소요가 있음.
 
     public List<Transform> GameStartPath;
     public List<Transform> SettingPath;
@@ -48,7 +46,7 @@ public class MainSceneCameraController :MonoSingleton<MainSceneCameraController>
         tempTarget.transform.rotation = initialCameraRotation;
 
         strategy.SetPath(new List<Transform> { tempTarget.transform });
-        CameraManager.Instance.SetStrategy(strategy);
+        CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
     
 }

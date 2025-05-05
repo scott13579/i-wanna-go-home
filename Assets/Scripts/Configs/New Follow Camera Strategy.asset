@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   offset: {x: 0, y: 5, z: -8}
   smoothSpeed: 10
+  target: {fileID: 5649380438849036746, guid: fdfd2b7bedaac9943bc966ce1bf2ac75, type: 3}

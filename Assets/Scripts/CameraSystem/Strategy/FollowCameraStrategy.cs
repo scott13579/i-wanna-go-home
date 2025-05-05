@@ -2,17 +2,41 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "CameraStrategies/FollowCamera")]
 public class FollowCameraStrategy : CameraStrategy {
-    public Vector3 offset = new Vector3(0, 5, -8); // 카메라와 타겟 사이의 오프셋
-    public float smoothSpeed = 10f; // 부드럽게 따라가는 속도
+    public Vector3 offset = new Vector3(0, 15, -15);
+    // 수치 높은게 더 몰입감있어보여서 다시 올림 
+    public float smoothTime = 1f;
+    public float rotationSmoothTime = 0.2f; // 회전 부드럽기
+    public Transform target;
 
-    public override void UpdateCamera(Transform cameraTransform, Transform targetTransform) {
-        // 타겟 위치에 오프셋을 더한 원하는 카메라 위치
-        Vector3 desiredPosition = targetTransform.position + offset;
+    private Vector3 currentVelocity = Vector3.zero;
+    private Quaternion currentRotationVelocity;
 
-        // 부드럽게 카메라를 이동시킴
-        cameraTransform.position = Vector3.Lerp(cameraTransform.position, desiredPosition, Time.deltaTime * smoothSpeed);
+    public override void UpdateCamera(Transform cameraTransform) {
+        if (target == null) return;
 
-        // 카메라가 항상 타겟을 바라보도록 설정
-        cameraTransform.LookAt(targetTransform);
+        // 위치 계산
+        Vector3 desiredPosition = target.position + offset;
+        cameraTransform.position = Vector3.SmoothDamp(
+            cameraTransform.position,
+            desiredPosition,
+            ref currentVelocity,
+            smoothTime
+        );
+
+        // 회전 방향 계산
+        Vector3 directionToTarget = target.position - cameraTransform.position;
+        if (directionToTarget.sqrMagnitude > 0.001f) {
+            Quaternion targetRotation = Quaternion.LookRotation(directionToTarget.normalized);
+            cameraTransform.rotation = Quaternion.Slerp(
+                cameraTransform.rotation,
+                targetRotation,
+                Time.deltaTime / rotationSmoothTime
+            );
+        }
+    }
+
+    public void SetTarget(Transform target)
+    {
+        this.target = target;
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class StageManager : MonoSingleton<StageManager>
 {
@@ -23,13 +24,22 @@ public class StageManager : MonoSingleton<StageManager>
         clearType = StageClearType.None; // 클리어 상태 초기화
         currentGameProgressDataManager = gameProgressDataManager;
 
+        var gamePanelController = GameObject.FindObjectOfType<GamePanelController>();
+        if (gamePanelController == null)
+        {
+            Debug.LogError("GamePanelController를 찾을 수 없습니다!");
+            return;
+        }
+        
+        // Timer 생성 및 Init
         timer = GameManager.Instance.CreateMonoManagerObject<Timer>("Timer");  // 해당 스테이지 타이머 생성
-        timer.Init(this);
+        timer.Init(this, gamePanelController.TimerText);
 
         // 스테이지 생성
         StageInit();
 
-
+        //카메라에 플레이를 넣는다.
+        
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
         enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage, enemySpawnRangeValue);
@@ -67,6 +77,7 @@ public class StageManager : MonoSingleton<StageManager>
         // 프리팹을 생성하고 위치 지정
         currentPlayer = Instantiate(playerPrefab, new Vector3(-40, 0, 40), Quaternion.identity);
         playerTransform = currentPlayer.GetComponent<Transform>();
+        CameraManager.Instance.SetStrategy(new FollowCameraStrategy(), playerTransform);
     }
 
 
@@ -88,6 +99,9 @@ public class StageManager : MonoSingleton<StageManager>
         {
             GameManager.Instance.DestroyMonoManager(ref timer);
         }
+        
+        // 한 층 내리기: 비쥬얼 -> 나중에 다른 코드로 권한 이전
+        FakeFloorSpawner.Instance.RemoveOneFloor();
     }
 
     public void EndStage(StageClearType stageClearType) // 스테이지 종료 처리와 처리에 필요한 결과 전달

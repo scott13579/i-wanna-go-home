@@ -10,7 +10,7 @@ public class SoundSettingsPanelController : MonoBehaviour
 
     private void Start()
     {
-        var settings = SettingsManager.Instance.Settings.soundSettings;
+        var settings = SettingsManager.Instance.Settings.audioSettings;
 
         masterSlider.value = settings.masterVolume;
         sfxSlider.value = settings.sfxVolume;
@@ -28,15 +28,14 @@ public class SoundSettingsPanelController : MonoBehaviour
 
     private void OnSFXVolumeChanged(float value)
     {
-        SettingsManager.Instance.Settings.soundSettings.sfxVolume = value;
-        SettingsManager.Instance.AudioSettings.SetSFXVolume(value);
+        SettingsManager.Instance.Settings.audioSettings.SFXVolume = value;
         SettingsManager.Instance.SaveSettings();
     }
 
     private void OnBGMVolumeChanged(float value)
     {
-        SettingsManager.Instance.Settings.soundSettings.bgmVolume = value;
-        SettingsManager.Instance.AudioSettings.SetBGMVolume(value);
+        SettingsManager.Instance.Settings.audioSettings.BGMVolume = value;
         SettingsManager.Instance.SaveSettings();
     }
+
 }
