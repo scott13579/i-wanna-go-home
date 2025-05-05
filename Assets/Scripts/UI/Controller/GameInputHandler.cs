@@ -21,6 +21,5 @@ public class GameInputHandler : MonoBehaviour
             if (shopPanel != null)
                 shopPanel.Toggle();
         }
-
     }
 }

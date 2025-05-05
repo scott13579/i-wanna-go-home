@@ -1,40 +1,82 @@
 ﻿using UnityEngine;
+using Managers.Settings;
 
 public static class UIPanelFactory
 {
     public static GameObject Create(UIElementInfo elementInfo, Transform root)
     {
-        // prefabPath로 프리팹 로드
+        // 🔹 1. 프리팹 로드
         var prefab = Resources.Load<GameObject>(elementInfo.prefabPath);
         if (prefab == null)
         {
-            Debug.LogError($"Failed to load prefab at path: {elementInfo.prefabPath}");
+            Debug.LogError($"[UIPanelFactory] Failed to load prefab at path: {elementInfo.prefabPath}");
             return null;
         }
 
-        // parentPath로 부모 위치 찾기
+        // 🔹 2. 부모 Transform 설정
         Transform parentTransform = root;
         if (!string.IsNullOrEmpty(elementInfo.parentPath))
         {
             var found = root.Find(elementInfo.parentPath);
             if (found == null)
             {
-                Debug.LogError($"Parent path '{elementInfo.parentPath}' not found under root.");
+                Debug.LogError($"[UIPanelFactory] Parent path '{elementInfo.parentPath}' not found under root.");
                 return null;
             }
             parentTransform = found;
         }
 
-        // prefab을 parentTransform 아래에 인스턴스화
+        // 🔹 3. 프리팹 인스턴스화
         var instance = Object.Instantiate(prefab, parentTransform);
 
-        // 🔹 위치 적용 (AnchorPreset + Offset 기반)
+        // 🔹 4. 위치 설정 적용
         var rt = instance.GetComponent<RectTransform>();
         if (rt != null)
             UIPositionUtil.ApplyUIElementInfo(rt, elementInfo);
 
-        // prefab을 parentTransform 아래에 인스턴스화
-        
+        // 🔹 5. UI 스케일 가져오기
+        float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.uiScale, 0.5f, 2.0f);
+
+        // 🔹 6. Game Panel일 경우 → 내부 자식 패널에만 스케일 적용
+        if (elementInfo.prefabPath.Contains("Game Panel"))
+        {
+            string[] scalableChildren = {
+                "Top Panel/Stage Panel",
+                "Top Panel/Timer Panel",
+                "Top Panel/Difficulty Level Panel",
+                "Top Panel/GoldPanel",
+                "Side Panel" // ← 사이드 패널 전체도 축소
+            };
+
+            foreach (var path in scalableChildren)
+            {
+                var target = instance.transform.Find(path);
+                if (target != null)
+                {
+                    target.localScale = Vector3.one * scale;
+                    Debug.Log($"[UIPanelFactory] Scaled {path} → {scale}");
+                }
+                else
+                {
+                    Debug.LogWarning($"[UIPanelFactory] Not found: {path}");
+                }
+            }
+        }
+        else
+        {
+            // 🔹 7. 일반 패널은 ContentRoot 전체에만 scale 적용
+            var contentRoot = instance.transform.Find("ContentRoot");
+            if (contentRoot != null)
+            {
+                contentRoot.localScale = Vector3.one * scale;
+                Debug.Log($"[UIPanelFactory] Applied uiScale={scale} to ContentRoot of {elementInfo.prefabPath}");
+            }
+            else
+            {
+                Debug.LogWarning($"[UIPanelFactory] ContentRoot not found in {elementInfo.prefabPath}");
+            }
+        }
+
         return instance;
     }
 }
