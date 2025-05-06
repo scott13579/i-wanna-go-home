@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TestIntroLoadingController : MonoBehaviour
+public class IntroLoadingController : MonoBehaviour
 {
     [SerializeField] private Image fadeImage; // 검정색 Image
 
@@ -19,23 +19,16 @@ public class TestIntroLoadingController : MonoBehaviour
         yield return FadeIn(1.0f);
         yield return new WaitForSeconds(0.5f); // 살짝 딜레이
 
-        // 씬 로딩 시작
-        SceneLoader.Instance.PreloadScene("Main Scene");
+        // 🎯 Main Scene 로딩 요청
+        SceneLoader.Instance.LoadScene("Main Scene");
 
-        // 로딩 대기
-        while (!SceneLoader.Instance.IsPreloadComplete())
-        {
-            yield return null;
-        }
-
-        yield return new WaitForSeconds(0.5f); // 로딩 완료 후 살짝 딜레이 줘서 자연스럽게
+        yield return new WaitForSeconds(0.5f); // 로딩 준비 후 살짝 딜레이
 
         if (!isSceneActivated)
         {
             isSceneActivated = true;
             yield return FadeOut(1.0f);
             yield return new WaitForSeconds(0.3f); // 페이드 후 약간의 딜레이
-            SceneLoader.Instance.ActivatePreloadedScene();
         }
     }
 
