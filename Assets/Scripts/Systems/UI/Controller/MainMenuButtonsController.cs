@@ -75,7 +75,7 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnClickBackButton() {
-        SceneTransitionData.NextScene = "Main Scene";
+        SceneContext.NextScene = "Main Scene";
         SceneManager.LoadScene("Loading Scene");
     }
 

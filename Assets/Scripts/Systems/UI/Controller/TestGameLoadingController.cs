@@ -15,9 +15,9 @@ public class TestGameLoadingController : MonoBehaviour
 
     private void DetermineNextScene()
     {
-        if (!string.IsNullOrEmpty(SceneTransitionData.NextScene))
+        if (!string.IsNullOrEmpty(SceneContext.NextScene))
         {
-            sceneToLoad = SceneTransitionData.NextScene;
+            sceneToLoad = SceneContext.NextScene;
         }
         else
         {
@@ -42,7 +42,7 @@ public class TestGameLoadingController : MonoBehaviour
         SceneLoader.Instance.ActivatePreloadedScene();
 
         // ✅ 다음 이동을 위해 초기화
-        SceneTransitionData.Reset();
+        SceneContext.Reset();
     }
 
     private IEnumerator FadeIn(float duration)

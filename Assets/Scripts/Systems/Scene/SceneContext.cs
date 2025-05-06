@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public static class SceneTransitionData
+public static class SceneContext
 {
     public static string NextScene;
 

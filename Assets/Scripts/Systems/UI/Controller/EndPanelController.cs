@@ -19,7 +19,7 @@ public class EndPanelController : MonoBehaviour
 
     private void OnRestartClicked()
     {
-        SceneTransitionData.NextScene = "Game Scene";
+        SceneContext.NextScene = "Game Scene";
         SceneManager.LoadScene("Loading Scene");
     }
 
@@ -37,7 +37,7 @@ public class EndPanelController : MonoBehaviour
     
     private void OnMainClicked()
     {
-        SceneTransitionData.NextScene = "Main Scene";
+        SceneContext.NextScene = "Main Scene";
         SceneManager.LoadScene("Loading Scene");
     }
 }

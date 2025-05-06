@@ -21,12 +21,12 @@ public class GameStartPanelController : MonoBehaviour
     }
     
     private void OnNewGameClicked() {
-        SceneTransitionData.NextScene = "Char Select Scene";
+        SceneContext.NextScene = "Char Select Scene";
         SceneManager.LoadScene("Loading Scene");
     }
 
     private void OnContinueClicked() {
-        SceneTransitionData.NextScene = "Char Select Scene";
+        SceneContext.NextScene = "Char Select Scene";
         SceneManager.LoadScene("Loading Scene");
     }
 
