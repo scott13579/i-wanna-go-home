@@ -9,6 +9,7 @@ public class SettingsManager : PersistentMonoSingleton<SettingsManager>
 
     private void Awake()
     {
+        Debug.Log(" TEST");
         settingsData = SettingsLoader.Load();
      
         AudioManager.Instance.Init(settingsData.audioSettings);
