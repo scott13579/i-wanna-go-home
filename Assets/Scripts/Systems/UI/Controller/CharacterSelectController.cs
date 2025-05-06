@@ -75,14 +75,12 @@ public class CharacterSelectController : MonoBehaviour
         // characterData 를 GameManager에 전달하는 함수
         GameManager.Instance.SetSelectedCharacter(characterData);
 
-        SceneContext.NextScene = "Game Scene";
-        SceneManager.LoadScene("Loading Scene");
+        SceneLoader.Instance.LoadScene("Game Scene");
     }
 
     private void OnClickBackButton()
     {
-        SceneContext.NextScene = "Main Scene";
-        SceneManager.LoadScene("Loading Scene");
+        SceneLoader.Instance.LoadScene("Main Scene");
     }
 
     private void UpdateCharacterInfoUI(CharacterData data)

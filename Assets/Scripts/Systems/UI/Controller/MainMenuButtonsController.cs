@@ -75,8 +75,7 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnClickBackButton() {
-        SceneContext.NextScene = "Main Scene";
-        SceneManager.LoadScene("Loading Scene");
+        SceneLoader.Instance.LoadScene("Main Scene");
     }
 
     private void OnNewGameClicked() {
