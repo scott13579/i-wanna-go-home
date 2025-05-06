@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 158049583669074396}
   - component: {fileID: 6525070372452334138}
   - component: {fileID: 4199543323285706826}
+  - component: {fileID: 1536953486883677196}
   m_Layer: 0
   m_Name: Loading Panel
   m_TagString: Untagged
@@ -113,6 +114,18 @@ MonoBehaviour:
     \uC911..."
   typingSpeed: 0.05
   holdDuration: 1.2
+--- !u!114 &1536953486883677196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833086123565842070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f67ce789d9645dda70ab4368dd9f264, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2053671750001292568
 GameObject:
   m_ObjectHideFlags: 0
