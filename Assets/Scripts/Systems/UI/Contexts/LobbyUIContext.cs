@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class LobbyUIContext : IUIPanelProvider {
     public static readonly UIPanelType[] SupportedPanels = {
@@ -26,23 +27,38 @@ public class LobbyUIContext : IUIPanelProvider {
             {
                 UIPanelType.OptionsPanel,
                 new UIElementInfo("Prefabs/Main/Options Panel", 
-                    UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                }
             },
             {
                 UIPanelType.MyPanel,
                 new UIElementInfo("Prefabs/Main/My Panel", 
-                    UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                }
             },
             {
                 UIPanelType.MainShopPanel,
                 new UIElementInfo("Prefabs/Main/Main Shop Panel", 
-                    UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                }
             },
             {
                 UIPanelType.GameStartPanel,
                 new UIElementInfo("Prefabs/Main/Game Start Panel", 
-                        "", AnchorPreset.StretchAll, 0, 0, false)
-                    {isWorldSpace = true}
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Computer" // 컴퓨터 모니터에 붙는 게임 시작 패널
+                }
             }
         };
 }
