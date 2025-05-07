@@ -181,21 +181,12 @@ public class GameProgressDataManager
         var existing = inventoryItemDataSO.itemList.FirstOrDefault(i => i.ID == itemData.ID);
         if (existing != null)
         {
-             existing.Item_Amount += itemData.Item_Amount;
+             existing.Item_Amount++;
         }
         else
         {
             // 아이템을 전용 인벤토리 SO에 추가
-            ItemData cloneData = new ItemData
-            {
-                ID = itemData.ID,
-                Item_Name = itemData.Item_Name,
-                Item_Info = itemData.Item_Info,
-                Item_Base_Price = itemData.Item_Base_Price,
-                Item_Rarity = itemData.Item_Rarity,
-                Item_Stat = itemData.Item_Stat,
-                Item_Effect = itemData.Item_Effect
-            };
+            ItemData cloneData = new ItemData(itemData);
 
             // ID == 0인 빈칸 찾아서 덮어쓰기
             bool inserted = false;
@@ -220,20 +211,7 @@ public class GameProgressDataManager
     public void WeaponCreate_In_Inventory(WeaponData weaponData)
     {
         // 무기를 전용 인벤토리 SO에 추가
-        WeaponData cloneData = new WeaponData
-        {
-            ID = weaponData.ID,
-            Weapon_Name = weaponData.Weapon_Name,
-            Weapon_Info = weaponData.Weapon_Info,
-            Weapon_Category = weaponData.Weapon_Category,
-            Weapon_Subcategory = weaponData.Weapon_Subcategory,
-            Weapon_Base_Price = weaponData.Weapon_Base_Price,
-            Weapon_Rarity = weaponData.Weapon_Rarity,
-            Weapon_Attack_Multiplier = weaponData.Weapon_Attack_Multiplier,
-            Weapon_Attack_Speed_Multiplier = weaponData.Weapon_Attack_Speed_Multiplier,
-            Weapon_Range_Multiplier = weaponData.Weapon_Range_Multiplier,
-            Weapon_Effect = weaponData.Weapon_Effect
-        };
+        WeaponData cloneData = new WeaponData(weaponData);
 
         bool inserted = false;
         for (int i = 0; i < inventoryWeaponDataSO.weaponList.Count; i++)
@@ -255,24 +233,7 @@ public class GameProgressDataManager
     public void EnemyCreate_In_Inventory(EnemyData enemyData)
     {
         // 적을 전용 인벤토리 SO에 추가
-        EnemyData cloneData = new EnemyData
-        {
-            ID = enemyData.ID,
-            Enemy_Name = enemyData.Enemy_Name,
-            Enemy_Info = enemyData.Enemy_Info,
-            Enemy_Rarity = enemyData.Enemy_Rarity,
-            Enemy_Price = enemyData.Enemy_Price,
-            Enemy_Type = enemyData.Enemy_Type,
-            Enemy_Trait = enemyData.Enemy_Trait,
-            Enemy_Effect = enemyData.Enemy_Effect,
-            Enemy_Health = enemyData.Enemy_Health,
-            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
-            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
-            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
-            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
-            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
-            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
-        };
+        EnemyData cloneData = new EnemyData(enemyData);
 
         bool inserted = false;
         for (int i = 0; i < inventoryEnemyDataSO.enemyList.Count; i++)
@@ -294,24 +255,7 @@ public class GameProgressDataManager
     public void EnemyCreate_In_BattlePlaced(EnemyData enemyData)
     {
         // 적을 전용 적 배치공간 SO에 추가
-        EnemyData cloneData = new EnemyData
-        {
-            ID = enemyData.ID,
-            Enemy_Name = enemyData.Enemy_Name,
-            Enemy_Info = enemyData.Enemy_Info,
-            Enemy_Rarity = enemyData.Enemy_Rarity,
-            Enemy_Price = enemyData.Enemy_Price,
-            Enemy_Type = enemyData.Enemy_Type,
-            Enemy_Trait = enemyData.Enemy_Trait,
-            Enemy_Effect = enemyData.Enemy_Effect,
-            Enemy_Health = enemyData.Enemy_Health,
-            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
-            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
-            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
-            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
-            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
-            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
-        };
+        EnemyData cloneData = new EnemyData(enemyData);
 
         bool inserted = false;
         for (int i = 0; i < placedEnemyDataSO.enemyList.Count; i++)
@@ -333,24 +277,7 @@ public class GameProgressDataManager
     public void EnemyCreate_In_DefaultEnemy(EnemyData enemyData)
     {
         // 적을 전용 적 배치공간 SO에 추가
-        EnemyData cloneData = new EnemyData
-        {
-            ID = enemyData.ID,
-            Enemy_Name = enemyData.Enemy_Name,
-            Enemy_Info = enemyData.Enemy_Info,
-            Enemy_Rarity = enemyData.Enemy_Rarity,
-            Enemy_Price = enemyData.Enemy_Price,
-            Enemy_Type = enemyData.Enemy_Type,
-            Enemy_Trait = enemyData.Enemy_Trait,
-            Enemy_Effect = enemyData.Enemy_Effect,
-            Enemy_Health = enemyData.Enemy_Health,
-            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
-            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
-            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
-            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
-            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
-            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
-        };
+        EnemyData cloneData = new EnemyData(enemyData);
 
         DefaultEnemyDataSO.enemyList.Add(cloneData);
     }
