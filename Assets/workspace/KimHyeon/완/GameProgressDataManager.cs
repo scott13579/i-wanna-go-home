@@ -69,8 +69,6 @@ public class GameProgressDataManager
 
     public async Task AllSOLoad()
     {
-        // TODO 새로운 게임일때 초기화 하는부분 필요
-
         // 기존에 다이나믹 csv로 저장된 목록 로드해서 각 SO에 등록
 
         Debug.Log("다이나믹 데이터 로드 중..");
@@ -93,6 +91,8 @@ public class GameProgressDataManager
     // 처음 부터 시작 시 모든 다이나믹 데이터 초기화
     public async Task ResetAllDynamicData()
     {
+        // TODO 새로운 게임일때, 재시작할때 호출 필요
+
         await DataManager.Instance.ResetAllRuntimeDataAsync();
 
         dynamicCharacterDataSO.characterList.Clear();
@@ -177,11 +177,11 @@ public class GameProgressDataManager
     #region 동적 데이터 저장 기능들
     public void ItemCreate_In_Inventory(ItemData itemData)
     {
-        // 아이템 amount 중첩 기능 추가
+        // 아이템 amount 중첩 기능
         var existing = inventoryItemDataSO.itemList.FirstOrDefault(i => i.ID == itemData.ID);
         if (existing != null)
         {
-            // TODO amount 해더 추가후 -> existing.Amount += itemData.Amount; // Amount 프로퍼티가 있다면
+             existing.Item_Amount += itemData.Item_Amount;
         }
         else
         {
@@ -452,15 +452,15 @@ public class GameProgressDataManager
 
         inventoryItemDataSO.itemList.RemoveAt(index);
 
-        //// TODO amount 해더 생기면 대체
-        //if (inventoryItemDataSO.itemList[index].Item_Stat.amount > 1)
-        //{
-        //    inventoryItemDataSO.itemList[index].Item_Stat.amount--;
-        //}
-        //else
-        //{
-        //    inventoryItemDataSO.itemList.RemoveAt(index);
-        //}
+
+        if (inventoryItemDataSO.itemList[index].Item_Amount > 1)
+        {
+            inventoryItemDataSO.itemList[index].Item_Amount--;
+        }
+        else
+        {
+            inventoryItemDataSO.itemList.RemoveAt(index);
+        }
     }
 
     public void RemoveWeaponFromInventory(int index)
