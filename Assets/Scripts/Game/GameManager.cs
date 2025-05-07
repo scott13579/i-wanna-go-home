@@ -207,12 +207,14 @@ public class GameManager : PersistentMonoSingleton<GameManager>
             previousState = currentState;
             Time.timeScale = 0f;
             currentState = GameState.Paused;
+            Debug.Log("게임 일시정지 됨");
         }
         else
         {
             // 퍼즈 상태면, 이전 상태로 복원
             Time.timeScale = 1f;
             currentState = previousState;
+            Debug.Log("게임 일시정지 해제");
         }
     }
 
