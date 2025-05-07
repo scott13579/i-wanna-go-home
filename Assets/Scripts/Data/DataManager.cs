@@ -22,6 +22,9 @@ public class DataManager : PersistentMonoSingleton<DataManager>
     
     protected override async void Awake()
     {
+        base.Awake();
+        DontDestroyOnLoad(gameObject);
+        
         // try
         // {
         //     base.Awake();

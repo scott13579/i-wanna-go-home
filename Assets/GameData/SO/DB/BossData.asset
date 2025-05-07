@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BossData
   m_EditorClassIdentifier: 
   bossList:
-  - ID: 4001
+  - ID: 5001
     Boss_Name: "\uD5C8\uC218\uC544\uBE44 \uBD80\uC7A5"
     Boss_Info: 
     Boss_Health: 1000

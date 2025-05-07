@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CharacterData
   m_EditorClassIdentifier: 
   characterList:
-  - ID: 2001
+  - ID: 3001
     Character_Name: "\uC2E0\uC785"
     Character_Info: 
     Character_Health: 5
