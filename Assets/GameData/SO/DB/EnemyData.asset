@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemyData
   m_EditorClassIdentifier: 
   enemyList:
-  - ID: 3001
+  - ID: 4001
     Enemy_Name: A
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -30,7 +30,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 1
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3002
+  - ID: 4002
     Enemy_Name: B
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 1
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3003
+  - ID: 4003
     Enemy_Name: C
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -64,7 +64,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 1
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3004
+  - ID: 4004
     Enemy_Name: D
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 2
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3005
+  - ID: 4005
     Enemy_Name: E
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -98,7 +98,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 2
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3006
+  - ID: 4006
     Enemy_Name: F
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 3
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3007
+  - ID: 4007
     Enemy_Name: G
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -132,7 +132,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 3
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3008
+  - ID: 4008
     Enemy_Name: H
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 4
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3009
+  - ID: 4009
     Enemy_Name: I
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0
@@ -166,7 +166,7 @@ MonoBehaviour:
     Enemy_Gold_Drop: 4
     Enemy_Two_Star_Effect: 
     Enemy_Three_Star_Effect: 
-  - ID: 3010
+  - ID: 4010
     Enemy_Name: J
     Enemy_StarLevel: 0
     Enemy_HP_Regeneration: 0

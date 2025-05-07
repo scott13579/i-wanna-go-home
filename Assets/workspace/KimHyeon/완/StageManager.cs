@@ -155,4 +155,13 @@ public class StageManager : MonoSingleton<StageManager>
 
     #endregion
 
+
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            GameManager.Instance.TogglePause();
+        }
+    }
 }

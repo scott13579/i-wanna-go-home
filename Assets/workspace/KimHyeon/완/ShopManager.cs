@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static ShopManager;
@@ -314,6 +315,18 @@ public class ShopManager : MonoBehaviour
             image.color = new Color32(255, 255, 255, 0);
         else
             Debug.LogWarning($"{image}가 없습니다");
+    }
+
+    public void TextShow(TMP_Text text)
+    {
+        if (text != null)
+            text.color = new Color32(255, 255, 255, 255);
+    }
+
+    public void TextHide(TMP_Text text)
+    {
+        if (text != null)
+            text.color = new Color32(255, 255, 255, 0);
     }
 
 

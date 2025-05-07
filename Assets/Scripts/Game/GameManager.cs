@@ -30,7 +30,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         // CharacterSelectShowBeforeStart();
     }
 
-    void GameStart()
+    async void GameStart()
     {
         // 게임 초기화
         DestroyMonoManager(ref characterSelectManager); // 캐릭터 선택 매니저 제거
@@ -40,6 +40,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         currentStage = 21; // 스테이지 진행도 초기화
 
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
+        await gameProgressDataManager.InitAsync();
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
         synergyManager = new synergyManager();
         synergyManager.synergyList = DataManager.Instance.SoContainer.synergyData;
@@ -207,12 +208,14 @@ public class GameManager : PersistentMonoSingleton<GameManager>
             previousState = currentState;
             Time.timeScale = 0f;
             currentState = GameState.Paused;
+            Debug.Log("게임 일시정지 됨");
         }
         else
         {
             // 퍼즈 상태면, 이전 상태로 복원
             Time.timeScale = 1f;
             currentState = previousState;
+            Debug.Log("게임 일시정지 해제");
         }
     }
 

@@ -22,6 +22,9 @@ public class DataManager : PersistentMonoSingleton<DataManager>
     
     protected override async void Awake()
     {
+        base.Awake();
+        DontDestroyOnLoad(gameObject);
+        
         // try
         // {
         //     base.Awake();
@@ -132,12 +135,13 @@ public class DataManager : PersistentMonoSingleton<DataManager>
         // 각 비동기 로드 메서드를 호출하고 반환되는 Task 객체를 리스트에 추가
         
         // Load 시에도 초기값 SO를 넘겨서 파일 없을 때 초기화에 사용합니다.
-        loadTasks.Add(LoadDynamicWeaponDataAsync(DynamicSOContainer.ExWeaponFileName, dynamicSoContainer.exWeaponData, dynamicSoContainer.exInitWeaponData));
-        loadTasks.Add(LoadDynamicItemDataAsync(DynamicSOContainer.ExItemFileName, dynamicSoContainer.exItemData, dynamicSoContainer.exInitItemData));
-        // 인벤토리 데이터 예시
-        loadTasks.Add(LoadDynamicItemDataAsync(DynamicSOContainer.ExInventoryItemFileName, dynamicSoContainer.exInventoryItemData, dynamicSoContainer.exInitInventoryItemData));
-        loadTasks.Add(LoadDynamicCharacterDataAsync(DynamicSOContainer.ExCharacterFileName, dynamicSoContainer.exCharacterData, dynamicSoContainer.exInitCharacterData));
-        loadTasks.Add(LoadDynamicEnemyDataAsync(DynamicSOContainer.ExEnemyFileName, dynamicSoContainer.exEnemyData, dynamicSoContainer.exInitEnemyData));
+        loadTasks.Add(LoadDynamicCharacterDataAsync(DynamicSOContainer.DynamicCharacterFileName, dynamicSoContainer.dynamicCharacterData, dynamicSoContainer.dynamicInitCharacterData));
+        loadTasks.Add(LoadDynamicWeaponDataAsync(DynamicSOContainer.InventoryWeaponFileName, dynamicSoContainer.inventory_WeaponData, dynamicSoContainer.inventory_InitWeaponData));
+        loadTasks.Add(LoadDynamicItemDataAsync(DynamicSOContainer.InventoryItemFileName, dynamicSoContainer.inventory_ItemData, dynamicSoContainer.inventory_InitItemData));
+        loadTasks.Add(LoadDynamicEnemyDataAsync(DynamicSOContainer.InventoryEnemyFileName, dynamicSoContainer.inventory_EnemyData, dynamicSoContainer.inventory_InitEnemyData));
+        loadTasks.Add(LoadDynamicEnemyDataAsync(DynamicSOContainer.DefaultEnemyFileName, dynamicSoContainer.default_EnemyData, dynamicSoContainer.default_InitEnemyData));
+        loadTasks.Add(LoadDynamicEnemyDataAsync(DynamicSOContainer.PlacedEnemyFileName, dynamicSoContainer.placed_EnemyData, dynamicSoContainer.placed_InitEnemyData));
+        // --- ▲ 사용중
         loadTasks.Add(LoadDynamicBossDataAsync(DynamicSOContainer.ExBossFileName, dynamicSoContainer.exBossData, dynamicSoContainer.exInitBossData));
         loadTasks.Add(LoadDynamicSynergyDataAsync(DynamicSOContainer.ExSynergyFileName, dynamicSoContainer.exSynergyData, dynamicSoContainer.exInitSynergyData));
 
@@ -222,12 +226,13 @@ public class DataManager : PersistentMonoSingleton<DataManager>
 
         // --- Step 1: 모든 개별 저장 Task 시작 및 리스트에 추가 ---
         // 각 비동기 저장 메서드를 호출하고 반환되는 Task 객체를 리스트에 추가
-        saveTasks.Add(SaveDynamicWeaponDataAsync(DynamicSOContainer.ExWeaponFileName, dynamicSoContainer.exWeaponData));
-        saveTasks.Add(SaveDynamicItemDataAsync(DynamicSOContainer.ExItemFileName, dynamicSoContainer.exItemData));
-        // 인벤토리 데이터 예시
-        saveTasks.Add(SaveDynamicItemDataAsync(DynamicSOContainer.ExInventoryItemFileName, dynamicSoContainer.exInventoryItemData));
-        saveTasks.Add(SaveDynamicCharacterDataAsync(DynamicSOContainer.ExCharacterFileName, dynamicSoContainer.exCharacterData));
-        saveTasks.Add(SaveDynamicEnemyDataAsync(DynamicSOContainer.ExEnemyFileName, dynamicSoContainer.exEnemyData));
+        saveTasks.Add(SaveDynamicCharacterDataAsync(DynamicSOContainer.DynamicCharacterFileName, dynamicSoContainer.dynamicCharacterData));
+        saveTasks.Add(SaveDynamicWeaponDataAsync(DynamicSOContainer.InventoryWeaponFileName, dynamicSoContainer.inventory_WeaponData));
+        saveTasks.Add(SaveDynamicItemDataAsync(DynamicSOContainer.InventoryItemFileName, dynamicSoContainer.inventory_ItemData));
+        saveTasks.Add(SaveDynamicEnemyDataAsync(DynamicSOContainer.InventoryEnemyFileName, dynamicSoContainer.inventory_EnemyData));
+        saveTasks.Add(SaveDynamicEnemyDataAsync(DynamicSOContainer.DefaultEnemyFileName, dynamicSoContainer.default_EnemyData));
+        saveTasks.Add(SaveDynamicEnemyDataAsync(DynamicSOContainer.PlacedEnemyFileName, dynamicSoContainer.placed_EnemyData));
+
         saveTasks.Add(SaveDynamicBossDataAsync(DynamicSOContainer.ExBossFileName, dynamicSoContainer.exBossData));
         saveTasks.Add(SaveDynamicSynergyDataAsync(DynamicSOContainer.ExSynergyFileName, dynamicSoContainer.exSynergyData));
 
@@ -292,14 +297,15 @@ public class DataManager : PersistentMonoSingleton<DataManager>
         // --- Step 1: 모든 개별 초기화 Task 시작 및 리스트에 추가 ---
         // 각 비동기 초기화 메서드를 호출하고 반환되는 Task 객체를 리스트에 추가
         // 개별 SO의 널 체크는 각 Reset 메서드 내부에서 처리됩니다.
-        
+
         // 각 개별 Reset 함수에 런타임 SO, 초기값 SO, 파일 이름을 전달합니다.
-        resetTasks.Add(ResetDynamicWeaponDataAsync(DynamicSOContainer.ExWeaponFileName, dynamicSoContainer.exWeaponData, dynamicSoContainer.exInitWeaponData));
-        resetTasks.Add(ResetDynamicItemDataAsync(DynamicSOContainer.ExItemFileName, dynamicSoContainer.exItemData, dynamicSoContainer.exInitItemData));
-        // 인벤토리 데이터 예시
-        resetTasks.Add(ResetDynamicItemDataAsync(DynamicSOContainer.ExInventoryItemFileName, dynamicSoContainer.exInventoryItemData, dynamicSoContainer.exInitInventoryItemData));
-        resetTasks.Add(ResetDynamicCharacterDataAsync(DynamicSOContainer.ExCharacterFileName, dynamicSoContainer.exCharacterData, dynamicSoContainer.exInitCharacterData));
-        resetTasks.Add(ResetDynamicEnemyDataAsync(DynamicSOContainer.ExEnemyFileName, dynamicSoContainer.exEnemyData, dynamicSoContainer.exInitEnemyData));
+        resetTasks.Add(ResetDynamicCharacterDataAsync(DynamicSOContainer.DynamicCharacterFileName, dynamicSoContainer.dynamicCharacterData, dynamicSoContainer.dynamicInitCharacterData));
+        resetTasks.Add(ResetDynamicWeaponDataAsync(DynamicSOContainer.InventoryWeaponFileName, dynamicSoContainer.inventory_WeaponData, dynamicSoContainer.inventory_InitWeaponData));
+        resetTasks.Add(ResetDynamicItemDataAsync(DynamicSOContainer.InventoryItemFileName, dynamicSoContainer.inventory_ItemData, dynamicSoContainer.inventory_InitItemData));
+        resetTasks.Add(ResetDynamicEnemyDataAsync(DynamicSOContainer.InventoryEnemyFileName, dynamicSoContainer.inventory_EnemyData, dynamicSoContainer.inventory_InitEnemyData));
+        resetTasks.Add(ResetDynamicEnemyDataAsync(DynamicSOContainer.DefaultEnemyFileName, dynamicSoContainer.default_EnemyData, dynamicSoContainer.default_InitEnemyData));
+        resetTasks.Add(ResetDynamicEnemyDataAsync(DynamicSOContainer.PlacedEnemyFileName, dynamicSoContainer.placed_EnemyData, dynamicSoContainer.placed_InitEnemyData));
+
         resetTasks.Add(ResetDynamicBossDataAsync(DynamicSOContainer.ExBossFileName, dynamicSoContainer.exBossData, dynamicSoContainer.exInitBossData));
         resetTasks.Add(ResetDynamicSynergyDataAsync(DynamicSOContainer.ExSynergyFileName, dynamicSoContainer.exSynergyData, dynamicSoContainer.exInitSynergyData));
 

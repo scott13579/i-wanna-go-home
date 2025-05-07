@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SynergyData
   m_EditorClassIdentifier: 
   synergyList:
-  - ID: 5001
+  - ID: 6001
     Synergy_Type: 
     Synergy_Name: "\uC778\uC0AC\uD300"
     Synergy_Info: 
@@ -22,25 +22,25 @@ MonoBehaviour:
       \uC7AC\uC0DD + 3"
     Synergy_Effect_On_Player: "\uBAA8\uB4E0 \uBAAC\uC2A4\uD130\uC758 \uACF5\uACA9\uB825
       -5"
-  - ID: 5002
+  - ID: 6002
     Synergy_Type: 
-    Synergy_Name: 
+    Synergy_Name: "\uC778\uC0AC\uD300"
     Synergy_Info: 
     Synergy_Unit_Count: 5
     Synergy_Effect_On_Enemy: "\uBAA8\uB4E0 \uBAAC\uC2A4\uD130\uC758 \uCCB4\uB825
       \uC7AC\uC0DD + 5"
     Synergy_Effect_On_Player: "\uBAA8\uB4E0 \uBAAC\uC2A4\uD130\uC758 \uACF5\uACA9\uB825
       -10"
-  - ID: 5003
+  - ID: 6003
     Synergy_Type: 
-    Synergy_Name: 
+    Synergy_Name: "\uC778\uC0AC\uD300"
     Synergy_Info: 
     Synergy_Unit_Count: 7
     Synergy_Effect_On_Enemy: "\uBAA8\uB4E0 \uBAAC\uC2A4\uD130\uC758 \uCCB4\uB825
       \uC7AC\uC0DD + 7"
     Synergy_Effect_On_Player: "\uBAA8\uB4E0 \uBAAC\uC2A4\uD130\uC758 \uACF5\uACA9\uB825
       -20"
-  - ID: 5004
+  - ID: 6004
     Synergy_Type: 
     Synergy_Name: "\uBC95\uBB34\uD300"
     Synergy_Info: 
@@ -52,9 +52,9 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uAC00 \uACF5\uACA9 \uBC1B\uC744
       \uB54C \uB9C8\uB2E4 \uACF5\uACA9\uB825\uC774 \uC99D\uAC00\uD569\uB2C8\uB2E4.\r\n\uACF5\uACA9\uB825
       + 1"
-  - ID: 5005
+  - ID: 6005
     Synergy_Type: 
-    Synergy_Name: 
+    Synergy_Name: "\uBC95\uBB34\uD300"
     Synergy_Info: 
     Synergy_Unit_Count: 3
     Synergy_Effect_On_Enemy: "\uBC95\uBB34\uD300\uC740 \uACF5\uACA9\uC744 \uBC1B\uC744
@@ -64,9 +64,9 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uAC00 \uACF5\uACA9 \uBC1B\uC744
       \uB54C \uB9C8\uB2E4 \uACF5\uACA9\uB825\uC774 \uC99D\uAC00\uD569\uB2C8\uB2E4.\r\n\uACF5\uACA9\uB825
       + 2"
-  - ID: 5006
+  - ID: 6006
     Synergy_Type: 
-    Synergy_Name: 
+    Synergy_Name: "\uBC95\uBB34\uD300"
     Synergy_Info: 
     Synergy_Unit_Count: 4
     Synergy_Effect_On_Enemy: "\uBC95\uBB34\uD300\uC740 \uACF5\uACA9\uC744 \uBC1B\uC744
@@ -76,9 +76,9 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uAC00 \uACF5\uACA9 \uBC1B\uC744
       \uB54C \uB9C8\uB2E4 \uACF5\uACA9\uB825\uC774 \uC99D\uAC00\uD569\uB2C8\uB2E4.\r\n\uACF5\uACA9\uB825
       + 3"
-  - ID: 5007
+  - ID: 6007
     Synergy_Type: 
-    Synergy_Name: 
+    Synergy_Name: "\uBC95\uBB34\uD300"
     Synergy_Info: 
     Synergy_Unit_Count: 5
     Synergy_Effect_On_Enemy: "\uBC95\uBB34\uD300\uC740 \uACF5\uACA9\uC744 \uBC1B\uC744
@@ -88,7 +88,7 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uAC00 \uACF5\uACA9 \uBC1B\uC744
       \uB54C \uB9C8\uB2E4 \uACF5\uACA9\uB825\uC774 \uC99D\uAC00\uD569\uB2C8\uB2E4.\r\n\uACF5\uACA9\uB825
       + 4"
-  - ID: 5008
+  - ID: 6008
     Synergy_Type: 
     Synergy_Name: "\uC2F8\uC6C0\uAFBC"
     Synergy_Info: 
@@ -98,7 +98,7 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uC758 \uCCB4\uB825 + 10\r\n\uD50C\uB808\uC774\uC5B4\uC758
       \uB370\uBBF8\uC9C0 += \uD50C\uB808\uC774\uC5B4\uC758 \uCD5C\uB300 \uCCB4\uB825
       * 20% "
-  - ID: 5009
+  - ID: 6009
     Synergy_Type: 
     Synergy_Name: "\uC2F8\uC6C0\uAFBC"
     Synergy_Info: 
@@ -108,7 +108,7 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uC758 \uCCB4\uB825 + 20\r\n\uD50C\uB808\uC774\uC5B4\uC758
       \uB370\uBBF8\uC9C0 += \uD50C\uB808\uC774\uC5B4\uC758 \uCD5C\uB300 \uCCB4\uB825
       * 30% "
-  - ID: 5010
+  - ID: 6010
     Synergy_Type: 
     Synergy_Name: "\uC2F8\uC6C0\uAFBC"
     Synergy_Info: 
@@ -118,7 +118,7 @@ MonoBehaviour:
     Synergy_Effect_On_Player: "\uD50C\uB808\uC774\uC5B4\uC758 \uCCB4\uB825 + 30\r\n\uD50C\uB808\uC774\uC5B4\uC758
       \uB370\uBBF8\uC9C0 += \uD50C\uB808\uC774\uC5B4\uC758 \uCD5C\uB300 \uCCB4\uB825
       * 50% "
-  - ID: 5011
+  - ID: 6011
     Synergy_Type: 
     Synergy_Name: "\uAD00\uC885"
     Synergy_Info: 
@@ -128,7 +128,7 @@ MonoBehaviour:
       \uD53C\uC544\uB97C \uAD6C\uBCC4\uD558\uC9C0 \uC54A\uB294 \uD3ED\uBC1C\uB370\uBBF8\uC9C0\uB97C
       \uAC00\uD569\uB2C8\uB2E4.\r\n\uD3ED\uBC1C \uB370\uBBF8\uC9C0 \uBAAC\uC2A4\uD130
       \uCD5C\uB300 \uCCB4\uB825\uC758 10%"
-  - ID: 5012
+  - ID: 6012
     Synergy_Type: 
     Synergy_Name: "\uAD00\uC885"
     Synergy_Info: 
@@ -138,7 +138,7 @@ MonoBehaviour:
       \uD53C\uC544\uB97C \uAD6C\uBCC4\uD558\uC9C0 \uC54A\uB294 \uD3ED\uBC1C\uB370\uBBF8\uC9C0\uB97C
       \uAC00\uD569\uB2C8\uB2E4.\r\n\uD3ED\uBC1C \uB370\uBBF8\uC9C0 \uBAAC\uC2A4\uD130
       \uCD5C\uB300 \uCCB4\uB825\uC758 30%"
-  - ID: 5013
+  - ID: 6013
     Synergy_Type: 
     Synergy_Name: "\uAD00\uC885"
     Synergy_Info: 
