@@ -69,9 +69,10 @@ public static class CsvDataMapper
     };
     
     // TODO: [Add Header-Achievement]
-    public static readonly string[] AchievementHeaders =
+    public static readonly string[] AchievementDataHeaders =
     {
-        "ID", "Achievement_name", "Description", "Type", "Goals", "Reward"
+        "ID", "Achievement_Name", "Achievement_Info", 
+        "Achievement_Type", "Achievement_Goal", "Achievement_Reward_Type", "Achievement_Reward_Value"
         // List 필드가 있다면 여기에 컬럼 이름 추가 예: "Achievement_Units"
     };
 
@@ -848,13 +849,13 @@ public static class CsvDataMapper
             AchievementData synergy = new AchievementData
             {
                 ID = GetIntValue(row, "ID", context: context),
-                Achievement_name = GetStringValue(row, "Achievement_name", context: context),
-                Description = GetStringValue(row, "Description", context: context),
+                Achievement_Name = GetStringValue(row, "Achievement_Name", context: context),
+                Achievement_Info = GetStringValue(row, "Achievement_Info", context: context),
                 
-                Type = GetEnumValue<AchievementType>(row, "Type", context: context),
-                Goals = GetIntValue(row, "Goals", context: context),
-                RewardType = GetEnumValue<RewardType>(row, "RewardType", context: context),
-                RewardValue = GetIntValue(row, "RewardValue", context: context)
+                Achievement_Type = GetEnumValue<AchievementType>(row, "Achievement_Type", context: context),
+                Achievement_Goal = GetFloatValue(row, "Achievement_Goal", context: context),
+                Achievement_Reward_Type = GetEnumValue<AchievementRewardType>(row, "Achievement_Reward_Type", context: context),
+                Achievement_Reward_Value = GetIntValue(row, "Achievement_Reward_Value", context: context)
 
                 // List 필드가 있다면 여기서 Get...!ListValue 사용
                 // Enum 필드가 있다면 여기서 GetEnumValue 사용
@@ -1222,13 +1223,13 @@ public static class CsvDataMapper
             {
                 // TODO: [Add Header-Achievement] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
                 ["ID"] = achievement.ID.ToString(),
-                ["Achievement_name"] = achievement.Achievement_name ?? "",
-                ["Description"] = achievement.Description ?? "",
+                ["Achievement_Name"] = achievement.Achievement_Name ?? "",
+                ["Achievement_Info"] = achievement.Achievement_Info ?? "",
                 
-                ["Type"] = achievement.Type.ToString(),
-                ["Goals"] = achievement.Goals.ToString(),
-                ["RewardType"] = achievement.RewardType.ToString(),
-                ["RewardValue"] = achievement.RewardValue.ToString(),
+                ["Achievement_Type"] = achievement.Achievement_Type.ToString(),
+                ["Achievement_Goal"] = achievement.Achievement_Goal.ToString(CultureInfo.InvariantCulture),
+                ["Achievement_Reward_Type"] = achievement.Achievement_Reward_Type.ToString(),
+                ["Achievement_Reward_Value"] = achievement.Achievement_Reward_Value.ToString(),
 
                 // List 필드가 있다면 여기서 Join...!List 사용
                 // Enum 필드가 있다면 Enum.ToString() 사용
