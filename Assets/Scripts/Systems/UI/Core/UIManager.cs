@@ -19,52 +19,78 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
     private Transform panelRoot;
     private UIPanelRepository repository = new();
 
-    protected override void Awake() {
-        base.Awake();
-        CreateCanvasRoots();
-    }
+protected override void Awake() {
+    base.Awake();
+    CreateScreenCanvas();   // 기존 ScreenSpace용 Canvas
+    CreateWorldCanvas();    // WorldSpace용 Canvas 추가
+}
 
-    private void Start() 
-    {
-        
-    }
+// 기존 CreateCanvasRoots → CreateScreenCanvas 로 이름 변경
+private void CreateScreenCanvas()
+{
+    var screenCanvasGO = new GameObject("ScreenCanvas", typeof(RectTransform));
+    screenCanvasGO.transform.SetParent(transform, false);
 
-    private void CreateCanvasRoots()
-    {
-        // Canvas 생성
-        var canvasGO = new GameObject("Canvas", typeof(RectTransform)); // 🔹 RectTransform 명시
-        canvasGO.transform.SetParent(transform, false);
+    var canvas = screenCanvasGO.AddComponent<Canvas>();
+    canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+    screenCanvasGO.AddComponent<GraphicRaycaster>();
 
-        var canvas = canvasGO.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasGO.AddComponent<GraphicRaycaster>();
+    var scaler = screenCanvasGO.AddComponent<CanvasScaler>();
+    scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+    scaler.referenceResolution = new Vector2(1920, 1080);
+    scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+    scaler.matchWidthOrHeight = 0.5f;
+
+    var uiRootGO = new GameObject("UIRoot", typeof(RectTransform));
+    var uiRootRect = uiRootGO.GetComponent<RectTransform>();
+
+    uiRootRect.anchorMin = Vector2.zero;
+    uiRootRect.anchorMax = Vector2.one;
+    uiRootRect.offsetMin = Vector2.zero;
+    uiRootRect.offsetMax = Vector2.zero;
+    uiRootRect.pivot = new Vector2(0.5f, 0.5f);
+
+    CreateLayer("HUDLayer", uiRootGO.transform);
+    CreateLayer("MainLayer", uiRootGO.transform);
+    CreateLayer("PopupLayer", uiRootGO.transform);
+
+    uiRootGO.transform.SetParent(screenCanvasGO.transform, false);
+    panelRoot = uiRootGO.transform;
+}
+
+// WorldCanvas 생성 메서드 추가
+private void CreateWorldCanvas()
+{
+    var worldCanvasGO = new GameObject("WorldCanvas", typeof(RectTransform));
+    worldCanvasGO.transform.SetParent(transform, false);
+
+    var canvas = worldCanvasGO.AddComponent<Canvas>();
+    canvas.renderMode = RenderMode.WorldSpace;
+    worldCanvasGO.AddComponent<GraphicRaycaster>();
+
+    var scaler = worldCanvasGO.AddComponent<CanvasScaler>();
+    scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+    scaler.referenceResolution = new Vector2(1920, 1080);
+    scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+    scaler.matchWidthOrHeight = 0.5f;
+
+    // var rect = worldCanvasGO.GetComponent<RectTransform>();
+    // rect.localPosition = Vector3.zero;
+    // rect.localRotation = Quaternion.identity;
+    // rect.localScale = Vector3.one;
     
-        // CanvasScaler 설정
-        var scaler = canvasGO.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+    // 여기에 초기 Transform 값 명시적으로 설정
+    var rect = worldCanvasGO.GetComponent<RectTransform>();
+    rect.position = new Vector3(-18.81f, 2.3f, 30.351f);
+    rect.rotation = Quaternion.Euler(0, -90, 0);
+    rect.localScale = Vector3.one * 0.00043f;
     
-        // UIRoot 생성
-        var uiRootGO = new GameObject("UIRoot", typeof(RectTransform)); // 🔹 RectTransform 필수
-        var uiRootRect = uiRootGO.GetComponent<RectTransform>();
-
-        // Full Stretch 설정
-        uiRootRect.anchorMin = Vector2.zero;
-        uiRootRect.anchorMax = Vector2.one;
-        uiRootRect.offsetMin = Vector2.zero;
-        uiRootRect.offsetMax = Vector2.zero;
-        uiRootRect.pivot = new Vector2(0.5f, 0.5f);
-
-        // 하위 레이어들 생성
-        CreateLayer("HUDLayer", uiRootGO.transform);
-        CreateLayer("MainLayer", uiRootGO.transform);
-        CreateLayer("PopupLayer", uiRootGO.transform);
-
-        uiRootGO.transform.SetParent(canvasGO.transform, false);
-        panelRoot = uiRootGO.transform;
-    }
+    // Width, Height 설정
+    rect.anchorMin = new Vector2(0.5f, 0.5f);
+    rect.anchorMax = new Vector2(0.5f, 0.5f);
+    rect.pivot = new Vector2(0.5f, 0.5f);
+    rect.sizeDelta = new Vector2(1920f, 1080f);
+}
 
     // 레이어 생성 메소드
     private void CreateLayer(string name, Transform parent)
@@ -86,9 +112,17 @@ public class UIManager : PersistentMonoSingleton<UIManager> {
 
         foreach (var pair in context.GetPanelDefinitions()) {
             Debug.Log($"Creating panel: {pair.Key}");
-            var panel = UIPanelFactory.Create(pair.Value, panelRoot);
+
+            var info = pair.Value; // isWorldSpace 체크용 변수 저장
+
+            // 🔹 World UI 여부에 따라 부모 패널 선택
+            Transform root = info.isWorldSpace
+                ? transform.Find("WorldCanvas")  // WorldCanvas 하위에 생성
+                : panelRoot;                     // 기존 Screen UI 생성 위치
+
+            var panel = UIPanelFactory.Create(info, root); // 선택된 부모로 패널 생성
             repository.RegisterPanel(pair.Key, panel);
-            panel.SetActive(pair.Value.startActive); // ✅ 여기를 수정!
+            panel.SetActive(info.startActive); // 여기를 수정!
         }
     }
 

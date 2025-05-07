@@ -19,6 +19,7 @@ public class UIElementInfo {
     public int offsetX;
     public int offsetY;
     public bool startActive;     // 시작 시 패널의 활성화 여부
+    public bool isWorldSpace; // WorldCanvas에 표시되는지 여부
 
     public UIElementInfo(string prefabPath, string parentPath, AnchorPreset anchorPreset, int offsetX = 0, int offsetY = 0, bool startActive = true) {
         this.prefabPath = prefabPath;
@@ -27,6 +28,7 @@ public class UIElementInfo {
         this.offsetX = offsetX;
         this.offsetY = offsetY;
         this.startActive = startActive;
+        this.isWorldSpace = false;
     }
 
     public (Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot) GetAnchorData()
