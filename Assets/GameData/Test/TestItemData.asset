@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beeeb2b68f6a48ebb48458c28a3387ab, type: 3}
+  m_Name: TestItemData
+  m_EditorClassIdentifier: 
+  itemList:
+  - ID: 1001
+    Item_Name: "\uC6B4\uB3D9\uD654"
+    Item_Info: 
+    Item_Base_Price: 10
+    Item_Rarity: 1
+    Item_Stat: "\uC774\uB3D9\uC18D\uB3C4 + 5"
+    Item_Effect: 
+    Item_Amount: 0
+  - ID: 1002
+    Item_Name: "\uCEE4\uD53C"
+    Item_Info: 
+    Item_Base_Price: 15
+    Item_Rarity: 2
+    Item_Stat: "\uACF5\uACA9\uC18D\uB3C4 + 10, \uC774\uB3D9\uC18D\uB3C4 + 1 \uCCB4\uB825
+      - 2"
+    Item_Effect: 
+    Item_Amount: 0
+  - ID: 1003
+    Item_Name: "\uC544\uB839"
+    Item_Info: 
+    Item_Base_Price: 50
+    Item_Rarity: 3
+    Item_Stat: "\uACF5\uACA9\uB825 + 10, \uACF5\uACA9\uC18D\uB3C4 - 3"
+    Item_Effect: 
+    Item_Amount: 0
+  - ID: 1004
+    Item_Name: "\uAD6D\uBC25"
+    Item_Info: 
+    Item_Base_Price: 100
+    Item_Rarity: 4
+    Item_Stat: "\uC774\uB3D9\uC18D\uB3C4 - 15 \uCCB4\uB825 + 25"
+    Item_Effect: 
+    Item_Amount: 0

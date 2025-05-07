@@ -1,0 +1,9 @@
+ID,Weapon_Name,Weapon_Info,Weapon_Category,Weapon_Subcategory,Weapon_Base_Price,Weapon_Rarity,Weapon_Attack_Multiplier,Weapon_Attack_Speed_Multiplier,Weapon_Range_Multiplier,Weapon_Effect
+1,분필,,원거리,투사체 원거리,10,1,0.2,2.5,7,
+2,큐대,,근거리,찌르기 근거리,20,2,1,1,5,
+3,철제 자,,근거리,휘두르기 근거리,30,3,2,0.2,3,
+4,자기개발서,,오라,회전형 무기,40,4,0.1,3,3,
+0,,,,,0,0,0,0,0,
+0,,,,,0,0,0,0,0,
+0,,,,,0,0,0,0,0,
+0,,,,,0,0,0,0,0,

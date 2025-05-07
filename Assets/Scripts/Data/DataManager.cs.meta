@@ -3,7 +3,9 @@ guid: a09f5903439a5b64d8393fbf7b1c0850
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - soContainer: {instanceID: 0}
+  - dynamicSoContainer: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

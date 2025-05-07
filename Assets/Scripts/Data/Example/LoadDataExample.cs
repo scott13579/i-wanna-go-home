@@ -10,8 +10,6 @@ public class LoadDataExample : MonoBehaviour
     // 2. Container를 통한 접근 방법
     [SerializeField] private SOContainer gameData; // 인스펙터에서 연결
 
-    [SerializeField] private BossDataSO bossData;
-
     private void Start()
     {
         Example1();

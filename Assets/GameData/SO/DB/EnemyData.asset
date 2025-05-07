@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3de5d07c54fe4fd991adda16423c3f57, type: 3}
+  m_Name: EnemyData
+  m_EditorClassIdentifier: 
+  enemyList:
+  - ID: 3001
+    Enemy_Name: A
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 1
+    Enemy_Price: 1
+    Enemy_Type: "\uC778\uC0AC\uD300"
+    Enemy_Trait: "\uAD00\uC885"
+    Enemy_Effect: 0
+    Enemy_Health: 5
+    Enemy_Move_Speed: 3
+    Enemy_Attack_Power: 1
+    Enemy_Respawn_Interval: 1
+    Enemy_Gold_Drop: 1
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3002
+    Enemy_Name: B
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 1
+    Enemy_Price: 1
+    Enemy_Type: "\uC778\uC0AC\uD300"
+    Enemy_Trait: "\uC2F8\uC6C0\uAFBC"
+    Enemy_Effect: 0
+    Enemy_Health: 2
+    Enemy_Move_Speed: 1
+    Enemy_Attack_Power: 10
+    Enemy_Respawn_Interval: 1.3
+    Enemy_Gold_Drop: 1
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3003
+    Enemy_Name: C
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 1
+    Enemy_Price: 1
+    Enemy_Type: "\uBC95\uBB34\uD300"
+    Enemy_Trait: "\uAD00\uC885"
+    Enemy_Effect: 0
+    Enemy_Health: 5
+    Enemy_Move_Speed: 3
+    Enemy_Attack_Power: 3
+    Enemy_Respawn_Interval: 1
+    Enemy_Gold_Drop: 1
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3004
+    Enemy_Name: D
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 2
+    Enemy_Price: 2
+    Enemy_Type: "\uBC95\uBB34\uD300"
+    Enemy_Trait: "\uC2F8\uC6C0\uAFBC"
+    Enemy_Effect: 0
+    Enemy_Health: 3
+    Enemy_Move_Speed: 1
+    Enemy_Attack_Power: 15
+    Enemy_Respawn_Interval: 1
+    Enemy_Gold_Drop: 2
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3005
+    Enemy_Name: E
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 2
+    Enemy_Price: 2
+    Enemy_Type: "\uC778\uC0AC\uD300"
+    Enemy_Trait: "\uAD00\uC885"
+    Enemy_Effect: 0
+    Enemy_Health: 10
+    Enemy_Move_Speed: 3
+    Enemy_Attack_Power: 5
+    Enemy_Respawn_Interval: 0.8
+    Enemy_Gold_Drop: 2
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3006
+    Enemy_Name: F
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 3
+    Enemy_Price: 3
+    Enemy_Type: "\uC778\uC0AC\uD300"
+    Enemy_Trait: "\uC2F8\uC6C0\uAFBC"
+    Enemy_Effect: 0
+    Enemy_Health: 7
+    Enemy_Move_Speed: 2
+    Enemy_Attack_Power: 20
+    Enemy_Respawn_Interval: 1
+    Enemy_Gold_Drop: 3
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3007
+    Enemy_Name: G
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 3
+    Enemy_Price: 3
+    Enemy_Type: "\uC778\uC0AC\uD300"
+    Enemy_Trait: "\uAD00\uC885"
+    Enemy_Effect: 0
+    Enemy_Health: 12
+    Enemy_Move_Speed: 4
+    Enemy_Attack_Power: 10
+    Enemy_Respawn_Interval: 0.8
+    Enemy_Gold_Drop: 3
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3008
+    Enemy_Name: H
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 4
+    Enemy_Price: 4
+    Enemy_Type: "\uC778\uC0AC\uD300"
+    Enemy_Trait: "\uC2F8\uC6C0\uAFBC"
+    Enemy_Effect: 0
+    Enemy_Health: 10
+    Enemy_Move_Speed: 5
+    Enemy_Attack_Power: 25
+    Enemy_Respawn_Interval: 1.3
+    Enemy_Gold_Drop: 4
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3009
+    Enemy_Name: I
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 4
+    Enemy_Price: 4
+    Enemy_Type: "\uBC95\uBB34\uD300"
+    Enemy_Trait: "\uAD00\uC885"
+    Enemy_Effect: 0
+    Enemy_Health: 13
+    Enemy_Move_Speed: 10
+    Enemy_Attack_Power: 20
+    Enemy_Respawn_Interval: 1
+    Enemy_Gold_Drop: 4
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
+  - ID: 3010
+    Enemy_Name: J
+    Enemy_StarLevel: 0
+    Enemy_HP_Regeneration: 0
+    Enemy_Info: 
+    Enemy_Rarity: 5
+    Enemy_Price: 5
+    Enemy_Type: "\uBC95\uBB34\uD300"
+    Enemy_Trait: "\uC2F8\uC6C0\uAFBC"
+    Enemy_Effect: 0
+    Enemy_Health: 15
+    Enemy_Move_Speed: 10
+    Enemy_Attack_Power: 30
+    Enemy_Respawn_Interval: 3
+    Enemy_Gold_Drop: 20
+    Enemy_Two_Star_Effect: 
+    Enemy_Three_Star_Effect: 
