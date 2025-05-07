@@ -223,7 +223,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
             {
                 stageObj.SetActive(true);
                 shopPanelController.ItemInventoryImageSet(startIndex, i);
-                shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), i);
+                shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), stageObj.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>(), i);
             }
         }
     }
@@ -278,7 +278,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
             stageObj.SetActive(true); // 현재 스테이지는 활성화
 
             shopPanelController.ItemInventoryImageSet(startIndex, i);
-            shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), i);
+            shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), stageObj.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>(), i);
         }
     }
 

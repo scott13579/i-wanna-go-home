@@ -33,7 +33,7 @@ public class ShopPanelController : MonoBehaviour
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
     public int[] itemInventoryIndex;
-    [SerializeField] TMP_Text[] inventory_Item_AmountTextArray;
+    [SerializeField] TextMeshProUGUI[] inventory_Item_AmountTextArray;
     [SerializeField] Image[] inventory_Weapon_ImageArray;
     [SerializeField] Image[] inventory_Enemy_ImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
@@ -215,7 +215,8 @@ public class ShopPanelController : MonoBehaviour
 
         UpdateInventoryImages(
             inventory_Item_ImageArray,
-            itemList
+            itemList,
+            inventory_Item_AmountTextArray
         ); // 아이템 인벤토리 로드
 
         UpdateInventoryImages(
@@ -265,22 +266,45 @@ public class ShopPanelController : MonoBehaviour
             if(shopManager.LoadSprite(sourceType, id) != null)
             {
                 inventory_Item_ImageArray[index].sprite = shopManager.LoadSprite(sourceType, id);
+
+                AmountShow(id, index);
             }
           
             shopManager.ImageShow(inventory_Item_ImageArray[index]);
+            shopManager.TextShow(inventory_Item_AmountTextArray[index]);
         }
         else
         {
             shopManager.ImageHide(inventory_Item_ImageArray[index]);
+            shopManager.TextHide(inventory_Item_AmountTextArray[index]);
         }
     }
 
-    public void ImageArrayReOrder(Image image, int index) // 이미지 재 매핑
+    public void ImageArrayReOrder(Image image, TextMeshProUGUI text, int index) // 이미지 재 매핑
     {
-        inventory_Item_ImageArray[index] = image;   
+        inventory_Item_ImageArray[index] = image;
+        inventory_Item_AmountTextArray[index] = text;
     }
 
-    private void UpdateInventoryImages(Image[] imageArray, List<(ShopManager.SourceType sourceType, int id)> dataList)
+    void AmountShow(int id, int index) // 수량 UI
+    {
+        var itemSOList = currentGameProgressDataManager.LoadToInventoryItemSO().itemList;
+        
+        if (inventory_Item_AmountTextArray[index] != null)
+        {
+            for (int i = 0; i < itemSOList.Count; i++)
+            {
+                if (itemSOList[i].ID == id)
+                {
+                    inventory_Item_AmountTextArray[index].text = itemSOList[i].Item_Amount.ToString();
+                    break;
+                }
+            }
+        }
+
+    }
+
+    private void UpdateInventoryImages(Image[] imageArray, List<(ShopManager.SourceType sourceType, int id)> dataList, TMP_Text[] texts = null)
     {
         for (int i = 0; i < imageArray.Length; i++)
         {
@@ -289,16 +313,27 @@ public class ShopPanelController : MonoBehaviour
                 var (sourceType, id) = dataList[i];
                 
                 imageArray[i].sprite = shopManager.LoadSprite(sourceType, id);
+            
                 shopManager.ImageShow(imageArray[i]);
+                if (texts != null && texts[i] != null)
+                {
+                    AmountShow(id, i);
+                    shopManager.TextShow(texts[i]);
+                }
+               
 
                 if (imageArray[i].sprite == null)
                 {
                     shopManager.ImageHide(imageArray[i]);
+                    if (texts != null && texts[i] != null)
+                        shopManager.TextHide(texts[i]);
                 }
             }
             else
             {
                 shopManager.ImageHide(imageArray[i]);
+                if (texts != null && texts[i] != null)
+                    shopManager.TextHide(texts[i]);
             }
         }
     }
