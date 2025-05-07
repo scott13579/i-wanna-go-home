@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 
@@ -55,23 +56,26 @@ public class GameProgressDataManager
         weaponFullValue = 6;
         enemyFullValue = 10;
 
-        // 다이나믹 SO 로드
-        AllSOLoad();
+    }
 
-        // Json 로드
-        RunTimeDataLoadJson();
-
+    public async Task InitAsync()
+    {
+        await AllSOLoad();         // 비동기 SO 로드
+        RunTimeDataLoadJson();     // Json 로드
     }
 
 
     #region SO 데이터 유지 관련 
 
-    public void AllSOLoad()
+    public async Task AllSOLoad()
     {
-        // TODO 새로운 게임이 아니라면 기존에 다이나믹 csv로 저장된 목록 불러오기
-        
-        // 로드해서 각 SO에 등록
+        // TODO 새로운 게임일때 초기화 하는부분 필요
 
+        // 기존에 다이나믹 csv로 저장된 목록 로드해서 각 SO에 등록
+
+        Debug.Log("다이나믹 데이터 로드 중..");
+        await DataManager.Instance.LoadAllRuntimeDataFromCSVAsync();
+        Debug.Log("다이나믹 데이터 로드 완료");
     }
 
     // 모든 동적 SO 데이터 저장 (변동시) ex) 아이템 구매 등
