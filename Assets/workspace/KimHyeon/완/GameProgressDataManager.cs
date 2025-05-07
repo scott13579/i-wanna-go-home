@@ -79,14 +79,22 @@ public class GameProgressDataManager
     }
 
     // 모든 동적 SO 데이터 저장 (변동시) ex) 아이템 구매 등
-    public void AllSOSave()
+    public async Task AllSOSave()
     {
-        // TODO 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
+        // TODO 다이나믹 SO 변동 시 호출시키기
+        
+        // 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
+
+        Debug.Log("다이나믹 데이터 저장 중..");
+        await DataManager.Instance.SaveAllRuntimeDataToCSVAsync();
+        Debug.Log("다이나믹 데이터 저장 완료");
     }
 
     // 처음 부터 시작 시 모든 다이나믹 데이터 초기화
-    public void ResetAllDynamicData()
+    public async Task ResetAllDynamicData()
     {
+        await DataManager.Instance.ResetAllRuntimeDataAsync();
+
         dynamicCharacterDataSO.characterList.Clear();
         inventoryItemDataSO.itemList.Clear();
         inventoryWeaponDataSO.weaponList.Clear();
