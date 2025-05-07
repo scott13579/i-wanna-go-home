@@ -76,6 +76,7 @@ public class CharacterSelectController : MonoBehaviour
         GameManager.Instance.SetSelectedCharacter(characterData);
 
         SceneLoader.Instance.LoadScene("Game Scene");
+
     }
 
     private void OnClickBackButton()
