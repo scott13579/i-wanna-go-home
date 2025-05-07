@@ -195,6 +195,7 @@ public class GameProgressDataManager
                 if (inventoryItemDataSO.itemList[i].ID == 0)
                 {
                     inventoryItemDataSO.itemList[i] = cloneData;
+                    inventoryItemDataSO.itemList[i].Item_Amount++;
                     inserted = true;
                     break;
                 }
@@ -203,6 +204,7 @@ public class GameProgressDataManager
             if (!inserted)
             {
                 inventoryItemDataSO.itemList.Add(cloneData);
+                cloneData.Item_Amount++;
             }
         }
     }
