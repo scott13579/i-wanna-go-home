@@ -22,43 +22,43 @@ public class DataManager : PersistentMonoSingleton<DataManager>
     
     protected override async void Awake()
     {
-        try
-        {
-            base.Awake();
-            Debug.Log("DataManager Awake");
-
-            // 런타임 변동 데이터 저장 경로 설정
-            InitializeRuntimeSaveLoadPath();
-
-            // DebugUtility 로그 플러싱 코루틴 시작
-            StartCoroutine(LogFlushCoroutine());
-            Debug.Log("DataManager 초기화 완료. LogFlushCoroutine 시작.");
-        
-            LogQueueManager.LogBackgroundMessage("전체 비동기 데이터 로딩 시작 지점.", "DataManager:Start");
-        
-            // --- Step 1: 정적 데이터 로딩 시작 및 완료 대기 ---
-            LogQueueManager.LogBackgroundMessage("정적 데이터 비동기 로딩 시작.", "DataManager:Start");
-            await LoadAndApplyAllStaticDataAsync(null);
-
-            LogQueueManager.LogBackgroundMessage("정적 데이터 비동기 로딩 완료.", "DataManager:Start");
-
-
-            // --- Step 2: 동적 데이터 로딩 시작 및 완료 대기 ---
-            LogQueueManager.LogBackgroundMessage("동적 데이터 비동기 로딩 시작.", "DataManager:Start");
-            await LoadAllRuntimeDataFromCSVAsync(null);
-
-            LogQueueManager.LogBackgroundMessage("동적 데이터 비동기 로딩 완료.", "DataManager:Start");
-
-
-            // --- Step 3: 전체 로딩 완료 후 처리 ---
-            LogQueueManager.LogBackgroundMessage("전체 데이터 비동기 로딩 프로세스 성공적으로 완료됨.", "DataManager:Start");
-
-            // TODO: 로딩 완료 후 게임 시작 준비 완료 알림, 로딩 스크린 숨기기 등 최종 완료 로직
-        }
-        catch (Exception e)
-        {
-            throw; // TODO 예외 처리
-        }
+        // try
+        // {
+        //     base.Awake();
+        //     Debug.Log("DataManager Awake");
+        //
+        //     // 런타임 변동 데이터 저장 경로 설정
+        //     InitializeRuntimeSaveLoadPath();
+        //
+        //     // DebugUtility 로그 플러싱 코루틴 시작
+        //     StartCoroutine(LogFlushCoroutine());
+        //     Debug.Log("DataManager 초기화 완료. LogFlushCoroutine 시작.");
+        //
+        //     LogQueueManager.LogBackgroundMessage("전체 비동기 데이터 로딩 시작 지점.", "DataManager:Start");
+        //
+        //     // --- Step 1: 정적 데이터 로딩 시작 및 완료 대기 ---
+        //     LogQueueManager.LogBackgroundMessage("정적 데이터 비동기 로딩 시작.", "DataManager:Start");
+        //     await LoadAndApplyAllStaticDataAsync(null);
+        //
+        //     LogQueueManager.LogBackgroundMessage("정적 데이터 비동기 로딩 완료.", "DataManager:Start");
+        //
+        //
+        //     // --- Step 2: 동적 데이터 로딩 시작 및 완료 대기 ---
+        //     LogQueueManager.LogBackgroundMessage("동적 데이터 비동기 로딩 시작.", "DataManager:Start");
+        //     await LoadAllRuntimeDataFromCSVAsync(null);
+        //
+        //     LogQueueManager.LogBackgroundMessage("동적 데이터 비동기 로딩 완료.", "DataManager:Start");
+        //
+        //
+        //     // --- Step 3: 전체 로딩 완료 후 처리 ---
+        //     LogQueueManager.LogBackgroundMessage("전체 데이터 비동기 로딩 프로세스 성공적으로 완료됨.", "DataManager:Start");
+        //
+        //     // TODO: 로딩 완료 후 게임 시작 준비 완료 알림, 로딩 스크린 숨기기 등 최종 완료 로직
+        // }
+        // catch (Exception e)
+        // {
+        //     throw; // TODO 예외 처리
+        // }
     }
     
     private IEnumerator LogFlushCoroutine()
