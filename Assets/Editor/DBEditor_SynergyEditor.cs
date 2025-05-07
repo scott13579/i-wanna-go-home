@@ -394,9 +394,9 @@ public class DBEditor_SynergyEditor : Editor
 
         try
         {
-            List<Dictionary<string, string>> rawCsvData = LoadCSVGeneric.LoadDataTask(path, Path.GetFileName(path)); // LoadCSVGeneric 사용
+            List<Dictionary<string, string>> rawCsvData = LoadCSVGeneric.LoadDataTask(path, Path.GetFileName(path));
 
-            if (rawCsvData == null || rawCsvData.Count == 0) // LoadCSVGeneric 내에서 오류 발생 또는 파일 내용이 비어있음
+            if (rawCsvData == null || rawCsvData.Count == 0)
             {
                 Debug.LogError($"[DBEditor_SynergyEditor] 로드 실패: Raw 데이터 로드 중 오류 발생 또는 파일 내용 비어있음 - {path}"); 
                 EditorUtility.DisplayDialog("로드 실패", "Raw 데이터 로드 중 오류가 발생했거나 파일 내용이 비어있습니다.", "확인"); 
@@ -411,10 +411,10 @@ public class DBEditor_SynergyEditor : Editor
             }
 
             // CsvDataMapper를 사용하여 Dictionary 리스트를 SynergyData 클래스 리스트로 변환 (ID 중복 체크 포함)
-            List<SynergyData> loadedSynergyList = CsvDataMapper.MapDictListToSynergyDataList(rawCsvData); // CsvDataMapper 사용
+            List<SynergyData> loadedSynergyList = CsvDataMapper.MapDictListToSynergyDataList(rawCsvData);
 
             // 변환된 SynergyData 클래스 리스트로 SO의 synergyList를 교체
-            targetSO.synergyList = loadedSynergyList; // enemyList 대신 synergyList 사용
+            targetSO.synergyList = loadedSynergyList;
 
             // SO 에셋 변경됨 표시 및 저장 가능하게 함
             EditorUtility.SetDirty(targetSO);
@@ -448,19 +448,19 @@ public class DBEditor_SynergyEditor : Editor
             EditorUtility.DisplayDialog("내보내기 실패", "데이터 SO가 할당되지 않았습니다.", "확인");
             return;
         }
-        if (string.IsNullOrEmpty(saveFolderPath) || !Directory.Exists(saveFolderPath)) // 저장 폴더 사용
+        if (string.IsNullOrEmpty(saveFolderPath) || !Directory.Exists(saveFolderPath)) 
         {
             Debug.LogError("[DBEditor_SynergyEditor] 내보내기 실패: CSV 저장 폴더가 지정되지 않았거나 존재하지 않습니다."); 
             EditorUtility.DisplayDialog("내보내기 실패", "CSV 파일을 저장할 폴더를 먼저 지정해주세요.", "확인"); 
             return;
         }
-        if (targetSO.synergyList == null) // 리스트 이름 수정
+        if (targetSO.synergyList == null) 
         {
             Debug.LogWarning("[DBEditor_SynergyEditor] 내보내기 스킵: 시너지 리스트(synergyList)가 null입니다."); 
             EditorUtility.DisplayDialog("내보내기 스킵", "시너지 리스트가 null입니다.", "확인"); 
             return;
         }
-        if (targetSO.synergyList.Count == 0) // 리스트 이름 수정
+        if (targetSO.synergyList.Count == 0) 
         {
             Debug.LogWarning("[DBEditor_SynergyEditor] 내보내기 스킵: 시너지 리스트가 비어 있습니다."); 
             EditorUtility.DisplayDialog("내보내기 스킵", "시너지 리스트에 데이터가 없습니다.", "확인"); 
