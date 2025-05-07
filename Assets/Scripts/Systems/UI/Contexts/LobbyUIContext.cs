@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class LobbyUIContext : IUIPanelProvider {
     public static readonly UIPanelType[] SupportedPanels = {
@@ -20,23 +21,44 @@ public class LobbyUIContext : IUIPanelProvider {
             // },
             {
                 UIPanelType.MainMenuPanel,
-                new UIElementInfo("Prefabs/Main/Main Menu Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+                new UIElementInfo("Prefabs/Main/Main Menu Panel", 
+                    UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
             },
             {
                 UIPanelType.OptionsPanel,
-                new UIElementInfo("Prefabs/Main/Options Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                new UIElementInfo("Prefabs/Main/Options Panel", 
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                }
             },
             {
                 UIPanelType.MyPanel,
-                new UIElementInfo("Prefabs/Main/My Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                new UIElementInfo("Prefabs/Main/My Panel", 
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                }
             },
             {
                 UIPanelType.MainShopPanel,
-                new UIElementInfo("Prefabs/Main/Main Shop Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                new UIElementInfo("Prefabs/Main/Main Shop Panel", 
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                }
             },
             {
                 UIPanelType.GameStartPanel,
-                new UIElementInfo("Prefabs/Main/Game Start Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
+                new UIElementInfo("Prefabs/Main/Game Start Panel", 
+                    "", AnchorPreset.StretchAll, 0, 0, false)
+                {
+                    isWorldSpace = true,
+                    worldCanvasKey = "Computer" // 컴퓨터 모니터에 붙는 게임 시작 패널
+                }
             }
         };
 }

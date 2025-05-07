@@ -21,7 +21,7 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 
         settings.OnSettingsChanged += ApplySettings;
 
-        sfxPlayer.Init(mixer);
+        // sfxPlayer.Init(mixer);
     }
 
     private void ApplySettings(AudioSettings settings)
@@ -29,8 +29,8 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
         float bgm = settings.BGMVolume;
         float sfx = settings.SFXVolume;
 
-        mixer.SetBGMVolume(bgm);
-        mixer.SetSFXVolume(sfx);
+        // mixer.SetBGMVolume(bgm);
+        // mixer.SetSFXVolume(sfx);
         AudioListener.volume = settings.MasterVolume;
     }
 
