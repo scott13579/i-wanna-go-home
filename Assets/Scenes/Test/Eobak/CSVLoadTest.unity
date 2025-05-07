@@ -223,7 +223,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1102779218}
-  - component: {fileID: 1102779220}
   - component: {fileID: 1102779219}
   m_Layer: 0
   m_Name: DataManager
@@ -269,18 +268,6 @@ MonoBehaviour:
   - {fileID: 4900000, guid: f1fa4219f747c48448740be75c6277f7, type: 3}
   - {fileID: 4900000, guid: cf8e5c160884421448641dd886e356f3, type: 3}
   - {fileID: 4900000, guid: 84bf997cdd74863429c7bba69a8eda54, type: 3}
---- !u!114 &1102779220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1102779217}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b45864b2674633843b7b5c18043eb39b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1357847651
 GameObject:
   m_ObjectHideFlags: 0
