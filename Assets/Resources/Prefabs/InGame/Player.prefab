@@ -1473,7 +1473,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -1520,6 +1520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e20c633b4ca24b58b9a3f32558147be1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  movementConfig: {fileID: 0}
   ID: 0
   Character_Name: 
   Character_Info: 
