@@ -35,7 +35,7 @@ public static class UIPanelFactory
             UIPositionUtil.ApplyUIElementInfo(rt, elementInfo);
 
         // 🔹 5. UI 스케일 가져오기
-        float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.uiScale, 0.5f, 2.0f);
+        float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.UIScale, 0.5f, 2.0f);
 
         // 🔹 6. Game Panel일 경우 → 내부 자식 패널에만 스케일 적용
         if (elementInfo.prefabPath.Contains("Game Panel"))

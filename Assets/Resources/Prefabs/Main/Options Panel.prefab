@@ -1726,7 +1726,7 @@ MonoBehaviour:
   masterSlider: {fileID: 8837658049898929355}
   bgmSlider: {fileID: 3620831874355268756}
   sfxSlider: {fileID: 5311583374857972737}
-  muteAllToggle: {fileID: 0}
+  muteAllToggle: {fileID: 8062502460271178897}
 --- !u!1 &1613129686674905160
 GameObject:
   m_ObjectHideFlags: 0

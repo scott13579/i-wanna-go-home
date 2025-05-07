@@ -1,5 +1,4 @@
 using System;
-using Managers.Settings.SettingCategories;
 
 namespace Managers.Settings
 {

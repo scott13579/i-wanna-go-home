@@ -15,6 +15,7 @@ public class SettingsManager : PersistentMonoSingleton<SettingsManager>
         AudioManager.Instance.Init(settingsData.audioSettings);
         GraphicsManager.Instance.Init(settingsData.graphicsSettings);
         GameplayManager.Instance.Init(settingsData.gameplaySettings);
+        UISettingsManager.Instance.Init(settingsData.uiSettings);
     }
 
     public void SaveSettings()
