@@ -9,11 +9,12 @@ public class SettingsManager : PersistentMonoSingleton<SettingsManager>
 
     private void Awake()
     {
-        Debug.Log(" TEST");
+        Debug.Log("SettingsManager Init");
         settingsData = SettingsLoader.Load();
-     
+
         AudioManager.Instance.Init(settingsData.audioSettings);
         GraphicsManager.Instance.Init(settingsData.graphicsSettings);
+        GameplayManager.Instance.Init(settingsData.gameplaySettings);
     }
 
     public void SaveSettings()
