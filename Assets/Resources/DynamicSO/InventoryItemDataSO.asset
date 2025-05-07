@@ -12,4 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beeeb2b68f6a48ebb48458c28a3387ab, type: 3}
   m_Name: InventoryItemDataSO
   m_EditorClassIdentifier: 
-  itemList: []
+  itemList:
+  - ID: 2001
+    Item_Name: "\uC6B4\uB3D9\uD654"
+    Item_Info: 
+    Item_Base_Price: 10
+    Item_Rarity: 1
+    Item_Amount: 2
+    Item_Stat: "\uC774\uB3D9\uC18D\uB3C4 + 5"
+    Item_Effect: 

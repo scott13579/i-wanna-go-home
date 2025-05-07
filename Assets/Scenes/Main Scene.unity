@@ -21875,7 +21875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soContainer: {fileID: 11400000, guid: 9288852bd85b17c4d80f1a80b50d69ce, type: 2}
-  dynamicSoContainer: {fileID: 0}
+  dynamicSoContainer: {fileID: 11400000, guid: 56bf61f47ecf7144c84a20010991e627, type: 2}
   staticCsvFiles: []
 --- !u!4 &1481855549
 Transform:
