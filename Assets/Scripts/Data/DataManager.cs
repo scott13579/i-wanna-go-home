@@ -85,8 +85,8 @@ public class DataManager : PersistentMonoSingleton<DataManager>
     private void InitializeRuntimeSaveLoadPath()
     {
         // 런타임 변동 데이터 저장을 위한 기본 경로 설정 (Application.persistentDataPath 사용) - 빌드시 실행 환경(Window, Mac, Android 등)에 맞게 달라지는 특징을 지님.
-        //_runtimeSaveFolderPath = Path.Combine(Application.persistentDataPath, "GameData/SaveDynamicDataToCsv/");
-        _runtimeSaveFolderPath = Path.Combine(Application.persistentDataPath, "GameData/Test/SaveDynamicDataToCsv/"); // 테스트용 폴더 경로
+        _runtimeSaveFolderPath = Path.Combine(Application.persistentDataPath, "GameData/SaveDynamicDataToCsv/");
+        //_runtimeSaveFolderPath = Path.Combine(Application.persistentDataPath, "GameData/Test/SaveDynamicDataToCsv/"); // 테스트용 폴더 경로
         // 지정한 경로에 폴더가 없으면 만들기
         if (!Directory.Exists(_runtimeSaveFolderPath))
         {
