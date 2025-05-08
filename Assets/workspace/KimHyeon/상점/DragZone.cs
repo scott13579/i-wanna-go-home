@@ -14,7 +14,7 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     [SerializeField] ShopManager.SourceType sourceType;
     [SerializeField] Image this_Image;
 
-    [SerializeField] private int targetIndex;
+    int targetIndex;
 
     GameObject dragObject; // 드래그 중 생성된 오브젝트를 저장
 

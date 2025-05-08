@@ -49,6 +49,21 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] GameObject dragPrefab; // 드래그 시 마우스를 따라다닐 프리팹
 
 
+    [Header("상세 팝업용")]
+    [SerializeField] GameObject detailPop_Weapon;
+    [SerializeField] Button sellButton_Weapon;
+    [SerializeField] Transform detailPop_WeaponTransform;
+
+    [SerializeField] GameObject detailPop_Item;
+    [SerializeField] Transform detailPop_ItemTransform;
+
+    [SerializeField] GameObject detailPop_Enemy;
+    [SerializeField] Button sellButton_Enemy;
+    [SerializeField] Transform detailPop_EnemyTransform;
+    GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
+
+
+
     private void Awake()
     {
         itemInventoryMaxCellCount = 100; // 아이템 인벤 최대 개수
