@@ -9,6 +9,14 @@ public class StageManager : MonoSingleton<StageManager>
     Vector3 enemySpawnRangeValue;
 
     GameProgressDataManager currentGameProgressDataManager; // 이번 회차 데이터를 참조할 변수
+    
+    GameObject weaponManagerGameObjectbj;
+    WeaponManager weaponManager;
+    
+    GameObject itemSpawnerGameObjectbj;
+    ItemSpawner itemSpawner;
+    
+    private GameObject currentWeapon;
 
     Timer timer; // 타이머 객체
     
@@ -37,6 +45,7 @@ public class StageManager : MonoSingleton<StageManager>
 
         // 스테이지 생성
         StageInit();
+        
 
         //카메라에 플레이를 넣는다.
         CameraManager.Instance.SetStrategy(ScriptableObject.CreateInstance<FollowCameraStrategy>(),playerTransform);
@@ -56,8 +65,22 @@ public class StageManager : MonoSingleton<StageManager>
     void StageInit()
     {
         // TODO 스테이지 생성 - 리소시즈 방식으로
-
         SpawnPlayerPrefab();
+
+        if (!weaponManagerGameObjectbj)
+        {
+            weaponManagerGameObjectbj = new GameObject("WeaponManager"); // 새 GameObject 생성
+        }
+        weaponManager = weaponManagerGameObjectbj.AddComponent<WeaponManager>();
+        weaponManager.CreateOrActivateSlotGroup();
+        weaponManager.LoadWeaponData(currentGameProgressDataManager);
+        currentWeapon = weaponManager.weaponSlotGroupPrefab;
+        
+        if (!itemSpawnerGameObjectbj)
+        {
+            itemSpawnerGameObjectbj = new GameObject("ItemSpawner"); // 새 GameObject 생성
+        }
+        itemSpawner = itemSpawnerGameObjectbj.AddComponent<ItemSpawner>();
 
         enemySpawnRangeValue = new Vector3(80f, 0, 80f);
     }
@@ -93,9 +116,12 @@ public class StageManager : MonoSingleton<StageManager>
             enemySpawner.Cleanup();
             GameManager.Instance.DestroyMonoManager(ref enemySpawner);
         }
-
+        
         // 기타 맵 오브젝트 제거 (추후 추가)
         Destroy(currentPlayer);
+        Destroy(currentWeapon);
+        Destroy(itemSpawnerGameObjectbj);
+        Destroy(weaponManagerGameObjectbj);
 
         if (timer != null) // 타이머 제거
         {

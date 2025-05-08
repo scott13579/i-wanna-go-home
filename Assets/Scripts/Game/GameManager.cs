@@ -36,6 +36,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         DestroyMonoManager(ref characterSelectManager); // 캐릭터 선택 매니저 제거
         gameProgressDataManager = null; // 이번 회차 정보 데이터 제거
         gameEndHandler = null; // 게임 종료 핸들러 제거
+        synergyManager = null;
         DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
         currentStage = 21; // 스테이지 진행도 초기화
 
@@ -45,6 +46,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         synergyManager = new synergyManager();
         synergyManager.synergyList = DataManager.Instance.SoContainer.synergyData;
         synergyManager.Initialize();
+        
 
         // 상세 팝업 관리자 객체 생성 
         detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");

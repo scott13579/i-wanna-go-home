@@ -12,4 +12,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d60b2b184e24250af4ea1b92b660d56, type: 3}
   m_Name: InventoryWeaponDataSO
   m_EditorClassIdentifier: 
-  weaponList: []
+  weaponList:
+  - ID: 1002
+    Weapon_Name: "\uD050\uB300"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 20
+    Weapon_Rarity: 2
+    Weapon_Attack_Multiplier: 1
+    Weapon_Attack_Speed_Multiplier: 1
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 
+  - ID: 1002
+    Weapon_Name: 
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: 
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 20
+    Weapon_Rarity: 2
+    Weapon_Attack_Multiplier: 1
+    Weapon_Attack_Speed_Multiplier: 1
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 
+  - ID: 1002
+    Weapon_Name: 
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: 
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 20
+    Weapon_Rarity: 2
+    Weapon_Attack_Multiplier: 1
+    Weapon_Attack_Speed_Multiplier: 1
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 

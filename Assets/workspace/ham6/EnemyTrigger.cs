@@ -18,7 +18,7 @@ public class EnemyTrigger : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Bullet"))
         {
-            _enemy.Hp -= (int)collision.GetComponent<Weapon>().damage;
+            _enemy.Hp -= (int)collision.GetComponentInParent<Weapon>().damage;
 
             if (_enemy.Hp > 0)
             {
