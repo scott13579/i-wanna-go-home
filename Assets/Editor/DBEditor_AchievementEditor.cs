@@ -152,9 +152,9 @@ public class DBEditor_AchievementEditor : Editor
         // --- 5. 업적 목록 루프 (현재 페이지 아이템만) ---
         #region 5. 업적 목록 루프 // Region 이름 수정
 
-        if (totalItems == 0) // 업적가 하나도 없을 경우 메시지 표시
+        if (totalItems == 0) // 업적이 하나도 없을 경우 메시지 표시
         {
-            EditorGUILayout.HelpBox("업적가 없습니다. '+ Add New Achievement' 버튼을 눌러 추가하세요.", MessageType.Info);
+            EditorGUILayout.HelpBox("업적이 없습니다. '+ Add New Achievement' 버튼을 눌러 추가하세요.", MessageType.Info);
         }
         else
         {
@@ -330,7 +330,7 @@ public class DBEditor_AchievementEditor : Editor
         {
             Debug.Log($"[DBEditor_AchievementEditor] 업적 찾음: ID {searchId}, Index {foundIndex}"); 
 
-            // 해당 업적가 있는 페이지 계산
+            // 해당 업적이 있는 페이지 계산
             int targetPage = foundIndex / itemsPerPage;
 
             // 현재 페이지 이동
