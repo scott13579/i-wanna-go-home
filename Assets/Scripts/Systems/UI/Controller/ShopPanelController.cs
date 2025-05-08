@@ -95,7 +95,7 @@ public class ShopPanelController : MonoBehaviour
 
         dragContainer = new DragContainer();
 
-
+        InitDetailShow(); // 상세 팝업 초기화
 
         InitDragAndDropZones(); // 드래그 동작 초기화
 
@@ -358,6 +358,31 @@ public class ShopPanelController : MonoBehaviour
     #endregion
 
 
+    #region 상세 팝업 관련
+    void InitDetailShow() // 판매셀 초기화
+    {
+        for(int i=0; i< shop_Item_BuyButtonArray.Length;i++)
+        {
+            var detailPop = shop_Item_BuyButtonArray[i].transform.GetComponent<ShopDetailPopShow>();
+            if (detailPop != null)
+            {
+                detailPop.Init(this, shopManager.selectedShowItemsList[i].sourceType);
+            }
+        }
+
+        for (int i = 0; i < shop_Enemy_BuyButtonArray.Length; i++)
+        {
+            var detailPop = shop_Enemy_BuyButtonArray[i].transform.GetComponent<ShopDetailPopShow>();
+            if (detailPop != null)
+            {
+                detailPop.Init(this, shopManager.selectedShowEnemysList[i].sourceType);
+            }
+        }
+            
+
+
+    }
+    #endregion
 
     #region 드래그 동작 관련
 
@@ -368,7 +393,7 @@ public class ShopPanelController : MonoBehaviour
         InitZonesForArray(placed_Enemy_ImageArray);
     }
 
-    void InitZonesForArray(Image[] imageArray)
+    public void InitZonesForArray(Image[] imageArray)
     {
         foreach (var image in imageArray)
         {
@@ -381,6 +406,10 @@ public class ShopPanelController : MonoBehaviour
             var dropZone = image.transform.parent.GetComponent<DropZone>();
             if (dropZone != null)
                 dropZone.Init(this);
+
+            var detailPop = image.transform.parent.GetComponent<ShopDetailPopShow>();
+            if (detailPop != null)
+                detailPop.Init(this);
         }
     }
 
