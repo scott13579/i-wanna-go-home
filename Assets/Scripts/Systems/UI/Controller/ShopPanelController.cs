@@ -52,13 +52,19 @@ public class ShopPanelController : MonoBehaviour
     [Header("상세 팝업용")]
     [SerializeField] GameObject detailPop_Weapon;
     [SerializeField] Button sellButton_Weapon;
-    [SerializeField] Transform detailPop_WeaponTransform;
 
     [SerializeField] GameObject detailPop_Item;
-    [SerializeField] Transform detailPop_ItemTransform;
 
     [SerializeField] GameObject detailPop_Enemy;
     [SerializeField] Button sellButton_Enemy;
+
+    [SerializeField] ShopDetailPopShow[] inventoryDetailPopShowItemArray;
+    [SerializeField] ShopDetailPopShow[] shopTopDetailPopShowArray;
+    [SerializeField] ShopDetailPopShow[] shopDownDetailPopShowArray;
+
+    [Header("상세 팝업 위치 지정")]
+    [SerializeField] Transform detailPop_WeaponTransform;
+    [SerializeField] Transform detailPop_ItemTransform;
     [SerializeField] Transform detailPop_EnemyTransform;
     GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
 
@@ -274,6 +280,8 @@ public class ShopPanelController : MonoBehaviour
         
         itemInventoryIndex[index] = displayIndex;
 
+        inventoryDetailPopShowItemArray[index].IndexFix(displayIndex);
+
         if (displayIndex < itemList.Count)
         {
             var (sourceType, id) = itemList[displayIndex];
@@ -282,7 +290,7 @@ public class ShopPanelController : MonoBehaviour
             {
                 inventory_Item_ImageArray[index].sprite = shopManager.LoadSprite(sourceType, id);
 
-                AmountShow(id, index);
+                AmountShow(id, index);                
             }
           
             shopManager.ImageShow(inventory_Item_ImageArray[index]);
@@ -361,27 +369,54 @@ public class ShopPanelController : MonoBehaviour
     #region 상세 팝업 관련
     void InitDetailShow() // 판매셀 초기화
     {
-        for(int i=0; i< shop_Item_BuyButtonArray.Length;i++)
+        for(int i=0; i< shopTopDetailPopShowArray.Length;i++)
         {
-            var detailPop = shop_Item_BuyButtonArray[i].transform.GetComponent<ShopDetailPopShow>();
+            var detailPop = shopTopDetailPopShowArray[i];
             if (detailPop != null)
             {
-                detailPop.Init(this, shopManager.selectedShowItemsList[i].sourceType);
+                detailPop.Init(this, i, ShopDetailPopShow.DetailType.ShopTop, shopManager.selectedShowItemsList[i].sourceType);
             }
         }
 
-        for (int i = 0; i < shop_Enemy_BuyButtonArray.Length; i++)
+        for (int i = 0; i < shopDownDetailPopShowArray.Length; i++)
         {
-            var detailPop = shop_Enemy_BuyButtonArray[i].transform.GetComponent<ShopDetailPopShow>();
+            var detailPop = shopDownDetailPopShowArray[i];
             if (detailPop != null)
             {
-                detailPop.Init(this, shopManager.selectedShowEnemysList[i].sourceType);
+                detailPop.Init(this, i, ShopDetailPopShow.DetailType.ShopDown, shopManager.selectedShowEnemysList[i].sourceType);
             }
         }
-            
+    }
 
+    public void DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType)
+    {
+        switch (sourceType)
+        {
+            case SourceType.Item:
+                detailPop_Item.SetActive(true);
+                openedPop = detailPop_Item;
+                openedPop.transform.position = detailPop_ItemTransform.position;
+                break;
+            case SourceType.Weapon:
+                detailPop_Weapon.SetActive(true);
+                openedPop = detailPop_Weapon;
+                openedPop.transform.position = detailPop_WeaponTransform.position;
+                break;
+            case SourceType.Enemy:
+                detailPop_Enemy.SetActive(true);
+                openedPop = detailPop_Enemy;
+                openedPop.transform.position = detailPop_EnemyTransform.position;
+                break;
+        }
 
     }
+
+    public void DetailPopHide()
+    {
+        openedPop.SetActive(false);
+        openedPop = null;
+    }
+
     #endregion
 
     #region 드래그 동작 관련
@@ -395,21 +430,21 @@ public class ShopPanelController : MonoBehaviour
 
     public void InitZonesForArray(Image[] imageArray)
     {
-        foreach (var image in imageArray)
+        for(int i = 0; i < imageArray.Length; i++)
         {
-            if (image == null) continue;
+            if (imageArray[i] == null) continue;
 
-            var dragZone = image.transform.parent.GetComponent<DragZone>();
+            var dragZone = imageArray[i].transform.parent.GetComponent<DragZone>();
             if (dragZone != null)
                 dragZone.Init(this);
 
-            var dropZone = image.transform.parent.GetComponent<DropZone>();
+            var dropZone = imageArray[i].transform.parent.GetComponent<DropZone>();
             if (dropZone != null)
                 dropZone.Init(this);
 
-            var detailPop = image.transform.parent.GetComponent<ShopDetailPopShow>();
+            var detailPop = imageArray[i].transform.parent.GetComponent<ShopDetailPopShow>();
             if (detailPop != null)
-                detailPop.Init(this);
+                detailPop.Init(this, i);
         }
     }
 

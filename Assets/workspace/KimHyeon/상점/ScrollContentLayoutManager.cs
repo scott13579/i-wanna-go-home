@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using static ShopManager;
 
 public class ScrollContentLayoutManager : MonoBehaviour
 {
@@ -174,7 +175,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
                 dropZone.Init(shopPanelController);
             ShopDetailPopShow detailPop = pool[i].GetComponentInChildren<ShopDetailPopShow>(); // 상세팝업 관리
             if (detailPop != null)
-                detailPop.Init(shopPanelController);
+                detailPop.Init(shopPanelController, i);
         }
 
 
