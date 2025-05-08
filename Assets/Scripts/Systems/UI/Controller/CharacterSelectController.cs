@@ -23,12 +23,22 @@ public class CharacterSelectController : MonoBehaviour
     CharacterData selectCharacterData;
 
     CharacterSelectManager characterSelectManager;
-    
+
     public void Init(CharacterSelectManager characterSelectManager, List<CharacterData> characterDatas)
     {
         Debug.Log("[CharacterSelectController] Init 호출됨");
+
         this.characterSelectManager = characterSelectManager;
         this.characterDataList = characterDatas;
+
+        // 캐릭터 해금 여부 설정
+        var unlockedNames = PlayerGlobalDataManager.Instance.GetUnlockedCharacterNames();
+        Debug.Log($"해금된 캐릭터 목록: {string.Join(", ", unlockedNames)}");
+
+        foreach (var data in characterDataList)
+        {
+            data.IsUnlocked = unlockedNames.Contains(data.Character_Name);
+        }
 
         SetupButtons();
     }
@@ -46,12 +56,47 @@ public class CharacterSelectController : MonoBehaviour
 
             if (index < characterDataList.Count)
             {
-                characterSelectButtons[i].onClick.AddListener(() =>
+                var characterData = characterDataList[index];
+                var button = characterSelectButtons[i];
+                var lockOverlay = button.transform.Find("LockOverlay");
+
+                button.interactable = true; // 항상 클릭 가능하도록 설정
+
+                if (characterData.IsUnlocked)
                 {
-                    selectCharacterData = characterDataList[index];
-                    Debug.Log($"[CharacterSelectController] 선택 캐릭터: {selectCharacterData.Character_Name}");
-                    UpdateCharacterInfoUI(selectCharacterData);
-                });
+                    if (lockOverlay != null) lockOverlay.gameObject.SetActive(false);
+
+                    // 해금 캐릭터: 선택 & 정보 표시
+                    button.onClick.AddListener(() =>
+                    {
+                        selectCharacterData = characterData;
+                        Debug.Log($"[CharacterSelectController] 선택 캐릭터: {selectCharacterData.Character_Name}");
+                        UpdateCharacterInfoUI(selectCharacterData);
+                    });
+                }
+                else
+                {
+                    if (lockOverlay != null) lockOverlay.gameObject.SetActive(true);
+
+                    // 잠긴 캐릭터: 팝업 출력
+                    button.onClick.AddListener(() =>
+                    {
+                        Debug.Log($"[CharacterSelectController] 잠긴 캐릭터입니다: {characterData.Character_Name}");
+                        Debug.Log($"해금 조건: {characterData.UnlockCondition}");
+
+                        // 팝업 호출
+                        var popup = UIManager.Instance.GetComponentFromPanel<UnlockPopupPanelController>(UIPanelType.UnlockPopupPanel);
+                        if (popup != null)
+                        {
+                            popup.SetMessage(characterData.UnlockCondition);
+                            UIManager.Instance.ShowPanel(UIPanelType.UnlockPopupPanel);
+                        }
+                        else
+                        {
+                            Debug.LogWarning("[CharacterSelectController] UnlockPopup 패널을 찾을 수 없습니다.");
+                        }
+                    });
+                }
             }
             else
             {
@@ -62,21 +107,24 @@ public class CharacterSelectController : MonoBehaviour
 
         Debug.Log($"[CharacterSelectController] characterDataList.Count: {characterDataList.Count}");
 
-        if (characterDataList.Count > 0)
+        // ✅ 기본 선택 캐릭터: 해금된 것 중 첫 번째
+        var defaultUnlocked = characterDataList.Find(c => c.IsUnlocked);
+        if (defaultUnlocked != null)
         {
-            selectCharacterData = characterDataList[0];
+            selectCharacterData = defaultUnlocked;
             UpdateCharacterInfoUI(selectCharacterData);
             Debug.Log($"[CharacterSelectController] 기본 캐릭터 설정: {selectCharacterData.Character_Name}");
+        }
+        else
+        {
+            Debug.LogWarning("[CharacterSelectController] 해금된 캐릭터가 없습니다.");
         }
     }
 
     private void OnCharacterSelected(CharacterData characterData)
     {
-        // characterData 를 GameManager에 전달하는 함수
         GameManager.Instance.SetSelectedCharacter(characterData);
-
         SceneLoader.Instance.LoadScene("Game Scene");
-
     }
 
     private void OnClickBackButton()
