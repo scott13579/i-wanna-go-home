@@ -77,6 +77,17 @@ public static class UIPanelFactory
             }
         }
 
+        // 🔹 8. 월드 공간 UI인 경우, 위치/회전/스케일 적용
+        if (elementInfo.isWorldSpace)
+        {
+            var t = instance.transform;
+            t.localPosition = elementInfo.pos ?? Vector3.zero;
+            t.localRotation = elementInfo.rot.HasValue ? Quaternion.Euler(elementInfo.rot.Value) : Quaternion.identity;
+            t.localScale = elementInfo.scale ?? Vector3.one;
+
+            Debug.Log($"[UIPanelFactory] Applied world-space transform to {elementInfo.prefabPath}");
+        }
+
         return instance;
     }
 }
