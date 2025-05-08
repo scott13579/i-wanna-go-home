@@ -54,13 +54,13 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void OnPointerEnter(PointerEventData eventData)
     {
         Debug.Log($"팝업 타입: {detailType}, 내용 타입: {sourceType}, 인덱스: {index}");
-        //shopPanelController.DetailPopShow(detailType, sourceType);
+        shopPanelController.DetailPopShow(detailType, sourceType, index);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         Debug.Log($"마우스가 UI에서 벗어남");
-       // shopPanelController.DetailPopHide();
+        shopPanelController.DetailPopHide();
         // 여기에 기능 추가 -> 팝업에 이동예정?
     }
 }

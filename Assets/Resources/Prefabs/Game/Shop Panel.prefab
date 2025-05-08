@@ -2273,7 +2273,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -300, y: -250}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1533458179827843274
@@ -2308,7 +2308,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -300, y: -3}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1631089447559395102
@@ -4934,7 +4934,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -300, y: -250}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4692950246907660588
@@ -11439,6 +11439,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 301948489434241503}
     m_Modifications:
+    - target: {fileID: 2740061989249504007, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
+        type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6290464580912797653, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
         type: 3}
       propertyPath: m_Pivot.x
@@ -14553,6 +14558,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 301948489434241503}
     m_Modifications:
+    - target: {fileID: 3998170347024176369, guid: ac0cb1afa0491904ca00087ac21efd03,
+        type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5059448206960611363, guid: ac0cb1afa0491904ca00087ac21efd03,
         type: 3}
       propertyPath: m_Pivot.x
@@ -15993,6 +16003,11 @@ PrefabInstance:
     - target: {fileID: 3477549161160083201, guid: 1df573cee23c41d4c83ff51911556cc4,
         type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6980306825046802193, guid: 1df573cee23c41d4c83ff51911556cc4,
+        type: 3}
+      propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

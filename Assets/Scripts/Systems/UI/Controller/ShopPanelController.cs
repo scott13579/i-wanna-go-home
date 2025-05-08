@@ -388,7 +388,7 @@ public class ShopPanelController : MonoBehaviour
         }
     }
 
-    public void DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType)
+    public void DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
     {
         switch (sourceType)
         {
