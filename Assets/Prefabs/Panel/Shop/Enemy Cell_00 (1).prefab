@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 177518734991087060}
   - component: {fileID: 6589396723455451035}
   - component: {fileID: 2246528716795731434}
+  - component: {fileID: 6726652362251311071}
   m_Layer: 0
   m_Name: Enemy Cell_00 (1)
   m_TagString: Untagged
@@ -106,6 +107,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sourceType: 2
   this_Image: {fileID: 4569422919291677945}
+--- !u!114 &6726652362251311071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115384487997285776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9658e69b4016c114691b4a1a01f1d5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7883439856891324376
 GameObject:
   m_ObjectHideFlags: 0
