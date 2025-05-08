@@ -10,12 +10,17 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     public enum DetailType { ShopTop, ShopDown, WeaponInventory, ItemInventory, EnemyInventory, EnemyPlaced } // 참조 위치 판단용
 
+    // 팝업 타입을 위한 변수
     [SerializeField] ShopManager.SourceType sourceType;
     [SerializeField] DetailType detailType; 
 
-    [SerializeField] int index;
+    [SerializeField] int index; // 정보 접근을 위한 인덱스 저장
 
-   
+
+    // 팝업 클릭을 위해
+    [SerializeField] RectTransform popupRect; // 팝업 RectTransform 참조 필요 (인스펙터에서 할당)
+    RectTransform thisRect; // 현재 셀의 RectTransform
+
 
     public void Init(ShopPanelController shopPanelController, int index)
     {
