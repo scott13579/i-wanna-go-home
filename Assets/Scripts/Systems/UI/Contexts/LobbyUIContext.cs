@@ -23,45 +23,50 @@ public class LobbyUIContext : IUIPanelProvider
             {
                 UIPanelType.MainMenuPanel,
                 new UIElementInfo("Prefabs/Main/Main Menu Panel",
-                    UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+                    UILayerPath.MainLayer, AnchorPreset.StretchAll)
             },
             {
                 UIPanelType.GameStartPanel,
                 new UIElementInfo("Prefabs/Main/Game Start Panel",
-                    "", AnchorPreset.StretchAll, 0, 0, true)
+                    "", AnchorPreset.StretchAll)
                 {
                     isWorldSpace = true,
-                    worldCanvasKey = "Computer",
                     pos = new Vector3(7.884f, 2.233f, 8.927f),
                     rot = new Vector3(0, -90, 0),
                     scale = new Vector3(0.00057f, 0.00054f, 1f)
                 }
             },
             {
-                UIPanelType.OptionsPanel,
-                new UIElementInfo("Prefabs/Main/Options Panel",
-                    "", AnchorPreset.StretchAll, 0, 0, false)
-                {
-                    isWorldSpace = true,
-                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
-                }
-            },
-            {
                 UIPanelType.MyPanel,
                 new UIElementInfo("Prefabs/Main/My Panel",
-                    "", AnchorPreset.StretchAll, 0, 0, false)
+                    "", AnchorPreset.StretchAll)
                 {
                     isWorldSpace = true,
-                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                    pos = new Vector3(8.421021f, 1.502991f, 10.101f),
+                    rot = new Vector3(90, -70.462f, 0),
+                    scale = new Vector3(0.0001053961f, 0.0002995575f, 1f)
                 }
             },
             {
                 UIPanelType.MainShopPanel,
                 new UIElementInfo("Prefabs/Main/Main Shop Panel",
-                    "", AnchorPreset.StretchAll, 0, 0, false)
+                    "", AnchorPreset.StretchAll)
                 {
                     isWorldSpace = true,
-                    worldCanvasKey = "Board" // 게시판 앞에 붙는 옵션 패널
+                    pos = new Vector3(34.833f, 2.875f, 1.642f),
+                    rot = new Vector3(0, 90f, 0),
+                    scale = new Vector3(0.00057f, 0.00054f, 1f)
+                }
+            },
+            {
+                UIPanelType.OptionsPanel,
+                new UIElementInfo("Prefabs/Main/Options Panel",
+                    "", AnchorPreset.StretchAll)
+                {
+                    isWorldSpace = true,
+                    pos = new Vector3(7.03302f, 2.875f, -0.56f),
+                    rot = new Vector3(0, -180, 0),
+                    scale = new Vector3(0.00057f, 0.00054f, 1f)
                 }
             }
         };

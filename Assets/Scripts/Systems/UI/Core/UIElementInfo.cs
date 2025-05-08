@@ -20,7 +20,6 @@ public class UIElementInfo {
     public int offsetY;
     public bool startActive;     // 시작 시 패널의 활성화 여부
     public bool isWorldSpace;    // WorldCanvas에 표시되는지 여부
-    public string worldCanvasKey; // WorldCanvas 프리셋 키 (예: "Computer", "Board")
     public Vector3? pos;
     public Vector3? rot;
     public Vector3? scale;
@@ -33,7 +32,6 @@ public class UIElementInfo {
         this.offsetY = offsetY;
         this.startActive = startActive;
         this.isWorldSpace = false;
-        this.worldCanvasKey = null;
         this.pos = null;
         this.rot = null;
         this.scale = null;
