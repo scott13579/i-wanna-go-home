@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData
   m_EditorClassIdentifier: 
   weaponList:
-  - ID: 1
+  - ID: 1001
     Weapon_Name: "\uBD84\uD544"
     Weapon_StarLevel: 0
     Weapon_Info: 
@@ -25,7 +25,7 @@ MonoBehaviour:
     Weapon_Attack_Speed_Multiplier: 2.5
     Weapon_Range_Multiplier: 7
     Weapon_Effect: 
-  - ID: 2
+  - ID: 1002
     Weapon_Name: "\uD050\uB300"
     Weapon_StarLevel: 0
     Weapon_Info: 
@@ -37,7 +37,7 @@ MonoBehaviour:
     Weapon_Attack_Speed_Multiplier: 1
     Weapon_Range_Multiplier: 5
     Weapon_Effect: 
-  - ID: 3
+  - ID: 1003
     Weapon_Name: "\uCCA0\uC81C \uC790"
     Weapon_StarLevel: 0
     Weapon_Info: 
@@ -49,7 +49,7 @@ MonoBehaviour:
     Weapon_Attack_Speed_Multiplier: 0.2
     Weapon_Range_Multiplier: 3
     Weapon_Effect: 
-  - ID: 4
+  - ID: 1004
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C"
     Weapon_StarLevel: 0
     Weapon_Info: 

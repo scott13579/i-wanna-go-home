@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 
@@ -55,34 +56,45 @@ public class GameProgressDataManager
         weaponFullValue = 6;
         enemyFullValue = 10;
 
-        // 다이나믹 SO 로드
-        AllSOLoad();
+    }
 
-        // Json 로드
-        RunTimeDataLoadJson();
-
+    public async Task InitAsync()
+    {
+        await AllSOLoad();         // 비동기 SO 로드
+        RunTimeDataLoadJson();     // Json 로드
     }
 
 
     #region SO 데이터 유지 관련 
 
-    public void AllSOLoad()
+    public async Task AllSOLoad()
     {
-        // TODO 새로운 게임이 아니라면 기존에 다이나믹 csv로 저장된 목록 불러오기
-        
-        // 로드해서 각 SO에 등록
+        // 기존에 다이나믹 csv로 저장된 목록 로드해서 각 SO에 등록
 
+        Debug.Log("다이나믹 데이터 로드 중..");
+        await DataManager.Instance.LoadAllRuntimeDataFromCSVAsync();
+        Debug.Log("다이나믹 데이터 로드 완료");
     }
 
     // 모든 동적 SO 데이터 저장 (변동시) ex) 아이템 구매 등
-    public void AllSOSave()
+    public async Task AllSOSave()
     {
-        // TODO 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
+        // TODO 다이나믹 SO 변동 시 호출시키기
+        
+        // 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
+
+        Debug.Log("다이나믹 데이터 저장 중..");
+        await DataManager.Instance.SaveAllRuntimeDataToCSVAsync();
+        Debug.Log("다이나믹 데이터 저장 완료");
     }
 
     // 처음 부터 시작 시 모든 다이나믹 데이터 초기화
-    public void ResetAllDynamicData()
+    public async Task ResetAllDynamicData()
     {
+        // TODO 새로운 게임일때, 재시작할때 호출 필요
+
+        await DataManager.Instance.ResetAllRuntimeDataAsync();
+
         dynamicCharacterDataSO.characterList.Clear();
         inventoryItemDataSO.itemList.Clear();
         inventoryWeaponDataSO.weaponList.Clear();
@@ -165,25 +177,16 @@ public class GameProgressDataManager
     #region 동적 데이터 저장 기능들
     public void ItemCreate_In_Inventory(ItemData itemData)
     {
-        // 아이템 amount 중첩 기능 추가
+        // 아이템 amount 중첩 기능
         var existing = inventoryItemDataSO.itemList.FirstOrDefault(i => i.ID == itemData.ID);
         if (existing != null)
         {
-            // TODO amount 해더 추가후 -> existing.Amount += itemData.Amount; // Amount 프로퍼티가 있다면
+             existing.Item_Amount++;
         }
         else
         {
             // 아이템을 전용 인벤토리 SO에 추가
-            ItemData cloneData = new ItemData
-            {
-                ID = itemData.ID,
-                Item_Name = itemData.Item_Name,
-                Item_Info = itemData.Item_Info,
-                Item_Base_Price = itemData.Item_Base_Price,
-                Item_Rarity = itemData.Item_Rarity,
-                Item_Stat = itemData.Item_Stat,
-                Item_Effect = itemData.Item_Effect
-            };
+            ItemData cloneData = new ItemData(itemData);
 
             // ID == 0인 빈칸 찾아서 덮어쓰기
             bool inserted = false;
@@ -192,6 +195,7 @@ public class GameProgressDataManager
                 if (inventoryItemDataSO.itemList[i].ID == 0)
                 {
                     inventoryItemDataSO.itemList[i] = cloneData;
+                    inventoryItemDataSO.itemList[i].Item_Amount++;
                     inserted = true;
                     break;
                 }
@@ -200,6 +204,7 @@ public class GameProgressDataManager
             if (!inserted)
             {
                 inventoryItemDataSO.itemList.Add(cloneData);
+                cloneData.Item_Amount++;
             }
         }
     }
@@ -208,20 +213,7 @@ public class GameProgressDataManager
     public void WeaponCreate_In_Inventory(WeaponData weaponData)
     {
         // 무기를 전용 인벤토리 SO에 추가
-        WeaponData cloneData = new WeaponData
-        {
-            ID = weaponData.ID,
-            Weapon_Name = weaponData.Weapon_Name,
-            Weapon_Info = weaponData.Weapon_Info,
-            Weapon_Category = weaponData.Weapon_Category,
-            Weapon_Subcategory = weaponData.Weapon_Subcategory,
-            Weapon_Base_Price = weaponData.Weapon_Base_Price,
-            Weapon_Rarity = weaponData.Weapon_Rarity,
-            Weapon_Attack_Multiplier = weaponData.Weapon_Attack_Multiplier,
-            Weapon_Attack_Speed_Multiplier = weaponData.Weapon_Attack_Speed_Multiplier,
-            Weapon_Range_Multiplier = weaponData.Weapon_Range_Multiplier,
-            Weapon_Effect = weaponData.Weapon_Effect
-        };
+        WeaponData cloneData = new WeaponData(weaponData);
 
         bool inserted = false;
         for (int i = 0; i < inventoryWeaponDataSO.weaponList.Count; i++)
@@ -243,24 +235,7 @@ public class GameProgressDataManager
     public void EnemyCreate_In_Inventory(EnemyData enemyData)
     {
         // 적을 전용 인벤토리 SO에 추가
-        EnemyData cloneData = new EnemyData
-        {
-            ID = enemyData.ID,
-            Enemy_Name = enemyData.Enemy_Name,
-            Enemy_Info = enemyData.Enemy_Info,
-            Enemy_Rarity = enemyData.Enemy_Rarity,
-            Enemy_Price = enemyData.Enemy_Price,
-            Enemy_Type = enemyData.Enemy_Type,
-            Enemy_Trait = enemyData.Enemy_Trait,
-            Enemy_Effect = enemyData.Enemy_Effect,
-            Enemy_Health = enemyData.Enemy_Health,
-            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
-            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
-            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
-            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
-            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
-            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
-        };
+        EnemyData cloneData = new EnemyData(enemyData);
 
         bool inserted = false;
         for (int i = 0; i < inventoryEnemyDataSO.enemyList.Count; i++)
@@ -282,24 +257,7 @@ public class GameProgressDataManager
     public void EnemyCreate_In_BattlePlaced(EnemyData enemyData)
     {
         // 적을 전용 적 배치공간 SO에 추가
-        EnemyData cloneData = new EnemyData
-        {
-            ID = enemyData.ID,
-            Enemy_Name = enemyData.Enemy_Name,
-            Enemy_Info = enemyData.Enemy_Info,
-            Enemy_Rarity = enemyData.Enemy_Rarity,
-            Enemy_Price = enemyData.Enemy_Price,
-            Enemy_Type = enemyData.Enemy_Type,
-            Enemy_Trait = enemyData.Enemy_Trait,
-            Enemy_Effect = enemyData.Enemy_Effect,
-            Enemy_Health = enemyData.Enemy_Health,
-            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
-            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
-            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
-            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
-            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
-            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
-        };
+        EnemyData cloneData = new EnemyData(enemyData);
 
         bool inserted = false;
         for (int i = 0; i < placedEnemyDataSO.enemyList.Count; i++)
@@ -321,24 +279,7 @@ public class GameProgressDataManager
     public void EnemyCreate_In_DefaultEnemy(EnemyData enemyData)
     {
         // 적을 전용 적 배치공간 SO에 추가
-        EnemyData cloneData = new EnemyData
-        {
-            ID = enemyData.ID,
-            Enemy_Name = enemyData.Enemy_Name,
-            Enemy_Info = enemyData.Enemy_Info,
-            Enemy_Rarity = enemyData.Enemy_Rarity,
-            Enemy_Price = enemyData.Enemy_Price,
-            Enemy_Type = enemyData.Enemy_Type,
-            Enemy_Trait = enemyData.Enemy_Trait,
-            Enemy_Effect = enemyData.Enemy_Effect,
-            Enemy_Health = enemyData.Enemy_Health,
-            Enemy_Move_Speed = enemyData.Enemy_Move_Speed,
-            Enemy_Attack_Power = enemyData.Enemy_Attack_Power,
-            Enemy_Respawn_Interval = enemyData.Enemy_Respawn_Interval,
-            Enemy_Gold_Drop = enemyData.Enemy_Gold_Drop,
-            Enemy_Two_Star_Effect = enemyData.Enemy_Two_Star_Effect,
-            Enemy_Three_Star_Effect = enemyData.Enemy_Three_Star_Effect
-        };
+        EnemyData cloneData = new EnemyData(enemyData);
 
         DefaultEnemyDataSO.enemyList.Add(cloneData);
     }
@@ -440,15 +381,15 @@ public class GameProgressDataManager
 
         inventoryItemDataSO.itemList.RemoveAt(index);
 
-        //// TODO amount 해더 생기면 대체
-        //if (inventoryItemDataSO.itemList[index].Item_Stat.amount > 1)
-        //{
-        //    inventoryItemDataSO.itemList[index].Item_Stat.amount--;
-        //}
-        //else
-        //{
-        //    inventoryItemDataSO.itemList.RemoveAt(index);
-        //}
+
+        if (inventoryItemDataSO.itemList[index].Item_Amount > 1)
+        {
+            inventoryItemDataSO.itemList[index].Item_Amount--;
+        }
+        else
+        {
+            inventoryItemDataSO.itemList.RemoveAt(index);
+        }
     }
 
     public void RemoveWeaponFromInventory(int index)
