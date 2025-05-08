@@ -38,10 +38,15 @@ public class WeaponAttack : MonoBehaviour
 
     void Awake()
     {
+        
+    }
+    
+    void Start()
+    {
         _tracker = transform.GetComponent<ClosestEnemyTracker>();
         _weapon_State = transform.GetComponent<WeaponState>();
         
-        _weapon = GetComponentInChildren<Weapon>();
+        _weapon = transform.GetComponent<Weapon>();
         weaponReach = GetComponentInChildren<BoxCollider>().size.z;
         
         handChild = transform.GetChild(0);
@@ -49,10 +54,6 @@ public class WeaponAttack : MonoBehaviour
         
         restLocalPos = transform.localPosition;
         restLocalRot = transform.localRotation;
-    }
-    
-    void Start()
-    {
         // 최초 위치(로컬) 저장
         initialLocalPos = transform.localPosition;
     }

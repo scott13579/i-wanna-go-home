@@ -33,9 +33,6 @@ public class Weapon : MonoBehaviour
     {
         character_Attack_Power = GameManager.Instance.gameProgressDataManager.LoadToDynamicCharacterData().Character_Attack_Power;
         
-        //TODO : 웨펀데이터를 읽어오기
-        _weaponData = DataManager.Instance.SoContainer.weaponData.weaponList[2];
-        Init(_weaponData);
         //damage = Weapon_Attack_Multiplier;
         damage = Weapon_Attack_Multiplier * character_Attack_Power;
     }
