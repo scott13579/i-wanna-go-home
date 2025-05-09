@@ -2,15 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 
 [System.Serializable]
 public class GameProgressData
 {
-    public int coin = 0;
-    public int shopLevel = 1;
-    public int stageDifficultyLevel = 0; // 승천 난이도 레벨
+    public int coin = 0; // 플레이 중인 게임 재화
+    public int shopLevel = 1; // 플레이 중인 게임 상점 레벨
+    public int stageDifficultyLevel = 0; // 플레이 중인 게임 승천 레벨
+    public int lastPlayedStage = 20; // 가장 최근 스테이지 저장 (스테이지 마다 변동)
+    public int killCount = 0; // 가장 최근 스테이지 적 킬수 (스테이지 마다 초기화)
 }
 
 
@@ -482,32 +485,61 @@ public class GameProgressDataManager
 
     #region Json 동적 데이터 관련
 
-    public void ShopLevelUp()
-    {
-        // 상점 레벨업
+    public void ShopLevelUp() // 상점 레벨업
+    {        
         data.shopLevel++;
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
 
-    public void AddCoin(int amount)
+    public void AddCoin(int amount) // 코인 증가 (스테이지 상점 재화)
     {
         data.coin += amount;
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public void RemoveCoin(int amount)
+    public void RemoveCoin(int amount) // 코인 감소 (스테이지 상점 재화)
     {
         data.coin -= amount;
         Debug.Log($"남은 코인: {data.coin}");
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public int GetCoin() { RunTimeDataLoadJson();  return data.coin; }
+    public void LastPlayedStageRecord(int stage) // 마지막으로 플레이한 스테이지 기록 (이어하기용)
+    {
+        data.lastPlayedStage = stage;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
 
-    public int GetShopLevel() { RunTimeDataLoadJson(); return data.shopLevel; }
+    public void KillCountPlus() // 스테이지 킬수 증가
+    {
+        data.killCount++;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
 
-    void RunTimeDataLoadJson()
+    public void KillCountReset() // 스테이지 킬수 리셋 (스테이지 종료 시)
+    {
+        data.killCount = 0;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
+
+    public int GetShopLevel() { RunTimeDataLoadJson(); return data.shopLevel; } // 상점 레벨 확인
+
+
+    public int GetCoin() { RunTimeDataLoadJson();  return data.coin; } // 코인 확인
+
+
+    public int GetRecentSavedStageCount() { RunTimeDataLoadJson(); return data.lastPlayedStage; } // 플레이한 가장 마지막 스테이지 확인 (이어하기용)
+
+
+    public int GetKillCount() { RunTimeDataLoadJson(); return data.killCount; } // 킬 카운트 확인
+
+
+
+
+
+    void RunTimeDataLoadJson() // 동적 데이터 로드
     {
         data = JsonDataHandler.Load<GameProgressData>("gameProgressData");
     }

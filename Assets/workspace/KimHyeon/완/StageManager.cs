@@ -32,6 +32,9 @@ public class StageManager : MonoSingleton<StageManager>
         clearType = StageClearType.None; // 클리어 상태 초기화
         currentGameProgressDataManager = gameProgressDataManager;
 
+        currentGameProgressDataManager.LastPlayedStageRecord(currentStage); // 해당 스테이지 진행도 기록
+        currentGameProgressDataManager.KillCountReset(); // 킬수 리셋
+
         var gamePanelController = GameObject.FindObjectOfType<GamePanelController>();
         if (gamePanelController == null)
         {
