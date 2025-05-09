@@ -5,6 +5,7 @@ public class AudioSettings
     public float masterVolume = 1f;
     public float bgmVolume = 1f;
     public float sfxVolume = 1f;
+    public float particleVolume = 1f;   // 파티클 전용 볼륨
     public bool muteAll = false;
 
     public event Action<AudioSettings> OnSettingsChanged;
