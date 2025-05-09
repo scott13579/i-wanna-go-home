@@ -11503,81 +11503,6 @@ PrefabInstance:
       propertyPath: controller
       value: 
       objectReference: {fileID: 9021583324578587132}
-    - target: {fileID: 1168016425697667077, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1258087244477466335, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1471013816714441020, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1594780483511369562, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: SellCoinValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 2202638604930330524, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3082365367949685672, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3442020195562232954, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622573811546766643, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat8
-      objectReference: {fileID: 0}
-    - target: {fileID: 3823949145269291205, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4346203947639685582, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: EnemyName
-      objectReference: {fileID: 0}
-    - target: {fileID: 4760949850317332897, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: SellButtonText
-      objectReference: {fileID: 0}
-    - target: {fileID: 4847398507326717911, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: SellButton
-      objectReference: {fileID: 0}
-    - target: {fileID: 5051447578895354497, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Class
-      objectReference: {fileID: 0}
-    - target: {fileID: 5670013771955391713, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: RaceValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 6193731486456372894, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_SellCoin
-      objectReference: {fileID: 0}
     - target: {fileID: 6290464580912797653, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
         type: 3}
       propertyPath: m_Pivot.x
@@ -11678,80 +11603,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6355291887867707763, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7022724937952408857, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7409173838532273485, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7758777087473037838, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: EnemyImage
-      objectReference: {fileID: 0}
-    - target: {fileID: 7915739961447557215, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8277220340448963543, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8280477972434571745, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue6
-      objectReference: {fileID: 0}
     - target: {fileID: 8546445917388401431, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
         type: 3}
       propertyPath: m_Name
       value: DetailPop_Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 8546445917388401431, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8683062098366578499, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: CoinValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 8872513463507358670, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8881914364140595238, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Coin
-      objectReference: {fileID: 0}
-    - target: {fileID: 8912194774960169992, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Race
-      objectReference: {fileID: 0}
-    - target: {fileID: 9101088418068426182, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: ClassValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 9164640366394730497, guid: 7c0df7d4024bfaa4eb61abe68686a37e,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15087,41 +14942,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 301948489434241503}
     m_Modifications:
-    - target: {fileID: 365049018928117450, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1147192257968547946, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1303601623100148570, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: WeaponSpecial
-      objectReference: {fileID: 0}
-    - target: {fileID: 2624358466865286963, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3254462150949914168, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: WeaponName
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804286965890621994, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: SellButton
-      objectReference: {fileID: 0}
-    - target: {fileID: 4521189899269905292, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue2
-      objectReference: {fileID: 0}
     - target: {fileID: 4636999088317221203, guid: ac0cb1afa0491904ca00087ac21efd03,
         type: 3}
       propertyPath: controller
@@ -15227,65 +15047,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5082458565852443524, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: SellCoinValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 5280599408124282501, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5572836469854994539, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: SellButtonText
-      objectReference: {fileID: 0}
     - target: {fileID: 7485525894726020321, guid: ac0cb1afa0491904ca00087ac21efd03,
         type: 3}
       propertyPath: m_Name
       value: DetailPop_Weapon
-      objectReference: {fileID: 0}
-    - target: {fileID: 7485525894726020321, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7636578411852871861, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: CoinValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 7653897723932717008, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Coin
-      objectReference: {fileID: 0}
-    - target: {fileID: 7663862811505595448, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7950448426910347255, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8152254132014070432, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_SellCoin
-      objectReference: {fileID: 0}
-    - target: {fileID: 8622230796334359227, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8851345426861864440, guid: ac0cb1afa0491904ca00087ac21efd03,
-        type: 3}
-      propertyPath: m_Name
-      value: WeaponImage
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16812,80 +16577,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2227917883145760101, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2308943183804303707, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3275552244348968472, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: ItemImage
-      objectReference: {fileID: 0}
     - target: {fileID: 3477549161160083201, guid: 1df573cee23c41d4c83ff51911556cc4,
         type: 3}
       propertyPath: m_Name
       value: DetailPop_Item
-      objectReference: {fileID: 0}
-    - target: {fileID: 3477549161160083201, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4176798474530685975, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4439222947389391920, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Coin
-      objectReference: {fileID: 0}
-    - target: {fileID: 4465547947611291608, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4492834546826236757, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: CoinValue
-      objectReference: {fileID: 0}
-    - target: {fileID: 5022639936844046522, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: ItemSpecial
-      objectReference: {fileID: 0}
-    - target: {fileID: 5959309641851002154, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6361607060178420618, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7574259557541048428, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: StatValue2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8343141178426598611, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: Icon_Stat1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8829727877295812056, guid: 1df573cee23c41d4c83ff51911556cc4,
-        type: 3}
-      propertyPath: m_Name
-      value: ItemName
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

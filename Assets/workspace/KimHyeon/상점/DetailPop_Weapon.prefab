@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7828414695428563055}
   - component: {fileID: 6140964940642580063}
   m_Layer: 0
-  m_Name: Icon (2)
+  m_Name: Icon_Stat3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 6963343475330289566}
   - component: {fileID: 6472455038616140856}
   m_Layer: 0
-  m_Name: Value
+  m_Name: StatValue3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 7976649847361256758}
   - component: {fileID: 5794973573198271790}
   m_Layer: 0
-  m_Name: Special
+  m_Name: WeaponSpecial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -356,7 +356,7 @@ GameObject:
   - component: {fileID: 6145405122703692364}
   - component: {fileID: 789643832134627254}
   m_Layer: 0
-  m_Name: Icon
+  m_Name: Icon_Stat1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -432,7 +432,7 @@ GameObject:
   - component: {fileID: 445317789154755511}
   - component: {fileID: 1998789289975369765}
   m_Layer: 0
-  m_Name: Name
+  m_Name: WeaponName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -567,7 +567,7 @@ GameObject:
   - component: {fileID: 6555390122964481537}
   - component: {fileID: 2245529807227642852}
   m_Layer: 0
-  m_Name: Button
+  m_Name: SellButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -786,7 +786,7 @@ GameObject:
   - component: {fileID: 6776406912920530814}
   - component: {fileID: 9154144424654881595}
   m_Layer: 0
-  m_Name: Value
+  m_Name: StatValue2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -920,7 +920,7 @@ GameObject:
   - component: {fileID: 3604673068658720857}
   - component: {fileID: 4303326735269307995}
   m_Layer: 0
-  m_Name: Value
+  m_Name: SellCoinValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1054,7 +1054,7 @@ GameObject:
   - component: {fileID: 4355933641790713107}
   - component: {fileID: 3799083194777636998}
   m_Layer: 0
-  m_Name: Value
+  m_Name: StatValue1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1188,7 +1188,7 @@ GameObject:
   - component: {fileID: 6941571035959374253}
   - component: {fileID: 3830971176011450227}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: SellButtonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1358,7 +1358,7 @@ GameObject:
   - component: {fileID: 6501543212260100383}
   - component: {fileID: 989357584399250381}
   m_Layer: 0
-  m_Name: Value
+  m_Name: CoinValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1492,7 +1492,7 @@ GameObject:
   - component: {fileID: 6010699754205847265}
   - component: {fileID: 5409452334621379748}
   m_Layer: 0
-  m_Name: Icon (4)
+  m_Name: Icon_Coin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1568,7 +1568,7 @@ GameObject:
   - component: {fileID: 1988957874464254558}
   - component: {fileID: 487383837072084137}
   m_Layer: 0
-  m_Name: Value
+  m_Name: StatValue4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1702,7 +1702,7 @@ GameObject:
   - component: {fileID: 3717820959528081858}
   - component: {fileID: 8527568596257193767}
   m_Layer: 0
-  m_Name: Icon (3)
+  m_Name: Icon_Stat4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1778,7 +1778,7 @@ GameObject:
   - component: {fileID: 1381849191207949819}
   - component: {fileID: 7346043271649975100}
   m_Layer: 0
-  m_Name: Icon_Gold (1)
+  m_Name: Icon_SellCoin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1854,7 +1854,7 @@ GameObject:
   - component: {fileID: 7728026268861470195}
   - component: {fileID: 7665046027168680650}
   m_Layer: 0
-  m_Name: Icon (1)
+  m_Name: Icon_Stat2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1930,7 +1930,7 @@ GameObject:
   - component: {fileID: 1243135350668105793}
   - component: {fileID: 7737494612927285571}
   m_Layer: 0
-  m_Name: Image
+  m_Name: WeaponImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
