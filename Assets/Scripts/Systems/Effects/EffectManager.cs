@@ -1,28 +1,44 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Effects.Core
+public class EffectManager : MonoSingleton<EffectManager>
 {
-    public class EffectManager : MonoBehaviour
+
+    private Dictionary<string, IEffect> effectMap = new();
+
+
+    public void RegisterEffect(IEffect effect)
     {
-        private readonly Dictionary<EffectType, EffectComponent> effects = new();
-
-        public void RegisterEffect(EffectType type, EffectComponent component)
+        string key = effect.EffectKey;
+        if (!effectMap.ContainsKey(key))
         {
-            if (!effects.ContainsKey(type))
-                effects[type] = component;
+            effectMap.Add(key, effect);
+            Debug.Log($"Effect '{key}' registered.");
         }
-
-        public void PlayEffect(EffectType type)
+        else
         {
-            if (effects.TryGetValue(type, out var effect))
-                effect.Play();
+            Debug.LogWarning($"Effect '{key}' is already registered.");
         }
+    }
 
-        public void StopEffect(EffectType type)
-        {
-            if (effects.TryGetValue(type, out var effect))
-                effect.Stop();
-        }
+    public void PlayEffect(string effectKey)
+    {
+        if (effectMap.TryGetValue(effectKey, out var effect))
+            effect.Play();
+        else
+            Debug.LogWarning($"Effect '{effectKey}' not found.");
+    }
+
+
+    public void StopEffect(string name)
+    {
+        if (effectMap.TryGetValue(name, out var effect))
+            effect.Stop();
+    }
+
+    public void StopAllEffects()
+    {
+        foreach (var effect in effectMap.Values)
+            effect.Stop();
     }
 }
