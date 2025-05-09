@@ -496,6 +496,13 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
+    public void RemoveCoin(int amount)
+    {
+        data.coin -= amount;
+        Debug.Log($"남은 코인: {data.coin}");
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
     public int GetCoin() { RunTimeDataLoadJson();  return data.coin; }
 
     public int GetShopLevel() { RunTimeDataLoadJson(); return data.shopLevel; }
