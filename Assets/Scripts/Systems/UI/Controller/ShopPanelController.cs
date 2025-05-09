@@ -313,16 +313,9 @@ public class ShopPanelController : MonoBehaviour
 
     void ShopReroll(SourceType sourceType)
     {
-        switch (sourceType)
-        {
-            case SourceType.Item:
+        shopManager.RerollGoods(sourceType);
 
-                break;
-
-            case SourceType.Enemy:
-
-                break;
-        }
+        ShopItemListShowInit(); // 리로드
     }
 
     #endregion
