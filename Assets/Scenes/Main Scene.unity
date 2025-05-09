@@ -10746,7 +10746,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867415630bd140bf83302ceb7d87de23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isEnabled: 1
+  effectName: HeadLookAround
+  isPlaying: 1
   autoLookAngle: 7
   autoLookSpeed: 0.2
   mouseSensitivity: 1.5
