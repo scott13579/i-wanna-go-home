@@ -88,7 +88,7 @@ public class CharacterSelectController : MonoBehaviour
                         var popup = UIManager.Instance.GetComponentFromPanel<UnlockPopupPanelController>(UIPanelType.UnlockPopupPanel);
                         if (popup != null)
                         {
-                            popup.SetMessage(characterData.UnlockCondition);
+                            popup.SetMessage(characterData.Character_Info);
                             UIManager.Instance.ShowPanel(UIPanelType.UnlockPopupPanel);
                         }
                         else
