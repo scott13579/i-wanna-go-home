@@ -1142,6 +1142,7 @@ MonoBehaviour:
   - {fileID: 8717819550346806251}
   - {fileID: 1332318020126914582}
   - {fileID: 7902159658735127547}
+  shop_Item_RerollButton: {fileID: 5355893807695057182}
   shop_Enemy_BuyButtonArray:
   - {fileID: 151605829040322260}
   - {fileID: 7123495145636515812}
@@ -1160,6 +1161,7 @@ MonoBehaviour:
   - {fileID: 1804037380858213201}
   - {fileID: 2357102637998351749}
   - {fileID: 7982480486631061275}
+  shop_Enemy_RerollButton: {fileID: 1613165648894674185}
   inventory_Item_ImageArray:
   - {fileID: 5903845024112029502}
   - {fileID: 5668744015406343305}
