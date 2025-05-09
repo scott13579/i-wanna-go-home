@@ -61,6 +61,8 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] GameObject detailPop_Enemy;
     [SerializeField] Button sellButton_Enemy;
 
+    enum EnemyPopType { Inventory, Placed }
+    EnemyPopType enemyPopType; // 상세 팝업 판매 리스트 구별을 위한 타입
 
     [Header("상세 팝업 내용 표기를 위한 할당")]
     [SerializeField] ShopDetailPopShow[] inventoryDetailPopShowItemArray;
@@ -184,6 +186,11 @@ public class ShopPanelController : MonoBehaviour
         shop_Item_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Item));
         shop_Enemy_RerollButton.onClick.RemoveAllListeners();
         shop_Enemy_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Enemy));
+
+        sellButton_Weapon.onClick.RemoveAllListeners();
+        sellButton_Weapon.onClick.AddListener(() => SellInventory(SourceType.Weapon));
+        sellButton_Enemy.onClick.RemoveAllListeners();
+        sellButton_Enemy.onClick.AddListener(() => SellInventory(SourceType.Enemy));
 
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
@@ -466,11 +473,45 @@ public class ShopPanelController : MonoBehaviour
 
     #region 동적 SO 판매 (보유 무기, 적 판매)
 
+    void SellInventory(SourceType sourceType)
+    {
+        // 무기 or 적
+        if(sourceType == SourceType.Weapon)
+        {
+            // 무기 인벤 SO에서 인덱스에 맞는 무기 접근
+            // 판매가 획득
+            // 무기 제거
+        }
+
+        else
+        {
+            //  적 인벤 or 배치 구분
+            if (enemyPopType == EnemyPopType.Inventory)
+            {
+                // 적 인벤 SO에서 인덱스에 맞는 적 접근
+                // 판매가 획득
+                // 상점 적 등장 수량 증가 -> 보유한거 빼는 방식이라 필요없을듯.
+                // 적 제거
+            }
+
+            else // 배치
+            {
+                // 적 배치 SO에서 인덱스에 맞는 적 접근
+                // 판매가 획득
+                // 상점 적 등장 수량 증가 -> 보유한거 빼는 방식이라 필요없을듯.
+                // 적 제거
+            }
+        }
+       
+        // 상점 매니저쪽에서 실제 작동시키기
+
+        // 동적 패널 리로드
+    }
 
     #endregion
 
     #region 상세 팝업 관련
-    void InitDetailShow() // 판매셀 초기화
+    void InitDetailShow() // 판매 품목셀 초기화 (상세 팝업용)
     {
         for(int i=0; i< shopTopDetailPopShowArray.Length;i++)
         {
@@ -544,12 +585,14 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             case ShopDetailPopShow.DetailType.EnemyInventory:
                 if (index < currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count)
                     data = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[index];
+                enemyPopType = EnemyPopType.Inventory;
                 sellActive = true;
                 break;
 
             case ShopDetailPopShow.DetailType.EnemyPlaced:
                 if (index < currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count)
                     data = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[index];
+                enemyPopType = EnemyPopType.Placed;
                 sellActive = true;
                 break;
         }
@@ -676,39 +719,6 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         checkCoroutine = StartCoroutine(CheckMouseExit(thisRect));
     }
 
-
-
-    //public IEnumerator CheckMouseExit(RectTransform thisRect)
-    //{
-    //    yield return new WaitForSeconds(0.2f);
-
-    //    while (true)
-    //    {
-    //        if (thisRect == null)
-    //            yield break;
-
-    //        Vector2 mousePos = Input.mousePosition;
-    //        bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
-    //        bool inPopup = false;
-
-    //        if (openedPop != null && openedPop.activeInHierarchy)
-    //        {
-    //            RectTransform popupRect = openedPop.GetComponent<RectTransform>();
-    //            if (popupRect != null)
-    //            {
-    //                inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
-    //            }
-    //        }
-
-    //        if (!inCell && !inPopup && !isPointerOver)
-    //        {
-    //            DetailPopHide();
-    //            yield break;
-    //        }
-
-    //        yield return null;
-    //    }
-    //}
 
     public IEnumerator CheckMouseExit(RectTransform thisRect)
     {
