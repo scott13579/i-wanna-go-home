@@ -8,6 +8,7 @@ public class AudioMixer : MonoBehaviour {
 
     private const string BGM_PARAM = "BGMVolume";
     private const string SFX_PARAM = "SFXVolume";
+    private const string PARTICLE_PARAM = "ParticleVolume";
 
     private void Awake() {
         if (mixer == null) {
@@ -29,6 +30,18 @@ public class AudioMixer : MonoBehaviour {
 
     public float GetSFXVolume() {
         mixer.GetFloat(SFX_PARAM, out float dB);
+        return Mathf.Pow(10, dB / 20);
+    }
+    
+    public void SetParticleVolume(float linearVolume)
+    {
+        float dB = Mathf.Log10(Mathf.Clamp(linearVolume, 0.0001f, 1f)) * 20;
+        mixer.SetFloat(PARTICLE_PARAM, dB);
+    }
+
+    public float GetParticleVolume()
+    {
+        mixer.GetFloat(PARTICLE_PARAM, out float dB);
         return Mathf.Pow(10, dB / 20);
     }
 
