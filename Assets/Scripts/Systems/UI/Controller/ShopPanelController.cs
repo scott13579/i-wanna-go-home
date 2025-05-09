@@ -25,11 +25,13 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Image[] shop_Item_ImageArray;
     [SerializeField] TMP_Text[] shop_ItemNameTextArray;
+    [SerializeField] Button shop_Item_RerollButton;
 
     [Header("정적 데이터-하단 패널")]
     [SerializeField] Button[] shop_Enemy_BuyButtonArray;
     [SerializeField] Image[] shop_Enemy_ImageArray;
     [SerializeField] TMP_Text[] shop_EnemyNameTextArray;
+    [SerializeField] Button shop_Enemy_RerollButton;
 
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
@@ -178,6 +180,11 @@ public class ShopPanelController : MonoBehaviour
         nextStageButton.onClick.RemoveAllListeners();
         nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
 
+        shop_Item_RerollButton.onClick.RemoveAllListeners();
+        shop_Item_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Item));
+        shop_Enemy_RerollButton.onClick.RemoveAllListeners();
+        shop_Enemy_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Enemy));
+
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
 
@@ -302,6 +309,23 @@ public class ShopPanelController : MonoBehaviour
 
     #endregion
 
+    #region 정적 SO 리롤 (판매품목)
+
+    void ShopReroll(SourceType sourceType)
+    {
+        switch (sourceType)
+        {
+            case SourceType.Item:
+
+                break;
+
+            case SourceType.Enemy:
+
+                break;
+        }
+    }
+
+    #endregion
 
     #region 동적 SO
 
@@ -447,6 +471,10 @@ public class ShopPanelController : MonoBehaviour
 
     #endregion
 
+    #region 동적 SO 판매 (보유 무기, 적 판매)
+
+
+    #endregion
 
     #region 상세 팝업 관련
     void InitDetailShow() // 판매셀 초기화
@@ -470,158 +498,17 @@ public class ShopPanelController : MonoBehaviour
         }
     }
 
-    //  public RectTransform DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
-    //  {
-    //      /*
-    //ShopTop : Item -> 아이템 상세팝업 [상점 상단 정적패널 인덱스 참조]
-    //ShopTop : Weapon -> 무기 상세팝업(판매 비활성화) [상점 상단 정적패널 인덱스 참조]
-    //ShopDown : Enemy -> 적 상세팝업(판매 비활성화) [상점 하단 정적패널 인덱스 참조]
-    //WeaponInventory : Weapon -> 무기 상세팝업(판매 활성화) [무기 인벤 인덱스 참조]
-    //ItemInventory : Item -> 아이템 상세팝업 [아이템 인벤 인덱스 참조]
-    //EnemyInventory : Enemy -> 적 상세팝업(판매 활성화) [적 인벤 인덱스 참조]
-    //EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 참조]
-    //*/
+    /*
+ShopTop : Item -> 아이템 상세팝업 [상점 상단 정적패널 인덱스 참조]
+ShopTop : Weapon -> 무기 상세팝업(판매 비활성화) [상점 상단 정적패널 인덱스 참조]
+ShopDown : Enemy -> 적 상세팝업(판매 비활성화) [상점 하단 정적패널 인덱스 참조]
+WeaponInventory : Weapon -> 무기 상세팝업(판매 활성화) [무기 인벤 인덱스 참조]
+ItemInventory : Item -> 아이템 상세팝업 [아이템 인벤 인덱스 참조]
+EnemyInventory : Enemy -> 적 상세팝업(판매 활성화) [적 인벤 인덱스 참조]
+EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 참조]
+*/
 
-    //      // 1. 기존 팝업이 있으면 닫기
-
-    //      DetailPopHide();
-
-
-    //      // 2. 새 팝업 열기
-    //      RectTransform popupRect = null;
-
-    //      ItemData itemData = null;
-    //      WeaponData weaponData = null;
-    //      EnemyData enemyData = null;
-
-    //      bool sellActive = false;
-
-    //      #region 표기할 데이터와 판매 버튼 유무 설정
-    //      switch (detailType)
-    //      {
-    //          case ShopDetailPopShow.DetailType.ShopTop:
-    //              // [상점 상단 정적패널 인덱스 참조]
-    //              if (SourceType.Item == sourceType)
-    //              {
-    //                  if(index < shopManager.selectedShowItemsList.Count)
-    //                      itemData = shopManager.GetShowItemData(shopManager.selectedShowItemsList[index].index);
-    //              }
-
-    //              else if (SourceType.Weapon == sourceType)
-    //              {
-    //                  if (index < shopManager.selectedShowItemsList.Count)
-    //                      weaponData = shopManager.GetShowWeaponData(shopManager.selectedShowItemsList[index].index);
-    //              }
-
-    //              // (판매 비활성화)
-    //              sellActive = false;
-    //              break;
-    //          case ShopDetailPopShow.DetailType.ShopDown:
-    //              // [상점 상단 정적패널 인덱스 참조]
-    //              if (index < shopManager.selectedShowEnemysList.Count)
-    //                  enemyData = shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[index].index);
-
-    //              // (판매 비활성화)
-    //              sellActive = false;
-    //              break;
-    //          case ShopDetailPopShow.DetailType.WeaponInventory:
-    //              // [무기 인벤 인덱스 참조]
-    //              if (index < currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList.Count)
-    //                  weaponData = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[index];
-
-    //              // (판매 활성화)
-    //              sellActive = true;
-    //              break;
-    //          case ShopDetailPopShow.DetailType.ItemInventory:
-    //              // [아이템 인벤 인덱스 참조]
-    //              if (index < currentGameProgressDataManager.LoadToInventoryItemSO().itemList.Count)
-    //                  itemData = currentGameProgressDataManager.LoadToInventoryItemSO().itemList[index];
-
-    //              // (판매 활성화)
-    //              sellActive = true;
-    //              break;
-    //          case ShopDetailPopShow.DetailType.EnemyInventory:
-    //              // [적 인벤 인덱스 참조]
-    //              if (index < currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count)
-    //                  enemyData = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[index];
-
-    //              // (판매 활성화)
-    //              sellActive = true;
-    //              break;
-    //          case ShopDetailPopShow.DetailType.EnemyPlaced:
-    //              // [적 배치 인덱스 참조]
-    //              if (index < currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count)
-    //                  enemyData = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[index];
-
-    //              // (판매 활성화)
-    //              sellActive = true;
-    //              break;
-    //      }
-
-    //      #endregion
-
-
-
-
-    //      switch (sourceType)
-    //      {
-    //          case SourceType.Item:
-
-    //              if (itemData != null)
-    //              {
-    //                  if (itemData.ID != 0)
-    //                  {
-    //                      detailPop_Item.SetActive(true);
-    //                      openedPop = detailPop_Item;
-    //                      openedPop.transform.position = detailPop_ItemTransform.position;
-    //                      popupRect = popupRect_Item;
-
-    //                      Debug.Log($"표기 아이템 ID: {itemData.ID}");
-    //                  }
-    //              }               
-
-    //              break;
-    //          case SourceType.Weapon:
-
-    //              if (weaponData != null)
-    //              {
-    //                  if (weaponData.ID != 0)
-    //                  {
-    //                      detailPop_Weapon.SetActive(true);
-    //                      openedPop = detailPop_Weapon;
-    //                      openedPop.transform.position = detailPop_WeaponTransform.position;
-    //                      popupRect = popupRect_Weapon;
-
-    //                      sellButton_Weapon.gameObject.SetActive(sellActive);
-
-    //                      Debug.Log($"표기 무기 ID: {weaponData.ID}");
-    //                  }
-    //              }
-
-    //              break;
-    //          case SourceType.Enemy:
-
-    //              if (enemyData != null)
-    //              {
-    //                  if (enemyData.ID != 0)
-    //                  {
-    //                      detailPop_Enemy.SetActive(true);
-    //                      openedPop = detailPop_Enemy;
-    //                      openedPop.transform.position = detailPop_EnemyTransform.position;
-    //                      popupRect = popupRect_Enemy;
-
-    //                      sellButton_Enemy.gameObject.SetActive(sellActive);
-
-    //                      Debug.Log($"표기 적 ID: {enemyData.ID}");
-    //                  }
-    //              }                
-
-    //              break;
-    //      }
-
-    //      return popupRect;
-    //  }
-
+    // 타입별 표기 주요동작
     public RectTransform DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
     {
         DetailPopHide();  // 기존 팝업 닫기
@@ -765,7 +652,7 @@ public class ShopPanelController : MonoBehaviour
         }
     }
 
-
+    // 상세 팝업 숨기기
     public void DetailPopHide()
     {
         StopCheckMouseExit();
