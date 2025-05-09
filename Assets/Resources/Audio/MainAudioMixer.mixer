@@ -54,9 +54,7 @@ AudioMixerController:
   - guid: bd02ba1017b99114e8adc912995943f8
     name: BGMVolume
   - guid: 5f5a050f0335d6a4f9431ddd812272ef
-    name: MyExposedParam
-  - guid: dd11fb118c6dbf8429199508fd25522e
-    name: MyExposedParam 1
+    name: ParticleVolume
   - guid: dc40cf24f0efe834c9049b1f3bd4bc12
     name: SFXVolume
   m_AudioMixerGroupViews:
