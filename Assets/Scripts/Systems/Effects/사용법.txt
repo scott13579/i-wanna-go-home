@@ -1,0 +1,7 @@
+사용법
+GameObject에 Effect 등록
+bool로 초기 시작 설정
+코드 > EffectManager.Instance.PlayEffect("GameObject명.Effect명");
+
+예시
+EffectManager.Instance.PlayEffect("Player.HeadBob");
