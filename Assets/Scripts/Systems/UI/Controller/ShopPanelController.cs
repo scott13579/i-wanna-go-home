@@ -7,6 +7,7 @@ using static UnityEditor.Progress;
 using System;
 using System.Linq;
 using static ShopManager;
+using System.Collections;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -24,11 +25,13 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Image[] shop_Item_ImageArray;
     [SerializeField] TMP_Text[] shop_ItemNameTextArray;
+    [SerializeField] Button shop_Item_RerollButton;
 
     [Header("정적 데이터-하단 패널")]
     [SerializeField] Button[] shop_Enemy_BuyButtonArray;
     [SerializeField] Image[] shop_Enemy_ImageArray;
     [SerializeField] TMP_Text[] shop_EnemyNameTextArray;
+    [SerializeField] Button shop_Enemy_RerollButton;
 
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
@@ -48,6 +51,108 @@ public class ShopPanelController : MonoBehaviour
     public DragContainer dragContainer; // 드래그 시작 시 참조되는 컨테이너
     [SerializeField] GameObject dragPrefab; // 드래그 시 마우스를 따라다닐 프리팹
 
+
+    [Header("상세 팝업 오브젝트, 판매 버튼 할당")]
+    [SerializeField] GameObject detailPop_Weapon;
+    [SerializeField] Button sellButton_Weapon;
+
+    [SerializeField] GameObject detailPop_Item;
+
+    [SerializeField] GameObject detailPop_Enemy;
+    [SerializeField] Button sellButton_Enemy;
+
+
+    [Header("상세 팝업 내용 표기를 위한 할당")]
+    [SerializeField] ShopDetailPopShow[] inventoryDetailPopShowItemArray;
+    [SerializeField] ShopDetailPopShow[] shopTopDetailPopShowArray;
+    [SerializeField] ShopDetailPopShow[] shopDownDetailPopShowArray;
+
+    bool isPointerOver = false;
+    Coroutine checkCoroutine;
+
+    [Header("상세 팝업 위치 지정")]
+    [SerializeField] Transform detailPop_WeaponTransform;
+    [SerializeField] Transform detailPop_ItemTransform;
+    [SerializeField] Transform detailPop_EnemyTransform;
+    GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
+
+    [Header("상세 팝업 마우스 판정 범위 추가")]
+    [SerializeField] RectTransform popupRect_Weapon;
+    [SerializeField] RectTransform popupRect_Item;
+    [SerializeField] RectTransform popupRect_Enemy;
+
+    #region 상세팝업 UI 매핑
+    [Header("상세 팝업 UI 매핑 : 무기")]
+    [SerializeField] Image weapon_Image;
+    [SerializeField] TMP_Text weapon_NameText;
+    [SerializeField] TMP_Text weapon_SpecialText;
+    [Space(10f)]
+    [SerializeField] Image weapon_Stat_Image_1;
+    [SerializeField] TMP_Text weapon_Stat_Text1;
+    [SerializeField] Image weapon_Stat_Image_2;
+    [SerializeField] TMP_Text weapon_Stat_Text2;
+    [SerializeField] Image weapon_Stat_Image_3;
+    [SerializeField] TMP_Text weapon_Stat_Text3;
+    [SerializeField] Image weapon_Stat_Image_4;
+    [SerializeField] TMP_Text weapon_Stat_Text4;
+    [Space(10f)]
+    [SerializeField] Image weapon_BuyCoin_Image;
+    [SerializeField] TMP_Text weapon_BuyCoin_Text;
+    [Space(10f)]
+    [SerializeField] TMP_Text weapon_SellButton_Text;
+    [SerializeField] Image weapon_SellCoin_Image;
+    [SerializeField] TMP_Text weapon_SellCoin_Text;
+
+    [Header("상세 팝업 UI 매핑 : 아이템")]
+    [SerializeField] Image item_Image;
+    [SerializeField] TMP_Text item_NameText;
+    [SerializeField] TMP_Text item_SpecialText;
+    [Space(10f)]
+    [SerializeField] Image item_Stat_Image_1;
+    [SerializeField] TMP_Text item_Stat_Text1;
+    [SerializeField] Image item_Stat_Image_2;
+    [SerializeField] TMP_Text item_Stat_Text2;
+    [SerializeField] Image item_Stat_Image_3;
+    [SerializeField] TMP_Text item_Stat_Text3;
+    [SerializeField] Image item_Stat_Image_4;
+    [SerializeField] TMP_Text item_Stat_Text4;
+    [Space(10f)]
+    [SerializeField] Image item_BuyCoin_Image;
+    [SerializeField] TMP_Text item_BuyCoin_Text;
+
+    [Header("상세 팝업 UI 매핑 : 적")]
+    [SerializeField] Image enemy_Image;
+    [SerializeField] TMP_Text enemy_NameText;
+    [SerializeField] Image enemy_Race_Image;
+    [SerializeField] TMP_Text enemy_Race_Text;
+    [SerializeField] Image enemy_Class_Image;
+    [SerializeField] TMP_Text enemy_Class_Text;
+    [Space(10f)]
+    [SerializeField] Image enemy_Stat_Image_1;
+    [SerializeField] TMP_Text enemy_Stat_Text1;
+    [SerializeField] Image enemy_Stat_Image_2;
+    [SerializeField] TMP_Text enemy_Stat_Text2;
+    [SerializeField] Image enemy_Stat_Image_3;
+    [SerializeField] TMP_Text enemy_Stat_Text3;
+    [SerializeField] Image enemy_Stat_Image_4;
+    [SerializeField] TMP_Text enemy_Stat_Text4;
+    [SerializeField] Image enemy_Stat_Image_5;
+    [SerializeField] TMP_Text enemy_Stat_Text5;
+    [SerializeField] Image enemy_Stat_Image_6;
+    [SerializeField] TMP_Text enemy_Stat_Text6;
+    [SerializeField] Image enemy_Stat_Image_7;
+    [SerializeField] TMP_Text enemy_Stat_Text7;
+    [SerializeField] Image enemy_Stat_Image_8;
+    [SerializeField] TMP_Text enemy_Stat_Text8;
+    [Space(10f)]
+    [SerializeField] Image enemy_BuyCoin_Image;
+    [SerializeField] TMP_Text enemy_BuyCoin_Text;
+    [Space(10f)]
+    [SerializeField] TMP_Text enemy_SellButton_Text;
+    [SerializeField] Image enemy_SellCoin_Image;
+    [SerializeField] TMP_Text enemy_SellCoin_Text;
+
+    #endregion
 
     private void Awake()
     {
@@ -75,12 +180,17 @@ public class ShopPanelController : MonoBehaviour
         nextStageButton.onClick.RemoveAllListeners();
         nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
 
+        shop_Item_RerollButton.onClick.RemoveAllListeners();
+        shop_Item_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Item));
+        shop_Enemy_RerollButton.onClick.RemoveAllListeners();
+        shop_Enemy_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Enemy));
+
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
 
         dragContainer = new DragContainer();
 
-
+        InitDetailShow(); // 상세 팝업 초기화
 
         InitDragAndDropZones(); // 드래그 동작 초기화
 
@@ -117,7 +227,7 @@ public class ShopPanelController : MonoBehaviour
                     {
                         case ShopManager.SourceType.Item:
                             ItemData itemData = shopManager.GetShowItemData(items[i].index);
-                            Debug.Log($"로드된 아이템 ID: {itemData.ID}");
+                            //Debug.Log($"로드된 아이템 ID: {itemData.ID}");
 
                             shop_ItemNameTextArray[i].text = itemData.Item_Name;
                             shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Item, itemData.ID);
@@ -125,7 +235,7 @@ public class ShopPanelController : MonoBehaviour
 
                         case ShopManager.SourceType.Weapon:
                             WeaponData weaponData = shopManager.GetShowWeaponData(items[i].index);
-                            Debug.Log($"로드된 무기 ID: {weaponData.ID}");
+                            //Debug.Log($"로드된 무기 ID: {weaponData.ID}");
 
                             shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
                             shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Weapon, weaponData.ID);
@@ -199,6 +309,23 @@ public class ShopPanelController : MonoBehaviour
 
     #endregion
 
+    #region 정적 SO 리롤 (판매품목)
+
+    void ShopReroll(SourceType sourceType)
+    {
+        switch (sourceType)
+        {
+            case SourceType.Item:
+
+                break;
+
+            case SourceType.Enemy:
+
+                break;
+        }
+    }
+
+    #endregion
 
     #region 동적 SO
 
@@ -259,6 +386,8 @@ public class ShopPanelController : MonoBehaviour
         
         itemInventoryIndex[index] = displayIndex;
 
+        inventoryDetailPopShowItemArray[index].IndexFix(displayIndex);
+
         if (displayIndex < itemList.Count)
         {
             var (sourceType, id) = itemList[displayIndex];
@@ -267,7 +396,7 @@ public class ShopPanelController : MonoBehaviour
             {
                 inventory_Item_ImageArray[index].sprite = shopManager.LoadSprite(sourceType, id);
 
-                AmountShow(id, index);
+                AmountShow(id, index);                
             }
           
             shopManager.ImageShow(inventory_Item_ImageArray[index]);
@@ -342,7 +471,293 @@ public class ShopPanelController : MonoBehaviour
 
     #endregion
 
+    #region 동적 SO 판매 (보유 무기, 적 판매)
 
+
+    #endregion
+
+    #region 상세 팝업 관련
+    void InitDetailShow() // 판매셀 초기화
+    {
+        for(int i=0; i< shopTopDetailPopShowArray.Length;i++)
+        {
+            var detailPop = shopTopDetailPopShowArray[i];
+            if (detailPop != null)
+            {
+                detailPop.Init(this, i, ShopDetailPopShow.DetailType.ShopTop, shopManager.selectedShowItemsList[i].sourceType);
+            }
+        }
+
+        for (int i = 0; i < shopDownDetailPopShowArray.Length; i++)
+        {
+            var detailPop = shopDownDetailPopShowArray[i];
+            if (detailPop != null)
+            {
+                detailPop.Init(this, i, ShopDetailPopShow.DetailType.ShopDown, shopManager.selectedShowEnemysList[i].sourceType);
+            }
+        }
+    }
+
+    /*
+ShopTop : Item -> 아이템 상세팝업 [상점 상단 정적패널 인덱스 참조]
+ShopTop : Weapon -> 무기 상세팝업(판매 비활성화) [상점 상단 정적패널 인덱스 참조]
+ShopDown : Enemy -> 적 상세팝업(판매 비활성화) [상점 하단 정적패널 인덱스 참조]
+WeaponInventory : Weapon -> 무기 상세팝업(판매 활성화) [무기 인벤 인덱스 참조]
+ItemInventory : Item -> 아이템 상세팝업 [아이템 인벤 인덱스 참조]
+EnemyInventory : Enemy -> 적 상세팝업(판매 활성화) [적 인벤 인덱스 참조]
+EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 참조]
+*/
+
+    // 타입별 표기 주요동작
+    public RectTransform DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
+    {
+        DetailPopHide();  // 기존 팝업 닫기
+
+        openedPop = null;
+        RectTransform popupRect = null;
+
+        object data = null;
+        bool sellActive = false;
+
+        #region 데이터 로딩 + 판매 가능 여부 설정
+        switch (detailType)
+        {
+            case ShopDetailPopShow.DetailType.ShopTop:
+                if (sourceType == SourceType.Item && index < shopManager.selectedShowItemsList.Count && shopManager.selectedShowItemsList[index].index != -1)
+                    data = shopManager.GetShowItemData(shopManager.selectedShowItemsList[index].index);
+                else if (sourceType == SourceType.Weapon && index < shopManager.selectedShowItemsList.Count && shopManager.selectedShowItemsList[index].index != -1)
+                    data = shopManager.GetShowWeaponData(shopManager.selectedShowItemsList[index].index);
+                sellActive = false;
+                break;
+
+            case ShopDetailPopShow.DetailType.ShopDown:
+                if (index < shopManager.selectedShowEnemysList.Count && shopManager.selectedShowEnemysList[index].index != -1)
+                    data = shopManager.GetShowEnemyData(shopManager.selectedShowEnemysList[index].index);
+                sellActive = false;
+                break;
+
+            case ShopDetailPopShow.DetailType.WeaponInventory:
+                if (index < currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList.Count)
+                    data = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[index];
+                sellActive = true;
+                break;
+
+            case ShopDetailPopShow.DetailType.ItemInventory:
+                if (index < currentGameProgressDataManager.LoadToInventoryItemSO().itemList.Count)
+                    data = currentGameProgressDataManager.LoadToInventoryItemSO().itemList[index];
+                sellActive = true;
+                break;
+
+            case ShopDetailPopShow.DetailType.EnemyInventory:
+                if (index < currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count)
+                    data = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[index];
+                sellActive = true;
+                break;
+
+            case ShopDetailPopShow.DetailType.EnemyPlaced:
+                if (index < currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count)
+                    data = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[index];
+                sellActive = true;
+                break;
+        }
+        #endregion
+
+        if (data == null)
+            return null;
+
+        switch (sourceType)
+        {
+            case SourceType.Item:
+                if (data is ItemData item && item.ID != 0)
+                {
+                    SetupPopup(detailPop_Item, detailPop_ItemTransform, popupRect_Item);
+                    Debug.Log($"표기 아이템 ID: {item.ID}");
+
+                    item_Image.sprite = shopManager.LoadSprite(sourceType, item.ID);
+                    item_NameText.text = item.Item_Name;
+                    item_SpecialText.text = item.Item_Info;
+
+                    item_Stat_Text1.text = item.Item_Stat;
+                    item_Stat_Text2.text = item.Item_Stat;
+                    item_Stat_Text3.text = item.Item_Stat;
+                    item_Stat_Text4.text = item.Item_Stat;
+
+                    item_BuyCoin_Text.text = item.Item_Base_Price.ToString();
+
+                }
+                break;
+
+            case SourceType.Weapon:
+                if (data is WeaponData weapon && weapon.ID != 0)
+                {
+                    SetupPopup(detailPop_Weapon, detailPop_WeaponTransform, popupRect_Weapon);
+                    sellButton_Weapon.gameObject.SetActive(sellActive);
+                    Debug.Log($"표기 무기 ID: {weapon.ID}");
+
+                    weapon_Image.sprite = shopManager.LoadSprite(sourceType, weapon.ID);
+                    weapon_NameText.text = weapon.Weapon_Name;
+                    weapon_SpecialText.text = weapon.Weapon_Info;
+
+                    weapon_Stat_Text1.text = weapon.Weapon_Attack_Multiplier.ToString();
+                    weapon_Stat_Text2.text = weapon.Weapon_Attack_Multiplier.ToString();
+                    weapon_Stat_Text3.text = weapon.Weapon_Attack_Multiplier.ToString();
+                    weapon_Stat_Text4.text = weapon.Weapon_Attack_Multiplier.ToString();
+
+                    weapon_BuyCoin_Text.text = weapon.Weapon_Base_Price.ToString();
+                    weapon_SellCoin_Text.text = weapon.Weapon_Base_Price.ToString();
+
+                    weapon_SellButton_Text.text = "Sell";
+                }
+                break;
+
+            case SourceType.Enemy:
+                if (data is EnemyData enemy && enemy.ID != 0)
+                {
+                    SetupPopup(detailPop_Enemy, detailPop_EnemyTransform, popupRect_Enemy);
+                    sellButton_Enemy.gameObject.SetActive(sellActive);
+                    Debug.Log($"표기 적 ID: {enemy.ID}");
+
+                    enemy_Image.sprite = shopManager.LoadSprite(sourceType, enemy.ID);
+                    enemy_NameText.text = enemy.Enemy_Name;
+
+                    enemy_Race_Text.text = enemy.Enemy_Trait;
+                    enemy_Class_Text.text = enemy.Enemy_Trait;
+
+                    enemy_Stat_Text1.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text2.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text3.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text4.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text5.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text6.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text7.text = enemy.Enemy_Attack_Power.ToString();
+                    enemy_Stat_Text8.text = enemy.Enemy_Attack_Power.ToString();
+
+                    enemy_BuyCoin_Text.text = enemy.Enemy_Price.ToString();
+                    enemy_SellCoin_Text.text = enemy.Enemy_Price.ToString();
+
+                    enemy_SellButton_Text.text = "Sell";
+                }
+                break;
+        }
+
+        return popupRect;
+
+        // 내부 헬퍼 함수
+        void SetupPopup(GameObject popObj, Transform popTransform, RectTransform rect)
+        {
+            popObj.SetActive(true);
+            popObj.transform.position = popTransform.position;
+            openedPop = popObj;
+            popupRect = rect;
+        }
+    }
+
+    // 상세 팝업 숨기기
+    public void DetailPopHide()
+    {
+        StopCheckMouseExit();
+
+        if (openedPop != null)
+        {
+            openedPop.SetActive(false);
+            openedPop = null;
+        }
+    }
+
+    // 코루틴 추적 종료
+    public void StopCheckMouseExit()
+    {
+        if (checkCoroutine != null)
+        {
+            StopCoroutine(checkCoroutine);
+            checkCoroutine = null;
+        }
+    }
+
+    // 코루틴 추적 시작, 닫기 대기
+    public void StartCheckMouseExit(RectTransform thisRect)
+    {
+        if (checkCoroutine != null)
+            StopCoroutine(checkCoroutine);
+
+        checkCoroutine = StartCoroutine(CheckMouseExit(thisRect));
+    }
+
+
+
+    //public IEnumerator CheckMouseExit(RectTransform thisRect)
+    //{
+    //    yield return new WaitForSeconds(0.2f);
+
+    //    while (true)
+    //    {
+    //        if (thisRect == null)
+    //            yield break;
+
+    //        Vector2 mousePos = Input.mousePosition;
+    //        bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
+    //        bool inPopup = false;
+
+    //        if (openedPop != null && openedPop.activeInHierarchy)
+    //        {
+    //            RectTransform popupRect = openedPop.GetComponent<RectTransform>();
+    //            if (popupRect != null)
+    //            {
+    //                inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
+    //            }
+    //        }
+
+    //        if (!inCell && !inPopup && !isPointerOver)
+    //        {
+    //            DetailPopHide();
+    //            yield break;
+    //        }
+
+    //        yield return null;
+    //    }
+    //}
+
+    public IEnumerator CheckMouseExit(RectTransform thisRect)
+    {
+        yield return new WaitForSeconds(0.3f);  // 0.3초 기다린 후
+
+        while (true)
+        {
+            if (thisRect == null)
+                yield break;
+
+            Vector2 mousePos = Input.mousePosition;
+            bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
+            bool inPopup = false;
+
+            // 팝업이 열린 상태에서 팝업 영역을 확인
+            if (openedPop != null && openedPop.activeInHierarchy)
+            {
+                RectTransform popupRect = openedPop.GetComponent<RectTransform>();
+                if (popupRect != null)
+                {
+                    inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
+                }
+            }
+
+            // 셀을 벗어나고 팝업으로 마우스가 안 들어오면 팝업을 닫기
+            if (!inCell && !inPopup && !isPointerOver)
+            {
+                DetailPopHide();
+                yield break;
+            }
+
+            yield return null;
+        }
+    }
+
+    public void PopUpActive(bool active)
+    {
+        isPointerOver = active;
+    }
+
+
+    #endregion
 
     #region 드래그 동작 관련
 
@@ -353,19 +768,23 @@ public class ShopPanelController : MonoBehaviour
         InitZonesForArray(placed_Enemy_ImageArray);
     }
 
-    void InitZonesForArray(Image[] imageArray)
+    public void InitZonesForArray(Image[] imageArray)
     {
-        foreach (var image in imageArray)
+        for(int i = 0; i < imageArray.Length; i++)
         {
-            if (image == null) continue;
+            if (imageArray[i] == null) continue;
 
-            var dragZone = image.transform.parent.GetComponent<DragZone>();
+            var dragZone = imageArray[i].transform.parent.GetComponent<DragZone>();
             if (dragZone != null)
                 dragZone.Init(this);
 
-            var dropZone = image.transform.parent.GetComponent<DropZone>();
+            var dropZone = imageArray[i].transform.parent.GetComponent<DropZone>();
             if (dropZone != null)
                 dropZone.Init(this);
+
+            var detailPop = imageArray[i].transform.parent.GetComponent<ShopDetailPopShow>();
+            if (detailPop != null)
+                detailPop.Init(this, i);
         }
     }
 

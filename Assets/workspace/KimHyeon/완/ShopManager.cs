@@ -473,20 +473,26 @@ public class ShopManager : MonoBehaviour
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData, int index)
     {
+        currentGameProgressDataManager.RemoveCoin((int)itemData.Item_Base_Price);
+
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
-        //selectedShowItemsList.RemoveAt(index);
+
         selectedShowItemsList[index] = EmptySlot;
     }
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
+        currentGameProgressDataManager.RemoveCoin((int)weaponData.Weapon_Base_Price);
+
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
-        //selectedShowItemsList.RemoveAt(index);
+
         selectedShowItemsList[index] = EmptySlot;
     }
 
     public void EnemyBuy(EnemyData enemyData, int index)
     {
+        currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price);
+
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
 
         enemyDatas_Limit.RemoveAt(selectedShowEnemysList[index].index);
