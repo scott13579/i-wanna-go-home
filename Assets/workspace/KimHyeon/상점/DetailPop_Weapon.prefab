@@ -687,6 +687,7 @@ GameObject:
   - component: {fileID: 1901472922012228746}
   - component: {fileID: 3286371399526825912}
   - component: {fileID: 3998170347024176369}
+  - component: {fileID: 4636999088317221203}
   m_Layer: 0
   m_Name: BackGround
   m_TagString: Untagged
@@ -760,6 +761,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4636999088317221203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3906997025567332291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb05f7c79a950045962f0b5fb032c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  controller: {fileID: 0}
 --- !u!1 &4521189899269905292
 GameObject:
   m_ObjectHideFlags: 0
@@ -1311,7 +1325,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5059448206960611363
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1916,7 +1930,7 @@ GameObject:
   - component: {fileID: 1243135350668105793}
   - component: {fileID: 7737494612927285571}
   m_Layer: 0
-  m_Name: Sprite
+  m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
