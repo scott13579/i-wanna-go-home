@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
 public enum ParticleType {
@@ -26,14 +24,36 @@ public class ParticleManager : MonoBehaviour
     
     private Dictionary<ParticleType, AudioClip> clipMap = new();
     private AudioSource audioSource;
+    
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else { Destroy(gameObject); return; }
         
-        audioSource = gameObject.AddComponent<AudioSource>();
+        // AudioMixer 불러오기
+        var mixer = Resources.Load<UnityEngine.Audio.AudioMixer>("Audio/MainAudioMixer");
+        if (mixer == null)
+        {
+            Debug.LogError("'MainAudioMixer.mixer' not found at Resources/Audio/");
+            return;
+        }
 
+        var groups = mixer.FindMatchingGroups("Particle");
+        if (groups.Length == 0)
+        {
+            Debug.LogError("'Particle' group not found in MainAudioMixer");
+            return;
+        }
+
+        var particleGroup = groups[0];
+
+        // AudioSource 설정
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.outputAudioMixerGroup = particleGroup;
+        audioSource.playOnAwake = false;
+
+        // 파티클 프리팹 + 사운드 로딩
         foreach (ParticleType type in System.Enum.GetValues(typeof(ParticleType)))
         {
             string path = ResourcePath + type.ToString();
@@ -86,7 +106,7 @@ public class ParticleManager : MonoBehaviour
         // 사운드 재생
         if (clipMap.TryGetValue(type, out var clip))
         {
-            audioSource.PlayOneShot(clip);
+            AudioManager.Instance.PlayParticleSFX(clip);
         }
     }
 
@@ -95,4 +115,5 @@ public class ParticleManager : MonoBehaviour
         particle.SetActive(false);
         pool[type].Enqueue(particle);
     }
+    
 }

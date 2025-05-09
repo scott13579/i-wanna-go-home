@@ -1,11 +1,13 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class AudioSettingsUIController : MonoBehaviour
 {
     [SerializeField] private Slider masterSlider;
     [SerializeField] private Slider bgmSlider;
-    [SerializeField] private Slider sfxSlider;
+    [SerializeField] private Slider uiSfxSlider;
+    [SerializeField] private Slider particleSfxSlider;
     [SerializeField] private Toggle muteAllToggle;
 
     private void Start()
@@ -15,7 +17,8 @@ public class AudioSettingsUIController : MonoBehaviour
         // 초기 값 반영
         masterSlider.value = audioSettings.masterVolume;
         bgmSlider.value = audioSettings.bgmVolume;
-        sfxSlider.value = audioSettings.sfxVolume;
+        uiSfxSlider.value = audioSettings.sfxVolume;
+        particleSfxSlider.value = audioSettings.particleVolume;
         muteAllToggle.isOn = audioSettings.muteAll;
 
         // 슬라이더 이벤트 연결
@@ -31,9 +34,15 @@ public class AudioSettingsUIController : MonoBehaviour
             SettingsManager.Instance.SaveSettings();
         });
 
-        sfxSlider.onValueChanged.AddListener(value =>
+        uiSfxSlider.onValueChanged.AddListener(value =>
         {
             audioSettings.SFXVolume = value;
+            SettingsManager.Instance.SaveSettings();
+        });
+        
+        particleSfxSlider.onValueChanged.AddListener(value =>
+        {
+            audioSettings.particleVolume = value;
             SettingsManager.Instance.SaveSettings();
         });
 
