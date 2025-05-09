@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using static ShopManager;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class ShopManager : MonoBehaviour
 {
@@ -36,6 +37,8 @@ public class ShopManager : MonoBehaviour
 
     ShopPanelController shopPanelController;
 
+    int rerollNeedCoin;
+
 
     #region 상점 초기화 및 열고 닫기
     public void Init(GameProgressDataManager gameProgressDataManager, ShopPanelController shopPanelController, int stageLevel)
@@ -43,11 +46,11 @@ public class ShopManager : MonoBehaviour
         currentGameProgressDataManager = gameProgressDataManager;
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
-
+        rerollNeedCoin = 100;
 
 
         // TODO currentGameProgressData에 따라 자원, 현재 정보 표기
-        
+
 
 
         LoadBaseShopLists(); // 등장 가능 목록 설정
@@ -56,16 +59,9 @@ public class ShopManager : MonoBehaviour
         // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
 
         #endregion
+             
+        ShopGoodsInit();    // 상점 판매 목록 생성 및 저장
 
-        #region 상점 판매 목록 생성 및 저장
-        // 실제 등장할 목록 설정
-        selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
-
-        selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
-
-
-        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
-        #endregion
 
         currentGameProgressDataManager.GetEnemiesForLevel(); // 디폴트 적 SO 등록
 
@@ -99,6 +95,29 @@ public class ShopManager : MonoBehaviour
         enemyDatas_Limit.Clear();
         selectedShowItemsList.Clear();
         selectedShowEnemysList.Clear();
+    }
+
+    public void ShopGoodsInit(SourceType sourceType = SourceType.None)  // 판매 목록 통합 생성과 개별 생성(리롤용)
+    {
+        if(sourceType == SourceType.None)
+        {
+            // 실제 등장할 목록 설정
+            selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
+
+            selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
+        }
+
+        else if(sourceType == SourceType.Item)
+        {
+            selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
+        }
+
+        else if (sourceType == SourceType.Enemy)
+        {
+            selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
+        }
+
+        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
     }
 
     #endregion
@@ -404,6 +423,16 @@ public class ShopManager : MonoBehaviour
         return coinCheck;
     }
 
+    public bool RerollCoinCheck() // 골드 소지
+    {
+        bool coinCheck = true;
+
+        if (rerollNeedCoin > currentGameProgressDataManager.GetCoin())
+            coinCheck = false;
+
+        return coinCheck;
+    }
+
     public bool BuyInventoryEmptyCheck((SourceType sourceType, int index) item) // 인벤 빈칸 확인
     {
         bool emptyCheck = true;
@@ -473,20 +502,26 @@ public class ShopManager : MonoBehaviour
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData, int index)
     {
+        currentGameProgressDataManager.RemoveCoin((int)itemData.Item_Base_Price);
+
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
-        //selectedShowItemsList.RemoveAt(index);
+
         selectedShowItemsList[index] = EmptySlot;
     }
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
+        currentGameProgressDataManager.RemoveCoin((int)weaponData.Weapon_Base_Price);
+
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
-        //selectedShowItemsList.RemoveAt(index);
+
         selectedShowItemsList[index] = EmptySlot;
     }
 
     public void EnemyBuy(EnemyData enemyData, int index)
     {
+        currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price);
+
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
 
         enemyDatas_Limit.RemoveAt(selectedShowEnemysList[index].index);
@@ -496,11 +531,42 @@ public class ShopManager : MonoBehaviour
         GetRemainEnemyInfo();
     }
 
+    public void RerollGoods(SourceType sourceType)
+    {
+        switch (sourceType)
+        {
+            case SourceType.Item:
+                if (RerollCoinCheck())
+                {
+                    ShopGoodsInit(sourceType);
 
+                    currentGameProgressDataManager.RemoveCoin(rerollNeedCoin);
+
+                    Debug.Log("상단 품목 리롤");
+                }
+
+
+                break;
+
+            case SourceType.Enemy:
+                if (RerollCoinCheck())
+                {
+                    ShopGoodsInit(sourceType);
+
+                    currentGameProgressDataManager.RemoveCoin(rerollNeedCoin);
+
+                    Debug.Log("하단 품목 리롤");
+                }
+
+
+                break;
+        }
+       
+    }
 
     #endregion
 
-   
+
 
 
     #region 드래그 & 드랍
