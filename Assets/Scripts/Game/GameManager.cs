@@ -80,9 +80,11 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     #region 게임 종료 처리
 
 
+    public StageClearType stageClearType;
     public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
     {
         SceneLoader.Instance.LoadScene("End Scene");
+        this.stageClearType = stageClearType;  
         gameEndHandler.SaveRewardAndQuit(stageClearType);
     }
 
