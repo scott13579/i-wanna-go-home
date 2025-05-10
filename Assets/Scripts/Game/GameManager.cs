@@ -1,5 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;using Unity.VisualScripting;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : PersistentMonoSingleton<GameManager>
@@ -39,9 +41,12 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         synergyManager = null;
         DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
         currentStage = 21; // 스테이지 진행도 초기화
-
+        
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         await gameProgressDataManager.InitAsync();
+        
+        ResetProgressData();
+        
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
         synergyManager = new synergyManager();
         synergyManager.synergyList = DataManager.Instance.SoContainer.synergyData;
@@ -53,9 +58,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         currentState = GameState.Playing; // 게임 시작됨
 
-
-        gameProgressDataManager.GetEnemiesForLevel(); // 1스테이지 디폴트 적 SO 등록
-
         TestCoinPlus(); //TODO 테스트 코드 제거
     }
     #endregion
@@ -65,6 +67,25 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public void SetSelectedCharacter(CharacterData characterData) // 캐릭터 선택
     {
         gameProgressDataManager.SetCharacter(characterData);
+        
+        WeaponData default_Weapon = new WeaponData();
+        for (int i = 0; i < DataManager.Instance.SoContainer.weaponData.weaponList.Count; i++)
+        {
+            if (DataManager.Instance.SoContainer.weaponData.weaponList[i].Weapon_Name == characterData.Character_Default_Weapon)
+            {
+                default_Weapon = DataManager.Instance.SoContainer.weaponData.weaponList[i];
+            }
+        }
+
+        if (default_Weapon != null)
+        {
+            gameProgressDataManager.WeaponCreate_In_Inventory(default_Weapon);
+        }
+        else
+        {
+            Debug.Log($"{default_Weapon}이 null임");
+        }
+
         Debug.Log($"[GameManager] 선택된 캐릭터 설정: {characterData.Character_Name}");
     }
 
@@ -133,13 +154,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         // TODO 게임 씬으로 이동(로딩 필요시 호출 시점 변경)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
-        
-        for (int i = gameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count-1; i >= 0; i--)
-        {
-            gameProgressDataManager.RemovePlacedEnemy(i);
-        }
-        
-        TestSetEnemyData();
         
         synergyManager.UpdateSynergies(gameProgressDataManager);
     }
@@ -226,6 +240,37 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     {
         return detailPopupManager.ShowDetailPopup(
                 panelType, detailData);
+    }
+    
+    //데이터를 초기화 해주는 함수
+    void ResetProgressData()
+    {
+        for (int i = gameProgressDataManager.LoadToInventoryItemSO().itemList.Count-1; i >= 0; i--)
+        {
+            gameProgressDataManager.RemoveItemFromInventory(i);
+        }
+        
+        for (int i = gameProgressDataManager.LoadToInventoryWeaponSO().weaponList.Count-1; i >= 0; i--)
+        {
+            gameProgressDataManager.RemoveWeaponFromInventory(i);
+        }
+        
+        for (int i = gameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count-1; i >= 0; i--)
+        {
+            gameProgressDataManager.RemoveEnemyFromInventory(i);
+        }
+        
+        for (int i = gameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count-1; i >= 0; i--)
+        {
+            gameProgressDataManager.RemovePlacedEnemy(i);
+        }
+        
+        for (int i = gameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList.Count-1; i >= 0; i--)
+        {
+            gameProgressDataManager.RemoveDefaultEnemy(i);
+        }
+        
+        gameProgressDataManager.GetEnemiesForLevel(); // 1스테이지 디폴트 적 SO 등록
     }
 
 
