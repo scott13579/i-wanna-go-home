@@ -12,7 +12,7 @@ public class EndUIContext : IUIPanelProvider {
         {
             {
                 UIPanelType.VictoryPanel,
-                new UIElementInfo("Prefabs/End/Victory Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, true)
+                new UIElementInfo("Prefabs/End/Victory Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, false)
             },
             {
                 UIPanelType.FailPanel,
