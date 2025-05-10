@@ -31,6 +31,8 @@ public class WeaponAttack : MonoBehaviour
     [SerializeField]
     Quaternion restLocalRot;
     
+    Collider weaponCollider;
+    
     private float weaponReach;
     
     private Vector3 initialLocalPos;  // 스피어의 시작 로컬 위치
@@ -49,8 +51,11 @@ public class WeaponAttack : MonoBehaviour
         _weapon = transform.GetComponent<Weapon>();
         weaponReach = GetComponentInChildren<BoxCollider>().size.z;
         
+        
         handChild = transform.GetChild(0);
         batChild = handChild.GetChild(0);
+        
+        weaponCollider = batChild.GetComponent<Collider>();
         
         restLocalPos = transform.localPosition;
         restLocalRot = transform.localRotation;
@@ -74,6 +79,12 @@ public class WeaponAttack : MonoBehaviour
     private IEnumerator AttackRoutine(Transform target)
     {
         isAttacking = true;
+        
+        batChild.transform.tag = "Bullet";
+        
+        weaponCollider.enabled = false;
+        yield return new WaitForFixedUpdate(); // 물리 프레임 한 틱 기다리기
+        weaponCollider.enabled = true;
 
         Vector3 ownerPos = transform.position;
         // 공격 방향 계산
@@ -85,8 +96,6 @@ public class WeaponAttack : MonoBehaviour
         // 플레이어와 타겟 간 거리 계산
         float distanceToTarget = dir.magnitude;
         handRadius = Vector3.Distance(transform.position, target.position) - weaponReach/2;
-
-        batChild.transform.tag = "Bullet";
         
         if (_weapon.Weapon_Subcategory == "찌르기 근거리")
         {
@@ -101,12 +110,11 @@ public class WeaponAttack : MonoBehaviour
             // ▶ 3) 부모 기준 원위치(world) 계산 후 복귀
             while (Vector3.Distance(handChild.localPosition, Vector3.zero) > 0.01f)
             {
+                batChild.transform.tag = "Untagged";
                 handChild.localPosition = Vector3.MoveTowards(handChild.localPosition, new Vector3(0,0,0), 100 * Time.deltaTime);
                 Debug.Log("계산 후 복귀");
                 yield return null;
             }
-            
-            batChild.transform.tag = "Untagged";
         }
         else if (_weapon.Weapon_Subcategory == "휘두르기 근거리")
         {
