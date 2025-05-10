@@ -30,5 +30,6 @@ public class PlayerState : MonoBehaviour
     {
         //TODO : 플레이어 죽음에 관한 스크립트 작성
         Debug.Log("플레이어 사망");
+        StageManager.Instance.PlayerIsDead();
     }
 }
