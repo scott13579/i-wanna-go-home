@@ -382,8 +382,7 @@ public class GameProgressDataManager
     {
         if (index < 0 || index >= inventoryItemDataSO.itemList.Count) return;
 
-        inventoryItemDataSO.itemList.RemoveAt(index);
-
+        //inventoryItemDataSO.itemList.RemoveAt(index);
 
         if (inventoryItemDataSO.itemList[index].Item_Amount > 1)
         {
