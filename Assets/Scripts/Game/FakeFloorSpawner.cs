@@ -21,7 +21,6 @@ public class
 
     private void Start()
     {
-        Debug.Log("<UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK> <UNK>");
         CacheFakeFloorParent();
         GenerateInitialFloors();
     }
