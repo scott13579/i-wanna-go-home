@@ -45,7 +45,9 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         await gameProgressDataManager.InitAsync();
         
-        ResetProgressData();
+        //ResetProgressData();
+        await gameProgressDataManager.ResetAllDynamicData();
+        gameProgressDataManager.GetEnemiesForLevel(); // 1스테이지 디폴트 적 SO 등록
         
         gameEndHandler = new GameEndHandler(); // 한 회차 종료를 관리할 객체 생성
         synergyManager = new synergyManager();
@@ -269,8 +271,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         {
             gameProgressDataManager.RemoveDefaultEnemy(i);
         }
-        
-        gameProgressDataManager.GetEnemiesForLevel(); // 1스테이지 디폴트 적 SO 등록
     }
 
 
