@@ -7,7 +7,7 @@ public class WeaponManager : PersistentMonoSingleton<WeaponManager>
 {
     [SerializeField] public GameObject weaponSlotGroupPrefab;
     [SerializeField] private GameObject weaponSlotPrefab;
-    [SerializeField] private float radius = 2f;
+    [SerializeField] private float radius = 1f;
     
     [SerializeField]
     private List<GameObject> weaponSlots = new List<GameObject>();
