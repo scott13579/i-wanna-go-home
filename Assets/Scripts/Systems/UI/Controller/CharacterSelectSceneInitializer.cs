@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class CharacterSelectSceneInitializer : MonoBehaviour
@@ -13,24 +12,16 @@ public class CharacterSelectSceneInitializer : MonoBehaviour
         yield return new WaitUntil(() => UIManager.Instance != null);
 
         // 3. Controller & Manager 찾기
-        try
-        {
-            CharacterSelectController controller = FindObjectOfType<CharacterSelectController>();
-            CharacterSelectManager manager = FindObjectOfType<CharacterSelectManager>();
+        CharacterSelectController controller = FindObjectOfType<CharacterSelectController>();
+        CharacterSelectManager manager = FindObjectOfType<CharacterSelectManager>();
 
-            if (controller != null && manager != null)
-            {
-                controller.Init(manager, manager.GetCharacterDataList());
-            }
-            else
-            {
-                Debug.LogError(
-                    "[CharacterSelectSceneInitializer] CharacterSelectController 또는 CharacterSelectManager를 찾을 수 없습니다.");
-            }
-        }
-        catch (Exception e)
+        if (controller != null && manager != null)
         {
-            Debug.LogError("예외처리");
+            controller.Init(manager, manager.GetCharacterDataList());
+        }
+        else
+        {
+            Debug.LogError("[CharacterSelectSceneInitializer] CharacterSelectController 또는 CharacterSelectManager를 찾을 수 없습니다.");
         }
     }
 }
