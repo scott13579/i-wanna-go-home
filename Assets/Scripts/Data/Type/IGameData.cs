@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
+using UnityEngine.Serialization;
 
 
 public interface IGameData
@@ -238,13 +240,14 @@ public class SynergyData
 public class AchievementData
 {
     public int ID;
-    public string Achievement_name;
-    public string Description;
-    public AchievementType Type;
-    public int Goals;
-    public RewardType RewardType;
-    public int RewardValue;
+    public string Achievement_Name;
+    public string Achievement_Info;
     
+    public AchievementType Achievement_Type;
+    public float Achievement_Goal;
+    public AchievementRewardType Achievement_Reward_Type;
+    public int Achievement_Reward_Value;
+    					
     public AchievementData() { }
 
     public AchievementData(AchievementData source)
@@ -252,24 +255,27 @@ public class AchievementData
         if (source == null) return;
         
         ID = source.ID;
-        Achievement_name = source.Achievement_name;
-        Description = source.Description;
-        Type = source.Type;
-        Goals = source.Goals;
-        RewardType = source.RewardType;
-        RewardValue = source.RewardValue;
+        Achievement_Name = source.Achievement_Name;
+        Achievement_Info = source.Achievement_Info;
+        
+        Achievement_Type = source.Achievement_Type;
+        Achievement_Goal = source.Achievement_Goal;
+        Achievement_Reward_Type = source.Achievement_Reward_Type;
+        Achievement_Reward_Value = source.Achievement_Reward_Value;
     }
 }
 
 public enum AchievementType
 {
+    None,
     KillCount,
     CollectItem,
     PlayTime
 }
 
-public enum RewardType
+public enum AchievementRewardType
 {
+    None,
     Gold,
     Gem,
     Item,
