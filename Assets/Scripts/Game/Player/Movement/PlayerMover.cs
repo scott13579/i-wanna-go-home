@@ -22,7 +22,7 @@ public class PlayerMover : MonoBehaviour
     public void Init(CharacterData characterData)
     {
         Character_Move_Speed = characterData.Character_Move_Speed;
-        Character_Current_HP = characterData.Character_Health;
+        GameManager.Instance.LoadGameProgressDataManager().SetCurrentPlayerHP(characterData.Character_Health);
     }
     
     private void Awake()
