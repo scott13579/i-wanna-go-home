@@ -117,6 +117,9 @@ public class ShopManager : MonoBehaviour
             selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
         }
 
+        foreach (var enemy in selectedShowEnemysList) { Debug.Log($"<color=yellow>{enemy}</color>"); }
+        
+
         // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
     }
 
@@ -258,7 +261,7 @@ public class ShopManager : MonoBehaviour
             // ID가 0이 아닌 경우에만 처리
             if (id != 0 && removeCountDict.TryGetValue(id, out int count) && count > 0)
             {
-                enemyDatas_Limit.RemoveAt(i);
+                enemyDatas_Limit[i] = new EnemyData();
                 removeCountDict[id]--;
             }
         }
@@ -287,7 +290,11 @@ public class ShopManager : MonoBehaviour
 
         foreach (var pair in grouped)
         {
-            Debug.Log($"희귀도 <color=white>{pair.Key.Enemy_Rarity}</color>, ID {pair.Key.ID}의 남은 수: <color=white>{pair.Value}</color>");
+            if(pair.Key.ID != 0)
+            {
+                Debug.Log($"희귀도 <color=white>{pair.Key.Enemy_Rarity}</color>, ID {pair.Key.ID}의 남은 수: <color=white>{pair.Value}</color>");
+            }
+          
         }
     }
 
@@ -365,6 +372,7 @@ public class ShopManager : MonoBehaviour
 
     public EnemyData GetShowEnemyData(int index)
     {
+        //Debug.Log($"적 수량제한 후보 리스트 인덱스: {index}, 현재 수량제한 후보 카운트: {enemyDatas_Limit.Count}");
         return enemyDatas_Limit[index];
     }
 
@@ -486,6 +494,7 @@ public class ShopManager : MonoBehaviour
     {
         if(enemy != EmptySlot)
         {
+            Debug.Log($"체크 인덱스 (구매): {enemy.index}");
             EnemyData enemyData = GetShowEnemyData(enemy.index);
 
             Debug.Log($"구매한 적 ID: {enemyData.ID}");
@@ -524,7 +533,8 @@ public class ShopManager : MonoBehaviour
 
         currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
 
-        enemyDatas_Limit.RemoveAt(selectedShowEnemysList[index].index);
+        //enemyDatas_Limit.RemoveAt(selectedShowEnemysList[index].index);
+        enemyDatas_Limit[selectedShowEnemysList[index].index] = new EnemyData();
 
         //selectedShowEnemysList.RemoveAt(index);
         selectedShowEnemysList[index] = EmptySlot;
