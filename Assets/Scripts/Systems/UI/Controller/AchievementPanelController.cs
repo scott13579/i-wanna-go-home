@@ -39,7 +39,7 @@ public class AchievementPanelController : MonoBehaviour
         {
             var data = achievementList[i];
             GameObject go = Instantiate(achievementCellPrefab, contentParent);
-
+            
             // 텍스트/이미지 설정
             var texts = go.GetComponentsInChildren<TMP_Text>(true);
             var images = go.GetComponentsInChildren<Image>(true);
@@ -47,6 +47,14 @@ public class AchievementPanelController : MonoBehaviour
             float currentProgress = currentProgressDict.TryGetValue(data.ID, out float p) ? p : 0f;
             float goal = data.Achievement_Goal;
             float fillAmount = Mathf.Clamp01(currentProgress / goal);
+            
+            // Completion Panel 제어: 업적 달성 시에만 활성화
+            Transform completionPanel = go.transform.Find("Completion Middle Panel");
+            if (completionPanel != null)
+            {
+                bool isCompleted = currentProgress >= goal;
+                completionPanel.gameObject.SetActive(isCompleted);
+            }
 
             foreach (var text in texts)
             {
