@@ -12,7 +12,7 @@ public class EnemySpawner : MonoBehaviour
 
     List<EnemyData> spawnEnemyNameList = new List<EnemyData>(); // 스폰할 몬스터 리스트
 
-    [SerializeField] int enemyPoolMaxNum = 10;
+    [SerializeField] int enemyPoolMaxNum = 50;
 
     GameProgressDataManager currentGameProgressDataManager;
 
