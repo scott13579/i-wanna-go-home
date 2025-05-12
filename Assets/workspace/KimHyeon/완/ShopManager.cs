@@ -46,7 +46,7 @@ public class ShopManager : MonoBehaviour
         currentGameProgressDataManager = gameProgressDataManager;
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
-        rerollNeedCoin = 100;
+        rerollNeedCoin = 2;
 
 
         // TODO currentGameProgressData에 따라 자원, 현재 정보 표기
