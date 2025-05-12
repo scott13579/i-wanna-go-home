@@ -7,7 +7,7 @@ public class EnemySynergyReceiver : MonoBehaviour
 
     void Start()
     {
-        var synergyManager = GameManager.Instance.synergyManager;
+        var synergyManager = GameManager.Instance.LoadGamesynergyManager();
         if (synergyManager == null) return;
 
         foreach (var data in synergyManager.activeSynergies)

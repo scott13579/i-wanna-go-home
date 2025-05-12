@@ -17,10 +17,12 @@ public class PlayerMover : MonoBehaviour
     
     //TODO: 일단 임시로 플레이어 무버에서 데이터를 저장
     public float Character_Move_Speed;
+    public float Character_Current_HP;
     
     public void Init(CharacterData characterData)
     {
         Character_Move_Speed = characterData.Character_Move_Speed;
+        Character_Current_HP = characterData.Character_Health;
     }
     
     private void Awake()
@@ -40,7 +42,9 @@ public class PlayerMover : MonoBehaviour
 
     private void Cache()
     {
-        characterData = DataManager.Instance.SoContainer.characterData.FindCharacter(3001);
+        //characterData = DataManager.Instance.SoContainer.characterData.FindCharacter(3001);
+        characterData = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData();
+        
         Init(characterData);
 
         rb = GetComponent<Rigidbody>();
