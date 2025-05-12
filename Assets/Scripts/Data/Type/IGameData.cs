@@ -96,7 +96,7 @@ public class CharacterData
     public float Character_Attack_Speed;
     public float Character_Attack_Power;
     public float Character_Range;
-    public string Character_Default_Weapon;
+    public int Character_Default_Weapon_ID;
     
     [System.NonSerialized] public bool IsUnlocked;       // 런타임에서만 사용됨 (저장 X)
     public string UnlockCondition;                       // 잠금 캐릭터 조건 설명 (UI 표시용)
@@ -117,7 +117,7 @@ public class CharacterData
         Character_Attack_Speed = source.Character_Attack_Speed;
         Character_Attack_Power = source.Character_Attack_Power;
         Character_Range = source.Character_Range;
-        Character_Default_Weapon = source.Character_Default_Weapon;
+        Character_Default_Weapon_ID = source.Character_Default_Weapon_ID;
     }
 }
 
@@ -213,6 +213,7 @@ public class SynergyData
     public string Synergy_Info;
     
     public int Synergy_Unit_Count;
+    public int Synergy_Level_Count;
     public string Synergy_Effect_On_Enemy;
     public string Synergy_Effect_On_Player;
     
@@ -228,6 +229,7 @@ public class SynergyData
         Synergy_Info = source.Synergy_Info;
         
         Synergy_Unit_Count = source.Synergy_Unit_Count;
+        Synergy_Level_Count = source.Synergy_Level_Count;
         Synergy_Effect_On_Enemy = source.Synergy_Effect_On_Enemy;
         Synergy_Effect_On_Player = source.Synergy_Effect_On_Player;
     }

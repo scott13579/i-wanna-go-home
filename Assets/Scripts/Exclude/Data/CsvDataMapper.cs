@@ -39,7 +39,7 @@ public static class CsvDataMapper
     public static readonly string[] CharacterDataHeaders = {
         "ID", "Character_Name", "Character_Info",
         "Character_Health", "Character_HP_Regeneration", "Character_Move_Speed", "Character_Attack_Speed", "Character_Attack_Power", "Character_Range",
-        "Character_Default_Weapon"
+        "Character_Default_Weapon_ID"
         // List 필드가 있다면 여기에 컬럼 이름 추가 예: "Character_Skills", "Character_Traits"
     };
 
@@ -63,7 +63,7 @@ public static class CsvDataMapper
     // TODO: [Add Header-Synergy]
     public static readonly string[] SynergyDataHeaders = {
         "ID", "Synergy_Type", "Synergy_Name", "Synergy_Info",
-        "Synergy_Unit_Count",
+        "Synergy_Unit_Count", "Synergy_Level_Count",
         "Synergy_Effect_On_Enemy", "Synergy_Effect_On_Player"
         // List 필드가 있다면 여기에 컬럼 이름 추가 예: "Synergy_Units"
     };
@@ -638,7 +638,7 @@ public static class CsvDataMapper
                 Character_Attack_Speed = GetFloatValue(row, "Character_Attack_Speed", context: context),
                 Character_Attack_Power = GetFloatValue(row, "Character_Attack_Power", context: context),
                 Character_Range = GetFloatValue(row, "Character_Range", context: context),
-                Character_Default_Weapon = GetStringValue(row, "Character_Default_Weapon", context: context)
+                Character_Default_Weapon_ID = GetIntValue(row, "Character_Default_Weapon_ID", context: context)
 
                 // List 필드가 있다면 여기서 Get...!ListValue 사용
                 // Enum 필드가 있다면 여기서 GetEnumValue 사용 예:
@@ -824,6 +824,7 @@ public static class CsvDataMapper
                 Synergy_Info = GetStringValue(row, "Synergy_Info", context: context),
 
                 Synergy_Unit_Count = GetIntValue(row, "Synergy_Unit_Count", context: context),
+                Synergy_Level_Count = GetIntValue(row, "Synergy_Level_Count", context: context),
                 Synergy_Effect_On_Enemy = GetStringValue(row, "Synergy_Effect_On_Enemy", context: context),
                 Synergy_Effect_On_Player = GetStringValue(row, "Synergy_Effect_On_Player", context: context)
 
@@ -1130,7 +1131,7 @@ public static class CsvDataMapper
                 ["Character_Attack_Speed"] = character.Character_Attack_Speed.ToString(CultureInfo.InvariantCulture),
                 ["Character_Attack_Power"] = character.Character_Attack_Power.ToString(CultureInfo.InvariantCulture),
                 ["Character_Range"] = character.Character_Range.ToString(CultureInfo.InvariantCulture),
-                ["Character_Default_Weapon"] = character.Character_Default_Weapon ?? ""
+                ["Character_Default_Weapon_ID"] = character.Character_Default_Weapon_ID.ToString()
 
                  // List 필드가 있다면 여기서 Join...!List 사용
                  // Enum 필드가 있다면 Enum.ToString() 사용
@@ -1235,6 +1236,7 @@ public static class CsvDataMapper
                 ["Synergy_Info"] = synergy.Synergy_Info ?? "",
 
                 ["Synergy_Unit_Count"] = synergy.Synergy_Unit_Count.ToString(),
+                ["Synergy_Level_Count"] = synergy.Synergy_Level_Count.ToString(),
                 ["Synergy_Effect_On_Enemy"] = synergy.Synergy_Effect_On_Enemy ?? "",
                 ["Synergy_Effect_On_Player"] = synergy.Synergy_Effect_On_Player ?? ""
 

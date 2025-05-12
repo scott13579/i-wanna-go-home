@@ -127,7 +127,7 @@ public class GameProgressDataManager
                 Character_Attack_Speed = characterData.Character_Attack_Speed,
                 Character_Attack_Power = characterData.Character_Attack_Power,
                 Character_Range = characterData.Character_Range,
-                Character_Default_Weapon = characterData.Character_Default_Weapon
+                Character_Default_Weapon_ID = characterData.Character_Default_Weapon_ID
             };
 
             dynamicCharacterDataSO.characterList.Add(cloneData);

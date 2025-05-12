@@ -188,6 +188,7 @@ public class DBEditor_SynergyEditor : Editor
                     currentSynergy.Synergy_Info = EditorGUILayout.TextField("Synergy_Info", currentSynergy.Synergy_Info);
 
                     currentSynergy.Synergy_Unit_Count = EditorGUILayout.IntField("Synergy_Unit_Count", currentSynergy.Synergy_Unit_Count);
+                    currentSynergy.Synergy_Level_Count = EditorGUILayout.IntField("Synergy_Level_Count", currentSynergy.Synergy_Level_Count);
                     currentSynergy.Synergy_Effect_On_Enemy = EditorGUILayout.TextField("Synergy_Effect_On_Enemy", currentSynergy.Synergy_Effect_On_Enemy);
                     currentSynergy.Synergy_Effect_On_Player = EditorGUILayout.TextField("Synergy_Effect_On_Player", currentSynergy.Synergy_Effect_On_Player);
 
@@ -230,6 +231,7 @@ public class DBEditor_SynergyEditor : Editor
                     EditorGUILayout.LabelField("Synergy_Info", currentSynergy.Synergy_Info);
 
                     EditorGUILayout.LabelField("Synergy_Unit_Count", currentSynergy.Synergy_Unit_Count.ToString());
+                    EditorGUILayout.LabelField("Synergy_Level_Count", currentSynergy.Synergy_Level_Count.ToString());
                     EditorGUILayout.LabelField("Synergy_Effect_On_Enemy", currentSynergy.Synergy_Effect_On_Enemy);
                     EditorGUILayout.LabelField("Synergy_Effect_On_Player", currentSynergy.Synergy_Effect_On_Player);
 
