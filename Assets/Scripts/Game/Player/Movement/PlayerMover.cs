@@ -62,11 +62,14 @@ public class PlayerMover : MonoBehaviour
         if (inputDir.sqrMagnitude > 0.01f)
         {
             inputDir = inputDir.normalized;
-
             Vector3 move = inputDir * Character_Move_Speed * Time.fixedDeltaTime;
-            rb.MovePosition(rb.position + move);
 
-            // 부드러운 회전 처리
+            // 벽 충돌 검사 추가 (선택 사항)
+            if (!Physics.Raycast(rb.position, inputDir, out RaycastHit hit, move.magnitude + 1f, LayerMask.GetMask("Wall")))
+            {
+                rb.MovePosition(rb.position + move);
+            }
+
             Quaternion targetRotation = Quaternion.LookRotation(move, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.fixedDeltaTime);
 
@@ -77,6 +80,7 @@ public class PlayerMover : MonoBehaviour
             playerAnimator.SetFloat("Speed_f", 0);
         }
     }
+
 
 
     private void OnCollisionEnter(Collision collision)
