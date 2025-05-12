@@ -76,8 +76,7 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         if(detailType == DetailType.WeaponInventory || detailType == DetailType.EnemyInventory || detailType == DetailType.EnemyPlaced)
         {
-            shopPanelController.SetDetailPopStayClick(true);
-            shopPanelController.SetAutoHideActive(false);
+            shopPanelController.OnClick_Cell();
         }
   
     }
