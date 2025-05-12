@@ -14,6 +14,7 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 
     private Dictionary<AudioClipType, AudioClip> sfxClips = new();
     private AudioSettings audioSettings;
+    private AudioSettings AudioSettings => SettingsManager.Instance.audioSettings;
     
     protected override void Awake()
     {
@@ -57,17 +58,12 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
             sfxPlayer.Init(mixerController);
         }
     }
-
-    private void ApplySettings(AudioSettings settings)
+    
+    public void ApplySettings(AudioSettings settings)
     {
-        float bgm = settings.BGMVolume;
-        float sfx = settings.SFXVolume;
-        float particle = settings.particleVolume;
-
-        mixerController.SetBGMVolume(bgm);
-        mixerController.SetSFXVolume(sfx);
-        mixerController.SetParticleVolume(particle); 
-
+        mixerController.SetBGMVolume(settings.BGMVolume);
+        mixerController.SetSFXVolume(settings.SFXVolume);
+        mixerController.SetParticleVolume(settings.particleVolume);
         AudioListener.volume = settings.MasterVolume;
     }
 
@@ -131,6 +127,9 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        var audioSettings = SettingsManager.Instance.audioSettings;
+        ApplySettings(audioSettings);
+        
         string bgmName = scene.name switch
         {
             "Main Scene" => "Main",
