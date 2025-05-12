@@ -582,23 +582,15 @@ public class ShopManager : MonoBehaviour
 
     public void InventoryWeaponSell(WeaponData weaponData, int index)
     {
-        int hundreds = (weaponData.ID / 100) % 10;
+        int starGrade = GetStarGradeFromID(weaponData.ID);
 
         // 판매가 획득 TODO 판매가 공식 조정 필요
-        switch (hundreds)
+        switch (starGrade)
         {
             case 0: // 1성
-                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
-                break;
             case 1: // 2성
-                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
-                break;
             case 2: // 3성
-                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
-                break;
             case 3: // 4성
-                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
-                break;
             case 4: // 5성
                 currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
                 break;
@@ -613,18 +605,14 @@ public class ShopManager : MonoBehaviour
 
     public void InventoryEnemySell(EnemyData enemyData, int index)
     {
-        int hundreds = (enemyData.ID / 100) % 10;
+        int starGrade = GetStarGradeFromID(enemyData.ID);
 
         // 판매가 획득 TODO 판매가 공식 조정 필요
-        switch (hundreds)
+        switch (starGrade)
         {
-            case 0: // 1성
-                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
-                break;
-            case 1: // 2성
-                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
-                break;
-            case 2: // 3성
+            case 0:
+            case 1:
+            case 2:
                 currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
                 break;
             default:
@@ -644,18 +632,15 @@ public class ShopManager : MonoBehaviour
 
     public void PlacedEnemySell(EnemyData enemyData, int index)
     {
-        int hundreds = (enemyData.ID / 100) % 10;
+        int starGrade = GetStarGradeFromID(enemyData.ID);
+
 
         // 판매가 획득
-        switch (hundreds)
+        switch (starGrade)
         {
-            case 0: // 1성
-                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
-                break;
-            case 1: // 2성
-                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
-                break;
-            case 2: // 3성
+            case 0:
+            case 1:
+            case 2:
                 currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
                 break;
             default:
@@ -685,7 +670,15 @@ public class ShopManager : MonoBehaviour
     #endregion
 
 
+    #region 성급 관련
+
+    int GetStarGradeFromID(int id)
+    {
+        return (id / 100) % 10;
+    }
 
 
-    // 상세 팝업?
+
+    #endregion
+
 }
