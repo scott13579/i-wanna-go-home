@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.Serialization;
 
 
@@ -266,7 +267,7 @@ public enum AchievementType
     None,
     KillCount,
     CollectItem,
-    PlayTime
+    PlayTime,
 }
 
 public enum AchievementRewardType

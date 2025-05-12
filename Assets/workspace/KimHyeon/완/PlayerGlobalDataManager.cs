@@ -6,42 +6,67 @@ using UnityEngine;
 public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
 {
     PlayerGlobalData data = new();
-
-    void SaveData(List<string> unlockCharName, int gem = 10, int difficultyLevel=1) // 일괄 세이브
+    private const string DataFileName = "playerData";
+    
+    void SaveData(List<int> unlockCharID, 
+        int point = 10, 
+        UnLockedGameModes unLockedGameModes = UnLockedGameModes.None, 
+        int highestClearedAscension = -1,
+        List<PlayerAchievementProgress> achievementProgress = null,
+        int difficultyLevel=1) // 일괄 세이브
     {
         // 글로벌 데이터 저장
-        data.unlockedCharacterNames = unlockCharName;
-        data.gem = gem;
-        JsonDataHandler.Save(data, "playerData");
+        data.unlockedCharacterIds = unlockCharID;
+        data.point = point;
+        data.unLockedGameModes = unLockedGameModes;
+        data.highestClearedAscension = highestClearedAscension;
+        data.achievementProgressList = achievementProgress;
+        JsonDataHandler.Save(data, DataFileName);
     }
-
-
-    // 캐릭터 해금 업데이트
-    public void UnlockCharUpdate(string unlockCharName)
+    
+    public void UnlockCharUpdate(int id)
     {
-        data.unlockedCharacterNames.Add(unlockCharName);
-        JsonDataHandler.Save(data, "playerData");
+        data.unlockedCharacterIds.Add(id);
+        JsonDataHandler.Save(data, DataFileName);
     }
 
-    public void AddGem(int gem) {
-        data.gem += gem;
+    public void UnlockedGameModesUpdate(UnLockedGameModes unlockedGameModes)
+    {
+        data.unLockedGameModes = unlockedGameModes;
+        JsonDataHandler.Save(data, DataFileName);
+    }
+
+    public void HighestClearedAscensionUpdate(int highestClearedAscension)
+    {
+        data.highestClearedAscension = highestClearedAscension;
+        JsonDataHandler.Save(data, DataFileName);
+    }
+
+    public void AchievementProgressUpdate(List<PlayerAchievementProgress> achievementProgress)
+    {
+        data.achievementProgressList = achievementProgress;
+        JsonDataHandler.Save(data, DataFileName);
+    }
+
+    public void AddGem(int point) {
+        data.point += point;
     }
 
     // 젬 업데이트
-    public void GemUpdate(int gem)
+    public void GemUpdate(int point)
     {
-        data.gem = gem;
-        JsonDataHandler.Save(data, "playerData");
+        data.point = point;
+        JsonDataHandler.Save(data, DataFileName);
     }
 
 
     public void LoadData()
     {
-        data = JsonDataHandler.Load<PlayerGlobalData>("playerData");
-        if (data.unlockedCharacterNames.Count == 0)
+        data = JsonDataHandler.Load<PlayerGlobalData>(DataFileName);
+
+        if (data.unlockedCharacterIds.Count == 0)
         {
-            data.unlockedCharacterNames.Add("Character_Default");
-            SaveData(data.unlockedCharacterNames);
+            UnlockCharUpdate(3001);
         }
     }
 }
