@@ -5,6 +5,7 @@ public class CharacterSelectSceneInitializer : MonoBehaviour
 {
     private IEnumerator Start()
     {
+
         // 1. 해금 데이터 불러오기 (최초 1회만 호출하면 됨)
         PlayerGlobalDataManager.Instance.LoadData();
 

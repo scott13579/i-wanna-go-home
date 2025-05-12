@@ -184,12 +184,12 @@ public class DBEditor_CharacterEditor : Editor
                     currentCharacter.Character_Info = EditorGUILayout.TextField("Character_Info", currentCharacter.Character_Info);
 
                     currentCharacter.Character_Health = EditorGUILayout.FloatField("Character_Health", currentCharacter.Character_Health);
-                    currentCharacter.Character_HP_Regeneration = EditorGUILayout.FloatField("Character_HP_Regeneration", currentCharacter.Character_Health);
+                    currentCharacter.Character_HP_Regeneration = EditorGUILayout.FloatField("Character_HP_Regeneration", currentCharacter.Character_HP_Regeneration);
                     currentCharacter.Character_Move_Speed = EditorGUILayout.FloatField("Character_Move_Speed", currentCharacter.Character_Move_Speed);
                     currentCharacter.Character_Attack_Speed = EditorGUILayout.FloatField("Character_Attack_Speed", currentCharacter.Character_Attack_Speed);
                     currentCharacter.Character_Attack_Power = EditorGUILayout.FloatField("Character_Attack_Power", currentCharacter.Character_Attack_Power);
                     currentCharacter.Character_Range = EditorGUILayout.FloatField("Character_Range", currentCharacter.Character_Range);
-                    currentCharacter.Character_Default_Weapon = EditorGUILayout.TextField("Character_Default_Weapon", currentCharacter.Character_Default_Weapon);
+                    currentCharacter.Character_Default_Weapon_ID = EditorGUILayout.IntField("Character_Default_Weapon_ID", currentCharacter.Character_Default_Weapon_ID);
 
                     EditorGUILayout.Space(5);
 
@@ -233,7 +233,7 @@ public class DBEditor_CharacterEditor : Editor
                     EditorGUILayout.LabelField("Character_Attack_Speed", currentCharacter.Character_Attack_Speed.ToString(CultureInfo.CurrentCulture));
                     EditorGUILayout.LabelField("Character_Attack_Power", currentCharacter.Character_Attack_Power.ToString(CultureInfo.CurrentCulture));
                     EditorGUILayout.LabelField("Character_Range", currentCharacter.Character_Range.ToString(CultureInfo.CurrentCulture));
-                    EditorGUILayout.LabelField("Character_Default_Weapon", currentCharacter.Character_Default_Weapon);
+                    EditorGUILayout.LabelField("Character_Default_Weapon_ID", currentCharacter.Character_Default_Weapon_ID.ToString());
 
                     EditorGUILayout.Space(5);
 
