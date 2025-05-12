@@ -10,6 +10,8 @@ public class FollowCameraStrategy : CameraStrategy {
     public float wallCheckDistance = 20f;
     public float pushBackStrength = 5f;
 
+    public float cameraDistance = 20f;
+
     public Transform target;
     private Vector3 currentVelocity = Vector3.zero;
 
@@ -67,7 +69,7 @@ public class FollowCameraStrategy : CameraStrategy {
         }
         
         Vector3 lookDir = (cameraTransform.position - target.position).normalized;
-        cameraTransform.position = target.position + lookDir * 10f;
+        cameraTransform.position = target.position + lookDir * cameraDistance;
     }
 
     public void SetTarget(Transform target) {

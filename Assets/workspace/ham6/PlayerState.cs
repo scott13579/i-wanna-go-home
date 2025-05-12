@@ -28,7 +28,9 @@ public class PlayerState : MonoBehaviour
 
     public void Dead()
     {
+        GameManager.Instance.OnGameEnd(StageClearType.Lose);
         //TODO : 플레이어 죽음에 관한 스크립트 작성
         Debug.Log("플레이어 사망");
+        StageManager.Instance.PlayerIsDead();
     }
 }

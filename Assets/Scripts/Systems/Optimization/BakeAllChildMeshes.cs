@@ -3,6 +3,8 @@ using UnityEditor;
 using System.Collections.Generic;
 using System.IO;
 
+#if UNITY_EDITOR
+
 public class BakeAllChildMeshes : MonoBehaviour
 {
     [ContextMenu("🔧 Bake And Create Prefab (Safe Material Mapping + Collider)")]
@@ -128,3 +130,4 @@ public class BakeAllChildMeshes : MonoBehaviour
         Debug.Log($"✅ 프리팹 저장 완료: {prefabPath}");
     }
 }
+#endif

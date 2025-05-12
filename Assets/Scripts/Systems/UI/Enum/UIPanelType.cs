@@ -18,6 +18,7 @@
     
     // Select UI
     SelectPanel,
+    UnlockPopupPanel,
     
     // End UI
     VictoryPanel,
