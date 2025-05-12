@@ -1,0 +1,13 @@
+using TMPro;
+using UnityEngine;
+
+public class CoinUIController : MonoBehaviour
+{
+    [SerializeField] private TMP_Text coinText;
+
+    public void UpdateCoin()
+    {
+        int coin = GameManager.Instance.LoadGameProgressDataManager().GetCoin();
+        coinText.text = coin.ToString();
+    }
+}

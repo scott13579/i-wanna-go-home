@@ -23,8 +23,9 @@ public class GameProgressDataManager
     CharacterDataSO dynamicCharacterDataSO;
     // 플레이어 정보는 접근하기 용이하게 할당
     CharacterData currentCharacterData;
+    public int StageDifficultyLevel => data.stageDifficultyLevel;
     CharacterData selectedBaseCharacterData;
-    
+
     #region 동적 데이터 : 인벤토리와 적 배치 SO (처음부터 게임 새로 시작 시 초기화)
     // 보유 아이템 데이터
 
@@ -33,7 +34,7 @@ public class GameProgressDataManager
     EnemyDataSO inventoryEnemyDataSO;
     EnemyDataSO placedEnemyDataSO;
     EnemyDataSO DefaultEnemyDataSO;
-    
+
     CharacterStats characterStats; //캐릭터 스탯을 적용하기위한 클래스
 
     int weaponFullValue; // 보유 무기 최대 개수
@@ -135,7 +136,7 @@ public class GameProgressDataManager
             };
 
             dynamicCharacterDataSO.characterList.Add(cloneData);
-            
+
             CharacterData cloneData2 = new CharacterData
             {
                 ID = characterData.ID,
@@ -498,7 +499,7 @@ public class GameProgressDataManager
     {
         return DefaultEnemyDataSO;
     }
-    
+
     public CharacterStats LoadToCharacterStats()
     {
         return characterStats;
@@ -526,8 +527,8 @@ public class GameProgressDataManager
         }
         return filledCount >= enemyFullValue;
     }
-    
-    
+
+
 
     #endregion
 
@@ -573,7 +574,7 @@ public class GameProgressDataManager
         data.killCount = 0;
         JsonDataHandler.Save(data, "gameProgressData");
     }
-    
+
     public void SetCurrentPlayerHP(float amount) // 코인 감소 (스테이지 상점 재화)
     {
         data.currentPlayerHP = amount;
@@ -586,7 +587,7 @@ public class GameProgressDataManager
 
     public int GetCoin() { RunTimeDataLoadJson();  return data.coin; } // 코인 확인
 
-    
+
     public float GetCurrentPlayerHP() { RunTimeDataLoadJson();  return data.currentPlayerHP; }
 
 
