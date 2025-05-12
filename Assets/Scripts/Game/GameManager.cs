@@ -75,7 +75,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         WeaponData default_Weapon = new WeaponData();
         for (int i = 0; i < DataManager.Instance.SoContainer.weaponData.weaponList.Count; i++)
         {
-            if (DataManager.Instance.SoContainer.weaponData.weaponList[i].Weapon_Name == characterData.Character_Default_Weapon)
+            if (DataManager.Instance.SoContainer.weaponData.weaponList[i].ID == characterData.Character_Default_Weapon_ID)
             {
                 default_Weapon = DataManager.Instance.SoContainer.weaponData.weaponList[i];
             }
