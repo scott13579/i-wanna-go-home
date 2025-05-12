@@ -43,7 +43,7 @@ public class LobbyUIContext : IUIPanelProvider
                 {
                     isWorldSpace = true,
                     pos = new Vector3(8.427f, 1.502991f, 10.0989f),
-                    rot = new Vector3(90, 19.538f, 0),
+                    rot = new Vector3(90, -70.462f, 0),
                     scale = new Vector3(0.0002232468f, 0.0002056312f, 1f)
                 }
             },

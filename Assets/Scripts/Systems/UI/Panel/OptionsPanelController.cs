@@ -65,7 +65,6 @@ public class OptionsPanelController : MonoBehaviour
     
     public void ClosePanel()
     {
-        gameObject.SetActive(false);
         HighlightButton(menuButtons[4]);
         
         // 카메라 포지션 처음으로 초기화
@@ -79,7 +78,8 @@ public class OptionsPanelController : MonoBehaviour
         {
             Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
         }
-        
+        EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
+
     }
 
     private void HighlightButton(Button selectedBtn)
