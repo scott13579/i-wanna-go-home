@@ -17,9 +17,21 @@ MonoBehaviour:
     Character_Name: "\uC2E0\uC785"
     Character_Info: 
     Character_Health: 5
-    Character_HP_Regeneration: 0
-    Character_Move_Speed: 5
+    Character_HP_Regeneration: 5
+    Character_Move_Speed: 2
     Character_Attack_Speed: 1
-    Character_Attack_Power: 10
-    Character_Range: 10
+    Character_Attack_Power: 1
+    Character_Range: 5
     Character_Default_Weapon: "\uD050\uB300"
+    UnlockCondition: 
+  - ID: 3002
+    Character_Name: "\uB300\uB9AC"
+    Character_Info: 
+    Character_Health: 10
+    Character_HP_Regeneration: 10
+    Character_Move_Speed: 4
+    Character_Attack_Speed: 1.5
+    Character_Attack_Power: 15
+    Character_Range: 6
+    Character_Default_Weapon: "\uD050\uB300"
+    UnlockCondition: 

@@ -35,7 +35,7 @@ public static class UIPanelFactory
             UIPositionUtil.ApplyUIElementInfo(rt, elementInfo);
 
         // 🔹 5. UI 스케일 가져오기
-        float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.uiScale, 0.5f, 2.0f);
+        float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.UIScale, 0.5f, 2.0f);
 
         // 🔹 6. Game Panel일 경우 → 내부 자식 패널에만 스케일 적용
         if (elementInfo.prefabPath.Contains("Game Panel"))
@@ -75,6 +75,17 @@ public static class UIPanelFactory
             {
                 Debug.LogWarning($"[UIPanelFactory] ContentRoot not found in {elementInfo.prefabPath}");
             }
+        }
+
+        // 🔹 8. 월드 공간 UI인 경우, 위치/회전/스케일 적용
+        if (elementInfo.isWorldSpace)
+        {
+            var t = instance.transform;
+            t.localPosition = elementInfo.pos ?? Vector3.zero;
+            t.localRotation = elementInfo.rot.HasValue ? Quaternion.Euler(elementInfo.rot.Value) : Quaternion.identity;
+            t.localScale = elementInfo.scale ?? Vector3.one;
+
+            Debug.Log($"[UIPanelFactory] Applied world-space transform to {elementInfo.prefabPath}");
         }
 
         return instance;

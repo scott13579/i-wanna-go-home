@@ -9,7 +9,6 @@ public class MainMenuButtonsController : MonoBehaviour {
     [Header("Buttons")]
     [SerializeField] private Button gameStartButton;
     [SerializeField] private Button optionsButton;
-    [SerializeField] private Button backButton;
     [SerializeField] private Button myButton;
     [SerializeField] private Button mainShopButton;
 
@@ -69,13 +68,8 @@ public class MainMenuButtonsController : MonoBehaviour {
 
         gameStartButton.onClick.AddListener(OnGameStartClickedWithCamera);
         optionsButton.onClick.AddListener(OnOptionsClickedWithCamera);
-        backButton.onClick.AddListener(OnClickBackButton);
         myButton.onClick.AddListener(OnMyClickedWithCamera);
         mainShopButton.onClick.AddListener(OnMainShopClickedWithCamera);
-    }
-
-    private void OnClickBackButton() {
-        SceneLoader.Instance.LoadScene("Main Scene");
     }
 
     private void OnNewGameClicked() {
@@ -106,7 +100,7 @@ public class MainMenuButtonsController : MonoBehaviour {
 
     // 카메라이동 후 이벤트 호출
     private void OnGameStartClickedWithCamera() {
-        GameObject.Find("Main Camera").GetComponent<HeadLookAround>().isEnabled = false;
+        EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
         strategy.SetPath(MainSceneCameraController.Instance.GameStartPath);
@@ -116,31 +110,32 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnOptionsClickedWithCamera() {
-        GameObject.Find("Main Camera").GetComponent<HeadLookAround>().isEnabled = false;
+        EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
-        strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
+        strategy.SetPath(MainSceneCameraController.Instance.OptionPath);
         strategy.OnPathFinished = OnOptionsClicked;
 
         CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
 
 
-    private void OnMyClickedWithCamera() {GameObject.Find("Main Camera").GetComponent<HeadLookAround>().isEnabled = false;
+    private void OnMyClickedWithCamera() {
+        EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
-        strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
+        strategy.SetPath(MainSceneCameraController.Instance.MyPath);
         strategy.OnPathFinished = OnMyClicked;
 
         CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
 
     private void OnMainShopClickedWithCamera() {
-        GameObject.Find("Main Camera").GetComponent<HeadLookAround>().isEnabled = false;
+        EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
-        strategy.SetPath(MainSceneCameraController.Instance.SettingPath);
+        strategy.SetPath(MainSceneCameraController.Instance.ShopPath);
         strategy.OnPathFinished = OnMainShopClicked;
 
         CameraManager.Instance.SetStrategy(strategy, new List<Transform>());

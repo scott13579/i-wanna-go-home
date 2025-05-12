@@ -72,6 +72,21 @@ public class SFXPlayer : MonoBehaviour
         // 사운드가 끝난 후 풀로 반환
         StartCoroutine(ReturnToPoolAfter(clip.length, source, clipName));
     }
+    
+    public void PlaySFX(AudioClip clip, float overrideVolume)
+    {
+        if (clip == null) return;
+
+        AudioSource source = pool.Count > 0 ? pool.Dequeue() : null;
+        if (source == null) return;
+
+        source.clip = clip;
+        source.volume = overrideVolume;
+        source.Play();
+
+        StartCoroutine(ReturnToPoolAfter(clip.length, source, clip.name));
+    }
+
 
     // 사운드가 끝난 후 풀에 반환
     private IEnumerator ReturnToPoolAfter(float delay, AudioSource source, string clipName)

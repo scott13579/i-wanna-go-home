@@ -98,6 +98,9 @@ public class CharacterData
     public float Character_Range;
     public string Character_Default_Weapon;
     
+    [System.NonSerialized] public bool IsUnlocked;       // 런타임에서만 사용됨 (저장 X)
+    public string UnlockCondition;                       // 잠금 캐릭터 조건 설명 (UI 표시용)
+    
     public CharacterData() { }
 
     public CharacterData(CharacterData source)

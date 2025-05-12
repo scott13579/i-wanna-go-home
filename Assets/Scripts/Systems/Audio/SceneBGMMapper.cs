@@ -7,6 +7,10 @@ public static class SceneBGMMapper
     private static readonly Dictionary<string, string> sceneToBGM = new Dictionary<string, string>()
     {
         { "MainMenu", "MainTheme" },
+        {"MainScene", "Main"},
+        {"GameScene", "Game"},
+        {"CharSelectScene", "CharSelect"},
+        {"EndScene", "EndGame"}
         // { "BattleScene", "BattleTheme" },
         // { "TownScene", "TownTheme" },
         // 여기에 씬과 BGM 이름을 계속 추가

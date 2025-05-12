@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using static ShopManager;
 
 public class ScrollContentLayoutManager : MonoBehaviour
 {
@@ -166,14 +167,18 @@ public class ScrollContentLayoutManager : MonoBehaviour
             pool[i].SetActive(true); // 초기 화면에 보이도록 활성화
 
 
-
             DragZone dragZone = pool[i].GetComponentInChildren<DragZone>(); // 드래그 관리를 위해
             if (dragZone != null)
                 dragZone.Init(shopPanelController);
             DropZone dropZone = pool[i].GetComponentInChildren<DropZone>(); // 드랍 관리
             if (dropZone != null)
                 dropZone.Init(shopPanelController);
+            ShopDetailPopShow detailPop = pool[i].GetComponentInChildren<ShopDetailPopShow>(); // 상세팝업 관리
+            if (detailPop != null)
+                detailPop.Init(shopPanelController, i);
         }
+
+
     }
 
 
@@ -223,7 +228,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
             {
                 stageObj.SetActive(true);
                 shopPanelController.ItemInventoryImageSet(startIndex, i);
-                shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), i);
+                shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), stageObj.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>(), i);
             }
         }
     }
@@ -278,7 +283,7 @@ public class ScrollContentLayoutManager : MonoBehaviour
             stageObj.SetActive(true); // 현재 스테이지는 활성화
 
             shopPanelController.ItemInventoryImageSet(startIndex, i);
-            shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), i);
+            shopPanelController.ImageArrayReOrder(stageObj.transform.GetChild(0).GetChild(0).GetComponent<Image>(), stageObj.transform.GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>(), i);
         }
     }
 

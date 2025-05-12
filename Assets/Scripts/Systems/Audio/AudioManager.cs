@@ -31,6 +31,8 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
 
         // mixer.SetBGMVolume(bgm);
         // mixer.SetSFXVolume(sfx);
+        // mixer.SetParticleVolume(particle); 
+
         AudioListener.volume = settings.MasterVolume;
     }
 
@@ -65,4 +67,13 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
         else
             Debug.LogWarning($"[AudioManager] SFX Clip not loaded for: {clipType}");
     }
+    
+    public void PlayParticleSFX(AudioClip clip)
+    {
+        if (audioSettings == null || audioSettings.muteAll || clip == null) return;
+
+        float volume = audioSettings.masterVolume * audioSettings.particleVolume;
+        sfxPlayer.PlaySFX(clip, volume);  // 오버로드된 버전 사용
+    }
+
 }
