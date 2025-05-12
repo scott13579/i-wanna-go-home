@@ -12,6 +12,7 @@ public class GameProgressData
     public int shopLevel = 1; // 플레이 중인 게임 상점 레벨
     public int stageDifficultyLevel = 0; // 플레이 중인 게임 승천 레벨
     public int lastPlayedStage = 20; // 가장 최근 스테이지 저장 (스테이지 마다 변동)
+    public float currentPlayerHP = 0;
     public int killCount = 0; // 가장 최근 스테이지 적 킬수 (스테이지 마다 초기화)
 }
 
@@ -23,7 +24,8 @@ public class GameProgressDataManager
     // 플레이어 정보는 접근하기 용이하게 할당
     CharacterData currentCharacterData;
     public int StageDifficultyLevel => data.stageDifficultyLevel;
-    
+    CharacterData selectedBaseCharacterData;
+
     #region 동적 데이터 : 인벤토리와 적 배치 SO (처음부터 게임 새로 시작 시 초기화)
     // 보유 아이템 데이터
 
@@ -32,6 +34,8 @@ public class GameProgressDataManager
     EnemyDataSO inventoryEnemyDataSO;
     EnemyDataSO placedEnemyDataSO;
     EnemyDataSO DefaultEnemyDataSO;
+
+    CharacterStats characterStats; //캐릭터 스탯을 적용하기위한 클래스
 
     int weaponFullValue; // 보유 무기 최대 개수
     int enemyFullValue; // 보유 적 최대 개수
@@ -132,7 +136,24 @@ public class GameProgressDataManager
             };
 
             dynamicCharacterDataSO.characterList.Add(cloneData);
-            currentCharacterData = dynamicCharacterDataSO.FindCharacter(cloneData.ID);
+
+            CharacterData cloneData2 = new CharacterData
+            {
+                ID = characterData.ID,
+                Character_Name = characterData.Character_Name,
+                Character_Info = characterData.Character_Info,
+                Character_Health = characterData.Character_Health,
+                Character_Move_Speed = characterData.Character_Move_Speed,
+                Character_Attack_Speed = characterData.Character_Attack_Speed,
+                Character_Attack_Power = characterData.Character_Attack_Power,
+                Character_Range = characterData.Character_Range,
+                Character_Default_Weapon_ID = characterData.Character_Default_Weapon_ID
+            };
+            dynamicCharacterDataSO.characterList.Add(cloneData2);
+            currentCharacterData = dynamicCharacterDataSO.characterList[0];
+            selectedBaseCharacterData = dynamicCharacterDataSO.characterList[1];
+
+            characterStats = new CharacterStats(currentCharacterData);
 
         }
 
@@ -479,6 +500,12 @@ public class GameProgressDataManager
         return DefaultEnemyDataSO;
     }
 
+    public CharacterStats LoadToCharacterStats()
+    {
+        return characterStats;
+    }
+
+
     public bool InventoryFullCheck_Weapon()
     {
         int filledCount = 0;
@@ -500,6 +527,8 @@ public class GameProgressDataManager
         }
         return filledCount >= enemyFullValue;
     }
+
+
 
     #endregion
 
@@ -546,11 +575,20 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
+    public void SetCurrentPlayerHP(float amount) // 코인 감소 (스테이지 상점 재화)
+    {
+        data.currentPlayerHP = amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
 
     public int GetShopLevel() { RunTimeDataLoadJson(); return data.shopLevel; } // 상점 레벨 확인
 
 
     public int GetCoin() { RunTimeDataLoadJson();  return data.coin; } // 코인 확인
+
+
+    public float GetCurrentPlayerHP() { RunTimeDataLoadJson();  return data.currentPlayerHP; }
 
 
     public int GetRecentSavedStageCount() { RunTimeDataLoadJson(); return data.lastPlayedStage; } // 플레이한 가장 마지막 스테이지 확인 (이어하기용)
@@ -568,15 +606,6 @@ public class GameProgressDataManager
     }
 
 
-    #endregion
-
-    #region 테스트_권우성
-    
-    public void OverrideEnemyList(List<EnemyData> customList)
-    {
-        LoadToPlacedEnemySO().enemyList = customList;
-    }
-    
     #endregion
 }
 

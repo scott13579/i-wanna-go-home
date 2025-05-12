@@ -36,7 +36,7 @@ public class EnemyState : MonoBehaviour
         material.color = Color.white;
         OnDeath?.Invoke(gameObject);
         _enemy.OnDespawn();
-        
+        GameManager.Instance.LoadGameProgressDataManager().KillCountPlus();
         DropItem();
     }
     

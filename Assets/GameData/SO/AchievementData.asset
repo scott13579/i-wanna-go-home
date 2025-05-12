@@ -12,4 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e46a8808ae8eb5941a79ca993d2338bf, type: 3}
   m_Name: AchievementData
   m_EditorClassIdentifier: 
-  achievementList: []
+  achievementList:
+  - ID: 7001
+    Achievement_Name: "\uC57C\uADFC \uC2EB\uC5B4\uC694!"
+    Achievement_Info: "\uC801\uC744 10\uB9C8\uB9AC \uCC98\uCE58\uD558\uC138\uC694"
+    Achievement_Type: 1
+    Achievement_Goal: 10
+    Achievement_Reward_Type: 1
+    Achievement_Reward_Value: 100
+  - ID: 7002
+    Achievement_Name: "\uC804\uC124\uC758 \uCE7C\uD1F4\uC655"
+    Achievement_Info: "\uC801\uC744 1,000\uB9C8\uB9AC \uCC98\uCE58\uD558\uC138\uC694"
+    Achievement_Type: 1
+    Achievement_Goal: 1000
+    Achievement_Reward_Type: 1
+    Achievement_Reward_Value: 200
