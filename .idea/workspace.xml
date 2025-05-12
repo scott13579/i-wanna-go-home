@@ -5,10 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6308e63c-0666-4060-bdc5-a61e629f4fb3" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Game Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Game Scene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Controller/CharacterSelectController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Controller/CharacterSelectController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Completion.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Art/Sprites/Icon/Completion.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Panel/Main/MyPanel.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Panel/Main/MyPanel/Reward Panel.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Panel/Main/MyPanel/Reward Panel.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Panel/Main/MyPanel/[Button] Achievement Cell.prefab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Prefabs/Panel/Main/MyPanel/[Button] Achievement Cell.prefab.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Systems/UI/Controller/AchievementPanelController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Systems/UI/Controller/AchievementPanelController.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6/CharacterStats.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/workspace/ham6/CharacterStats.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Achievement.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/CsvDatas/Achievement.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/AchievementData.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/AchievementData.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/GameData/SO/DB/Container.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/GameData/SO/DB/Container.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/Prefabs/Main/My Panel.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Resources/Prefabs/Main/My Panel.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Game/Player/Movement/PlayerMover.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Game/Player/Movement/PlayerMover.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Systems/UI/Controller/EndPanelController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Systems/UI/Controller/EndPanelController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/GameProgressDataManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/GameProgressDataManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/ShopManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/KimHyeon/완/ShopManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/ham6/EnemyState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/ham6/EnemyState.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/workspace/ham6/PlayerTrigger.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/workspace/ham6/PlayerTrigger.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,7 +54,8 @@
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "feature/basic/static-data-ui-connect"
+    "git-widget-placeholder": "Merging feature/data/game-scene-data-connection",
+    "kotlin-language-version-configured": "true"
   }
 }]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
