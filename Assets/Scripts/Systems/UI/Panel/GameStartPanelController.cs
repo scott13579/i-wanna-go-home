@@ -35,8 +35,6 @@ public class GameStartPanelController : MonoBehaviour
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
         
         
-        // 고개 움직이는 애니메이션 
-        EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
         
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
         var mainMenu = FindObjectOfType<MainMenuButtonsController>();
@@ -48,6 +46,8 @@ public class GameStartPanelController : MonoBehaviour
         {
             Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
         }
+        // 고개 움직이는 애니메이션 
+        EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
     }
     
 }
