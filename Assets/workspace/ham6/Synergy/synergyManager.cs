@@ -48,10 +48,22 @@ public class synergyManager
         for (int i = 0; i < plusEnemyDatas.Count; i++)
         {
             EnemyData e = plusEnemyDatas[i];
+            
+            if (e.ID < 4000 || e.ID > 4300)
+                continue; // 4000~5000 사이가 아니면 함수 종료
+            
+            if (e.ID >= 4100 && e.ID < 4200)
+            {
+                e.ID -= 100;
+            }
+            else if (e.ID >= 4200 && e.ID < 4300)
+            {
+                e.ID -= 200;
+            }
+            
             if (!seenIds.Add(e.ID)) 
                 continue;
             
-            //TODO:오류발생중
             if (_counts.ContainsKey(e.Enemy_Trait))
                 _counts[e.Enemy_Trait]++;
             if (_counts.ContainsKey(e.Enemy_Type))
