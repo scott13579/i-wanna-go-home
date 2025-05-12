@@ -19,18 +19,18 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
 
     // 팝업 클릭을 위해
-    RectTransform popupRect;
-    RectTransform thisRect; // 현재 셀의 RectTransform
+    //RectTransform popupRect;
+    //RectTransform thisRect; // 현재 셀의 RectTransform
 
 
     Coroutine hoverCoroutine;
 
 
 
-    void Awake()
-    {
-        thisRect = GetComponent<RectTransform>();
-    }
+    //void Awake()
+    //{
+    //    thisRect = GetComponent<RectTransform>();
+    //}
 
     public void Init(ShopPanelController shopPanelController, int index)
     {
@@ -51,10 +51,10 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
         this.index = index;
     }
 
-    public void SetPopRectTransform(RectTransform rectTransform)
-    {
-        popupRect = rectTransform;
-    }
+    //public void SetPopRectTransform(RectTransform rectTransform)
+    //{
+    //    popupRect = rectTransform;
+    //}
 
 
     // 드래그셀은 sourceType 타입에 따라 상세팝업 바로 보이기
@@ -75,21 +75,25 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
         if (hoverCoroutine != null)
             StopCoroutine(hoverCoroutine);
 
-        shopPanelController.PopUpActive(false);
-        shopPanelController.StopCheckMouseExit();
-        shopPanelController.StartCheckMouseExit(thisRect);
+        //shopPanelController.PopUpActive(false);
+        //shopPanelController.StopCheckMouseExit();
+        //shopPanelController.StartCheckMouseExit(thisRect);
+
+
     }
 
     IEnumerator DelayedShowPopup()
     {
         yield return new WaitForSeconds(0.2f);
 
-        if (RectTransformUtility.RectangleContainsScreenPoint(thisRect, Input.mousePosition))
-        {
-            shopPanelController.PopUpActive(true);
-            Debug.Log($"팝업 타입: {detailType}, 내용 타입: {sourceType}, 인덱스: {index}");
-            popupRect = shopPanelController.DetailPopShow(detailType, sourceType, index);
-        }
+        Debug.Log($"팝업 타입: {detailType}, 내용 타입: {sourceType}, 인덱스: {index}");
+        shopPanelController.DetailPopShow(detailType, sourceType, index);
+        //if (RectTransformUtility.RectangleContainsScreenPoint(thisRect, Input.mousePosition))
+        //{
+        //    //shopPanelController.PopUpActive(true);
+        //    Debug.Log($"팝업 타입: {detailType}, 내용 타입: {sourceType}, 인덱스: {index}");
+        //    popupRect = shopPanelController.DetailPopShow(detailType, sourceType, index);
+        //}
 
         hoverCoroutine = null;
     }

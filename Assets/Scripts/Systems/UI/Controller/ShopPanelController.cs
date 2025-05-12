@@ -69,8 +69,6 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] ShopDetailPopShow[] shopTopDetailPopShowArray;
     [SerializeField] ShopDetailPopShow[] shopDownDetailPopShowArray;
 
-    bool isPointerOver = false;
-    Coroutine checkCoroutine;
 
     [Header("상세 팝업 위치 지정")]
     [SerializeField] Transform detailPop_WeaponTransform;
@@ -79,7 +77,7 @@ public class ShopPanelController : MonoBehaviour
     GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
     int selectedIndex; // 상세팝업 판매 인덱스 저장용
 
-    [Header("상세 팝업 마우스 판정 범위 추가")]
+    [Header("상세 팝업 마우스 판정 범위 추가")] // 안씀
     [SerializeField] RectTransform popupRect_Weapon;
     [SerializeField] RectTransform popupRect_Item;
     [SerializeField] RectTransform popupRect_Enemy;
@@ -550,7 +548,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
 */
 
     // 타입별 표기 주요동작
-    public RectTransform DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
+    public void DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
     {
         DetailPopHide();  // 기존 팝업 닫기
 
@@ -606,7 +604,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         #endregion
 
         if (data == null)
-            return null;
+            return;
 
         switch (sourceType) // TODO UI 표기 데이터 설정 필요
         {
@@ -683,7 +681,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                 break;
         }
 
-        return popupRect;
+        return;
 
         // 내부 헬퍼 함수
         void SetupPopup(GameObject popObj, Transform popTransform, RectTransform rect)
@@ -699,7 +697,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     // 상세 팝업 숨기기
     public void DetailPopHide()
     {
-        StopCheckMouseExit();
+        //StopCheckMouseExit();
 
         if (openedPop != null)
         {
@@ -708,64 +706,68 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         }
     }
 
-    // 코루틴 추적 종료
-    public void StopCheckMouseExit()
-    {
-        if (checkCoroutine != null)
-        {
-            StopCoroutine(checkCoroutine);
-            checkCoroutine = null;
-        }
-    }
+    //// 코루틴 추적 종료
+    //public void StopCheckMouseExit()
+    //{
+    //    if (checkCoroutine != null)
+    //    {
+    //        StopCoroutine(checkCoroutine);
+    //        checkCoroutine = null;
+    //    }
+    //}
 
-    // 코루틴 추적 시작, 닫기 대기
-    public void StartCheckMouseExit(RectTransform thisRect)
-    {
-        if (checkCoroutine != null)
-            StopCoroutine(checkCoroutine);
+    //// 코루틴 추적 시작, 닫기 대기
+    //public void StartCheckMouseExit(RectTransform thisRect)
+    //{
+    //    if (checkCoroutine != null)
+    //        StopCoroutine(checkCoroutine);
 
-        checkCoroutine = StartCoroutine(CheckMouseExit(thisRect));
-    }
+    //    checkCoroutine = StartCoroutine(CheckMouseExit(thisRect));
+    //}
 
 
-    public IEnumerator CheckMouseExit(RectTransform thisRect)
-    {
-        yield return new WaitForSeconds(0.3f);  // 0.3초 기다린 후
 
-        while (true)
-        {
-            if (thisRect == null)
-                yield break;
+    //bool isPointerOver = false;
+    //Coroutine checkCoroutine;
 
-            Vector2 mousePos = Input.mousePosition;
-            bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
-            bool inPopup = false;
+    //public IEnumerator CheckMouseExit(RectTransform thisRect)
+    //{
+    //    yield return new WaitForSeconds(0.3f);  // 0.3초 기다린 후
 
-            // 팝업이 열린 상태에서 팝업 영역을 확인
-            if (openedPop != null && openedPop.activeInHierarchy)
-            {
-                RectTransform popupRect = openedPop.GetComponent<RectTransform>();
-                if (popupRect != null)
-                {
-                    inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
-                }
-            }
+    //    while (true)
+    //    {
+    //        if (thisRect == null)
+    //            yield break;
 
-            // 셀을 벗어나고 팝업으로 마우스가 안 들어오면 팝업을 닫기
-            if (!inCell && !inPopup && !isPointerOver)
-            {
-                DetailPopHide();
-                yield break;
-            }
+    //        Vector2 mousePos = Input.mousePosition;
+    //        bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
+    //        bool inPopup = false;
 
-            yield return null;
-        }
-    }
+    //        // 팝업이 열린 상태에서 팝업 영역을 확인
+    //        if (openedPop != null && openedPop.activeInHierarchy)
+    //        {
+    //            RectTransform popupRect = openedPop.GetComponent<RectTransform>();
+    //            if (popupRect != null)
+    //            {
+    //                inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
+    //            }
+    //        }
 
-    public void PopUpActive(bool active)
-    {
-        isPointerOver = active;
-    }
+    //        // 셀을 벗어나고 팝업으로 마우스가 안 들어오면 팝업을 닫기
+    //        if (!inCell && !inPopup && !isPointerOver)
+    //        {
+    //            DetailPopHide();
+    //            yield break;
+    //        }
+
+    //        yield return null;
+    //    }
+    //}
+
+    //public void PopUpActive(bool active)
+    //{
+    //    isPointerOver = active;
+    //}
 
 
     #endregion
