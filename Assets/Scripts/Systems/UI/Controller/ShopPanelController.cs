@@ -61,6 +61,8 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] GameObject detailPop_Enemy;
     [SerializeField] Button sellButton_Enemy;
 
+    [SerializeField] Button openedPopClosePanelButton; // 클릭으로 닫기를 위한 패널형 버튼
+
     enum EnemyPopType { Inventory, Placed }
     EnemyPopType enemyPopType; // 상세 팝업 판매 리스트 구별을 위한 타입
 
@@ -68,7 +70,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] ShopDetailPopShow[] inventoryDetailPopShowItemArray;
     [SerializeField] ShopDetailPopShow[] shopTopDetailPopShowArray;
     [SerializeField] ShopDetailPopShow[] shopDownDetailPopShowArray;
-
+    bool detailPopStayCheck; // 상세 팝업 유지 여부(판매를 위한 셀 클릭 시)
 
     [Header("상세 팝업 위치 지정")]
     [SerializeField] Transform detailPop_WeaponTransform;
@@ -190,6 +192,9 @@ public class ShopPanelController : MonoBehaviour
         sellButton_Weapon.onClick.AddListener(() => SellInventory(SourceType.Weapon));
         sellButton_Enemy.onClick.RemoveAllListeners();
         sellButton_Enemy.onClick.AddListener(() => SellInventory(SourceType.Enemy));
+
+        openedPopClosePanelButton.onClick.RemoveAllListeners();
+        openedPopClosePanelButton.onClick.AddListener(() => OnClick_DetailPopHide());
 
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
@@ -704,6 +709,30 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             openedPop.SetActive(false);
             openedPop = null;
         }
+    }
+
+    public void SetDetailPopStayClick(bool activeStay) // 상세 팝업 유지 활성화 여부
+    {
+        detailPopStayCheck = activeStay;
+    }
+
+    public bool GetStayDetailPopStay()
+    {
+        return detailPopStayCheck;
+    }
+
+    public void SetAutoHideActive(bool auto)  // 자동 닫기 활성화 설정
+    {
+        // 투명 패널 버튼 활성화 여부
+        openedPopClosePanelButton.gameObject.SetActive(!auto);
+    }
+
+    public void OnClick_DetailPopHide() // 수동 클릭 닫기
+    {
+        SetDetailPopStayClick(false); // 상세 팝업 유지 비활성화
+        SetAutoHideActive(true); // 자동 닫기 재활성화
+
+        DetailPopHide();
     }
 
     //// 코루틴 추적 종료
