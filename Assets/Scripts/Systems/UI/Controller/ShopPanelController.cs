@@ -77,6 +77,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Transform detailPop_ItemTransform;
     [SerializeField] Transform detailPop_EnemyTransform;
     GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
+    int selectedIndex; // 상세팝업 판매 인덱스 저장용
 
     [Header("상세 팝업 마우스 판정 범위 추가")]
     [SerializeField] RectTransform popupRect_Weapon;
@@ -331,7 +332,7 @@ public class ShopPanelController : MonoBehaviour
 
     List<(ShopManager.SourceType sourceType, int id)> itemList;
 
-    // 최초 초기화
+    // 초기화
     public void ShopDynamicDataShowInit()
     {
         itemList = shopManager.GetInventoryList_Item()
@@ -475,12 +476,15 @@ public class ShopPanelController : MonoBehaviour
 
     void SellInventory(SourceType sourceType)
     {
+
+
         // 무기 or 적
         if(sourceType == SourceType.Weapon)
         {
             // 무기 인벤 SO에서 인덱스에 맞는 무기 접근
-            // 판매가 획득
-            // 무기 제거
+            WeaponData weaponData = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[selectedIndex];
+
+            shopManager.InventoryWeaponSell(weaponData, selectedIndex);           
         }
 
         else
@@ -489,23 +493,26 @@ public class ShopPanelController : MonoBehaviour
             if (enemyPopType == EnemyPopType.Inventory)
             {
                 // 적 인벤 SO에서 인덱스에 맞는 적 접근
-                // 판매가 획득
-                // 상점 적 등장 수량 증가 -> 보유한거 빼는 방식이라 필요없을듯.
-                // 적 제거
+                EnemyData enemyData = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[selectedIndex];
+
+                shopManager.InventoryEnemySell(enemyData, selectedIndex);                
             }
 
             else // 배치
             {
                 // 적 배치 SO에서 인덱스에 맞는 적 접근
-                // 판매가 획득
-                // 상점 적 등장 수량 증가 -> 보유한거 빼는 방식이라 필요없을듯.
-                // 적 제거
+                EnemyData enemyData = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[selectedIndex];
+
+                shopManager.PlacedEnemySell(enemyData, selectedIndex);                
             }
         }
-       
-        // 상점 매니저쪽에서 실제 작동시키기
+
 
         // 동적 패널 리로드
+        ShopDynamicDataShowInit();
+
+        // 상세 팝업 숨기기
+        DetailPopHide();
     }
 
     #endregion
@@ -601,7 +608,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         if (data == null)
             return null;
 
-        switch (sourceType)
+        switch (sourceType) // TODO UI 표기 데이터 설정 필요
         {
             case SourceType.Item:
                 if (data is ItemData item && item.ID != 0)
@@ -684,6 +691,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             popObj.SetActive(true);
             popObj.transform.position = popTransform.position;
             openedPop = popObj;
+            selectedIndex = index;
             popupRect = rect;
         }
     }

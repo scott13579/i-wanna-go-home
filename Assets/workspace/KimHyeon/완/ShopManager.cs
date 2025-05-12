@@ -566,7 +566,91 @@ public class ShopManager : MonoBehaviour
 
     #endregion
 
+    #region 상점 판매 로직
 
+    public void InventoryWeaponSell(WeaponData weaponData, int index)
+    {
+        int hundreds = (weaponData.ID / 100) % 10;
+
+        // 판매가 획득 TODO 판매가 공식 조정 필요
+        switch (hundreds)
+        {
+            case 0: // 1성
+                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
+                break;
+            case 1: // 2성
+                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
+                break;
+            case 2: // 3성
+                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
+                break;
+            case 3: // 4성
+                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
+                break;
+            case 4: // 5성
+                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
+                break;
+            default:
+                Debug.LogError($"잘못된 ID: {weaponData.ID}");
+                break;
+        }
+
+        // 무기 제거
+        currentGameProgressDataManager.RemoveWeaponFromInventory(index);
+    }
+
+    public void InventoryEnemySell(EnemyData enemyData, int index)
+    {
+        int hundreds = (enemyData.ID / 100) % 10;
+
+        // 판매가 획득 TODO 판매가 공식 조정 필요
+        switch (hundreds)
+        {
+            case 0: // 1성
+                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
+                break;
+            case 1: // 2성
+                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
+                break;
+            case 2: // 3성
+                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
+                break;
+            default:
+                Debug.LogError($"잘못된 ID: {enemyData.ID}");
+                break;
+        }
+
+        // 적 제거
+        currentGameProgressDataManager.RemoveEnemyFromInventory(index);
+    }
+
+    public void PlacedEnemySell(EnemyData enemyData, int index)
+    {
+        int hundreds = (enemyData.ID / 100) % 10;
+
+        // 판매가 획득
+        switch (hundreds)
+        {
+            case 0: // 1성
+                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
+                break;
+            case 1: // 2성
+                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
+                break;
+            case 2: // 3성
+                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
+                break;
+            default:
+                Debug.LogError($"잘못된 ID: {enemyData.ID}");
+                break;
+        }
+
+        // 적 제거
+        currentGameProgressDataManager.RemovePlacedEnemy(index);
+    }
+
+
+    #endregion
 
 
     #region 드래그 & 드랍
