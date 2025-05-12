@@ -46,7 +46,7 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log($"팝업 타입: {detailType}, 내용 타입: {sourceType}, 인덱스: {index}");
+        //Debug.Log($"팝업 타입: {detailType}, 내용 타입: {sourceType}, 인덱스: {index}");
         shopPanelController.DetailPopShow(detailType, sourceType, index);
 
         //if (hoverCoroutine != null)
