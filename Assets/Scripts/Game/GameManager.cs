@@ -20,8 +20,10 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     int currentStage; // 현재 스테이지 관리
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
-    public StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
+    StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
     ShopManager shopManager; // 스테이지 별로 새롭게 생성될 상점 매니저
+    
+    public StageClearType stageClearType;
       
 
     #region 메인 타이틀 -> 게임 시작 초기화 (CharacterSelectManager 에서 최초 생성)
@@ -103,7 +105,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     #region 게임 종료 처리
 
 
-    public StageClearType stageClearType;
     public void OnGameEnd(StageClearType stageClearType) // 게임 종료(회차)
     {
         SceneLoader.Instance.LoadScene("End Scene");
