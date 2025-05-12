@@ -24,12 +24,8 @@ public class SettingsManager : PersistentMonoSingleton<SettingsManager>
 
     public void SaveSettings()
     {
-        Debug.Log("Saving AudioSettings...");
-
         SettingsSaver.Save(settingsData);
         audioSettings.Save();
-        
-        Debug.Log("Saved JSON: " + PlayerPrefs.GetString(AudioSettings.SaveKey));
     }
 
     public void SetMasterVolume(float volume)
