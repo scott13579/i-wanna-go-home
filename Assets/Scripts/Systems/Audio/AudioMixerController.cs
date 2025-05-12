@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class AudioMixer : MonoBehaviour {
+public class AudioMixerController : MonoBehaviour {
     public UnityEngine.Audio.AudioMixer mixer;
 
     private const string BGM_PARAM = "BGMVolume";
