@@ -14,6 +14,7 @@ public class BackgroundSound : MonoBehaviour
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.outputAudioMixerGroup = mixerController.mixer.FindMatchingGroups("BGM")[0];
         audioSource.loop = true;
+        audioSource.volume = 0.2f;
     }
 
     public void Play(string bgmClipName)
