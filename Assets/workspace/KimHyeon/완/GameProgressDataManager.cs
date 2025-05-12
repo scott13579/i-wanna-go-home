@@ -20,6 +20,7 @@ public class GameProgressDataManager
     CharacterDataSO dynamicCharacterDataSO;
     // 플레이어 정보는 접근하기 용이하게 할당
     CharacterData currentCharacterData;
+    public int StageDifficultyLevel => data.stageDifficultyLevel;
     
     #region 동적 데이터 : 인벤토리와 적 배치 SO (처음부터 게임 새로 시작 시 초기화)
     // 보유 아이템 데이터
@@ -513,6 +514,15 @@ public class GameProgressDataManager
     }
 
 
+    #endregion
+
+    #region 테스트_권우성
+    
+    public void OverrideEnemyList(List<EnemyData> customList)
+    {
+        LoadToPlacedEnemySO().enemyList = customList;
+    }
+    
     #endregion
 }
 

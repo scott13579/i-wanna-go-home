@@ -12,10 +12,15 @@ public class synergyManager
     List<EnemyData> plusEnemyDatas = new ();
     
     private Dictionary<string, ISynergyEffect> synergyEffects = new();
+    
     public List<SynergyData> activeSynergies = new ();
 
     private List<ISynergyEffect> activeEffects = new();
     
+    public Dictionary<string, int> GetSynergyCounts()
+    {
+        return new Dictionary<string, int>(_counts);
+    }
     
     public void Initialize()
     {
