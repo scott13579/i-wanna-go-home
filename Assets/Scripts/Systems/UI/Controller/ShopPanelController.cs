@@ -61,7 +61,7 @@ public class ShopPanelController : MonoBehaviour
 
     [SerializeField] Button openedPopClosePanelButton; // 클릭으로 닫기를 위한 패널형 버튼
 
-    enum EnemyPopType { Inventory, Placed }
+
     EnemyPopType enemyPopType; // 상세 팝업 판매 리스트 구별을 위한 타입
 
     [Header("상세 팝업 내용 표기를 위한 할당")]
