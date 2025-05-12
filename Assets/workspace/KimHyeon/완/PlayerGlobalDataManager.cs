@@ -5,8 +5,15 @@ using UnityEngine;
 public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
 {
     PlayerGlobalData data = new();
+    private const string DataFileName = "playerData";
     
-    void SaveData(List<string> unlockCharName, int gem = 10, int difficultyLevel = 1) // 일괄 세이브
+    void SaveData(List<int> unlockCharID,
+        int point,
+        UnLockedGameModes unLockedGameModes,
+        int highestClearedAscension,
+        List<PlayerAchievementProgress> achievementProgressList,
+        
+        int difficultyLevel = 1) // 일괄 세이브
     {
         Debug.Log("playerData 경로: " + Application.persistentDataPath);
         // 글로벌 데이터 저장
@@ -14,7 +21,7 @@ public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
         data.point = point;
         data.unLockedGameModes = unLockedGameModes;
         data.highestClearedAscension = highestClearedAscension;
-        data.achievementProgressList = achievementProgress;
+        data.achievementProgressList = achievementProgressList;
         JsonDataHandler.Save(data, DataFileName);
     }
     
@@ -65,8 +72,8 @@ public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
 
     // 현재 해금된 캐릭터 이름 목록 반환
     // 캐릭터 씬 초기화 시 사용
-    public List<string> GetUnlockedCharacterNames()
+    public List<int> GetUnlockedCharacterIds()
     {
-        return data.unlockedCharacterNames;
+        return data.unlockedCharacterIds;
     }
 }
