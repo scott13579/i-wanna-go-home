@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
+public class 
+    FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
 {
     [Header("층 프리팹")]
     [SerializeField] private GameObject floorPrefab;
@@ -26,7 +27,6 @@ public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
 
     private void CacheFakeFloorParent()
     {
-        fakeFloorParent = transform.Find("FakeFloor");
         if (fakeFloorParent == null)
         {
             Debug.LogError("FakeFloor 자식 오브젝트를 찾을 수 없습니다. FakeFloorSpawner 오브젝트 하위에 'FakeFloor'라는 GameObject를 추가해주세요.");

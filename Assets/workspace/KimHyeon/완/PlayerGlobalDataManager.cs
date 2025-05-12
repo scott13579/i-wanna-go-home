@@ -5,52 +5,75 @@ using UnityEngine;
 public class PlayerGlobalDataManager : Singleton<PlayerGlobalDataManager>
 {
     PlayerGlobalData data = new();
-
-    void SaveData(List<string> unlockCharName, int gem = 10, int difficultyLevel = 1) // 일괄 세이브
+    private const string DataFileName = "playerData";
+    
+    void SaveData(List<int> unlockCharID,
+        int point,
+        UnLockedGameModes unLockedGameModes,
+        int highestClearedAscension,
+        List<PlayerAchievementProgress> achievementProgressList,
+        
+        int difficultyLevel = 1) // 일괄 세이브
     {
         Debug.Log("playerData 경로: " + Application.persistentDataPath);
         // 글로벌 데이터 저장
-        data.unlockedCharacterNames = unlockCharName;
-        data.gem = gem;
-        JsonDataHandler.Save(data, "playerData");
+        data.unlockedCharacterIds = unlockCharID;
+        data.point = point;
+        data.unLockedGameModes = unLockedGameModes;
+        data.highestClearedAscension = highestClearedAscension;
+        data.achievementProgressList = achievementProgressList;
+        JsonDataHandler.Save(data, DataFileName);
+    }
+    
+    public void UnlockCharUpdate(int id)
+    {
+        data.unlockedCharacterIds.Add(id);
+        JsonDataHandler.Save(data, DataFileName);
     }
 
-    // 캐릭터 해금 업데이트
-    public void UnlockCharUpdate(string unlockCharName)
+    public void UnlockedGameModesUpdate(UnLockedGameModes unlockedGameModes)
     {
-        if (!data.unlockedCharacterNames.Contains(unlockCharName))
-        {
-            data.unlockedCharacterNames.Add(unlockCharName);
-            JsonDataHandler.Save(data, "playerData");
-        }
+        data.unLockedGameModes = unlockedGameModes;
+        JsonDataHandler.Save(data, DataFileName);
     }
 
-    public void AddGem(int gem)
+    public void HighestClearedAscensionUpdate(int highestClearedAscension)
     {
-        data.gem += gem;
+        data.highestClearedAscension = highestClearedAscension;
+        JsonDataHandler.Save(data, DataFileName);
+    }
+
+    public void AchievementProgressUpdate(List<PlayerAchievementProgress> achievementProgress)
+    {
+        data.achievementProgressList = achievementProgress;
+        JsonDataHandler.Save(data, DataFileName);
+    }
+
+    public void AddGem(int point) {
+        data.point += point;
     }
 
     // 젬 업데이트
-    public void GemUpdate(int gem)
+    public void GemUpdate(int point)
     {
-        data.gem = gem;
-        JsonDataHandler.Save(data, "playerData");
+        data.point = point;
+        JsonDataHandler.Save(data, DataFileName);
     }
 
     public void LoadData()
     {
-        data = JsonDataHandler.Load<PlayerGlobalData>("playerData");
-        if (data.unlockedCharacterNames.Count == 0)
+        data = JsonDataHandler.Load<PlayerGlobalData>(DataFileName);
+
+        if (data.unlockedCharacterIds.Count == 0)
         {
-            data.unlockedCharacterNames.Add("신입");
-            SaveData(data.unlockedCharacterNames);
+            UnlockCharUpdate(3001);
         }
     }
 
     // 현재 해금된 캐릭터 이름 목록 반환
     // 캐릭터 씬 초기화 시 사용
-    public List<string> GetUnlockedCharacterNames()
+    public List<int> GetUnlockedCharacterIds()
     {
-        return data.unlockedCharacterNames;
+        return data.unlockedCharacterIds;
     }
 }

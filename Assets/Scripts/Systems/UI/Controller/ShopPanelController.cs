@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using static UnityEditor.Progress;
 using System;
 using System.Linq;
 using static ShopManager;
@@ -313,16 +312,9 @@ public class ShopPanelController : MonoBehaviour
 
     void ShopReroll(SourceType sourceType)
     {
-        switch (sourceType)
-        {
-            case SourceType.Item:
+        shopManager.RerollGoods(sourceType);
 
-                break;
-
-            case SourceType.Enemy:
-
-                break;
-        }
+        ShopItemListShowInit(); // 리로드
     }
 
     #endregion

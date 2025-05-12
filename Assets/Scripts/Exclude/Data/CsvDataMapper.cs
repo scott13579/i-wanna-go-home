@@ -69,9 +69,10 @@ public static class CsvDataMapper
     };
     
     // TODO: [Add Header-Achievement]
-    public static readonly string[] AchievementHeaders =
+    public static readonly string[] AchievementDataHeaders =
     {
-        "ID", "Achievement_name", "Description", "Type", "Goals", "Reward"
+        "ID", "Achievement_Name", "Achievement_Info", 
+        "Achievement_Type", "Achievement_Goal", "Achievement_Reward_Type", "Achievement_Reward_Value"
         // List 필드가 있다면 여기에 컬럼 이름 추가 예: "Achievement_Units"
     };
 
@@ -235,6 +236,34 @@ public static class CsvDataMapper
             else
             {
                 LogQueueManager.LogBackgroundWarning($"'{headerName}' 컬럼의 값 '{value}'을(를) Enum '{typeof(TEnum).Name}'으로 파싱 실패. 기본값 '{defaultValue}' 처리.", context);
+                return defaultValue;
+            }
+        }
+        else
+        {
+            LogQueueManager.LogBackgroundWarning($"'{headerName}' 컬럼 없음 또는 값이 비어 있음. 기본값 '{defaultValue}' 처리.", context);
+            return defaultValue;
+        }
+    }
+    
+    /// <summary>
+    /// Dictionary에서 Enum Flag 값을 안전하게 가져와 파싱합니다.
+    /// 값은 Enum 이름(문자열, 쉼표 구분 가능) 또는 정수 값과 일치해야 합니다.
+    /// </summary>
+    /// <typeparam name="TEnum">파싱할 [Flags] Enum 타입 (struct, Enum 제약조건).</typeparam>
+    private static TEnum GetEnumFlagsValue<TEnum>(Dictionary<string, string> row, string headerName, TEnum defaultValue = default, string context = "")
+        where TEnum : struct, Enum
+    {
+        if (row.TryGetValue(headerName, out string value) && !string.IsNullOrEmpty(value))
+        {
+            // Enum.TryParse는 [Flags] Enum의 정수 값이나 쉼표 구분 문자열도 파싱 시도합니다.
+            if (Enum.TryParse(value, true, out TEnum result))
+            {
+                return result;
+            }
+            else
+            {
+                LogQueueManager.LogBackgroundWarning($"'{headerName}' 컬럼의 값 '{value}'을(를) Enum Flag '{typeof(TEnum).Name}'으로 파싱 실패. 기본값 '{defaultValue}' 처리.", context);
                 return defaultValue;
             }
         }
@@ -450,8 +479,8 @@ public static class CsvDataMapper
     }
 
     #endregion // Header Parsing Methods 끝
-
-
+    
+    
     // ============== 특정 데이터 타입 매핑 메서드 (Import용: Dict -> Class) ==============
     // Dictionary<string, string> 리스트를 각 데이터 클래스 리스트로 변환
     // DebugUtility 사용
@@ -848,13 +877,13 @@ public static class CsvDataMapper
             AchievementData synergy = new AchievementData
             {
                 ID = GetIntValue(row, "ID", context: context),
-                Achievement_name = GetStringValue(row, "Achievement_name", context: context),
-                Description = GetStringValue(row, "Description", context: context),
+                Achievement_Name = GetStringValue(row, "Achievement_Name", context: context),
+                Achievement_Info = GetStringValue(row, "Achievement_Info", context: context),
                 
-                Type = GetEnumValue<AchievementType>(row, "Type", context: context),
-                Goals = GetIntValue(row, "Goals", context: context),
-                RewardType = GetEnumValue<RewardType>(row, "RewardType", context: context),
-                RewardValue = GetIntValue(row, "RewardValue", context: context)
+                Achievement_Type = GetEnumValue<AchievementType>(row, "Achievement_Type", context: context),
+                Achievement_Goal = GetFloatValue(row, "Achievement_Goal", context: context),
+                Achievement_Reward_Type = GetEnumValue<AchievementRewardType>(row, "Achievement_Reward_Type", context: context),
+                Achievement_Reward_Value = GetIntValue(row, "Achievement_Reward_Value", context: context)
 
                 // List 필드가 있다면 여기서 Get...!ListValue 사용
                 // Enum 필드가 있다면 여기서 GetEnumValue 사용
@@ -972,6 +1001,16 @@ public static class CsvDataMapper
         return $"{vector.x.ToString(CultureInfo.InvariantCulture)},{vector.y.ToString(CultureInfo.InvariantCulture)},{vector.z.ToString(CultureInfo.InvariantCulture)}";
     }
 
+    /// <summary>
+    /// Enum Flag 값(이름)을 쉼표로 구분된 문자열로 만듭니다 (CSV Export용).
+    /// </summary>
+    /// <typeparam name="TEnum">변환할 [Flags] Enum 타입 (struct, Enum 제약조건).</typeparam>
+    public static string JoinEnumFlags<TEnum>(TEnum flags)
+        where TEnum : struct, Enum
+    {
+        return flags.ToString();
+    }
+    
     /// <summary>
     /// Enum 리스트를 지정된 구분자로 연결하여 하나의 문자열로 만듭니다 (CSV Export용).
     /// 리스트가 null이거나 비어있으면 빈 문자열을 반환합니다.
@@ -1222,13 +1261,13 @@ public static class CsvDataMapper
             {
                 // TODO: [Add Header-Achievement] 새로운 필드가 추가되면 여기에 매핑 로직을 추가하세요. {String 변환}
                 ["ID"] = achievement.ID.ToString(),
-                ["Achievement_name"] = achievement.Achievement_name ?? "",
-                ["Description"] = achievement.Description ?? "",
+                ["Achievement_Name"] = achievement.Achievement_Name ?? "",
+                ["Achievement_Info"] = achievement.Achievement_Info ?? "",
                 
-                ["Type"] = achievement.Type.ToString(),
-                ["Goals"] = achievement.Goals.ToString(),
-                ["RewardType"] = achievement.RewardType.ToString(),
-                ["RewardValue"] = achievement.RewardValue.ToString(),
+                ["Achievement_Type"] = achievement.Achievement_Type.ToString(),
+                ["Achievement_Goal"] = achievement.Achievement_Goal.ToString(CultureInfo.InvariantCulture),
+                ["Achievement_Reward_Type"] = achievement.Achievement_Reward_Type.ToString(),
+                ["Achievement_Reward_Value"] = achievement.Achievement_Reward_Value.ToString(),
 
                 // List 필드가 있다면 여기서 Join...!List 사용
                 // Enum 필드가 있다면 Enum.ToString() 사용

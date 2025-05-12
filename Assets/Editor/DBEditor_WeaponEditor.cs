@@ -543,7 +543,7 @@ public class DBEditor_WeaponEditor : Editor
                     {
                         foreach (var header in CsvDataMapper.WeaponDataHeaders)
                         {
-                            row.TryGetValue(header, out string? value); // value는 null 또는 실제 값
+                            row.TryGetValue(header, out string value); // value는 null 또는 실제 값
                             csv.WriteField(value ?? ""); // CsvHelper가 자동으로 따옴표와 이스케이프 처리
                         }
                     }
