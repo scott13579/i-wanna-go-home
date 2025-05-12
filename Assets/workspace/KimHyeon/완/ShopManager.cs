@@ -506,6 +506,8 @@ public class ShopManager : MonoBehaviour
 
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
 
+        currentGameProgressDataManager.LoadToCharacterStats();
+
         selectedShowItemsList[index] = EmptySlot;
     }
 
