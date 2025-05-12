@@ -267,7 +267,7 @@ public enum AchievementType
     None,
     KillCount,
     CollectItem,
-    PlayTime,
+    PlayTime
 }
 
 public enum AchievementRewardType
