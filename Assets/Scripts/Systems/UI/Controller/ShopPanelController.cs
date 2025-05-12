@@ -163,6 +163,7 @@ public class ShopPanelController : MonoBehaviour
         canvasGroup.blocksRaycasts = false;
         gameObject.SetActive(false); // 확실히 꺼두기
     }
+    
 
     public int GetItemCellLength()
     {
@@ -208,6 +209,18 @@ public class ShopPanelController : MonoBehaviour
         itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
 
         scrollContentLayoutManager.StageSelectPopSet(itemInventoryMaxCellCount, inventory_Item_ImageArray);
+        
+        // 시너지 UI 갱신
+        var progressData = GameManager.Instance.LoadGameProgressDataManager();
+        var synergyManager = GameManager.Instance.LoadGamesynergyManager();
+
+        synergyManager.UpdateSynergies(progressData);
+
+        var synergyCounts = synergyManager.GetSynergyCounts();
+        var allSynergies = synergyManager.GetAllSynergiesForUI();
+
+        UIManager.Instance.GetComponentFromPanel<SynergySlotUIController>(UIPanelType.ShopPanel)
+            ?.UpdateSynergyUI(allSynergies, synergyCounts);
     }
 
    
