@@ -12,7 +12,7 @@ public class AudioSettingsUIController : MonoBehaviour
 
     private void Start()
     {
-        var audioSettings = SettingsManager.Instance.Settings.audioSettings;
+        var audioSettings = SettingsManager.Instance.audioSettings;
 
         // 초기 값 반영
         masterSlider.value = audioSettings.masterVolume;
@@ -24,32 +24,36 @@ public class AudioSettingsUIController : MonoBehaviour
         // 슬라이더 이벤트 연결
         masterSlider.onValueChanged.AddListener(value =>
         {
-            audioSettings.MasterVolume = value;
+            var settings = SettingsManager.Instance.audioSettings;
+            settings.SetMasterVolume(value); 
             SettingsManager.Instance.SaveSettings();
         });
 
         bgmSlider.onValueChanged.AddListener(value =>
         {
-            audioSettings.BGMVolume = value;
+            var settings = SettingsManager.Instance.audioSettings;
+            settings.SetBGMVolume(value); 
             SettingsManager.Instance.SaveSettings();
         });
 
         uiSfxSlider.onValueChanged.AddListener(value =>
         {
-            audioSettings.SFXVolume = value;
-            SettingsManager.Instance.SaveSettings();
-        });
-        
-        particleSfxSlider.onValueChanged.AddListener(value =>
-        {
-            audioSettings.particleVolume = value;
+            var settings = SettingsManager.Instance.audioSettings;
+            settings.SetSFXVolume(value); 
             SettingsManager.Instance.SaveSettings();
         });
 
-        // 음소거 토글 이벤트
+        particleSfxSlider.onValueChanged.AddListener(value =>
+        {
+            var settings = SettingsManager.Instance.audioSettings;
+            settings.SetParticleVolume(value); 
+            SettingsManager.Instance.SaveSettings();
+        });
+
         muteAllToggle.onValueChanged.AddListener(isOn =>
         {
-            audioSettings.MuteAll = isOn;
+            var settings = SettingsManager.Instance.audioSettings;
+            settings.SetMuteAll(isOn);
             SettingsManager.Instance.SaveSettings();
         });
     }
