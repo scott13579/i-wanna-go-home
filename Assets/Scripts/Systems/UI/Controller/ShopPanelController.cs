@@ -326,6 +326,7 @@ public class ShopPanelController : MonoBehaviour
         shopManager.RerollGoods(sourceType);
 
         ShopItemListShowInit(); // 리로드
+        InitDetailShow();
     }
 
     #endregion
