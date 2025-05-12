@@ -910,23 +910,23 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     {
         if (index < shopManager.selectedShowEnemysList.Count)
         {
-            // 코인 체크 & 인벤 빈칸 체크
             if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
                 shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
             {
+                // 실제 구매
                 shopManager.ShopBuyButton_Enemy(shopManager.selectedShowEnemysList[index], index);
+                
+                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
 
-                // 정보 리로드
+                // 인벤토리 및 상품 UI 갱신
                 ShopItemListShowInit();
                 ShopDynamicDataShowInit();
             }
-
             else
             {
                 Debug.Log("구매 조건 불만족");
             }
         }
-       
     }
 
 

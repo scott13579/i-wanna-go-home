@@ -55,7 +55,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         synergyManager = new synergyManager();
         synergyManager.synergyList = DataManager.Instance.SoContainer.synergyData;
         synergyManager.Initialize();
-        
+        synergyManager.UpdateSynergies(gameProgressDataManager);
 
         // 상세 팝업 관리자 객체 생성 
         detailPopupManager = CreateMonoManagerObject<DetailPopupManager>("DetailPopupManager");

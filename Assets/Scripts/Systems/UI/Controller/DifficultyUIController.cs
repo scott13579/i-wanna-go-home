@@ -7,12 +7,7 @@ public class DifficultyUIController : MonoBehaviour
 
     public void UpdateDifficulty()
     {
-        int level = GameManager.Instance.gameProgressDataManager.StageDifficultyLevel;
+        int level = GameManager.Instance.LoadGameProgressDataManager().StageDifficultyLevel;
         difficultyText.text = $"입사 {level}년차";
-    }
-
-    private void Start()
-    {
-        UpdateDifficulty();
     }
 }

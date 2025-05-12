@@ -296,9 +296,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faac849f84c346c0a6961e260ed5f60c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nameText: {fileID: 2048978177541899660}
-  ratioText: {fileID: 9098558754380902516}
-  iconImage: {fileID: 6705628415314823383}
+  synergyNameText: {fileID: 2048978177541899660}
+  countText: {fileID: 9098558754380902516}
 --- !u!1 &6087870593782129243
 GameObject:
   m_ObjectHideFlags: 0
@@ -468,7 +467,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 220, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5755350292090992786
 CanvasRenderer:

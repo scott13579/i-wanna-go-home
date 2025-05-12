@@ -10,9 +10,4 @@ public class FloorUIController : MonoBehaviour
         int stage = StageManager.Instance.currentStage;
         floorText.text = $"{stage}층";
     }
-
-    private void Start()
-    {
-        UpdateFloor(); // 씬 시작 시 초기 표시
-    }
 }

@@ -7,12 +7,7 @@ public class CoinUIController : MonoBehaviour
 
     public void UpdateCoin()
     {
-        int coin = GameManager.Instance.gameProgressDataManager.GetCoin();
+        int coin = GameManager.Instance.LoadGameProgressDataManager().GetCoin();
         coinText.text = coin.ToString();
-    }
-
-    private void Start()
-    {
-        UpdateCoin();
     }
 }
