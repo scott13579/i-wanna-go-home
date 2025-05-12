@@ -156,7 +156,10 @@ public class ShopItemLoader
 
         for (int i = 0; i < enemyDatasLimit.Count; i++)
         {
-            candidates.Add((SourceType.Enemy, i, enemyDatasLimit[i].Enemy_Rarity));
+            if (enemyDatasLimit[i].ID != 0)
+            {
+                candidates.Add((SourceType.Enemy, i, enemyDatasLimit[i].Enemy_Rarity));
+            }
         }
 
 
@@ -164,9 +167,13 @@ public class ShopItemLoader
 
         for (int n = 0; n < listCount; n++)
         {
+            if (candidates.Count == 0) break;
+
             var selected = GetWeightedRandom_Enemy(candidates, currentShopLevel);
            // Debug.Log($"가중치에 따른 랜덤 선택된 적 ID: {enemyDatasLimit[selected.index].ID}");
             selectedItems.Add((selected.sourceType, selected.index));
+
+            candidates.RemoveAll(c => c.sourceType == selected.sourceType && c.index == selected.index);
         }
 
         return selectedItems;
@@ -205,6 +212,7 @@ public class ShopItemLoader
             }
         }
 
+        Debug.LogWarning("예외");
         // 이론상 도달하지 않지만, fallback 처리
         return (weightedCandidates[0].sourceType, weightedCandidates[0].index);
     }

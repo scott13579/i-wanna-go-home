@@ -7,6 +7,7 @@ using System;
 using System.Linq;
 using static ShopManager;
 using System.Collections;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -285,9 +286,10 @@ public class ShopPanelController : MonoBehaviour
                 {
                     var enemy = enemies[i];
 
+                    //Debug.Log($"체크 인덱스 (UI표기): {enemy.index}");
                     var enemyData = shopManager.GetShowEnemyData(enemy.index);
 
-                    Debug.Log($"로드된 적 ID: {enemyData.ID}");
+                    //Debug.Log($"로드된 적 ID: {enemyData.ID}");
 
                     shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
                     shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
@@ -711,6 +713,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         }
 
         SetAutoHideActive(true); // 자동 닫기 재활성화
+        SetDetailPopStayClick(false); // 상세 팝업 유지 비활성화
     }
 
     // 셀 클릭
