@@ -5,8 +5,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static ShopManager;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class ShopManager : MonoBehaviour
 {
@@ -677,7 +675,78 @@ public class ShopManager : MonoBehaviour
         return (id / 100) % 10;
     }
 
+    int GetKindID(int id)
+    {
+        int thousands = (id / 1000) * 1000;
+        int tensAndOnes = id % 100;
+        return thousands + tensAndOnes;
+    }
 
+    int GetID_CheckHighStar(SourceType sourceType, int id)
+    {
+        int starLevel = GetStarGradeFromID(id);
+        int kindID = GetKindID(id);
+
+        switch (sourceType)
+        {
+            case SourceType.Weapon:
+                var weapons = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList;
+                foreach (var weapon in weapons)
+                {
+                    if (GetKindID(weapon.ID) == kindID &&
+                        GetStarGradeFromID(weapon.ID) > starLevel)
+                    {
+                        return weapon.ID;
+                    }
+                }
+                break;
+
+            case SourceType.Enemy:
+                var enemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
+                foreach (var enemy in enemies)
+                {
+                    if (GetKindID(enemy.ID) == kindID &&
+                        GetStarGradeFromID(enemy.ID) > starLevel)
+                    {
+                        return enemy.ID;
+                    }
+                }
+                break;
+        }
+
+        return 0;
+    }
+    
+    /*
+    bool CheckID_StarLevelUpNeedCount(SourceType sourceType, int id)
+    {
+        switch (sourceType)
+        {
+            case SourceType.Weapon:
+                var weapons = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList;
+                foreach (var weapon in weapons)
+                {
+                    if (GetKindID(weapon.ID) == kindID &&
+                        GetStarGradeFromID(weapon.ID) > starLevel)
+                    {
+                        return weapon.ID;
+                    }
+                }
+                break;
+
+            case SourceType.Enemy:
+                var enemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
+                foreach (var enemy in enemies)
+                {
+                    if (GetKindID(enemy.ID) == kindID &&
+                        GetStarGradeFromID(enemy.ID) > starLevel)
+                    {
+                        return enemy.ID;
+                    }
+                }
+                break;
+        }
+    }*/
 
     #endregion
 
