@@ -13,7 +13,7 @@ public class PlayerTrigger : MonoBehaviour
     CharacterData characterData;
     private void Awake()
     {
-        characterData = GameManager.Instance.gameProgressDataManager.LoadToDynamicCharacterData();
+        characterData = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData();
         _playerState = GetComponent<PlayerState>();
     }
     
@@ -22,7 +22,7 @@ public class PlayerTrigger : MonoBehaviour
         if (collision.CompareTag("Item"))
         {
             //TODO :아이템 획득시 코드 추가
-            GameManager.Instance.gameProgressDataManager.AddCoin(1);
+            GameManager.Instance.LoadGameProgressDataManager().AddCoin(1);
             collision.gameObject.SetActive(false);
         }
     }
