@@ -8,11 +8,11 @@ public class BackgroundSound : MonoBehaviour
     //DEPRECATED: Use AudioManager instead
     private AudioSource audioSource;
 
-    public void Init(AudioMixer mixer)
+    public void Init(AudioMixerController mixerController)
     {
-        Debug.Log(mixer);
+        Debug.Log(mixerController);
         audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.outputAudioMixerGroup = mixer.mixer.FindMatchingGroups("BGM")[0];
+        audioSource.outputAudioMixerGroup = mixerController.mixer.FindMatchingGroups("BGM")[0];
         audioSource.loop = true;
     }
 
