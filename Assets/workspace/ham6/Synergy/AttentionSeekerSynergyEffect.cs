@@ -40,7 +40,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
                 if (hit.CompareTag("Enemy") && hit.gameObject != deadEnemy)
                     hit.GetComponent<Enemy>().Hp -= (int)cachedDamage;
                 else if (hit.CompareTag("Player"))
-                    GameManager.Instance.gameProgressDataManager.LoadToDynamicCharacterData().Character_Health -= (int)cachedDamage;
+                    GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData().Character_Health -= (int)cachedDamage;
             }
 
             Debug.Log("💥 폭발 시너지 발동!");
