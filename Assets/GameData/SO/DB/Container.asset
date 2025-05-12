@@ -16,5 +16,7 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 00d48a2ebf9394645837d94afb14c342, type: 2}
   characterData: {fileID: 11400000, guid: 1c270e06c6bd13645a7b274b0926bbf7, type: 2}
   enemyData: {fileID: 11400000, guid: 4be123b112b46ae48bddf36ff3a991c9, type: 2}
+  dynamicEnemyData: {fileID: 0}
   bossData: {fileID: 11400000, guid: a69dba00b35d35f41a59f102fdb449a7, type: 2}
   synergyData: {fileID: 11400000, guid: 17ccaf9bf54b01f4eb40dcf22348da35, type: 2}
+  achievementData: {fileID: 11400000, guid: d3e4a1804281f4b408ddf52715c5ecb2, type: 2}
