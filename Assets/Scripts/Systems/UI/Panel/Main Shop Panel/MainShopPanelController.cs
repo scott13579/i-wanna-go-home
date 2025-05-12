@@ -42,7 +42,6 @@ public class MainShopPanelController : MonoBehaviour
     
     public void ClosePanel()
     {
-        gameObject.SetActive(false);
         
         // 카메라 포지션 처음으로 초기화
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
@@ -56,6 +55,8 @@ public class MainShopPanelController : MonoBehaviour
         {
             Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
         }
+        
+        EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
     }
 
     private void HighlightButton(Button selectedBtn)

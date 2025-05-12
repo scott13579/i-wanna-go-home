@@ -81,8 +81,8 @@ public class MyPanelController : MonoBehaviour
     
     public void ClosePanel()
     {
-        gameObject.SetActive(false);
-        
+        EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
+
         // 카메라 포지션 처음으로 초기화
         MainSceneCameraController.Instance.MoveToInitialCameraPosition();
         var mainMenu = FindObjectOfType<MainMenuButtonsController>();

@@ -31,7 +31,7 @@ public class Weapon : MonoBehaviour
 
     private void Start()
     {
-        character_Attack_Power = GameManager.Instance.gameProgressDataManager.LoadToDynamicCharacterData().Character_Attack_Power;
+        character_Attack_Power = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData().Character_Attack_Power;
         
         //damage = Weapon_Attack_Multiplier;
         damage = Weapon_Attack_Multiplier * character_Attack_Power;

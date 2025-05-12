@@ -6,7 +6,6 @@ public static class SceneBGMMapper
 {
     private static readonly Dictionary<string, string> sceneToBGM = new Dictionary<string, string>()
     {
-        { "MainMenu", "MainTheme" },
         {"MainScene", "Main"},
         {"GameScene", "Game"},
         {"CharSelectScene", "CharSelect"},
