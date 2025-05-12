@@ -596,7 +596,7 @@ public class ShopManager : MonoBehaviour
         }
 
         // 무기 제거
-        currentGameProgressDataManager.RemoveWeaponFromInventory(index);
+        currentGameProgressDataManager.RemoveWeaponFromInventoryToEmpty(index);
     }
 
     public void InventoryEnemySell(EnemyData enemyData, int index)
@@ -621,7 +621,7 @@ public class ShopManager : MonoBehaviour
         }
 
         // 적 제거
-        currentGameProgressDataManager.RemoveEnemyFromInventory(index);
+        currentGameProgressDataManager.RemoveEnemyFromInventoryToEmpty(index);
     }
 
     public void PlacedEnemySell(EnemyData enemyData, int index)
@@ -646,7 +646,7 @@ public class ShopManager : MonoBehaviour
         }
 
         // 적 제거
-        currentGameProgressDataManager.RemovePlacedEnemy(index);
+        currentGameProgressDataManager.RemoveEnemyFromPlacedToEmpty(index);
     }
 
 

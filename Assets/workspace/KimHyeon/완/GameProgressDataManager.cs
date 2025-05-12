@@ -426,6 +426,30 @@ public class GameProgressDataManager
 
     #endregion
 
+    #region 동적 데이터 인벤 빈칸 추가
+
+    public void RemoveWeaponFromInventoryToEmpty(int index)
+    {
+        if (index < 0 || index >= inventoryWeaponDataSO.weaponList.Count) return;
+
+        inventoryWeaponDataSO.weaponList[index] = new WeaponData();
+    }
+
+    public void RemoveEnemyFromInventoryToEmpty(int index)
+    {
+        if (index < 0 || index >= inventoryEnemyDataSO.enemyList.Count) return;
+
+        inventoryEnemyDataSO.enemyList[index] = new EnemyData();
+    }
+
+    public void RemoveEnemyFromPlacedToEmpty(int index)
+    {
+        if (index < 0 || index >= placedEnemyDataSO.enemyList.Count) return;
+
+        placedEnemyDataSO.enemyList[index] = new EnemyData();
+    }
+
+    #endregion
 
     #region 동적 데이터 로드 기능들
 
