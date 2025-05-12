@@ -6,8 +6,6 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
-using System.Collections;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class ShopPanelController : MonoBehaviour
 {
