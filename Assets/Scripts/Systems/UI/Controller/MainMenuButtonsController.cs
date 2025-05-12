@@ -75,26 +75,22 @@ public class MainMenuButtonsController : MonoBehaviour {
     private void OnNewGameClicked() {
         if (gameStartPanel == null) return;
         HideMainMenuPanelToLeft();
-        gameStartPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
     
 
     private void OnOptionsClicked() {
         if (optionsPanel == null) return;
         HideMainMenuPanelToLeft();
-        optionsPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
 
     private void OnMyClicked() {
         if (myPanel == null) return;
         HideMainMenuPanelToLeft();
-        myPanel.gameObject.SetActive(true); // 애니메이션은 OnEnable에서 실행
     }
 
     private void OnMainShopClicked() {
         if (mainShopPanel == null) return;
         HideMainMenuPanelToLeft();
-        mainShopPanel.gameObject.SetActive(true);
     }
 
 

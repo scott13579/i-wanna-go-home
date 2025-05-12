@@ -7,8 +7,8 @@ public class test123 : MonoBehaviour
     // Start is called before the first frame update
     public void TestStart()
     {
-        GameManager.Instance.gameProgressDataManager.GetEnemiesForLevel();
+        GameManager.Instance.LoadGameProgressDataManager().GetEnemiesForLevel();
         
-        GameManager.Instance.synergyManager.UpdateSynergies(GameManager.Instance.gameProgressDataManager);
+        GameManager.Instance.LoadGamesynergyManager().UpdateSynergies(GameManager.Instance.LoadGameProgressDataManager());
     }
 }

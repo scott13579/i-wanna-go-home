@@ -10,10 +10,10 @@ public class PlayerTrigger : MonoBehaviour
     [Header("플레이어 설정")]
     public float invincibilityTime = 1.0f; // 무적 지속 시간
     private bool isInvincible = false;
-        CharacterData characterData;
+    CharacterData characterData;
     private void Awake()
     {
-        characterData = GameManager.Instance.gameProgressDataManager.LoadToDynamicCharacterData();
+        characterData = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData();
         _playerState = GetComponent<PlayerState>();
     }
     
@@ -21,7 +21,8 @@ public class PlayerTrigger : MonoBehaviour
     {
         if (collision.CompareTag("Item"))
         {
-            //TODO:아이템 획득시 코드 추가
+            //TODO :아이템 획득시 코드 추가
+            GameManager.Instance.LoadGameProgressDataManager().AddCoin(1);
             collision.gameObject.SetActive(false);
         }
     }

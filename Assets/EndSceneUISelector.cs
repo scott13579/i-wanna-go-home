@@ -14,6 +14,7 @@ public class EndSceneUISelector : MonoBehaviour
         {
             UIManager.Instance.ShowPanel(UIPanelType.FailPanel);
         }
+        GameManager.Instance.ThisGameIsOver();
     }
 
     // Update is called once per frame

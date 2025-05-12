@@ -60,22 +60,25 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] GameObject detailPop_Enemy;
     [SerializeField] Button sellButton_Enemy;
 
+    [SerializeField] Button openedPopClosePanelButton; // 클릭으로 닫기를 위한 패널형 버튼
+
+    enum EnemyPopType { Inventory, Placed }
+    EnemyPopType enemyPopType; // 상세 팝업 판매 리스트 구별을 위한 타입
 
     [Header("상세 팝업 내용 표기를 위한 할당")]
     [SerializeField] ShopDetailPopShow[] inventoryDetailPopShowItemArray;
     [SerializeField] ShopDetailPopShow[] shopTopDetailPopShowArray;
     [SerializeField] ShopDetailPopShow[] shopDownDetailPopShowArray;
-
-    bool isPointerOver = false;
-    Coroutine checkCoroutine;
+    bool detailPopStayCheck; // 상세 팝업 유지 여부(판매를 위한 셀 클릭 시)
 
     [Header("상세 팝업 위치 지정")]
     [SerializeField] Transform detailPop_WeaponTransform;
     [SerializeField] Transform detailPop_ItemTransform;
     [SerializeField] Transform detailPop_EnemyTransform;
     GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
+    int selectedIndex; // 상세팝업 판매 인덱스 저장용
 
-    [Header("상세 팝업 마우스 판정 범위 추가")]
+    [Header("상세 팝업 마우스 판정 범위 추가")] // 안씀
     [SerializeField] RectTransform popupRect_Weapon;
     [SerializeField] RectTransform popupRect_Item;
     [SerializeField] RectTransform popupRect_Enemy;
@@ -183,6 +186,14 @@ public class ShopPanelController : MonoBehaviour
         shop_Item_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Item));
         shop_Enemy_RerollButton.onClick.RemoveAllListeners();
         shop_Enemy_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Enemy));
+
+        sellButton_Weapon.onClick.RemoveAllListeners();
+        sellButton_Weapon.onClick.AddListener(() => SellInventory(SourceType.Weapon));
+        sellButton_Enemy.onClick.RemoveAllListeners();
+        sellButton_Enemy.onClick.AddListener(() => SellInventory(SourceType.Enemy));
+
+        openedPopClosePanelButton.onClick.RemoveAllListeners();
+        openedPopClosePanelButton.onClick.AddListener(() => OnClick_DetailPopHide());
 
         ShopItemListShowInit();
         ShopDynamicDataShowInit();
@@ -315,6 +326,7 @@ public class ShopPanelController : MonoBehaviour
         shopManager.RerollGoods(sourceType);
 
         ShopItemListShowInit(); // 리로드
+        InitDetailShow();
     }
 
     #endregion
@@ -323,7 +335,7 @@ public class ShopPanelController : MonoBehaviour
 
     List<(ShopManager.SourceType sourceType, int id)> itemList;
 
-    // 최초 초기화
+    // 초기화
     public void ShopDynamicDataShowInit()
     {
         itemList = shopManager.GetInventoryList_Item()
@@ -465,11 +477,51 @@ public class ShopPanelController : MonoBehaviour
 
     #region 동적 SO 판매 (보유 무기, 적 판매)
 
+    void SellInventory(SourceType sourceType)
+    {
+
+
+        // 무기 or 적
+        if(sourceType == SourceType.Weapon)
+        {
+            // 무기 인벤 SO에서 인덱스에 맞는 무기 접근
+            WeaponData weaponData = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[selectedIndex];
+
+            shopManager.InventoryWeaponSell(weaponData, selectedIndex);           
+        }
+
+        else
+        {
+            //  적 인벤 or 배치 구분
+            if (enemyPopType == EnemyPopType.Inventory)
+            {
+                // 적 인벤 SO에서 인덱스에 맞는 적 접근
+                EnemyData enemyData = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[selectedIndex];
+
+                shopManager.InventoryEnemySell(enemyData, selectedIndex);                
+            }
+
+            else // 배치
+            {
+                // 적 배치 SO에서 인덱스에 맞는 적 접근
+                EnemyData enemyData = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[selectedIndex];
+
+                shopManager.PlacedEnemySell(enemyData, selectedIndex);                
+            }
+        }
+
+
+        // 동적 패널 리로드
+        ShopDynamicDataShowInit();
+
+        // 상세 팝업 숨기기
+        DetailPopHide();
+    }
 
     #endregion
 
     #region 상세 팝업 관련
-    void InitDetailShow() // 판매셀 초기화
+    void InitDetailShow() // 판매 품목셀 초기화 (상세 팝업용)
     {
         for(int i=0; i< shopTopDetailPopShowArray.Length;i++)
         {
@@ -501,7 +553,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
 */
 
     // 타입별 표기 주요동작
-    public RectTransform DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
+    public void DetailPopShow(ShopDetailPopShow.DetailType detailType, ShopManager.SourceType sourceType, int index)
     {
         DetailPopHide();  // 기존 팝업 닫기
 
@@ -543,21 +595,23 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             case ShopDetailPopShow.DetailType.EnemyInventory:
                 if (index < currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count)
                     data = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[index];
+                enemyPopType = EnemyPopType.Inventory;
                 sellActive = true;
                 break;
 
             case ShopDetailPopShow.DetailType.EnemyPlaced:
                 if (index < currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count)
                     data = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[index];
+                enemyPopType = EnemyPopType.Placed;
                 sellActive = true;
                 break;
         }
         #endregion
 
         if (data == null)
-            return null;
+            return;
 
-        switch (sourceType)
+        switch (sourceType) // TODO UI 표기 데이터 설정 필요
         {
             case SourceType.Item:
                 if (data is ItemData item && item.ID != 0)
@@ -632,7 +686,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                 break;
         }
 
-        return popupRect;
+        return;
 
         // 내부 헬퍼 함수
         void SetupPopup(GameObject popObj, Transform popTransform, RectTransform rect)
@@ -640,6 +694,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             popObj.SetActive(true);
             popObj.transform.position = popTransform.position;
             openedPop = popObj;
+            selectedIndex = index;
             popupRect = rect;
         }
     }
@@ -647,107 +702,57 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     // 상세 팝업 숨기기
     public void DetailPopHide()
     {
-        StopCheckMouseExit();
+        //StopCheckMouseExit();
 
         if (openedPop != null)
         {
             openedPop.SetActive(false);
             openedPop = null;
         }
+
+        SetAutoHideActive(true); // 자동 닫기 재활성화
     }
 
-    // 코루틴 추적 종료
-    public void StopCheckMouseExit()
+    // 셀 클릭
+    public void OnClick_Cell()
     {
-        if (checkCoroutine != null)
+        if (openedPop != null)
         {
-            StopCoroutine(checkCoroutine);
-            checkCoroutine = null;
+            SetDetailPopStayClick(true);
+            SetAutoHideActive(false);
         }
     }
 
-    // 코루틴 추적 시작, 닫기 대기
-    public void StartCheckMouseExit(RectTransform thisRect)
+    // 셀 수동 클릭 닫기
+    public void OnClick_DetailPopHide() 
     {
-        if (checkCoroutine != null)
-            StopCoroutine(checkCoroutine);
+        SetDetailPopStayClick(false); // 상세 팝업 유지 비활성화
 
-        checkCoroutine = StartCoroutine(CheckMouseExit(thisRect));
+        DetailPopHide();
     }
 
 
 
-    //public IEnumerator CheckMouseExit(RectTransform thisRect)
-    //{
-    //    yield return new WaitForSeconds(0.2f);
 
-    //    while (true)
-    //    {
-    //        if (thisRect == null)
-    //            yield break;
-
-    //        Vector2 mousePos = Input.mousePosition;
-    //        bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
-    //        bool inPopup = false;
-
-    //        if (openedPop != null && openedPop.activeInHierarchy)
-    //        {
-    //            RectTransform popupRect = openedPop.GetComponent<RectTransform>();
-    //            if (popupRect != null)
-    //            {
-    //                inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
-    //            }
-    //        }
-
-    //        if (!inCell && !inPopup && !isPointerOver)
-    //        {
-    //            DetailPopHide();
-    //            yield break;
-    //        }
-
-    //        yield return null;
-    //    }
-    //}
-
-    public IEnumerator CheckMouseExit(RectTransform thisRect)
+    public void SetDetailPopStayClick(bool activeStay) // 상세 팝업 유지 활성화 여부
     {
-        yield return new WaitForSeconds(0.3f);  // 0.3초 기다린 후
-
-        while (true)
-        {
-            if (thisRect == null)
-                yield break;
-
-            Vector2 mousePos = Input.mousePosition;
-            bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
-            bool inPopup = false;
-
-            // 팝업이 열린 상태에서 팝업 영역을 확인
-            if (openedPop != null && openedPop.activeInHierarchy)
-            {
-                RectTransform popupRect = openedPop.GetComponent<RectTransform>();
-                if (popupRect != null)
-                {
-                    inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
-                }
-            }
-
-            // 셀을 벗어나고 팝업으로 마우스가 안 들어오면 팝업을 닫기
-            if (!inCell && !inPopup && !isPointerOver)
-            {
-                DetailPopHide();
-                yield break;
-            }
-
-            yield return null;
-        }
+        detailPopStayCheck = activeStay;
     }
 
-    public void PopUpActive(bool active)
+    public bool GetStayDetailPopStay()
     {
-        isPointerOver = active;
+        return detailPopStayCheck;
     }
 
+    public void SetAutoHideActive(bool auto)  // 자동 닫기 활성화 설정
+    {
+        // 투명 패널 버튼 활성화 여부
+        openedPopClosePanelButton.gameObject.SetActive(!auto);
+    }
+
+    
+
+    
 
     #endregion
 
@@ -954,6 +959,68 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
 }
 
 
+//// 코루틴 추적 종료
+//public void StopCheckMouseExit()
+//{
+//    if (checkCoroutine != null)
+//    {
+//        StopCoroutine(checkCoroutine);
+//        checkCoroutine = null;
+//    }
+//}
+
+//// 코루틴 추적 시작, 닫기 대기
+//public void StartCheckMouseExit(RectTransform thisRect)
+//{
+//    if (checkCoroutine != null)
+//        StopCoroutine(checkCoroutine);
+
+//    checkCoroutine = StartCoroutine(CheckMouseExit(thisRect));
+//}
+
+
+
+//bool isPointerOver = false;
+//Coroutine checkCoroutine;
+
+//public IEnumerator CheckMouseExit(RectTransform thisRect)
+//{
+//    yield return new WaitForSeconds(0.3f);  // 0.3초 기다린 후
+
+//    while (true)
+//    {
+//        if (thisRect == null)
+//            yield break;
+
+//        Vector2 mousePos = Input.mousePosition;
+//        bool inCell = RectTransformUtility.RectangleContainsScreenPoint(thisRect, mousePos);
+//        bool inPopup = false;
+
+//        // 팝업이 열린 상태에서 팝업 영역을 확인
+//        if (openedPop != null && openedPop.activeInHierarchy)
+//        {
+//            RectTransform popupRect = openedPop.GetComponent<RectTransform>();
+//            if (popupRect != null)
+//            {
+//                inPopup = RectTransformUtility.RectangleContainsScreenPoint(popupRect, mousePos);
+//            }
+//        }
+
+//        // 셀을 벗어나고 팝업으로 마우스가 안 들어오면 팝업을 닫기
+//        if (!inCell && !inPopup && !isPointerOver)
+//        {
+//            DetailPopHide();
+//            yield break;
+//        }
+
+//        yield return null;
+//    }
+//}
+
+//public void PopUpActive(bool active)
+//{
+//    isPointerOver = active;
+//}
 
 
 //public void ShopDynamicDataShowInit()

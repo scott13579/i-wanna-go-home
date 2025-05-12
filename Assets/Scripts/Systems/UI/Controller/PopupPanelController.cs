@@ -32,7 +32,6 @@ public class PopupPanelController : MonoBehaviour
     {
         // 팝업 퇴장 애니메이션
         rectTransform.DOScale(Vector3.zero, scaleDuration)
-            .SetEase(Ease.InBack, easeOvershoot)
-            .OnComplete(() => gameObject.SetActive(false));
+            .SetEase(Ease.InBack, easeOvershoot);
     }
 }

@@ -13,8 +13,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     CharacterSelectManager characterSelectManager;  // 최초 캐릭터 선택 객체 생성
-    public GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
-    public synergyManager synergyManager; // 한 회차의 게임의 시너지를 관리할 객체
+    GameProgressDataManager gameProgressDataManager; // 한 회차의 게임의 재화 및 정보를 관리할 객체
+    synergyManager synergyManager; // 한 회차의 게임의 시너지를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
     DetailPopupManager detailPopupManager; // 상세 팝업을 관리할 객체
     int currentStage; // 현재 스테이지 관리
@@ -75,7 +75,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         WeaponData default_Weapon = new WeaponData();
         for (int i = 0; i < DataManager.Instance.SoContainer.weaponData.weaponList.Count; i++)
         {
-            if (DataManager.Instance.SoContainer.weaponData.weaponList[i].Weapon_Name == characterData.Character_Default_Weapon)
+            if (DataManager.Instance.SoContainer.weaponData.weaponList[i].ID == characterData.Character_Default_Weapon_ID)
             {
                 default_Weapon = DataManager.Instance.SoContainer.weaponData.weaponList[i];
             }
@@ -301,6 +301,15 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         }
     }
 
+    public GameProgressDataManager LoadGameProgressDataManager()
+    {
+        return gameProgressDataManager;
+    }
+    
+    public synergyManager LoadGamesynergyManager()
+    {
+        return synergyManager;
+    }
 
 
 
@@ -322,6 +331,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
        gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4010));
        
     }
+    
+    
 
     void TestCoinPlus() // TODO 테스트 코드 코인증가
     {

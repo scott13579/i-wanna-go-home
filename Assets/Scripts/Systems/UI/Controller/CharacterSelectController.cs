@@ -32,12 +32,12 @@ public class CharacterSelectController : MonoBehaviour
         this.characterDataList = characterDatas;
 
         // 캐릭터 해금 여부 설정
-        var unlockedNames = PlayerGlobalDataManager.Instance.GetUnlockedCharacterNames();
-        Debug.Log($"해금된 캐릭터 목록: {string.Join(", ", unlockedNames)}");
+        var unlockID = PlayerGlobalDataManager.Instance.GetUnlockedCharacterIds();
+        Debug.Log($"해금된 캐릭터 목록: {string.Join(", ", unlockID)}");
 
         foreach (var data in characterDataList)
         {
-            data.IsUnlocked = unlockedNames.Contains(data.Character_Name);
+            data.IsUnlocked = unlockID.Contains(data.ID);
         }
 
         SetupButtons();
