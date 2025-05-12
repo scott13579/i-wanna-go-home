@@ -120,8 +120,11 @@ public class EnemyAI : MonoBehaviour
                 break;
 
             case "법무팀":
+                MoveTowards(player.position);
+                /*
                 if (dist > minDistance) MoveTowards(player.position);
                 else                    MoveTowardsAway(player.position);
+                */
                 break;
         }
     }

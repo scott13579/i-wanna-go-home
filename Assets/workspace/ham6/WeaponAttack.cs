@@ -128,6 +128,11 @@ public class WeaponAttack : MonoBehaviour
 
             yield return StartCoroutine(SwingSequence(targetPosHand, targetRot));
         }
+        else if (_weapon.Weapon_Subcategory == "투사체 원거리")
+        {
+            
+        }
+        
         
         _weapon_State.currentState = WeaponState.State.Searching;
 
