@@ -1,2 +1,2 @@
-ID,Character_Name,Character_Info,Character_Health,Character_Move_Speed,Character_Attack_Speed,Character_Attack_Power,Character_Range,Character_Default_Weapon
-3001,신입,,5,5,1,10,10,큐대
+﻿"ID","Character_Name","Character_Info","Character_Health","Character_HP_Regeneration","Character_Move_Speed","Character_Attack_Speed","Character_Attack_Power","Character_Range","Character_Default_Weapon_ID","","","","","","","","","","","",""
+"3001","신입","","5","0","5","1","10","10","큐대","","","+","","방어력","체력재생","생명 훔침","넉백","골드획득량","치명타","행운","저주"
