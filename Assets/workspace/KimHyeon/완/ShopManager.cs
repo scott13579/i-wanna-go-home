@@ -5,6 +5,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.InputManagerEntry;
 
 public class ShopManager : MonoBehaviour
 {
@@ -369,7 +370,7 @@ public class ShopManager : MonoBehaviour
         // 3. 보유 개체를 종류별로 정리
         var groupedByKind = allOwned.GroupBy(e => GetKindID(e.ID));
 
-
+        Debug.Log($"<color=cyan>{enemyDatas_Limit.Count}</color>");
 
         // 4. 제거 로직
         foreach (var group in groupedByKind)
@@ -379,7 +380,7 @@ public class ShopManager : MonoBehaviour
             // 해당 종류의 최고 성급 ID 구하기
             int sampleID = group.First().ID;
             int highStarID = GetHighestStarID(SourceType.Enemy, sampleID);
-            Debug.Log($"{kindID}의 최고 성급 ID: {highStarID}");
+            Debug.Log($"{kindID}의 최고 성급 ID: <color=yellow>{highStarID}</color>");
             // 최고 성급 보유 중이면 전체 제거
             if (highStarID != 0 && CheckID_StarLevelUpNeedCount(SourceType.Enemy, highStarID, 1))
             {
