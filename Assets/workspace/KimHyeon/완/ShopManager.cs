@@ -22,6 +22,7 @@ public class ShopManager : MonoBehaviour
     // 판매 패널 빈슬롯 용도
     public static readonly (SourceType sourceType, int index) EmptySlot = (SourceType.None, -1);
 
+
     [Header("동적 SO 참조용")]
     ItemDataSO inventory_ItemDataSO;
     WeaponDataSO inventory_WeaponDataSO;
@@ -67,6 +68,7 @@ public class ShopManager : MonoBehaviour
         ShopGoodsInit();    // 상점 판매 목록 생성 및 저장
 
 
+
         currentGameProgressDataManager.GetEnemiesForLevel(); // 디폴트 적 SO 등록
 
         LoadDynamicInfo(); // 인벤토리, 적 배치 정보 등 변하는 정보 로드
@@ -103,12 +105,39 @@ public class ShopManager : MonoBehaviour
 
     public void ShopGoodsInit(SourceType sourceType = SourceType.None)  // 판매 목록 통합 생성과 개별 생성(리롤용)
     {
-        if(sourceType == SourceType.None)
+        if (sourceType == SourceType.None)
         {
-            // 실제 등장할 목록 설정
-            selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(itemDatas, weaponDatas, shopPanelController.GetItemCellLength(), currentStage);
+            // 아이템 잠금 중이라면 이전 목록 유지
+            if (currentGameProgressDataManager.itemLockCheck && currentGameProgressDataManager.lockedItems.Count > 0)
+            {
+                LockTopLoaded(); // 잠금 목록 로드 & 채우기
+            }
 
-            selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
+            else
+            {
+                selectedShowItemsList = ShopItemLoader.LoadShopBuyItemList(
+                    itemDatas, weaponDatas,
+                    shopPanelController.GetItemCellLength(),
+                    currentStage);
+            }
+
+            // 적 잠금 중이라면 이전 목록 유지
+            if (currentGameProgressDataManager.enemyLockCheck && currentGameProgressDataManager.lockedEnemys.Count > 0)
+            {
+                LockBottomLoaded(); // 잠금 목록 로드 & 채우기
+            }
+
+            else
+            {
+                selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(
+                    enemyDatas_Limit,
+                    shopPanelController.GetEnemyCellLength(),
+                    currentGameProgressDataManager.GetShopLevel());
+            }
+
+            // 잠금 목록 초기화
+            currentGameProgressDataManager.lockedItems.Clear();
+            currentGameProgressDataManager.lockedEnemys.Clear();
         }
 
         else if(sourceType == SourceType.Item)
@@ -122,6 +151,66 @@ public class ShopManager : MonoBehaviour
         }
 
         // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
+    }
+
+    void LockTopLoaded()
+    {
+        Debug.Log($"<color=yellow>상단 잠금 로드</color>");
+        int slotCount = currentGameProgressDataManager.lockedItems.Count;
+
+        // 슬롯 수만큼 새로 뽑음
+        var freshList = ShopItemLoader.LoadShopBuyItemList(
+            itemDatas, weaponDatas,
+            slotCount,
+            currentStage
+        );
+
+        var mergedList = new List<(SourceType sourceType, int index)>();
+
+        for (int i = 0; i < slotCount; i++)
+        {
+            // 빈 칸이면 새로 뽑은 것 사용, 아니면 기존 잠금값 유지
+            if (currentGameProgressDataManager.lockedItems[i].index == -1)
+            {
+                mergedList.Add(freshList[i]);
+            }
+            else
+            {
+                mergedList.Add(currentGameProgressDataManager.lockedItems[i]);
+            }
+        }
+
+        selectedShowItemsList = mergedList;
+    }
+
+    void LockBottomLoaded()
+    {
+        Debug.Log($"<color=yellow>하단 잠금 로드</color>");
+        int slotCount = currentGameProgressDataManager.lockedEnemys.Count;
+
+        // 슬롯 수만큼 새로 뽑음
+        var freshList = ShopItemLoader.LoadShopBuyEnemyList(
+            enemyDatas_Limit,
+            slotCount,
+            currentGameProgressDataManager.GetShopLevel()
+        );
+
+        var mergedList = new List<(SourceType sourceType, int index)>();
+
+        for (int i = 0; i < slotCount; i++)
+        {
+            // 빈 칸이면 새로 뽑은 것 사용, 아니면 기존 잠금값 유지
+            if (currentGameProgressDataManager.lockedEnemys[i].index == -1)
+            {
+                mergedList.Add(freshList[i]);
+            }
+            else
+            {
+                mergedList.Add(currentGameProgressDataManager.lockedEnemys[i]);
+            }
+        }
+
+        selectedShowEnemysList = mergedList;
     }
 
     #endregion
@@ -176,10 +265,29 @@ public class ShopManager : MonoBehaviour
         return shopLevelUpPrice;
     }
 
+
+    public void ItemListLock()
+    {
+        if (currentGameProgressDataManager.itemLockCheck)
+        {
+            currentGameProgressDataManager.lockedItems = new List<(SourceType sourceType, int index)>(selectedShowItemsList);
+        }
+    }
+
+    public void EnemyListLock()
+    {
+        if (currentGameProgressDataManager.enemyLockCheck)
+        {
+            currentGameProgressDataManager.lockedEnemys = new List<(SourceType sourceType, int index)>(selectedShowEnemysList);
+        }
+    }
+
+
+
     void LoadBaseShopLists_Top() // 구매 가능 목록 리스트 로드
     {
-        // 현재 층수에 맞는 레어도 찾기
-        List<int> allowedRarities_Floor = new List<int>();
+            // 현재 층수에 맞는 레어도 찾기
+            List<int> allowedRarities_Floor = new List<int>();
         foreach (var rule in floorRarityRules)
         {
             if (rule.Key(currentStage))
@@ -283,6 +391,8 @@ public class ShopManager : MonoBehaviour
             }
         }
     }
+
+
 
 
 
@@ -692,6 +802,17 @@ public class ShopManager : MonoBehaviour
 
     #endregion
 
+    #region 상점 잠금 로직
+    public void ShopTopLockActive(bool lockActive)
+    {
+        currentGameProgressDataManager.itemLockCheck = lockActive;
+    }
+
+    public void ShopBottomLockActive(bool lockActive)
+    {
+        currentGameProgressDataManager.enemyLockCheck = lockActive;
+    }
+    #endregion
 
     #region 드래그 & 드랍
 
