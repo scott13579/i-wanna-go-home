@@ -37,7 +37,10 @@ public class WeaponManager : PersistentMonoSingleton<WeaponManager>
         
         for (int i = 0; i < inventoryWeaponDataSO.weaponList.Count; i++)
         {
-            AddSlot(inventoryWeaponDataSO.weaponList[i]);
+            if (1000 < inventoryWeaponDataSO.weaponList[i].ID && inventoryWeaponDataSO.weaponList[i].ID < 2000)
+            {
+                AddSlot(inventoryWeaponDataSO.weaponList[i]);
+            }
         }
     }
 
