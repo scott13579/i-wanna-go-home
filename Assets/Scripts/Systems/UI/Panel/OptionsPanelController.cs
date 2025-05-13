@@ -66,21 +66,33 @@ public class OptionsPanelController : MonoBehaviour
     public void ClosePanel()
     {
         HighlightButton(menuButtons[4]);
-        
-        // 카메라 포지션 처음으로 초기화
-        MainSceneCameraController.Instance.MoveToInitialCameraPosition();
-        var mainMenu = FindObjectOfType<MainMenuButtonsController>();
-        if (mainMenu != null)
+
+        string currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+        if (currentScene == "Main Scene")
         {
-            mainMenu.ShowMainMenuPanelFromRight();
+            // 메인 씬 전용 연출
+            MainSceneCameraController.Instance.MoveToInitialCameraPosition();
+        
+            var mainMenu = FindObjectOfType<MainMenuButtonsController>();
+            if (mainMenu != null)
+            {
+                mainMenu.ShowMainMenuPanelFromRight();
+            }
+            else
+            {
+                Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
+            }
+
+            EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
         }
         else
         {
-            Debug.LogWarning("MainMenuButtonsController를 찾지 못했습니다.");
+            // EndScene 같은 경우: 그냥 자신 비활성화만
+            gameObject.SetActive(false);
         }
-        EffectManager.Instance.PlayEffect("Main Camera.HeadLookAround");
-
     }
+
 
     private void HighlightButton(Button selectedBtn)
     {
