@@ -41,13 +41,5 @@ public class GameUIContext : IUIPanelProvider {
                 UIPanelType.ShopPanel,
                 new UIElementInfo("Prefabs/Game/Shop Panel", UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, false)
             },
-            {
-                UIPanelType.OptionsPanel,
-                new UIElementInfo("Prefabs/Game/Options Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
-            },
-            {
-                UIPanelType.PopupPanel,
-                new UIElementInfo("Prefabs/Game/Popup Panel", UILayerPath.PopupLayer, AnchorPreset.StretchAll, 0, 0, false)
-            }
         };
 }

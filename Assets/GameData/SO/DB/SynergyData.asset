@@ -15,7 +15,7 @@ MonoBehaviour:
   synergyList:
   - ID: 6001
     Synergy_Type: TypeSynergy
-    Synergy_Name: "\uC778\uC0AC\uD300"
+    Synergy_Name: HRTeam
     Synergy_Info: 
     Synergy_Unit_Count: 3
     Synergy_Level_Count: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
       -5"
   - ID: 6002
     Synergy_Type: 
-    Synergy_Name: "\uC778\uC0AC\uD300"
+    Synergy_Name: HRTeam
     Synergy_Info: 
     Synergy_Unit_Count: 5
     Synergy_Level_Count: 2
@@ -35,7 +35,7 @@ MonoBehaviour:
       -10"
   - ID: 6003
     Synergy_Type: 
-    Synergy_Name: "\uC778\uC0AC\uD300"
+    Synergy_Name: HRTeam
     Synergy_Info: 
     Synergy_Unit_Count: 7
     Synergy_Level_Count: 3
@@ -45,7 +45,7 @@ MonoBehaviour:
       -20"
   - ID: 6004
     Synergy_Type: TypeSynergy
-    Synergy_Name: "\uBC95\uBB34\uD300"
+    Synergy_Name: LegalTeam
     Synergy_Info: 
     Synergy_Unit_Count: 2
     Synergy_Level_Count: 1
@@ -58,7 +58,7 @@ MonoBehaviour:
       + 1"
   - ID: 6005
     Synergy_Type: 
-    Synergy_Name: "\uBC95\uBB34\uD300"
+    Synergy_Name: LegalTeam
     Synergy_Info: 
     Synergy_Unit_Count: 3
     Synergy_Level_Count: 2
@@ -71,7 +71,7 @@ MonoBehaviour:
       + 2"
   - ID: 6006
     Synergy_Type: 
-    Synergy_Name: "\uBC95\uBB34\uD300"
+    Synergy_Name: LegalTeam
     Synergy_Info: 
     Synergy_Unit_Count: 4
     Synergy_Level_Count: 3
@@ -84,7 +84,7 @@ MonoBehaviour:
       + 3"
   - ID: 6007
     Synergy_Type: 
-    Synergy_Name: "\uBC95\uBB34\uD300"
+    Synergy_Name: LegalTeam
     Synergy_Info: 
     Synergy_Unit_Count: 5
     Synergy_Level_Count: 4
@@ -97,7 +97,7 @@ MonoBehaviour:
       + 4"
   - ID: 6008
     Synergy_Type: TraitSynergy
-    Synergy_Name: "\uC2F8\uC6C0\uAFBC"
+    Synergy_Name: Brawler
     Synergy_Info: 
     Synergy_Unit_Count: 2
     Synergy_Level_Count: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
       * 20% "
   - ID: 6009
     Synergy_Type: 
-    Synergy_Name: "\uC2F8\uC6C0\uAFBC"
+    Synergy_Name: Brawler
     Synergy_Info: 
     Synergy_Unit_Count: 4
     Synergy_Level_Count: 2
@@ -119,7 +119,7 @@ MonoBehaviour:
       * 30% "
   - ID: 6010
     Synergy_Type: 
-    Synergy_Name: "\uC2F8\uC6C0\uAFBC"
+    Synergy_Name: Brawler
     Synergy_Info: 
     Synergy_Unit_Count: 6
     Synergy_Level_Count: 3
@@ -130,7 +130,7 @@ MonoBehaviour:
       * 50% "
   - ID: 6011
     Synergy_Type: TraitSynergy
-    Synergy_Name: "\uAD00\uC885"
+    Synergy_Name: AttentionSeeker
     Synergy_Info: 
     Synergy_Unit_Count: 1
     Synergy_Level_Count: 1
@@ -141,7 +141,7 @@ MonoBehaviour:
       \uCD5C\uB300 \uCCB4\uB825\uC758 10%"
   - ID: 6012
     Synergy_Type: 
-    Synergy_Name: "\uAD00\uC885"
+    Synergy_Name: AttentionSeeker
     Synergy_Info: 
     Synergy_Unit_Count: 3
     Synergy_Level_Count: 2
@@ -152,7 +152,7 @@ MonoBehaviour:
       \uCD5C\uB300 \uCCB4\uB825\uC758 30%"
   - ID: 6013
     Synergy_Type: 
-    Synergy_Name: "\uAD00\uC885"
+    Synergy_Name: AttentionSeeker
     Synergy_Info: 
     Synergy_Unit_Count: 5
     Synergy_Level_Count: 3
