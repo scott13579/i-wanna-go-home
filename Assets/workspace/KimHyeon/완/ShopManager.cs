@@ -36,6 +36,7 @@ public class ShopManager : MonoBehaviour
     ShopPanelController shopPanelController;
 
     int rerollNeedCoin;
+    int shopLevelUpPrice;
     int weaponNeedCountHave_To_StarUpgrade; // 무기 승급에 필요한 현재 보유 개수 ex) 2개 모이면 승급시 1, 3개 모이면 승급시 2
     int enemyNeedCountHave_To_StarUpgrade; // 적 승급에 필요한 현재 보유 개수
 
@@ -47,6 +48,7 @@ public class ShopManager : MonoBehaviour
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
         rerollNeedCoin = 2;
+        shopLevelUpPrice = 5;
         weaponNeedCountHave_To_StarUpgrade = 1;
         enemyNeedCountHave_To_StarUpgrade = 2;
 
@@ -164,6 +166,15 @@ public class ShopManager : MonoBehaviour
         {5,15 }
     };
 
+    public int GetRerollPrice()
+    {
+        return rerollNeedCoin;
+    }
+
+    public int GetShopLevelUpPrice()
+    {
+        return shopLevelUpPrice;
+    }
 
     void LoadBaseShopLists_Top() // 구매 가능 목록 리스트 로드
     {
@@ -486,11 +497,11 @@ public class ShopManager : MonoBehaviour
 
                 Debug.Log($"구매한 무기 ID: {weaponData.ID}");
 
-               // int highestStarID = TryPromoteToHighestID(SourceType.Weapon, weaponData.ID, weaponNeedCountHave_To_StarUpgrade);
+                int highestStarID = TryPromoteToHighestID(SourceType.Weapon, weaponData.ID, weaponNeedCountHave_To_StarUpgrade);
 
-               // Debug.Log($"승급된 무기 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
+                Debug.Log($"승급된 무기 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
                 
-                WeaponBuy(weaponData, index);
+                WeaponBuy(DataManager.Instance.SoContainer.weaponData.FindWeapon(highestStarID), index);
                 break;
 
             default:
@@ -595,22 +606,8 @@ public class ShopManager : MonoBehaviour
 
     public void InventoryWeaponSell(WeaponData weaponData, int index)
     {
-        int starGrade = GetStarGradeFromID(weaponData.ID);
-
-        // 판매가 획득 TODO 판매가 공식 조정 필요
-        switch (starGrade)
-        {
-            case 0: // 1성
-            case 1: // 2성
-            case 2: // 3성
-            case 3: // 4성
-            case 4: // 5성
-                currentGameProgressDataManager.AddCoin((int)weaponData.Weapon_Base_Price);
-                break;
-            default:
-                Debug.LogError($"잘못된 ID: {weaponData.ID}");
-                break;
-        }
+        // 판매가 획득
+        currentGameProgressDataManager.AddCoin(GetSellPrice(SourceType.Weapon, weaponData.ID));
 
         // 무기 제거
         currentGameProgressDataManager.RemoveWeaponFromInventoryToEmpty(index);
@@ -618,20 +615,8 @@ public class ShopManager : MonoBehaviour
 
     public void InventoryEnemySell(EnemyData enemyData, int index)
     {
-        int starGrade = GetStarGradeFromID(enemyData.ID);
-
-        // 판매가 획득 TODO 판매가 공식 조정 필요
-        switch (starGrade)
-        {
-            case 0:
-            case 1:
-            case 2:
-                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
-                break;
-            default:
-                Debug.LogError($"잘못된 ID: {enemyData.ID}");
-                break;
-        }
+        // 판매가 획득
+        currentGameProgressDataManager.AddCoin(GetSellPrice(SourceType.Enemy, enemyData.ID));
 
         // 적 제거
         currentGameProgressDataManager.RemoveEnemyFromInventoryToEmpty(index);
@@ -645,21 +630,8 @@ public class ShopManager : MonoBehaviour
 
     public void PlacedEnemySell(EnemyData enemyData, int index)
     {
-        int starGrade = GetStarGradeFromID(enemyData.ID);
-
-
         // 판매가 획득
-        switch (starGrade)
-        {
-            case 0:
-            case 1:
-            case 2:
-                currentGameProgressDataManager.AddCoin((int)enemyData.Enemy_Price);
-                break;
-            default:
-                Debug.LogError($"잘못된 ID: {enemyData.ID}");
-                break;
-        }
+        currentGameProgressDataManager.AddCoin(GetSellPrice(SourceType.Enemy, enemyData.ID));
 
         // 적 제거
         currentGameProgressDataManager.RemoveEnemyFromPlacedToEmpty(index);
@@ -669,6 +641,52 @@ public class ShopManager : MonoBehaviour
 
         // 로그
         GetRemainEnemyInfo();
+    }
+
+
+    public int GetSellPrice(SourceType sourceType, int id) // 판매가 획득 TODO 판매가 공식 조정 필요
+    {
+        switch (sourceType)
+        {
+            case SourceType.Weapon:
+                WeaponData weaponData = DataManager.Instance.SoContainer.weaponData.FindWeapon(id);
+                int starWeaponGrade = GetStarGradeFromID(id);
+
+                switch (starWeaponGrade)
+                {
+                    case 0: // 1성
+                    case 1: // 2성
+                    case 2: // 3성
+                        return (int)weaponData.Weapon_Base_Price;
+                        
+                    default:
+                        Debug.LogError($"잘못된 ID: {id}");
+                        break;
+                }
+                break;
+
+            case SourceType.Enemy:
+                EnemyData enemyData = DataManager.Instance.SoContainer.enemyData.FindEnemy(id);
+                int starEnemyGrade = GetStarGradeFromID(enemyData.ID);
+
+                switch (starEnemyGrade)
+                {
+                    case 0: // 1성
+                    case 1: // 2성
+                    case 2: // 3성
+                    case 3: // 4성
+                    case 4: // 5성
+                        return (int)enemyData.Enemy_Price;
+
+                    default:
+                        Debug.LogError($"잘못된 ID: {id}");
+                        break;
+                }
+                break;
+        }
+
+        Debug.LogError("판매가 오류");
+        return 0;
     }
 
 

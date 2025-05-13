@@ -543,7 +543,6 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-
     public void AddCoin(int amount) // 코인 증가 (스테이지 상점 재화)
     {
         data.coin += amount;
@@ -587,6 +586,7 @@ public class GameProgressDataManager
 
     public int GetCoin() { RunTimeDataLoadJson();  return data.coin; } // 코인 확인
 
+    public int GetDifficulty() { RunTimeDataLoadJson(); return data.stageDifficultyLevel;  } 
 
     public float GetCurrentPlayerHP() { RunTimeDataLoadJson();  return data.currentPlayerHP; }
 
