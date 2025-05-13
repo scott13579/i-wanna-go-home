@@ -600,7 +600,7 @@ public class GameProgressDataManager
         data.currentPlayerHP -= amount;
         JsonDataHandler.Save(data, "gameProgressData");
     }
-    
+
     public void SetCurrentPlayerHP(float amount) // 플레이어 현재 체력 수정
     {
         data.currentPlayerHP = amount;
