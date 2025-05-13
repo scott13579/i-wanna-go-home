@@ -23,7 +23,7 @@ public class CharacterStats
             { 
                 2001, item => 
                     //Move_Speed += item.Item_Amount * 5f 
-                    BaseData.Character_Move_Speed += 0.5f 
+                    BaseData.Character_Move_Speed += 5f 
             },
             {
                 2002, item =>

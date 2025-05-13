@@ -16,9 +16,22 @@ public class EnemyTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.CompareTag("Bullet"))
+        if (collision.gameObject.CompareTag("Weapon"))
         {
-            _enemy.Hp -= (int)collision.GetComponentInParent<Weapon>().damage;
+            _enemy.Hp -= (int)collision.GetComponentInParent<Weapon>().attackDamage;
+
+            if (_enemy.Hp > 0)
+            {
+                _enemyState.hit();
+            }
+            else
+            {
+                _enemyState.Dead();
+            }
+        }
+        else if (collision.gameObject.CompareTag("Bullet"))
+        {
+            _enemy.Hp -= (int)collision.GetComponent<Bullet>().damage;
 
             if (_enemy.Hp > 0)
             {

@@ -5,37 +5,38 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    public float damage;
-    public int per;
-
-    public string Weapon_Category;
-    public string Weapon_Subcategory;
+    public float attackDamage;
+    public float attackRange;
+    public float attackCooldown;
     
-    public float Weapon_Attack_Multiplier;
-    public float Weapon_Attack_Speed_Multiplier;
-    public float Weapon_Range_Multiplier;
-    public string Weapon_Effect;
-    
-    float character_Attack_Power;
-    WeaponData _weaponData;
+    public WeaponData _weaponData;
+    public CharacterData _characterData;
     
     public void Init(WeaponData weaponData)
-    { 
-        Weapon_Category = weaponData.Weapon_Category; 
-        Weapon_Subcategory = weaponData.Weapon_Subcategory;
-        Weapon_Attack_Multiplier = weaponData.Weapon_Attack_Multiplier;
-        Weapon_Attack_Speed_Multiplier = weaponData.Weapon_Attack_Speed_Multiplier;
-        Weapon_Range_Multiplier = weaponData.Weapon_Range_Multiplier;
-        Weapon_Effect = weaponData.Weapon_Effect;
+    {
+        _characterData = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData();
+        
+        _weaponData = weaponData;
+        attackDamage = _weaponData.Weapon_Attack_Multiplier * _characterData.Character_Attack_Power;
+
+        if (weaponData.Weapon_Category == "근거리")
+        {
+            attackRange = (_weaponData.Weapon_Range_Multiplier + _characterData.Character_Range)/2;
+        }
+        else
+        {
+            attackRange = (_weaponData.Weapon_Range_Multiplier + _characterData.Character_Range);
+        }
+        
+        attackCooldown = _weaponData.Weapon_Attack_Speed_Multiplier *
+                         (1f + _characterData.Character_Attack_Speed / 100f);
     }
 
     private void Start()
     {
-        character_Attack_Power = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData().Character_Attack_Power;
         
         //damage = Weapon_Attack_Multiplier;
-        damage = Weapon_Attack_Multiplier * character_Attack_Power;
-    }
+        }
 
     private void OnEnable()
     {

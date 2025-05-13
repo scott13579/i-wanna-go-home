@@ -7,7 +7,6 @@ public class WeaponAttack : MonoBehaviour
     [Header("공격 설정")]
     public float attackRange    = 10f;
     public float attackCooldown = 1f;
-    public int   damage         = 20;
     
     [SerializeField] float windupDuration = 0.2f;    // 초기 위치로 이동하는 시간
     [SerializeField] float windDownDuration = 0.2f;  // 마지막 위치로 복귀하는 시간
@@ -15,9 +14,8 @@ public class WeaponAttack : MonoBehaviour
     [SerializeField] float swingAngle = 180f;   // 총 휘두름 각도 (도)
     
     private ClosestEnemyTracker _tracker;
-    private Weapon _weapon;
+    private WeaponData _weaponData;
     private WeaponState _weapon_State;
-    public float cooldownTimer;
     
     [SerializeField]private float handRadius;
     [SerializeField]private Vector3 dir;
@@ -48,7 +46,7 @@ public class WeaponAttack : MonoBehaviour
         _tracker = transform.GetComponent<ClosestEnemyTracker>();
         _weapon_State = transform.GetComponent<WeaponState>();
         
-        _weapon = transform.GetComponent<Weapon>();
+        _weaponData = transform.GetComponent<Weapon>()._weaponData;
         weaponReach = GetComponentInChildren<BoxCollider>().size.z;
         
         
@@ -61,11 +59,14 @@ public class WeaponAttack : MonoBehaviour
         restLocalRot = transform.localRotation;
         // 최초 위치(로컬) 저장
         initialLocalPos = transform.localPosition;
+
+        attackRange = transform.GetComponent<Weapon>().attackRange;
+        attackCooldown = transform.GetComponent<Weapon>().attackCooldown;
     }
 
     void Update()
     {
-        cooldownTimer -= Time.deltaTime;
+        //cooldownTimer -= Time.deltaTime;
 
         var target = _tracker.nearestEnemy;
         
@@ -80,7 +81,7 @@ public class WeaponAttack : MonoBehaviour
     {
         isAttacking = true;
         
-        batChild.transform.tag = "Bullet";
+        batChild.transform.tag = "Weapon";
         
         weaponCollider.enabled = false;
         yield return new WaitForFixedUpdate(); // 물리 프레임 한 틱 기다리기
@@ -97,12 +98,12 @@ public class WeaponAttack : MonoBehaviour
         float distanceToTarget = dir.magnitude;
         handRadius = Vector3.Distance(transform.position, target.position) - weaponReach/2;
         
-        if (_weapon.Weapon_Subcategory == "찌르기 근거리")
+        if (_weaponData.Weapon_Subcategory == "찌르기 근거리")
         {
             // ▶ 1) 앞으로 이동
             while (Vector3.Distance(handChild.position, attackPos) > 0.01f)
             {
-                handChild.position = Vector3.MoveTowards(handChild.position, attackPos, 50 * Time.deltaTime);
+                handChild.position = Vector3.MoveTowards(handChild.position, attackPos, 25 * attackCooldown * Time.deltaTime);
                 Debug.Log("앞으로 이동");
                 yield return null;
             }
@@ -111,12 +112,12 @@ public class WeaponAttack : MonoBehaviour
             while (Vector3.Distance(handChild.localPosition, Vector3.zero) > 0.01f)
             {
                 batChild.transform.tag = "Untagged";
-                handChild.localPosition = Vector3.MoveTowards(handChild.localPosition, new Vector3(0,0,0), 100 * Time.deltaTime);
+                handChild.localPosition = Vector3.MoveTowards(handChild.localPosition, new Vector3(0,0,0), 50 * attackCooldown * Time.deltaTime);
                 Debug.Log("계산 후 복귀");
                 yield return null;
             }
         }
-        else if (_weapon.Weapon_Subcategory == "휘두르기 근거리")
+        else if (_weaponData.Weapon_Subcategory == "휘두르기 근거리")
         {
             // 스윙 시작 각도(시작 방향) 계산
             float startAngle = -swingAngle / 2f;
@@ -128,16 +129,16 @@ public class WeaponAttack : MonoBehaviour
 
             yield return StartCoroutine(SwingSequence(targetPosHand, targetRot));
         }
-        else if (_weapon.Weapon_Subcategory == "투사체 원거리")
+        else if (_weaponData.Weapon_Subcategory == "투사체 원거리")
         {
-            
+            ProjectileSpawner.Instance.SpawnProjectile(_weaponData.ID,transform.position,_weaponData);
         }
         
         
         _weapon_State.currentState = WeaponState.State.Searching;
 
         // ▶ 5) 쿨다운
-        yield return new WaitForSeconds(attackCooldown);
+        yield return new WaitForSeconds(1f / attackCooldown);
         
         isAttacking = false;
     }
@@ -321,4 +322,6 @@ public class WeaponAttack : MonoBehaviour
             Gizmos.DrawLine(p1, p2);
         }
     }
+    
+    
 }
