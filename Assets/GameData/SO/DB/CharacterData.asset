@@ -16,10 +16,10 @@ MonoBehaviour:
   - ID: 3001
     Character_Name: "\uC2E0\uC785"
     Character_Info: 
-    Character_Health: 10
+    Character_Health: 5
     Character_HP_Regeneration: 0
     Character_Move_Speed: 5
-    Character_Attack_Speed: 1
+    Character_Attack_Speed: 10
     Character_Attack_Power: 10
     Character_Range: 10
     Character_Default_Weapon_ID: 1002

@@ -15,7 +15,7 @@ MonoBehaviour:
   enemyList:
   - ID: 4001
     Enemy_Name: A
-    Enemy_StarLevel: 0
+    Enemy_StarLevel: 1
     Enemy_HP_Regeneration: 0
     Enemy_Info: 
     Enemy_Rarity: 1

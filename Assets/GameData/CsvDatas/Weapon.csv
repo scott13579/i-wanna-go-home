@@ -1,5 +1,5 @@
-ID,Weapon_Name,Weapon_Info,Weapon_Category,Weapon_Subcategory,Weapon_Base_Price,Weapon_Rarity,Weapon_Attack_Multiplier,Weapon_Attack_Speed_Multiplier,Weapon_Range_Multiplier,Weapon_Effect
-1001,분필,,원거리,투사체 원거리,10,1,0.2,2.5,7,
-1002,큐대,,근거리,찌르기 근거리,20,2,1,1,5,
-1003,철제 자,,근거리,휘두르기 근거리,30,3,2,0.2,3,
-1004,자기개발서,,오라,회전형 무기,40,4,0.1,3,3,
+ID,Weapon_Name,Weapon_StarLevel,Weapon_Info,Weapon_Category,Weapon_Subcategory,Weapon_Base_Price,Weapon_Rarity,Weapon_Attack_Multiplier,Weapon_Attack_Speed_Multiplier,Weapon_Range_Multiplier,Weapon_Effect
+1001,분필,0,,원거리,투사체 원거리,10,1,0.2,1.2,10,
+1002,큐대,0,,근거리,찌르기 근거리,20,2,1,0.7,3,
+1003,철제 자,0,,근거리,휘두르기 근거리,30,3,2,0.2,5,
+1004,자기개발서,0,,오라,회전형 무기,40,4,0.1,3,5,
