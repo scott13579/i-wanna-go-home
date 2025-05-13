@@ -36,6 +36,8 @@ public class ShopManager : MonoBehaviour
     ShopPanelController shopPanelController;
 
     int rerollNeedCoin;
+    int weaponNeedCountHave_To_StarUpgrade; // 무기 승급에 필요한 현재 보유 개수 ex) 2개 모이면 승급시 1, 3개 모이면 승급시 2
+    int enemyNeedCountHave_To_StarUpgrade; // 적 승급에 필요한 현재 보유 개수
 
 
     #region 상점 초기화 및 열고 닫기
@@ -45,7 +47,8 @@ public class ShopManager : MonoBehaviour
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
         rerollNeedCoin = 2;
-
+        weaponNeedCountHave_To_StarUpgrade = 1;
+        enemyNeedCountHave_To_StarUpgrade = 2;
 
         // TODO currentGameProgressData에 따라 자원, 현재 정보 표기
 
@@ -128,7 +131,7 @@ public class ShopManager : MonoBehaviour
 
     // public enum ShopDataType { Item, Enemy } // 패널 선택용
     public enum SourceType { Item, Weapon, Enemy, None} // 저장 타입 구분용
-    public enum EnemyPopType { Inventory, Placed, None }
+   
 
 
     // 층수별 허용 레어도 규칙 - n층부터 n층까지 등장 가능한 아이템 희귀도
@@ -480,7 +483,13 @@ public class ShopManager : MonoBehaviour
 
             case SourceType.Weapon:
                 WeaponData weaponData = GetShowWeaponData(selected.index);
+
                 Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+
+               // int highestStarID = TryPromoteToHighestID(SourceType.Weapon, weaponData.ID, weaponNeedCountHave_To_StarUpgrade);
+
+               // Debug.Log($"승급된 무기 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
+                
                 WeaponBuy(weaponData, index);
                 break;
 
@@ -490,14 +499,18 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+
     public void ShopBuyButton_Enemy((SourceType sourceType, int index) enemy, int index)
     {
         if(enemy != EmptySlot)
         {
-            Debug.Log($"체크 인덱스 (구매): {enemy.index}");
             EnemyData enemyData = GetShowEnemyData(enemy.index);
 
             Debug.Log($"구매한 적 ID: {enemyData.ID}");
+
+           // int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
+
+           // Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
 
             EnemyBuy(enemyData, index);
         }
@@ -673,7 +686,7 @@ public class ShopManager : MonoBehaviour
     #region 성급 관련
 
     // 해당 ID가 상위 성급이 있는지 판별, 보유 개수 판별해서 상위 ID를 반환하는 통합 함수
-    public int TryPromoteToHighestID(SourceType sourceType, int startID, int needCount, EnemyPopType enemyPopType)
+    public int TryPromoteToHighestID(SourceType sourceType, int startID, int needCount)
     {
         int currentID = startID;
 
@@ -695,7 +708,7 @@ public class ShopManager : MonoBehaviour
             }
 
             // 3. 조건 만족 → 현재 ID 전부 제거
-            RemoveSameIndex(sourceType, currentID, enemyPopType);
+            RemoveSameIndex(sourceType, currentID);
 
             // 4. 다음 ID로 이동
             currentID = nextID;
@@ -801,7 +814,7 @@ public class ShopManager : MonoBehaviour
         return count >= haveCount;
     }
 
-    void RemoveSameIndex(SourceType sourceType, int id, EnemyPopType enemyPopType)
+    void RemoveSameIndex(SourceType sourceType, int id)
     {
         switch (sourceType)
         {
@@ -818,31 +831,24 @@ public class ShopManager : MonoBehaviour
                 break;
 
             case SourceType.Enemy:
+                var enemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
+                var placedenemies = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList;
 
-                switch (enemyPopType)
+                for (int i = enemies.Count - 1; i >= 0; i--)
                 {
-                    case EnemyPopType.Inventory:
-                        var enemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
-                        for (int i = enemies.Count - 1; i >= 0; i--)
-                        {
-                            if (enemies[i].ID == id)
-                            {
-                                currentGameProgressDataManager.RemoveEnemyFromInventoryToEmpty(i);
-                            }
-                        }
-                        break;
-
-                    case EnemyPopType.Placed:
-                        var placedenemies = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList;
-                        for (int i = placedenemies.Count - 1; i >= 0; i--)
-                        {
-                            if (placedenemies[i].ID == id)
-                            {
-                                currentGameProgressDataManager.RemoveEnemyFromPlacedToEmpty(i);
-                            }
-                        }
-                        break;
+                    if (enemies[i].ID == id)
+                    {
+                        currentGameProgressDataManager.RemoveEnemyFromInventoryToEmpty(i);
+                    }
                 }
+
+                for (int i = placedenemies.Count - 1; i >= 0; i--)
+                {
+                    if (placedenemies[i].ID == id)
+                    {
+                        currentGameProgressDataManager.RemoveEnemyFromPlacedToEmpty(i);
+                    }
+                }               
 
                 break;
         }
