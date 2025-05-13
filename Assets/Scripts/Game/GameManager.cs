@@ -95,6 +95,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void StageSceneLoaded() // 최초 스테이지 씬 로딩 완료
     {
+        UIManager.Instance.TryFindCoinUIController(); // 👈 이 시점에 CoinUI 연결 시도
         OnNextStageManagerCreate(); // 스테이지 매니저 생성
     }
 
