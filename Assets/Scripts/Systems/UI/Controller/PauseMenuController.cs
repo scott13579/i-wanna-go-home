@@ -10,10 +10,10 @@ public class PauseMenuController : MonoBehaviour
 
     private void Awake()
     {
-        canvasGroup.alpha = 0f;
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
-        gameObject.SetActive(false); // 확실히 꺼두기
+        // canvasGroup.alpha = 0f;
+        // canvasGroup.interactable = false;
+        // canvasGroup.blocksRaycasts = false;
+        // gameObject.SetActive(false); // 확실히 꺼두기
     }
 
     public void Open()
@@ -27,13 +27,15 @@ public class PauseMenuController : MonoBehaviour
 
     public void Close()
     {
-        canvasGroup.DOFade(0f, duration).OnComplete(() =>
-        {
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = false;
-            gameObject.SetActive(false);
-        });
-        isOpen = false;
+        // canvasGroup.DOFade(0f, duration).OnComplete(() =>
+        // {
+        //     canvasGroup.interactable = false;
+        //     canvasGroup.blocksRaycasts = false;
+        //     gameObject.SetActive(false);
+        // });
+        // isOpen = false;
+
+        GameManager.Instance.TogglePause();
     }
 
     public void Toggle()
