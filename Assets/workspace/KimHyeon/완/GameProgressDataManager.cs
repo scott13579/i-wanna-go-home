@@ -589,7 +589,19 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public void SetCurrentPlayerHP(float amount) // 코인 감소 (스테이지 상점 재화)
+    public void AddCurrentPlayerHP(int amount) // 플레이어 현재 체력 증가
+    {
+        data.currentPlayerHP += amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
+    public void RemoveCurrentPlayerHP(int amount) // 플레이어 현재 체력 감소
+    {
+        data.currentPlayerHP -= amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+    
+    public void SetCurrentPlayerHP(float amount) // 플레이어 현재 체력 수정
     {
         data.currentPlayerHP = amount;
         JsonDataHandler.Save(data, "gameProgressData");
