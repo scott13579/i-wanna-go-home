@@ -27,6 +27,7 @@ public class ShopPanelController : MonoBehaviour
     [Header("정적 데이터-상단 패널")]
     [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Button shop_Item_RerollButton;
+    [SerializeField] Button shop_Item_LockButton;
     [SerializeField] TMP_Text shop_LevelText;
     [SerializeField] TMP_Text shop_LevelExperienceText;
     [SerializeField] TMP_Text shop_LevelPriceText;
@@ -43,6 +44,7 @@ public class ShopPanelController : MonoBehaviour
     [Header("정적 데이터-하단 패널")]
     [SerializeField] Button[] shop_Enemy_BuyButtonArray;
     [SerializeField] Button shop_Enemy_RerollButton;
+    [SerializeField] Button shop_Enemy_LockButton;
     [SerializeField] TMP_Text shop_EnemyRerollPriceText;
     [Header("정적 데이터-하단 패널 판매 품목 UI")]
     [SerializeField] Image[] shop_Enemy_ImageArray;
