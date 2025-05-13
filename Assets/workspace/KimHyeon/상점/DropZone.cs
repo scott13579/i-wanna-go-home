@@ -21,6 +21,8 @@ public class DropZone : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
+        Debug.Log("[DropZone] OnDrop 호출됨");
+        
         if (dragContainer.dragSprite != null)
         {
             Debug.Log(
@@ -164,8 +166,29 @@ public class DropZone : MonoBehaviour, IDropHandler
 
 
             shopPanelController.ShopDynamicDataShowInit(); // UI 재로드
-        }
+            
+            // 시너지 데이터 갱신 및 UI 업데이트
+            var synergyManager = GameManager.Instance.LoadGamesynergyManager();
 
+            synergyManager.UpdateSynergies(progressData);
+
+            var synergyCounts = synergyManager.GetSynergyCounts();
+            var allSynergies = synergyManager.GetAllSynergiesForUI();
+
+            Debug.Log("[DropZone] 🚨 UpdateSynergyUI 호출 직전!");
+            var synergyUI = UIManager.Instance.GetComponentFromPanel<SynergySlotUIController>(UIPanelType.ShopPanel);
+            if (synergyUI == null)
+            {
+                Debug.LogError("[DropZone] ❌ SynergySlotUIController is NULL");
+            }
+            else
+            {
+                Debug.Log("[DropZone] ✅ SynergySlotUIController is NOT NULL — 호출 시작");
+                synergyUI.UpdateSynergyUI(allSynergies, synergyCounts);
+                Debug.Log("[DropZone] 🟢 UpdateSynergyUI 호출 완료!");
+            }
+            synergyUI?.UpdateSynergyUI(allSynergies, synergyCounts);
+        }
         
     }
 

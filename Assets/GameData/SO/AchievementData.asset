@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   achievementList:
   - ID: 7001
-    Achievement_Name: "\uC57C\uADFC\uC774 \uC2EB\uC5B4!"
+    Achievement_Name: "\uC57C\uADFC \uC2EB\uC5B4\uC694!"
     Achievement_Info: "\uC801\uC744 10\uB9C8\uB9AC \uCC98\uCE58\uD558\uC138\uC694"
     Achievement_Type: 1
     Achievement_Goal: 10
@@ -26,4 +26,4 @@ MonoBehaviour:
     Achievement_Type: 1
     Achievement_Goal: 1000
     Achievement_Reward_Type: 1
-    Achievement_Reward_Value: 1000
+    Achievement_Reward_Value: 200
