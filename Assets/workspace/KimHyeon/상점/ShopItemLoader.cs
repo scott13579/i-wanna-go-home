@@ -156,7 +156,11 @@ public class ShopItemLoader
 
         for (int i = 0; i < enemyDatasLimit.Count; i++)
         {
-            if (enemyDatasLimit[i].ID != 0)
+            int id = enemyDatasLimit[i].ID;
+            int hundredsDigit = (id / 100) % 10;
+
+            // ID가 0이 아니고, 백의자리가 0인 경우만 후보로 인정
+            if (id != 0 && hundredsDigit == 0)
             {
                 candidates.Add((SourceType.Enemy, i, enemyDatasLimit[i].Enemy_Rarity));
             }

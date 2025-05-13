@@ -347,9 +347,12 @@ public class ShopManager : MonoBehaviour
 
             if (enemyBuyAbleMaxCount.TryGetValue(rarity, out int maxCount))
             {
-                for (int i = 0; i < maxCount; i++)
+                if (enemy.Enemy_StarLevel == 1)
                 {
-                    enemyDatas_Limit.Add(enemy);
+                    for (int i = 0; i < maxCount; i++)
+                    {
+                        enemyDatas_Limit.Add(enemy);
+                    }
                 }
             }
         }
@@ -629,11 +632,11 @@ public class ShopManager : MonoBehaviour
 
             Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-           // int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
+            int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
 
-           // Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
+            Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
 
-            EnemyBuy(enemyData, index);
+            EnemyBuy(DataManager.Instance.SoContainer.enemyData.FindEnemy(highestStarID), index);
         }
 
         else
