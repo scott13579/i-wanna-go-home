@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class GameManager : PersistentMonoSingleton<GameManager>
 {
+    
     public enum GameState { Wait, Playing, Shop, Paused }
     public GameState currentState { get; private set; } = GameState.Wait;
     GameState previousState;
@@ -231,6 +232,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
             Time.timeScale = 0f;
             currentState = GameState.Paused;
             Debug.Log("게임 일시정지 됨");
+            
+            UIManager.Instance.ShowPanel(UIPanelType.PauseMenuPanel);
         }
         else
         {
@@ -238,6 +241,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
             Time.timeScale = 1f;
             currentState = previousState;
             Debug.Log("게임 일시정지 해제");
+            
+            UIManager.Instance.HidePanel(UIPanelType.PauseMenuPanel);
         }
     }
 

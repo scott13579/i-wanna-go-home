@@ -199,7 +199,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6674477420573884601}
+      - m_Target: {fileID: 7105955568584824809}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: Close
         m_Mode: 1
@@ -298,7 +298,7 @@ GameObject:
   - component: {fileID: 4939778806514608676}
   - component: {fileID: 3668247690449581341}
   - component: {fileID: 3261664270241506070}
-  - component: {fileID: 6674477420573884601}
+  - component: {fileID: 7105955568584824809}
   m_Layer: 0
   m_Name: Pause Menu Panel
   m_TagString: Untagged
@@ -378,7 +378,7 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &6674477420573884601
+--- !u!114 &7105955568584824809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
