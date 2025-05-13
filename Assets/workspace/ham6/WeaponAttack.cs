@@ -209,6 +209,9 @@ public class WeaponAttack : MonoBehaviour
         // 로컬 축 Y로 swingAngle 만큼 더 회전
         Quaternion endRot = Quaternion.Euler(0, swingAngle, 0) * startRot;
 
+        // 스윙 VFX
+        ParticleManager.Instance.Play(ParticleType.Swinging, transform.position, Quaternion.identity);
+        
         while (elapsed < swingDuration)
         {
             float t = elapsed / swingDuration;
