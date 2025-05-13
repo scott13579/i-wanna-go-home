@@ -157,10 +157,10 @@ public class ShopItemLoader
         for (int i = 0; i < enemyDatasLimit.Count; i++)
         {
             int id = enemyDatasLimit[i].ID;
-            int hundredsDigit = (id / 100) % 10;
+            int starLevel = enemyDatasLimit[i].Enemy_StarLevel;
 
-            // ID가 0이 아니고, 백의자리가 0인 경우만 후보로 인정
-            if (id != 0 && hundredsDigit == 0)
+            // ID가 0이 아니고, 1성인 경우만 후보로 인정
+            if (id != 0 && starLevel == 1)
             {
                 candidates.Add((SourceType.Enemy, i, enemyDatasLimit[i].Enemy_Rarity));
             }
