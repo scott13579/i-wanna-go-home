@@ -20,6 +20,9 @@ public class UIManager : PersistentMonoSingleton<UIManager>
 
     private Transform worldPanelRoot;
     private UIPanelRepository repository = new();
+    
+    [SerializeField] private CoinUIController coinUIController;
+    public CoinUIController CoinUI => coinUIController;
 
     //  WorldCanvas 위치/회전/스케일 프리셋
     private readonly Dictionary<string, (Vector3 pos, Vector3 rot, Vector3 scale)> worldCanvasPresets =
@@ -41,6 +44,17 @@ public class UIManager : PersistentMonoSingleton<UIManager>
         base.Awake();
         CreateScreenCanvas();
         CreateWorldCanvas();
+    }
+    
+    // 게임 씬 진입 시 외부에서 호출됨
+    public void TryFindCoinUIController()
+    {
+        coinUIController = GameObject.FindObjectOfType<CoinUIController>();
+
+        if (coinUIController != null)
+            Debug.Log("[UIManager] CoinUIController 연결 성공");
+        else
+            Debug.LogWarning("[UIManager] CoinUIController 연결 실패");
     }
 
     // 기존 CreateCanvasRoots → CreateScreenCanvas 로 이름 변경

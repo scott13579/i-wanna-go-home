@@ -18,8 +18,15 @@ public class EnemyTrigger : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Bullet"))
         {
+            // 몬스터 피격 VFX
+            ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
+            // ParticleManager.Instance.Play(ParticleType.CriticalHit, transform.position, Quaternion.identity);
+            
+            // 찌르기 VFX 
+            ParticleManager.Instance.Play(ParticleType.Stab, transform.position, Quaternion.identity);
+            
             _enemy.Hp -= (int)collision.GetComponentInParent<Weapon>().damage;
-
+            
             if (_enemy.Hp > 0)
             {
                 _enemyState.hit();

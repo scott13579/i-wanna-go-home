@@ -11,11 +11,11 @@ public class PlayerTrigger : MonoBehaviour
     public float invincibilityTime = 1.0f; // 무적 지속 시간
     private bool isInvincible = false;
     CharacterData characterData;
-    float currentPlayerHP;
+    GameProgressDataManager gameProgressData;
     private void Start()
     {
         characterData = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData();
-        currentPlayerHP = GameManager.Instance.LoadGameProgressDataManager().GetCurrentPlayerHP();
+        gameProgressData = GameManager.Instance.LoadGameProgressDataManager();
         _playerState = GetComponent<PlayerState>();
     }
     
@@ -24,6 +24,8 @@ public class PlayerTrigger : MonoBehaviour
         if (collision.CompareTag("Item"))
         {
             //TODO :아이템 획득시 코드 추가
+            // Coin 획득 VFX
+            ParticleManager.Instance.Play(ParticleType.Gain, transform.position, Quaternion.identity);
             GameManager.Instance.LoadGameProgressDataManager().AddCoin(1);
             collision.gameObject.SetActive(false);
         }
@@ -41,13 +43,13 @@ public class PlayerTrigger : MonoBehaviour
     {
         if (isInvincible) return; // 무적 중이면 데미지 무시
         
-        Debug.Log($"{currentPlayerHP}가");
-        currentPlayerHP -=(int)collision.GetComponent<Enemy>().attackPower;
-        Debug.Log($"{currentPlayerHP}로 바뀜");
+        Debug.Log($"{gameProgressData.GetCurrentPlayerHP()}가");
+        gameProgressData.RemoveCurrentPlayerHP((int)collision.GetComponent<Enemy>().attackPower);
+        Debug.Log($"{gameProgressData.GetCurrentPlayerHP()}로 바뀜");
 
         StartCoroutine(InvincibilityCoroutine());
 
-        if (currentPlayerHP > 0)
+        if (gameProgressData.GetCurrentPlayerHP() > 0)
         {
             Debug.Log("_playerState.hit 동작");
             _playerState.hit();

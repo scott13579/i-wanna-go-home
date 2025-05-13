@@ -59,8 +59,11 @@ public class StageManager : MonoSingleton<StageManager>
         // 적 생성
         enemySpawner = GameManager.Instance.CreateMonoManagerObject<EnemySpawner>("EnemySpawner");
         enemySpawner.SpawnEnemies(gameProgressDataManager, currentStage, enemySpawnRangeValue);
-
-
+        
+        // 스테이지 시작 시 UI 초기화
+        UIManager.Instance.GetComponentFromPanel<FloorUIController>(UIPanelType.GamePanel)?.UpdateFloor();
+        UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.GamePanel)?.UpdateCoin();
+        UIManager.Instance.GetComponentFromPanel<DifficultyUIController>(UIPanelType.GamePanel)?.UpdateDifficulty();
 
         // 타이머 작동
         timer.StartTimer();

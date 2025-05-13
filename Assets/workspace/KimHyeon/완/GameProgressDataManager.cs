@@ -46,8 +46,15 @@ public class GameProgressDataManager
     #region 동적 데이터 : Json 방식 (처음부터 게임 새로 시작 시 초기화)
 
     GameProgressData data = new();
-    
+
     #endregion
+
+
+
+  
+
+
+
 
 
     public GameProgressDataManager() 
@@ -543,11 +550,11 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-
     public void AddCoin(int amount) // 코인 증가 (스테이지 상점 재화)
     {
         data.coin += amount;
         JsonDataHandler.Save(data, "gameProgressData");
+        TryUpdateCoinUI();
     }
 
     public void RemoveCoin(int amount) // 코인 감소 (스테이지 상점 재화)
@@ -555,6 +562,20 @@ public class GameProgressDataManager
         data.coin -= amount;
         Debug.Log($"남은 코인: {data.coin}");
         JsonDataHandler.Save(data, "gameProgressData");
+        TryUpdateCoinUI();
+    }
+    
+    private void TryUpdateCoinUI()
+    {
+        if (UIManager.Instance != null && UIManager.Instance.CoinUI != null)
+        {
+            Debug.Log("Coin UI Controller 연결");
+            UIManager.Instance.CoinUI.UpdateCoin();
+        }
+        else
+        {
+            Debug.Log("Coin UI Controller 연결 실패");
+        }
     }
 
     public void LastPlayedStageRecord(int stage) // 마지막으로 플레이한 스테이지 기록 (이어하기용)
@@ -575,7 +596,19 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public void SetCurrentPlayerHP(float amount) // 코인 감소 (스테이지 상점 재화)
+    public void AddCurrentPlayerHP(int amount) // 플레이어 현재 체력 증가
+    {
+        data.currentPlayerHP += amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
+    public void RemoveCurrentPlayerHP(int amount) // 플레이어 현재 체력 감소
+    {
+        data.currentPlayerHP -= amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
+    public void SetCurrentPlayerHP(float amount) // 플레이어 현재 체력 수정
     {
         data.currentPlayerHP = amount;
         JsonDataHandler.Save(data, "gameProgressData");
@@ -587,6 +620,7 @@ public class GameProgressDataManager
 
     public int GetCoin() { RunTimeDataLoadJson();  return data.coin; } // 코인 확인
 
+    public int GetDifficulty() { RunTimeDataLoadJson(); return data.stageDifficultyLevel;  } 
 
     public float GetCurrentPlayerHP() { RunTimeDataLoadJson();  return data.currentPlayerHP; }
 
@@ -607,6 +641,24 @@ public class GameProgressDataManager
 
 
     #endregion
+
+
+
+
+
+
+
+
+
+
+    [Header("상점 잠금 관련")]
+    public List<(ShopManager.SourceType sourceType, int index)> lockedItems = new();
+    public List<(ShopManager.SourceType sourceType, int index)> lockedEnemys = new();
+    public bool itemLockCheck;
+    public bool enemyLockCheck;
+
+
+
 }
 
 

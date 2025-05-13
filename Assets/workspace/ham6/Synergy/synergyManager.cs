@@ -18,19 +18,11 @@ public class synergyManager
     public List<SynergyData> activeSynergies = new ();
     private List<ISynergyEffect> activeEffects = new();
 
-    // ✅ Trait/Type → 시너지 이름 매핑 테이블
-    private readonly Dictionary<string, string> traitToSynergyMap = new()
-    {
-        { "관중", "AttentionSeeker" },
-        { "싸움꾼", "Brawler" },
-        { "법무팀", "LegalTeam" },
-        { "인사팀", "HRTeam" }
-    };
-
     public void Initialize()
     {
-        synergyEffects["HRTeam"] = new AttentionSeekerSynergyEffect(); // 예시
-        // 추가 시 synergyEffects["LegalTeam"] = new XXXSynergyEffect(); 등
+        // ✅ 한글 이름 기준으로 시너지 효과 등록
+        synergyEffects["인사팀"] = new AttentionSeekerSynergyEffect(); // 예시
+        // 추가 시 synergyEffects["법무팀"] = new XXXSynergyEffect(); 등
     }
 
     public Dictionary<string, int> GetSynergyCounts()
@@ -52,13 +44,7 @@ public class synergyManager
         plusEnemyDatas.AddRange(gameProgressDataManager.LoadToPlacedEnemySO().enemyList);
         plusEnemyDatas.AddRange(gameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList);
 
-        Debug.Log("=== 배치된 적 리스트 ===");
-        foreach (var e in plusEnemyDatas)
-        {
-            Debug.Log($"[적] ID: {e.ID}, 이름: {e.Enemy_Name}, Trait: {e.Enemy_Trait}, Type: {e.Enemy_Type}");
-        }
-
-        // 2) 중복 ID 제거 및 Trait/Type 매핑 카운트
+        // 2) 중복 ID 제거 및 Trait/Type 카운트
         var seenIds = new HashSet<int>();
         foreach (var e in plusEnemyDatas)
         {
@@ -70,25 +56,12 @@ public class synergyManager
 
             if (!seenIds.Add(e.ID)) continue;
 
-            // ✅ Trait 매핑
-            if (traitToSynergyMap.TryGetValue(e.Enemy_Trait, out string traitMapped))
-            {
-                if (_counts.ContainsKey(traitMapped))
-                    _counts[traitMapped]++;
-            }
+            // ✅ Trait와 Type을 그대로 시너지 이름으로 사용 (한글 기준)
+            if (_counts.ContainsKey(e.Enemy_Trait))
+                _counts[e.Enemy_Trait]++;
 
-            // ✅ Type 매핑
-            if (traitToSynergyMap.TryGetValue(e.Enemy_Type, out string typeMapped))
-            {
-                if (_counts.ContainsKey(typeMapped))
-                    _counts[typeMapped]++;
-            }
-        }
-
-        Debug.Log("=== 현재 시너지 유닛 카운트 ===");
-        foreach (var kv in _counts)
-        {
-            Debug.Log($"[시너지 카운트] {kv.Key}: {kv.Value}개");
+            if (_counts.ContainsKey(e.Enemy_Type))
+                _counts[e.Enemy_Type]++;
         }
 
         // 3) 시너지 효과 적용
@@ -114,8 +87,6 @@ public class synergyManager
             if (best != null)
                 activeSynergies.Add(best);
         }
-
-        LogActiveSynergies();
     }
 
     public void LogActiveSynergies()
