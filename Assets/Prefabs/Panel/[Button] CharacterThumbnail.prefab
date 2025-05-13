@@ -109,8 +109,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -130, y: 0}
-  m_SizeDelta: {x: 250, y: 190}
+  m_AnchoredPosition: {x: -125, y: -0}
+  m_SizeDelta: {x: 147.9954, y: 173.73}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7772440276079117956
 CanvasRenderer:
@@ -140,7 +140,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b40ca1119e665da4c83a1d986f75e583, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c884467123fc94a4dad88dcab783e680, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -451,7 +451,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uCE7C\uD1F4\uC694\uC815"
+  m_text: "\uC2E0\uC785"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 807ff08bd2855e949b44b8d780db3c59, type: 2}
   m_sharedMaterial: {fileID: 7052629637565541314, guid: 807ff08bd2855e949b44b8d780db3c59,
