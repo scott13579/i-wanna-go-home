@@ -577,7 +577,6 @@ public class ShopPanelController : MonoBehaviour
             WeaponData weaponData = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[selectedIndex];
 
             shopManager.InventoryWeaponSell(weaponData, selectedIndex);
-            UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
         }
 
         else
@@ -589,7 +588,6 @@ public class ShopPanelController : MonoBehaviour
                 EnemyData enemyData = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[selectedIndex];
 
                 shopManager.InventoryEnemySell(enemyData, selectedIndex);    
-                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
             }
 
             else // 배치
@@ -598,7 +596,6 @@ public class ShopPanelController : MonoBehaviour
                 EnemyData enemyData = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[selectedIndex];
 
                 shopManager.PlacedEnemySell(enemyData, selectedIndex);    
-                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
             }
         }
 
@@ -984,7 +981,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
             {
                 shopManager.ShopBuyButton_Item(index);
-                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
+
                 // 정보 리로드
                 ShopAllReload();
             }
@@ -1007,8 +1004,6 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                 // 실제 구매
                 shopManager.ShopBuyButton_Enemy(shopManager.selectedShowEnemysList[index], index);
                 
-                //UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
-
                 // 인벤토리 및 상품 UI 갱신
                 ShopAllReload();
             }
