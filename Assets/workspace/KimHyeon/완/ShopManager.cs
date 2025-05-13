@@ -379,7 +379,7 @@ public class ShopManager : MonoBehaviour
             // 해당 종류의 최고 성급 ID 구하기
             int sampleID = group.First().ID;
             int highStarID = GetHighestStarID(SourceType.Enemy, sampleID);
-
+            Debug.Log($"{kindID}의 최고 성급 ID: {highStarID}");
             // 최고 성급 보유 중이면 전체 제거
             if (highStarID != 0 && CheckID_StarLevelUpNeedCount(SourceType.Enemy, highStarID, 1))
             {
@@ -966,7 +966,6 @@ public class ShopManager : MonoBehaviour
                 break;
         }
 
-        Debug.Log($"현재 {id} 보유 개수: {count}");
         return count >= haveCount;
     }
 

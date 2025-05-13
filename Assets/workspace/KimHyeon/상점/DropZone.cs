@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -126,6 +127,7 @@ public class DropZone : MonoBehaviour, IDropHandler
 
                     if (toList[dropSOIndex].ID == 0)
                     {
+                       // EnemyData enemyDataClone = new EnemyData();
                         toList[dropSOIndex] = fromList[dragContainer.soIndex];
 
                         // 동일 리스트면 단순 이동
@@ -164,9 +166,10 @@ public class DropZone : MonoBehaviour, IDropHandler
 
 
 
-
             shopPanelController.ShopAllReload(); // UI 재로드
-            
+
+
+
             // 시너지 데이터 갱신 및 UI 업데이트
             var synergyManager = GameManager.Instance.LoadGamesynergyManager();
 
@@ -189,7 +192,7 @@ public class DropZone : MonoBehaviour, IDropHandler
             }
             synergyUI?.UpdateSynergyUI(allSynergies, synergyCounts);
         }
-        
+
     }
 
     // 유효한 인덱스인지 검사

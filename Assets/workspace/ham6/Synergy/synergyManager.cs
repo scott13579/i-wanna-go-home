@@ -41,8 +41,14 @@ public class synergyManager
         }
 
         plusEnemyDatas.Clear();
-        plusEnemyDatas.AddRange(gameProgressDataManager.LoadToPlacedEnemySO().enemyList);
-        plusEnemyDatas.AddRange(gameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList);
+        //plusEnemyDatas.AddRange(gameProgressDataManager.LoadToPlacedEnemySO().enemyList);
+        //plusEnemyDatas.AddRange(gameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList);
+
+        foreach (var enemy in gameProgressDataManager.LoadToPlacedEnemySO().enemyList)
+            plusEnemyDatas.Add(new EnemyData(enemy));
+
+        foreach (var enemy in gameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList)
+            plusEnemyDatas.Add(new EnemyData(enemy));
 
         // 2) 중복 ID 제거 및 Trait/Type 카운트
         var seenIds = new HashSet<int>();
@@ -51,10 +57,11 @@ public class synergyManager
             if (e.ID < 4000 || e.ID > 4300)
                 continue;
 
-            if (e.ID >= 4100 && e.ID < 4200) e.ID -= 100;
-            else if (e.ID >= 4200 && e.ID < 4300) e.ID -= 200;
+            int adjustedId = e.ID;
+            if (adjustedId >= 4100 && adjustedId < 4200) adjustedId -= 100;
+            else if (adjustedId >= 4200 && adjustedId < 4300) adjustedId -= 200;
 
-            if (!seenIds.Add(e.ID)) continue;
+            if (!seenIds.Add(adjustedId)) continue;
 
             // ✅ Trait와 Type을 그대로 시너지 이름으로 사용 (한글 기준)
             if (_counts.ContainsKey(e.Enemy_Trait))
