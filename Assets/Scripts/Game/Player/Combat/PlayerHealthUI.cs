@@ -15,10 +15,17 @@ public class PlayerHealthUI : MonoBehaviour
 
     private void LateUpdate()
     {
+        // 카메라 또는 부모가 없으면 갱신 생략
         if (mainCamera == null || transform.parent == null) return;
 
+        // GameManager 또는 gameProgressDataManager가 존재하지 않으면 생략
+        var gameManager = GameManager.Instance;
+        if (gameManager == null) return;
+
+        var dataManager = gameManager.LoadGameProgressDataManager();
+        if (dataManager == null) return;
+
         // 체력 정보 실시간 조회
-        var dataManager = GameManager.Instance.LoadGameProgressDataManager();
         float currentHP = dataManager.GetCurrentPlayerHP();
         float maxHP = dataManager.LoadToDynamicCharacterData().Character_Health;
 

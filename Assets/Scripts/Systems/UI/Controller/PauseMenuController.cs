@@ -71,6 +71,8 @@ public class PauseMenuController : MonoBehaviour
         {
             Time.timeScale = 1f;
         }
+        
+        GameManager.Instance.ThisGameIsOver(); // GameObject 파괴 및 null 처리
 
         SceneLoader.Instance.LoadScene(sceneName);
     }
