@@ -767,6 +767,8 @@ public class ShopManager : MonoBehaviour
                     case 0: // 1성
                     case 1: // 2성
                     case 2: // 3성
+                    case 3: // 4성
+                    case 4: // 5성
                         return (int)weaponData.Weapon_Base_Price;
                         
                     default:
@@ -784,8 +786,6 @@ public class ShopManager : MonoBehaviour
                     case 0: // 1성
                     case 1: // 2성
                     case 2: // 3성
-                    case 3: // 4성
-                    case 4: // 5성
                         return (int)enemyData.Enemy_Price;
 
                     default:
