@@ -21,7 +21,7 @@ public class SynergySlotCell : MonoBehaviour
         countText.color = isMaxed ? Color.green : Color.white;
 
         // ✅ 배경 강조도 원하면 아래 활성화
-        if (backgroundImage != null) 
+        if (backgroundImage != null)
             backgroundImage.color = isMaxed ? new Color(0.8f, 1f, 0.8f, 1f) : Color.white;
     }
 }
