@@ -6,7 +6,6 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
-using System.Collections;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -164,6 +163,7 @@ public class ShopPanelController : MonoBehaviour
         canvasGroup.blocksRaycasts = false;
         gameObject.SetActive(false); // 확실히 꺼두기
     }
+    
 
     public int GetItemCellLength()
     {
@@ -209,6 +209,18 @@ public class ShopPanelController : MonoBehaviour
         itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
 
         scrollContentLayoutManager.StageSelectPopSet(itemInventoryMaxCellCount, inventory_Item_ImageArray);
+        
+        // 시너지 UI 갱신
+        var progressData = GameManager.Instance.LoadGameProgressDataManager();
+        var synergyManager = GameManager.Instance.LoadGamesynergyManager();
+
+        synergyManager.UpdateSynergies(progressData);
+
+        var synergyCounts = synergyManager.GetSynergyCounts();
+        var allSynergies = synergyManager.GetAllSynergiesForUI();
+
+        UIManager.Instance.GetComponentFromPanel<SynergySlotUIController>(UIPanelType.ShopPanel)
+            ?.UpdateSynergyUI(allSynergies, synergyCounts);
     }
 
    
@@ -285,9 +297,10 @@ public class ShopPanelController : MonoBehaviour
                 {
                     var enemy = enemies[i];
 
+                    //Debug.Log($"체크 인덱스 (UI표기): {enemy.index}");
                     var enemyData = shopManager.GetShowEnemyData(enemy.index);
 
-                    Debug.Log($"로드된 적 ID: {enemyData.ID}");
+                    //Debug.Log($"로드된 적 ID: {enemyData.ID}");
 
                     shop_EnemyNameTextArray[i].text = enemyData.Enemy_Name;
                     shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
@@ -711,6 +724,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         }
 
         SetAutoHideActive(true); // 자동 닫기 재활성화
+        SetDetailPopStayClick(false); // 상세 팝업 유지 비활성화
     }
 
     // 셀 클릭
@@ -909,23 +923,23 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     {
         if (index < shopManager.selectedShowEnemysList.Count)
         {
-            // 코인 체크 & 인벤 빈칸 체크
             if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
                 shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
             {
+                // 실제 구매
                 shopManager.ShopBuyButton_Enemy(shopManager.selectedShowEnemysList[index], index);
+                
+                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
 
-                // 정보 리로드
+                // 인벤토리 및 상품 UI 갱신
                 ShopItemListShowInit();
                 ShopDynamicDataShowInit();
             }
-
             else
             {
                 Debug.Log("구매 조건 불만족");
             }
         }
-       
     }
 
 

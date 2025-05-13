@@ -42,7 +42,7 @@ public class EndPanelController : MonoBehaviour
 
     private void OnRestartClicked()
     {
-        SceneLoader.Instance.LoadScene("Game Scene");
+        SceneLoader.Instance.LoadScene("Char Select Scene");
     }
 
     private void OnExitClicked()

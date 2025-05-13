@@ -11,9 +11,11 @@ public class PlayerTrigger : MonoBehaviour
     public float invincibilityTime = 1.0f; // 무적 지속 시간
     private bool isInvincible = false;
     CharacterData characterData;
-    private void Awake()
+    float currentPlayerHP;
+    private void Start()
     {
         characterData = GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData();
+        currentPlayerHP = GameManager.Instance.LoadGameProgressDataManager().GetCurrentPlayerHP();
         _playerState = GetComponent<PlayerState>();
     }
     
@@ -39,11 +41,13 @@ public class PlayerTrigger : MonoBehaviour
     {
         if (isInvincible) return; // 무적 중이면 데미지 무시
         
-        characterData.Character_Health -=(int)collision.GetComponent<Enemy>().attackPower;
-        
+        Debug.Log($"{currentPlayerHP}가");
+        currentPlayerHP -=(int)collision.GetComponent<Enemy>().attackPower;
+        Debug.Log($"{currentPlayerHP}로 바뀜");
+
         StartCoroutine(InvincibilityCoroutine());
 
-        if (characterData.Character_Health > 0)
+        if (currentPlayerHP > 0)
         {
             Debug.Log("_playerState.hit 동작");
             _playerState.hit();

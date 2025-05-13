@@ -20,7 +20,7 @@ MonoBehaviour:
     Character_HP_Regeneration: 0
     Character_Move_Speed: 5
     Character_Attack_Speed: 1
-    Character_Attack_Power: 10
+    Character_Attack_Power: 1
     Character_Range: 10
     Character_Default_Weapon_ID: 1002
     UnlockCondition: 
