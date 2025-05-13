@@ -9,7 +9,7 @@ using UnityEngine;
 public class GameProgressData
 {
     public int coin = 0; // 플레이 중인 게임 재화
-    public int shopLevel = 10; // 플레이 중인 게임 상점 레벨
+    public int shopLevel = 1; // 플레이 중인 게임 상점 레벨
     public int stageDifficultyLevel = 0; // 플레이 중인 게임 승천 레벨
     public int lastPlayedStage = 20; // 가장 최근 스테이지 저장 (스테이지 마다 변동)
     public float currentPlayerHP = 0;
@@ -589,7 +589,19 @@ public class GameProgressDataManager
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
-    public void SetCurrentPlayerHP(float amount) // 코인 감소 (스테이지 상점 재화)
+    public void AddCurrentPlayerHP(int amount) // 플레이어 현재 체력 증가
+    {
+        data.currentPlayerHP += amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
+    public void RemoveCurrentPlayerHP(int amount) // 플레이어 현재 체력 감소
+    {
+        data.currentPlayerHP -= amount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
+    public void SetCurrentPlayerHP(float amount) // 플레이어 현재 체력 수정
     {
         data.currentPlayerHP = amount;
         JsonDataHandler.Save(data, "gameProgressData");
