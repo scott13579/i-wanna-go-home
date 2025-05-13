@@ -15,6 +15,7 @@
     WeaponPanel,
     GamePanel,
     ShopPanel,
+    PopupPanel,
     
     // Select UI
     SelectPanel,
