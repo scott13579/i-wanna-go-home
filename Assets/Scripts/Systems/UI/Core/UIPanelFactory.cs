@@ -6,6 +6,9 @@ public static class UIPanelFactory
     public static GameObject Create(UIElementInfo elementInfo, Transform root)
     {
         // 🔹 1. 프리팹 로드
+        // TODO: 크래시 디버깅용 제거할 것
+        Debug.Log($"[UIPanelFactory] Attempting to load prefab at path: {elementInfo.prefabPath}");
+        // TODO: 크래시 디버깅용 제거할 것
         var prefab = Resources.Load<GameObject>(elementInfo.prefabPath);
         if (prefab == null)
         {
@@ -27,6 +30,24 @@ public static class UIPanelFactory
         }
 
         // 🔹 3. 프리팹 인스턴스화
+        // TODO Instantiate 직전 추가 로그 / 크래시 디버깅용 제거할 것
+        if (prefab != null)
+        {
+            Debug.Log($"[UIPanelFactory] Prefab loaded successfully. Name: {prefab.name}, IsValid: {(prefab != null).ToString()}");
+            // 더 심화적인 확인 (Optional, 하지만 SIGSEGV의 경우 유용할 수 있음)
+            GameObject go = prefab.gameObject; // prefab은 GameObject 타입이므로 자기 자신
+            Debug.Log($"[UIPanelFactory] Prefab GameObject reference: {go?.ToString() ?? "Null Reference Exception likely after this"}");
+            if (go != null) Debug.Log($"[UIPanelFactory] Prefab Instance ID: {go.GetInstanceID()}");
+        }
+        else
+        {
+            // 이 else문 안으로는 오면 안 됩니다. 이미 위에서 null 체크를 했기 때문입니다.
+            // 만약 왔다면 매우 이상한 상황입니다.
+            Debug.LogError("[UIPanelFactory] Prefab unexpectedly null right before Instantiate!");
+        }
+
+        // TODO 크래시 디버깅용 제거할 것 끝
+        
         var instance = Object.Instantiate(prefab, parentTransform);
 
         // 🔹 4. 위치 설정 적용

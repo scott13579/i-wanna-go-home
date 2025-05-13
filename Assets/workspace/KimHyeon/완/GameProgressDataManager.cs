@@ -9,7 +9,7 @@ using UnityEngine;
 public class GameProgressData
 {
     public int coin = 0; // 플레이 중인 게임 재화
-    public int shopLevel = 1; // 플레이 중인 게임 상점 레벨
+    public int shopLevel = 20; // 플레이 중인 게임 상점 레벨
     public int stageDifficultyLevel = 0; // 플레이 중인 게임 승천 레벨
     public int lastPlayedStage = 20; // 가장 최근 스테이지 저장 (스테이지 마다 변동)
     public float currentPlayerHP = 0;
@@ -547,6 +547,7 @@ public class GameProgressDataManager
     {
         data.coin += amount;
         JsonDataHandler.Save(data, "gameProgressData");
+        TryUpdateCoinUI();
     }
 
     public void RemoveCoin(int amount) // 코인 감소 (스테이지 상점 재화)
@@ -554,6 +555,20 @@ public class GameProgressDataManager
         data.coin -= amount;
         Debug.Log($"남은 코인: {data.coin}");
         JsonDataHandler.Save(data, "gameProgressData");
+        TryUpdateCoinUI();
+    }
+    
+    private void TryUpdateCoinUI()
+    {
+        if (UIManager.Instance != null && UIManager.Instance.CoinUI != null)
+        {
+            Debug.Log("Coin UI Controller 연결");
+            UIManager.Instance.CoinUI.UpdateCoin();
+        }
+        else
+        {
+            Debug.Log("Coin UI Controller 연결 실패");
+        }
     }
 
     public void LastPlayedStageRecord(int stage) // 마지막으로 플레이한 스테이지 기록 (이어하기용)

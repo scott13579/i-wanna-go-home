@@ -416,7 +416,6 @@ public class ShopPanelController : MonoBehaviour
         shopManager.RerollGoods(sourceType);
 
         ShopAllReload(); // 리로드
-        
     }
 
     #endregion
@@ -577,7 +576,8 @@ public class ShopPanelController : MonoBehaviour
             // 무기 인벤 SO에서 인덱스에 맞는 무기 접근
             WeaponData weaponData = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[selectedIndex];
 
-            shopManager.InventoryWeaponSell(weaponData, selectedIndex);           
+            shopManager.InventoryWeaponSell(weaponData, selectedIndex);
+            UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
         }
 
         else
@@ -588,7 +588,8 @@ public class ShopPanelController : MonoBehaviour
                 // 적 인벤 SO에서 인덱스에 맞는 적 접근
                 EnemyData enemyData = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[selectedIndex];
 
-                shopManager.InventoryEnemySell(enemyData, selectedIndex);                
+                shopManager.InventoryEnemySell(enemyData, selectedIndex);    
+                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
             }
 
             else // 배치
@@ -596,7 +597,8 @@ public class ShopPanelController : MonoBehaviour
                 // 적 배치 SO에서 인덱스에 맞는 적 접근
                 EnemyData enemyData = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[selectedIndex];
 
-                shopManager.PlacedEnemySell(enemyData, selectedIndex);                
+                shopManager.PlacedEnemySell(enemyData, selectedIndex);    
+                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
             }
         }
 
@@ -982,7 +984,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
             {
                 shopManager.ShopBuyButton_Item(index);
-
+                UIManager.Instance.GetComponentFromPanel<CoinUIController>(UIPanelType.ShopPanel)?.UpdateCoin();
                 // 정보 리로드
                 ShopAllReload();
             }
