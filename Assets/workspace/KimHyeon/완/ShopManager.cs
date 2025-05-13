@@ -5,6 +5,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.InputManagerEntry;
 
 public class ShopManager : MonoBehaviour
 {
@@ -317,9 +318,6 @@ public class ShopManager : MonoBehaviour
 
     void LoadBaseShopLists_Bottom() // 구매 가능 목록 리스트 로드
     {
-        enemyDatas_Limit.Clear(); // 초기화
-
-
         // 현재 상점 레벨에 맞는 레어도 찾기
         List<int> allowedRarities_ShopLevel = new List<int>();
         foreach (var rule in shopLevelRarityRules)
@@ -337,57 +335,77 @@ public class ShopManager : MonoBehaviour
         }
 
 
-        enemyDatas = DataManager.Instance.SoContainer.enemyData.enemyList
-             .Where(enemy => allowedRarities_ShopLevel.Contains(enemy.Enemy_Rarity))
-             .ToList();
 
+
+        // 1. 초기 적 데이터 구성: 백의 자리가 0인 적만 추가
+        enemyDatas = DataManager.Instance.SoContainer.enemyData.enemyList
+            .Where(enemy => allowedRarities_ShopLevel.Contains(enemy.Enemy_Rarity))
+            .ToList();
+
+        enemyDatas_Limit.Clear();
         foreach (var enemy in enemyDatas)
         {
             int rarity = enemy.Enemy_Rarity;
+            int hundredsDigit = (enemy.ID / 100) % 10;
+
+            if (hundredsDigit != 0) continue; // 백의 자리가 0만 추가
 
             if (enemyBuyAbleMaxCount.TryGetValue(rarity, out int maxCount))
             {
-                for (int i = 0; i < maxCount; i++)
+                if (enemy.Enemy_StarLevel == 1)
                 {
-                    enemyDatas_Limit.Add(enemy);
+                    for (int i = 0; i < maxCount; i++)
+                    {
+                        enemyDatas_Limit.Add(enemy);
+                    }
                 }
             }
         }
 
-        // 보유 중 + 배치된 적 ID 목록 만들기 (각 ID별로 제거할 개수 세기)
+        // 2. 보유 및 배치된 적 수집
         var ownedEnemies = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList;
         var placedEnemies = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList;
+        var allOwned = ownedEnemies.Concat(placedEnemies).Where(e => e.ID != 0).ToList();
 
-        Dictionary<int, int> removeCountDict = new();
+        // 3. 보유 개체를 종류별로 정리
+        var groupedByKind = allOwned.GroupBy(e => GetKindID(e.ID));
 
-        void AddToRemoveDict(List<EnemyData> list)
+        Debug.Log($"<color=cyan>{enemyDatas_Limit.Count}</color>");
+
+        // 4. 제거 로직
+        foreach (var group in groupedByKind)
         {
-            foreach (var enemy in list)
+            int kindID = group.Key;
+
+            // 해당 종류의 최고 성급 ID 구하기
+            int sampleID = group.First().ID;
+            int highStarID = GetHighestStarID(SourceType.Enemy, sampleID);
+            Debug.Log($"{kindID}의 최고 성급 ID: <color=yellow>{highStarID}</color>");
+            // 최고 성급 보유 중이면 전체 제거
+            if (highStarID != 0 && CheckID_StarLevelUpNeedCount(SourceType.Enemy, highStarID, 1))
             {
-                // ID가 0이 아니면 추가
-                if (enemy.ID != 0)
-                {
-                    if (removeCountDict.ContainsKey(enemy.ID))
-                        removeCountDict[enemy.ID]++;
-                    else
-                        removeCountDict[enemy.ID] = 1;
-                }
+                enemyDatas_Limit.RemoveAll(e => GetKindID(e.ID) == kindID);
             }
-        }
-
-        AddToRemoveDict(ownedEnemies);
-        AddToRemoveDict(placedEnemies);
-
-        // 뒤에서부터 순회하며 ID별로 필요한 만큼만 제거
-        for (int i = enemyDatas_Limit.Count - 1; i >= 0; i--)
-        {
-            int id = enemyDatas_Limit[i].ID;
-
-            // ID가 0이 아닌 경우에만 처리
-            if (id != 0 && removeCountDict.TryGetValue(id, out int count) && count > 0)
+            else
             {
-                enemyDatas_Limit[i] = new EnemyData();
-                removeCountDict[id]--;
+                // 최고 성급 미보유 → 가중치 기반 수량 제거
+                int totalWeight = 0;
+                foreach (var enemy in group)
+                {
+                    int hundreds = (enemy.ID / 100) % 10;
+                    int weight = (int)Mathf.Pow(3, hundreds); // 3의 n승
+                    totalWeight += weight;
+                }
+
+                // 해당 종류를 백의 자리가 0인 것들로부터만 제거
+                for (int i = enemyDatas_Limit.Count - 1; i >= 0 && totalWeight > 0; i--)
+                {
+                    if (GetKindID(enemyDatas_Limit[i].ID) == kindID)
+                    {
+                        enemyDatas_Limit.RemoveAt(i);
+                        totalWeight--;
+                    }
+                }
             }
         }
     }
@@ -629,11 +647,11 @@ public class ShopManager : MonoBehaviour
 
             Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
-           // int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
+            int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
 
-           // Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
+            Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
 
-            EnemyBuy(enemyData, index);
+            EnemyBuy(DataManager.Instance.SoContainer.enemyData.FindEnemy(highestStarID), index);
         }
 
         else
@@ -767,6 +785,8 @@ public class ShopManager : MonoBehaviour
                     case 0: // 1성
                     case 1: // 2성
                     case 2: // 3성
+                    case 3: // 4성
+                    case 4: // 5성
                         return (int)weaponData.Weapon_Base_Price;
                         
                     default:
@@ -784,8 +804,6 @@ public class ShopManager : MonoBehaviour
                     case 0: // 1성
                     case 1: // 2성
                     case 2: // 3성
-                    case 3: // 4성
-                    case 4: // 5성
                         return (int)enemyData.Enemy_Price;
 
                     default:
@@ -949,7 +967,6 @@ public class ShopManager : MonoBehaviour
                 break;
         }
 
-        Debug.Log($"현재 {id} 보유 개수: {count}");
         return count >= haveCount;
     }
 
@@ -990,6 +1007,28 @@ public class ShopManager : MonoBehaviour
                 }               
 
                 break;
+        }
+    }
+
+
+
+    int GetHighestStarID(SourceType sourceType, int kindID)
+    {
+        if (sourceType == SourceType.Enemy)
+        {
+            return DataManager.Instance.SoContainer.enemyData.enemyList
+                .Where(e => GetKindID(e.ID) == kindID)
+                .OrderByDescending(e => GetStarGradeFromID(e.ID))
+                .Select(e => e.ID)
+                .FirstOrDefault();
+        }
+        else // SourceType.Weapon
+        {
+            return DataManager.Instance.SoContainer.weaponData.weaponList
+                .Where(w => GetKindID(w.ID) == kindID)
+                .OrderByDescending(w => GetStarGradeFromID(w.ID))
+                .Select(w => w.ID)
+                .FirstOrDefault();
         }
     }
 
