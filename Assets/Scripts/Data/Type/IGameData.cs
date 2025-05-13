@@ -279,7 +279,7 @@ public enum AchievementRewardType
 {
     None,
     Gold,
-    Gem,
+    Point,
     Item,
     UnlockCharacter
 }
