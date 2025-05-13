@@ -165,7 +165,7 @@ public class DropZone : MonoBehaviour, IDropHandler
 
 
 
-            shopPanelController.ShopDynamicDataShowInit(); // UI 재로드
+            shopPanelController.ShopAllReload(); // UI 재로드
             
             // 시너지 데이터 갱신 및 UI 업데이트
             var synergyManager = GameManager.Instance.LoadGamesynergyManager();
