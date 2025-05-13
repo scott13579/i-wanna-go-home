@@ -62,7 +62,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         currentState = GameState.Playing; // 게임 시작됨
 
-        TestCoinPlus(); //TODO 테스트 코드 제거
+        //TestCoinPlus(); //TODO 테스트 코드 제거
     }
     #endregion
 

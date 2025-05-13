@@ -27,6 +27,7 @@ public class
 
     private void CacheFakeFloorParent()
     {
+        fakeFloorParent = gameObject.transform.parent;
         if (fakeFloorParent == null)
         {
             Debug.LogError("FakeFloor 자식 오브젝트를 찾을 수 없습니다. FakeFloorSpawner 오브젝트 하위에 'FakeFloor'라는 GameObject를 추가해주세요.");
