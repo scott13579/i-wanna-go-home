@@ -1260,6 +1260,7 @@ MonoBehaviour:
   - {fileID: 8855211063854696277}
   - {fileID: 374717900746618040}
   shop_Item_RerollButton: {fileID: 5355893807695057182}
+  shop_Item_LockButton: {fileID: 5267951677309418457}
   shop_LevelText: {fileID: 8482806201095585377}
   shop_LevelExperienceText: {fileID: 6695222066468767036}
   shop_LevelPriceText: {fileID: 1854112062708302162}
@@ -1306,6 +1307,7 @@ MonoBehaviour:
   - {fileID: 7957461066272682814}
   - {fileID: 2314849401484976544}
   shop_Enemy_RerollButton: {fileID: 1613165648894674185}
+  shop_Enemy_LockButton: {fileID: 8167838956336582844}
   shop_EnemyRerollPriceText: {fileID: 446104701617587291}
   shop_Enemy_ImageArray:
   - {fileID: 7180490926188744873}
