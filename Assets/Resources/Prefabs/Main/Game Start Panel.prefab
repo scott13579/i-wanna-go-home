@@ -492,6 +492,7 @@ GameObject:
   - component: {fileID: 8080054816428780107}
   - component: {fileID: 7407294233326182866}
   - component: {fileID: 8362760199639034720}
+  - component: {fileID: 2873448733271294986}
   m_Layer: 5
   m_Name: '[Button] Back'
   m_TagString: Untagged
@@ -601,6 +602,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2873448733271294986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3362598464357832764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &3465152789118789477
 GameObject:
   m_ObjectHideFlags: 0
@@ -1681,6 +1695,7 @@ GameObject:
   - component: {fileID: 6549853035600323633}
   - component: {fileID: 8779197788269130778}
   - component: {fileID: 4231446026281086967}
+  - component: {fileID: 5949485184515104225}
   m_Layer: 5
   m_Name: '[Button] Continuing'
   m_TagString: Untagged
@@ -1790,6 +1805,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5949485184515104225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8356253063386887530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8567254144783871081
 GameObject:
   m_ObjectHideFlags: 0
@@ -1802,6 +1830,7 @@ GameObject:
   - component: {fileID: 3127217092065987777}
   - component: {fileID: 5312845076374416500}
   - component: {fileID: 6367054615271027774}
+  - component: {fileID: 5846709115072952737}
   m_Layer: 5
   m_Name: '[Button] Start'
   m_TagString: Untagged
@@ -1911,3 +1940,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5846709115072952737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8567254144783871081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
