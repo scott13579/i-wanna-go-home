@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DamageNumbersPro;
 using UnityEngine;
 
 public class EnemyTrigger : MonoBehaviour
@@ -18,7 +19,9 @@ public class EnemyTrigger : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Weapon"))
         {
-            _enemy.Hp -= (int)collision.GetComponentInParent<Weapon>().attackDamage;
+            var damage = (int)collision.GetComponentInParent<Weapon>().attackDamage;
+            _enemy.Hp -= damage;
+            DamageNumberHelper.ShowNumberInt(FontType.DamageEnemy, transform.position, damage);
             
             // 몬스터 피격 VFX
             ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
@@ -38,8 +41,10 @@ public class EnemyTrigger : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Bullet"))
         {
-            _enemy.Hp -= (int)collision.GetComponent<Bullet>().damage;
-
+            var damage = (int)collision.GetComponent<Bullet>().damage;
+            _enemy.Hp -= damage;
+            DamageNumberHelper.ShowNumberInt(FontType.DamageEnemy, transform.position, damage);
+            
             // 몬스터 피격 VFX
             ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
             // ParticleManager.Instance.Play(ParticleType.CriticalHit, transform.position, Quaternion.identity);

@@ -128,7 +128,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     public void ThisGameIsOver()
     {
-        // TODO 게임 타이틀로 종료 시 추가로 리셋해야될거 있으면 여기 작성
         Debug.Log("게임 매니저 초기화");
         Destroy(gameObject); // 본인 파괴(GameManager)
     }
@@ -160,7 +159,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     void OnStageStart() // 스테이지가 시작됨
     {
-        // TODO 게임 씬으로 이동(로딩 필요시 호출 시점 변경)
         currentStageManager.StartStage(gameProgressDataManager); // 스테이지 시작, 스테이지 매니저에서 스테이지 관리 시작
         
         synergyManager.UpdateSynergies(gameProgressDataManager);
@@ -193,10 +191,11 @@ public class GameManager : PersistentMonoSingleton<GameManager>
    
 
     #region 상점 시작과 종료
-    public void OpenShop()
+    public async void OpenShop()
     {
         currentState = GameState.Shop;
-        
+
+        await gameProgressDataManager.AllSOSave();
 
         // 상점 매니저 생성
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
@@ -206,7 +205,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         shopManager.ShopOpen(); // 상점 열기
     }
 
-    public void CloseShop()
+    public async void CloseShop()
     {
         currentState = GameState.Playing;
 
@@ -214,6 +213,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         DestroyMonoManager(ref shopManager);
 
+        await gameProgressDataManager.AllSOSave();
 
         // 스테이지 전환
         OnNextStageManagerCreate();
@@ -286,28 +286,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
     #region 테스트 코드
 
-    public void TestSetEnemyData() // TODO 적 기물 배치 시 이런식으로 사용
-    {
-        
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4001));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4002));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4003));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4004));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4005));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4006));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4007));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4008));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4009));
-       gameProgressDataManager.EnemyCreate_In_BattlePlaced(DataManager.Instance.SoContainer.enemyData.FindEnemy(4010));
-       
-    }
     
-    
-
-    void TestCoinPlus() // TODO 테스트 코드 코인증가
-    {
-        gameProgressDataManager.AddCoin(500);
-    }
 
     #endregion
     

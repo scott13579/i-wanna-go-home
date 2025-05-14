@@ -9,7 +9,7 @@ using UnityEngine;
 public class GameProgressData
 {
     public int coin = 500; // 플레이 중인 게임 재화
-    public int shopLevel = 20; // 플레이 중인 게임 상점 레벨
+    public int shopLevel = 1; // 플레이 중인 게임 상점 레벨
     public int stageDifficultyLevel = 0; // 플레이 중인 게임 승천 레벨
     public int lastPlayedStage = 20; // 가장 최근 스테이지 저장 (스테이지 마다 변동)
     public float currentPlayerHP = 0;
@@ -87,26 +87,22 @@ public class GameProgressDataManager
 
         Debug.Log("다이나믹 데이터 로드 중..");
         await DataManager.Instance.LoadAllRuntimeDataFromCSVAsync();
-        Debug.Log("다이나믹 데이터 로드 완료");
+        Debug.Log("<color=cyan>다이나믹 데이터 로드 완료</color>");
     }
 
     // 모든 동적 SO 데이터 저장 (변동시) ex) 아이템 구매 등
     public async Task AllSOSave()
     {
-        // TODO 다이나믹 SO 변동 시 호출시키기
-        
         // 게임중에 동적 SO 내용이 변경된다면 다이나믹 CSV로 내보내기
 
         Debug.Log("다이나믹 데이터 저장 중..");
         await DataManager.Instance.SaveAllRuntimeDataToCSVAsync();
-        Debug.Log("다이나믹 데이터 저장 완료");
+        Debug.Log("<color=cyan>다이나믹 데이터 저장 완료</color>");
     }
 
     // 처음 부터 시작 시 모든 다이나믹 데이터 초기화
     public async Task ResetAllDynamicData()
     {
-        // TODO 새로운 게임일때, 재시작할때 호출 필요
-
         await DataManager.Instance.ResetAllRuntimeDataAsync();
 
         dynamicCharacterDataSO.characterList.Clear();
@@ -518,13 +514,7 @@ public class GameProgressDataManager
 
     public bool InventoryFullCheck_Weapon()
     {
-        int filledCount = 0;
-        foreach (var weapon in inventoryWeaponDataSO.weaponList)
-        {
-            if (weapon.ID != 0)
-                filledCount++;
-        }
-        return filledCount >= weaponFullValue;
+        return GetWeaponInventoryCount() >= weaponFullValue;
     }
 
     public bool InventoryFullCheck_Enemy()
@@ -538,6 +528,16 @@ public class GameProgressDataManager
         return filledCount >= enemyFullValue;
     }
 
+    public int GetWeaponInventoryCount()
+    {
+        int filledCount = 0;
+        foreach (var weapon in inventoryWeaponDataSO.weaponList)
+        {
+            if (weapon.ID != 0)
+                filledCount++;
+        }
+        return filledCount;
+    }
 
 
     #endregion

@@ -263,6 +263,25 @@ public class ShopItemLoader
         Debug.Log(log);
     }
 
+
+
+    public static List<int> GetAvailableRaritiesFromChanceTable(int shopLevel)
+    {
+        List<int> result = new List<int>();
+        int clampedLevel = Mathf.Clamp(shopLevel, 1, 10);
+        int levelIndex = clampedLevel - 1;
+
+        for (int rarity = 1; rarity <= 5; rarity++)
+        {
+            float chance = ShopItemLoader.rarityChances[levelIndex, rarity - 1];
+            if (chance > 0f)
+            {
+                result.Add(rarity);
+            }
+        }
+
+        return result;
+    }
     #endregion
 
     // 희귀도별 최대 확률 제한

@@ -42,6 +42,16 @@ public class DropZone : MonoBehaviour, IDropHandler
                 $"SO 인덱스: <color=lime>{dropSOIndex}</color>");
 
 
+            // 잠긴칸 확인
+            if (!shopPanelController.UnlockCellCheck(dropType, dropIndex))
+                return;
+
+
+
+
+
+
+
             // 타입 비교 (Enemy와 PlacedEnemy 간 교환 허용)
             bool isSameType = dragContainer.type == dropType ||
                              (IsEnemyType(dragContainer.type) && IsEnemyType(dropType));
@@ -191,6 +201,9 @@ public class DropZone : MonoBehaviour, IDropHandler
                 Debug.Log("[DropZone] 🟢 UpdateSynergyUI 호출 완료!");
             }
             synergyUI?.UpdateSynergyUI(allSynergies, synergyCounts);
+            
+            // 드래그 성공 사운드 재생
+            AudioManager.Instance.PlaySFX(AudioClipType.ItemEquip);
         }
 
     }

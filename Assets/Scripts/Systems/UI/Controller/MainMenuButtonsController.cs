@@ -94,8 +94,8 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
 
-    // 카메라이동 후 이벤트 호출
     private void OnGameStartClickedWithCamera() {
+        HideMainMenuPanelToLeft();
         EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
@@ -106,6 +106,7 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnOptionsClickedWithCamera() {
+        HideMainMenuPanelToLeft();
         EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
@@ -115,11 +116,10 @@ public class MainMenuButtonsController : MonoBehaviour {
         CameraManager.Instance.SetStrategy(strategy, new List<Transform>());
     }
 
-
     private void OnMyClickedWithCamera() {
+        HideMainMenuPanelToLeft();
         EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
-        
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();
         strategy.SetPath(MainSceneCameraController.Instance.MyPath);
         strategy.OnPathFinished = OnMyClicked;
@@ -128,6 +128,7 @@ public class MainMenuButtonsController : MonoBehaviour {
     }
 
     private void OnMainShopClickedWithCamera() {
+        HideMainMenuPanelToLeft();
         EffectManager.Instance.StopEffect("Main Camera.HeadLookAround");
 
         var strategy = ScriptableObject.CreateInstance<CinematicCameraStrategy>();

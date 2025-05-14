@@ -6,6 +6,7 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
+using static UnityEditor.Progress;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -35,6 +36,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text shop_LevelPriceText;
     [SerializeField] TMP_Text shop_ItemRerollPriceText;
     [Header("정적 데이터-상단 패널 판매 품목 UI")]
+    [SerializeField] Image[] shop_Item_RarityImageArray;
     [SerializeField] Image[] shop_Item_ImageArray;
     [SerializeField] TMP_Text[] shop_ItemNameTextArray;
     [SerializeField] TMP_Text[] shop_ItemRarityTextArray;
@@ -49,6 +51,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Button shop_Enemy_LockButton;    
     [SerializeField] TMP_Text shop_EnemyRerollPriceText;
     [Header("정적 데이터-하단 패널 판매 품목 UI")]
+    [SerializeField] Image[] shop_Enemy_RarityImageArray;
     [SerializeField] Image[] shop_Enemy_ImageArray;
     [SerializeField] TMP_Text[] shop_EnemyNameTextArray;
     [SerializeField] TMP_Text[] shop_EnemyTypeTextArray;
@@ -61,7 +64,9 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TextMeshProUGUI[] inventory_Item_AmountTextArray;
     [SerializeField] Image[] inventory_Weapon_ImageArray;
     [SerializeField] Image[] inventory_Enemy_ImageArray;
+    [SerializeField] Image[] inventory_Enemy_StarLevelImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
+    [SerializeField] Image[] placed_Enemy_StarLevelImageArray;
     [SerializeField] Image[] default_Enemy_ImageArray;
 
     // 아이템 스크롤 뷰 매니저
@@ -342,13 +347,17 @@ public class ShopPanelController : MonoBehaviour
                             //Debug.Log($"로드된 아이템 ID: {itemData.ID}");
 
                             shop_ItemNameTextArray[i].text = itemData.Item_Name;
-                            shop_ItemRarityTextArray[i].text = itemData.Item_Rarity.ToString();
+                            shop_ItemRarityTextArray[i].text = itemData.Item_Stat;
                             shop_ItemPriceTextArray[i].text = itemData.Item_Base_Price.ToString();
                             shop_ItemAttackTextArray[i].text = null;
                             shop_ItemAttackSpeedTextArray[i].text = null;
                             shop_ItemRangeTextArray[i].text = null;
 
                             shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Item, itemData.ID);
+
+                            (Sprite sprite, Color32 Color) gradeEffect_Item = shopManager.LoadRaritySpriteAndColor(itemData.Item_Rarity);
+                            shop_Item_RarityImageArray[i].sprite = gradeEffect_Item.sprite;
+                            shop_ItemNameTextArray[i].color = gradeEffect_Item.Color;
                             break;
 
                         case ShopManager.SourceType.Weapon:
@@ -356,13 +365,17 @@ public class ShopPanelController : MonoBehaviour
                             //Debug.Log($"로드된 무기 ID: {weaponData.ID}");
 
                             shop_ItemNameTextArray[i].text = weaponData.Weapon_Name;
-                            shop_ItemRarityTextArray[i].text = weaponData.Weapon_Rarity.ToString();
+                            shop_ItemRarityTextArray[i].text = null;
                             shop_ItemPriceTextArray[i].text = weaponData.Weapon_Base_Price.ToString();
                             shop_ItemAttackTextArray[i].text = weaponData.Weapon_Attack_Multiplier.ToString();
                             shop_ItemAttackSpeedTextArray[i].text = weaponData.Weapon_Attack_Speed_Multiplier.ToString();
                             shop_ItemRangeTextArray[i].text = weaponData.Weapon_Range_Multiplier.ToString();
 
                             shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Weapon, weaponData.ID);
+
+                            (Sprite sprite, Color32 Color) gradeEffect_Weapon = shopManager.LoadRaritySpriteAndColor(weaponData.Weapon_Rarity);
+                            shop_Item_RarityImageArray[i].sprite = gradeEffect_Weapon.sprite;
+                            shop_ItemNameTextArray[i].color = gradeEffect_Weapon.Color;
                             break;
 
                         default:
@@ -411,6 +424,10 @@ public class ShopPanelController : MonoBehaviour
                     shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
 
                     shopManager.ImageShow(shop_Enemy_ImageArray[i]);
+
+                    (Sprite sprite, Color32 Color) gradeEffect_Enemy = shopManager.LoadRaritySpriteAndColor(enemyData.Enemy_Rarity);
+                    shop_Enemy_RarityImageArray[i].sprite = gradeEffect_Enemy.sprite;
+                    shop_EnemyNameTextArray[i].color = gradeEffect_Enemy.Color;
                 }
 
                 else
@@ -512,6 +529,30 @@ public class ShopPanelController : MonoBehaviour
                                : (ShopManager.SourceType.Enemy, enemy.ID))
                            .ToList()
         ); // 디폴트 적 배치 로드
+
+
+
+        // 적 성급 배경
+        for (int i = 0; i < inventory_Enemy_StarLevelImageArray.Length; i++)
+        {
+            if (currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count > i)
+            {
+                int id = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[i].ID;
+
+                inventory_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(id);
+            }
+        }
+
+        // 배치존 성급 배경
+        for (int i = 0; i < placed_Enemy_StarLevelImageArray.Length; i++)
+        {
+            if (currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count > i)
+            {
+                int id = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[i].ID;
+
+                placed_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(id);
+            }
+        }
     }
 
     // 스크롤로 인한 로드
@@ -575,9 +616,9 @@ public class ShopPanelController : MonoBehaviour
             if (i < dataList.Count)
             {
                 var (sourceType, id) = dataList[i];
-                
+
                 imageArray[i].sprite = shopManager.LoadSprite(sourceType, id);
-            
+
                 shopManager.ImageShow(imageArray[i]);
                 if (texts != null && texts[i] != null)
                 {
@@ -697,7 +738,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         if (data == null)
             return;
 
-        switch (sourceType) // TODO UI 표기 데이터 설정 필요
+        switch (sourceType)
         {
             case SourceType.Item:
                 if (data is ItemData item && item.ID != 0)
@@ -709,8 +750,8 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                     item_NameText.text = item.Item_Name;
                     item_SpecialText.text = item.Item_Info;
 
-                    item_Stat_Text1.text = $"{item.Item_Rarity}성";
-                    item_Stat_Text2.text = item.Item_Stat;
+                    item_Stat_Text1.text = item.Item_Stat;
+                    item_Stat_Text2.text = null;
                     item_Stat_Text3.text = null;
                     item_Stat_Text4.text = null;
 
@@ -730,15 +771,15 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                     weapon_NameText.text = weapon.Weapon_Name;
                     weapon_SpecialText.text = weapon.Weapon_Info;
 
-                    weapon_Stat_Text1.text = $"{weapon.Weapon_Rarity}성";
-                    weapon_Stat_Text2.text = weapon.Weapon_Attack_Multiplier.ToString();
-                    weapon_Stat_Text3.text = weapon.Weapon_Attack_Speed_Multiplier.ToString();
-                    weapon_Stat_Text4.text = weapon.Weapon_Range_Multiplier.ToString();
+                    weapon_Stat_Text1.text = null;
+                    weapon_Stat_Text2.text = $"공격력: {weapon.Weapon_Attack_Multiplier}";
+                    weapon_Stat_Text3.text = $"공격 속도: {weapon.Weapon_Attack_Speed_Multiplier}";
+                    weapon_Stat_Text4.text = $"사정 거리: {weapon.Weapon_Range_Multiplier}";
 
                     weapon_BuyCoin_Text.text = weapon.Weapon_Base_Price.ToString();
                     weapon_SellCoin_Text.text = shopManager.GetSellPrice(SourceType.Weapon, weapon.ID).ToString();
 
-                    weapon_SellButton_Text.text = "Sell";
+                    weapon_SellButton_Text.text = "판매";
                 }
                 break;
 
@@ -767,7 +808,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                     enemy_BuyCoin_Text.text = enemy.Enemy_Price.ToString();
                     enemy_SellCoin_Text.text = shopManager.GetSellPrice(SourceType.Enemy, enemy.ID).ToString();
 
-                    enemy_SellButton_Text.text = "Sell";
+                    enemy_SellButton_Text.text = "판매";
                 }
                 break;
         }
@@ -921,6 +962,45 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     {
         return dragPrefab;
     }
+
+
+    public int GetUnlockWeaponInventoryIndex()
+    {
+        return shopManager.GetUnlockWeaponInventoryIndex();
+    }
+
+    public int GetUnlockPlacedEnemyIndex()
+    {
+        return shopManager.GetUnlockPlacedEnemyIndex();
+    }
+
+
+    public bool UnlockCellCheck(DragSourceType dragSourceType, int index) // 드래그 & 드랍 잠김 체크
+    {
+        switch (dragSourceType)
+        {
+            case DragSourceType.Weapon:
+                if (index > GetUnlockWeaponInventoryIndex())
+                {
+                    Debug.Log($"무기 <color=yellow>{index}</color> 인덱스 잠김");
+                    dragContainer.Reset();
+                    return false;
+                }
+                break;
+
+            case DragSourceType.PlacedEnemy:
+                if (index > GetUnlockPlacedEnemyIndex())
+                {
+                    Debug.Log($"적 <color=yellow>{index}</color> 인덱스 잠김");
+                    dragContainer.Reset();
+                    return false;
+                }
+                break;
+        }
+
+        return true;
+    }
+
 
 
     public void ImageShow(Image image)

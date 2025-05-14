@@ -4053,7 +4053,7 @@ GameObject:
   - component: {fileID: 6182006192979644722}
   - component: {fileID: 7221216891683356841}
   m_Layer: 5
-  m_Name: Char Select Panel
+  m_Name: Char Select Panel 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
