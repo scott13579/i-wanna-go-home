@@ -810,7 +810,11 @@ public class ShopManager : MonoBehaviour
     {
         currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price);
 
-        currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData);
+        if (BuyInventoryEmptyCheck(selectedShowEnemysList[index])) // 일반적인 구매
+            currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData); 
+        else // 구매 승급시 인벤 없을때 즉시 배치
+            currentGameProgressDataManager.EnemyCreate_In_BattlePlaced(enemyData);
+
 
         enemyDatas_Limit[selectedShowEnemysList[index].index] = new EnemyData();
 
