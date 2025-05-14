@@ -12,6 +12,10 @@ public class EnemySpawner : MonoBehaviour
 
     List<EnemyData> spawnEnemyNameList = new List<EnemyData>(); // 스폰할 몬스터 리스트
 
+
+    private ObjectPool<EnemySpawnNotify> spawnNotifyPool;
+    [SerializeField] private string notifyPrefabPath = "Prefabs/EnemySpawnNotify/EnemySpawnNotify";
+
     [SerializeField] int enemyPoolMaxNum = 50;
 
     GameProgressDataManager currentGameProgressDataManager;
@@ -45,6 +49,19 @@ public class EnemySpawner : MonoBehaviour
                 Debug.LogWarning($"Could not load prefab for enemy: {id}");
             }
         }
+
+
+        // 알림 프리팹 로드 및 풀 생성
+        EnemySpawnNotify notifyPrefab = Resources.Load<EnemySpawnNotify>(notifyPrefabPath);
+        if (notifyPrefab != null)
+        {
+            int totalNotifyPoolSize = enemyIDs.Count * enemyPoolMaxNum; // 적 종류 수 * 각 적당 최대 수
+            spawnNotifyPool = new ObjectPool<EnemySpawnNotify>(notifyPrefab, totalNotifyPoolSize, enemyParent);
+        }
+        else
+        {
+            Debug.LogError("EnemySpawnNotify 프리팹을 불러올 수 없습니다.");
+        }
     }
 
 
@@ -77,15 +94,23 @@ public class EnemySpawner : MonoBehaviour
                 yield return new WaitUntil(() => !enemyPools[enemyData.ID].IsFull()); // 풀에 여유가 생길 때까지 대기
             }
 
-            // 풀에 여유가 있으면 스폰
             for (int i = 0; i < spawnCount; i++)
             {
-                if (!enemyPools[enemyData.ID].IsFull()) // 여유가 있을 경우에만 스폰
+                if (!enemyPools[enemyData.ID].IsFull())
                 {
-                    Enemy enemy = SpawnEnemy(enemyData, GetRandomSpawnPoint(spawnRange));
+                    Vector3 spawnPoint = GetRandomSpawnPoint(spawnRange);
+
+                    // 알림 먼저 보여주고
+                    SpawnNotify(spawnPoint);
+
+                    // 1.5초 대기 후 적 스폰
+                    yield return new WaitForSeconds(1.5f);
+
+                    Enemy enemy = SpawnEnemy(enemyData, spawnPoint);
                     Debug.Log($"{enemyData.Enemy_Name} 스폰 완료 (체력:{enemyData.Enemy_Health}, 리스폰 쿨타임:{enemyData.Enemy_Respawn_Interval}초)");
                 }
             }
+
 
             // 일정 시간 후 다음 스폰
             yield return new WaitForSeconds(enemyData.Enemy_Respawn_Interval);
@@ -107,10 +132,23 @@ public class EnemySpawner : MonoBehaviour
         enemy.OnSpawn();
         // TODO: 현재 Spawn 소리가 진동이 너무 심해서 에셋 교체해야될 거 같음.
         // ParticleManager.Instance.Play(ParticleType.Spawn, enemy.transform.position, Quaternion.identity);
+
         return enemy;
     }
 
+    void SpawnNotify(Vector3 position)
+    {
+        if (spawnNotifyPool == null) return;
 
+        EnemySpawnNotify notify = spawnNotifyPool.Get();
+        notify.Init(position, this);
+    }
+
+    public void ReturnNotify(EnemySpawnNotify notify) // 반환
+    {
+        notify.gameObject.SetActive(false);
+        spawnNotifyPool.ReturnToPool(notify);
+    }
 
 
     Vector3 GetRandomSpawnPoint(Vector3 spawnRange) // 전체 맵에서 랜덤 좌표
