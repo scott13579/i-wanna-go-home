@@ -528,6 +528,83 @@ public class ShopManager : MonoBehaviour
         return sprite;
     }
 
+    
+    public (Sprite, Color32) LoadRaritySpriteAndColor(int rarity)
+    {
+        string type = null;
+        Color32 color = new Color32(255, 255, 255, 255);
+
+        switch (rarity)
+        {
+            case 1:
+                type = "Rarity_1";
+                color = new Color32(255, 255, 255, 255);
+                break;
+            case 2:
+                type = "Rarity_2";
+                color = new Color32(128, 255, 128, 255);
+                break;
+            case 3:
+                type = "Rarity_3";
+                color = new Color32(128, 128, 255, 255);
+                break;
+            case 4:
+                type = "Rarity_4";
+                color = new Color32(255, 128, 255, 255);
+                break;
+            case 5:
+                type = "Rarity_5";
+                color = new Color32(255, 128, 0, 255);
+                break;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>($"Sprites/RarityBackPanel/{type}");
+
+        if (sprite == null)
+        {
+            Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/RarityBackPanel/{type}");
+        }
+
+        return (sprite, color);
+    }
+
+
+    public Sprite LoadStarGradeSprite(int id)
+    {
+        int starLevel = GetStarGradeFromID(id) + 1;
+
+        string type = null;
+
+        switch (starLevel)
+        {
+            case 1:
+                type = "Star_1";
+                break;
+            case 2:
+                type = "Star_2";
+                break;
+            case 3:
+                type = "Star_3";
+                break;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>($"Sprites/StarLevel/{type}");
+
+        if (sprite == null && id != 0)
+        {
+            Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/StarLevel/{type}");
+        }
+
+        if(id == 0)
+        {
+            sprite = Resources.Load<Sprite>($"Sprites/StarLevel/Default");
+        }
+
+        return sprite;
+    }
+
+
+
     public void ImageShow(Image image)
     {
         if (image != null)
@@ -1380,5 +1457,8 @@ public class ShopManager : MonoBehaviour
     }
 
     #endregion
+
+    
+    
 
 }
