@@ -131,7 +131,16 @@ public class WeaponAttack : MonoBehaviour
         }
         else if (_weaponData.Weapon_Subcategory == "투사체 원거리")
         {
-            ProjectileSpawner.Instance.SpawnProjectile(_weaponData.ID,transform.position,_weaponData);
+            GameObject projectileGO = ProjectileSpawner.Instance.SpawnProjectile(_weaponData, transform.position);
+
+            if (projectileGO != null)
+            {
+                Bullet proj = projectileGO.GetComponent<Bullet>();
+                if (proj)
+                {
+                    proj.SetTarget(attackPos); //이동 목표 위치 설정
+                }
+            }
         }
         
         

@@ -1,7 +1,7 @@
 ID,Weapon_Name,Weapon_StarLevel,Weapon_Info,Weapon_Category,Weapon_Subcategory,Weapon_Base_Price,Weapon_Rarity,Weapon_Attack_Multiplier,Weapon_Attack_Speed_Multiplier,Weapon_Range_Multiplier,Weapon_Effect
 1001,분필,0,,원거리,투사체 원거리,10,1,0.2,2.5,7,
-1101,분필-2,0,,원거리,투사체 원거리,10,2,0.2,2.5,7,
-1201,분필-3,0,,원거리,투사체 원거리,10,3,0.2,2.5,7,
+1101,분필-2,0,,원거리,투사체 원거리,10,2,0.2,3.5,7,
+1201,분필-3,0,,원거리,투사체 원거리,10,3,0.2,30,7,
 1301,분필-4,0,,원거리,투사체 원거리,10,4,0.2,2.5,7,
 1401,분필-5,0,,원거리,투사체 원거리,10,5,0.2,2.5,7,
 1002,큐대,0,,근거리,찌르기 근거리,20,2,1,1,5,

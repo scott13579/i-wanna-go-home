@@ -1084,6 +1084,7 @@ GameObject:
   - component: {fileID: 2322628614037974306}
   - component: {fileID: 7769938799942342834}
   - component: {fileID: 5455944103246099389}
+  - component: {fileID: 4124489919257418918}
   m_Layer: 0
   m_Name: '[Button] Achievement Cell'
   m_TagString: Untagged
@@ -1196,6 +1197,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4124489919257418918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6597607822827850178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &7403542917182803062
 GameObject:
   m_ObjectHideFlags: 0

@@ -713,6 +713,7 @@ GameObject:
   - component: {fileID: 1556015539752365830}
   - component: {fileID: 81239223779264786}
   - component: {fileID: 1613165648894674185}
+  - component: {fileID: 7294174900840876147}
   m_Layer: 0
   m_Name: '[Button] Refresh'
   m_TagString: Untagged
@@ -824,6 +825,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7294174900840876147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525794519183839615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &594641043578321641
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,7 +926,7 @@ GameObject:
   - component: {fileID: 7619359003781556484}
   - component: {fileID: 5470367260590669499}
   m_Layer: 0
-  m_Name: '[Panel] XP Price'
+  m_Name: '[Panel] Level Price'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1330,6 +1344,7 @@ MonoBehaviour:
   currentCoinText: {fileID: 7575287510290992418}
   currentDifficultyText: {fileID: 8618393977717078169}
   currentStageText: {fileID: 731000707055906121}
+  lockSprite: {fileID: 21300000, guid: c9a83b73de30a4148a0ca7cf96885b60, type: 3}
   shop_Item_BuyButtonArray:
   - {fileID: 1057033775967957799}
   - {fileID: 1180705152912309416}
@@ -1337,6 +1352,7 @@ MonoBehaviour:
   - {fileID: 374717900746618040}
   shop_Item_RerollButton: {fileID: 5355893807695057182}
   shop_Item_LockButton: {fileID: 5267951677309418457}
+  shop_Item_LevelUpButton: {fileID: 7596489111812840000}
   shop_LevelText: {fileID: 8482806201095585377}
   shop_LevelExperienceText: {fileID: 6695222066468767036}
   shop_LevelPriceText: {fileID: 1854112062708302162}
@@ -2078,6 +2094,7 @@ GameObject:
   - component: {fileID: 2230043390345391459}
   - component: {fileID: 5257698412312476216}
   - component: {fileID: 8167838956336582844}
+  - component: {fileID: 7490545926908132599}
   m_Layer: 0
   m_Name: '[Button] Rock'
   m_TagString: Untagged
@@ -2186,6 +2203,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7490545926908132599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246368411793765299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &1283481076834059325
 GameObject:
   m_ObjectHideFlags: 0
@@ -6463,7 +6493,7 @@ GameObject:
   - component: {fileID: 5049118591004868006}
   - component: {fileID: 5461365159746699761}
   m_Layer: 0
-  m_Name: '[Text] XP'
+  m_Name: '[Text] Level'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6516,7 +6546,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "XP \uAD6C\uB9E4"
+  m_text: "\uC0C1\uC810 Lv UP"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 68a9da77daf3b3e49b8195c63b78c3e3, type: 2}
   m_sharedMaterial: {fileID: 8517301723360006187, guid: 68a9da77daf3b3e49b8195c63b78c3e3,
@@ -7098,8 +7128,9 @@ GameObject:
   - component: {fileID: 8693049860991909651}
   - component: {fileID: 7766805039825188902}
   - component: {fileID: 7596489111812840000}
+  - component: {fileID: 2452857028138629930}
   m_Layer: 0
-  m_Name: '[Button] XP'
+  m_Name: '[Button] Level'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7209,6 +7240,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2452857028138629930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5878860626778162241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &5984878272653488987
 GameObject:
   m_ObjectHideFlags: 0
@@ -8653,7 +8697,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1481399549480972940
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9858,7 +9902,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4157962453383228797
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9929,7 +9973,7 @@ GameObject:
   - component: {fileID: 2861490345508684237}
   - component: {fileID: 1200675213491456639}
   m_Layer: 0
-  m_Name: PS XP Panel
+  m_Name: PS Level Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10109,7 +10153,7 @@ GameObject:
   - component: {fileID: 3443850271771072773}
   - component: {fileID: 8461032902940362593}
   m_Layer: 0
-  m_Name: '[Image] XP'
+  m_Name: '[Image] Level'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10260,6 +10304,7 @@ GameObject:
   - component: {fileID: 5598997111076784238}
   - component: {fileID: 1982166127393492035}
   - component: {fileID: 1543447006522896100}
+  - component: {fileID: 1512573863052017330}
   m_Layer: 0
   m_Name: '[Button] Start'
   m_TagString: Untagged
@@ -10369,6 +10414,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1512573863052017330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8462313645350886955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8497992389563567342
 GameObject:
   m_ObjectHideFlags: 0
@@ -10929,6 +10987,7 @@ GameObject:
   - component: {fileID: 6054500159122894415}
   - component: {fileID: 1380056328300123350}
   - component: {fileID: 5267951677309418457}
+  - component: {fileID: 1970053402594200361}
   m_Layer: 0
   m_Name: '[Button] Rock'
   m_TagString: Untagged
@@ -11037,6 +11096,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1970053402594200361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8746258005293975377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8761516870366314295
 GameObject:
   m_ObjectHideFlags: 0
@@ -11395,7 +11467,7 @@ GameObject:
   - component: {fileID: 3604578748214339487}
   - component: {fileID: 1854112062708302162}
   m_Layer: 0
-  m_Name: '[Text] XP Price'
+  m_Name: '[Text] Level Price'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

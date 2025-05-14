@@ -253,42 +253,6 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         return detailPopupManager.ShowDetailPopup(
                 panelType, detailData);
     }
-    
-    //데이터를 초기화 해주는 함수
-    void ResetProgressData()
-    {
-        for (int i = gameProgressDataManager.LoadToInventoryItemSO().itemList.Count-1; i >= 0; i--)
-        {
-            gameProgressDataManager.RemoveItemFromInventory(i);
-        }
-        
-        for (int i = gameProgressDataManager.LoadToInventoryWeaponSO().weaponList.Count-1; i >= 0; i--)
-        {
-            gameProgressDataManager.RemoveWeaponFromInventory(i);
-        }
-        
-        for (int i = gameProgressDataManager.LoadToInventoryEnemySO().enemyList.Count-1; i >= 0; i--)
-        {
-            gameProgressDataManager.RemoveEnemyFromInventory(i);
-        }
-        
-        for (int i = gameProgressDataManager.LoadToPlacedEnemySO().enemyList.Count-1; i >= 0; i--)
-        {
-            gameProgressDataManager.RemovePlacedEnemy(i);
-        }
-        
-        for (int i = gameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList.Count-1; i >= 0; i--)
-        {
-            gameProgressDataManager.RemoveDefaultEnemy(i);
-        }
-    }
-
-
-
-
-
-
-
 
     // GameObject를 생성하고, 원하는 컴포넌트를 붙여서 반환하는 유틸 함수
     public T CreateMonoManagerObject<T>(string objectName) where T : Component

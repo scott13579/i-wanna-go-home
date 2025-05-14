@@ -67,6 +67,12 @@ public class SFXPlayer : MonoBehaviour
 
         source.clip = clip;
         source.volume = _mixerController.GetSFXVolume();
+        
+        if (clip.name == "ButtonClick")
+            source.volume *= 2.5f;
+        if (clip.name == "Buy")
+            source.volume *= 7f;
+        
         source.Play();
 
         // 사운드가 끝난 후 풀로 반환
@@ -79,9 +85,14 @@ public class SFXPlayer : MonoBehaviour
 
         AudioSource source = pool.Count > 0 ? pool.Dequeue() : null;
         if (source == null) return;
-
+        
         source.clip = clip;
         source.volume = overrideVolume;
+        if (clip.name == "ButtonClick")
+            source.volume *= 2.5f;
+        if (clip.name == "Buy")
+            source.volume *= 7f;
+        
         source.Play();
 
         StartCoroutine(ReturnToPoolAfter(clip.length, source, clip.name));
