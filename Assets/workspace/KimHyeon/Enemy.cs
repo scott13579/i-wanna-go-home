@@ -12,9 +12,11 @@ public class Enemy : MonoBehaviour
     public float move_Speed;
     public float gold_Drop;
     public string enemy_Type;
-
+    public EnemyData _enemyData;
+    
     public void Init(EnemyData enemyData)
     {
+        _enemyData = enemyData;
         enemyName = enemyData.Enemy_Name;
         maxHp = (int)enemyData.Enemy_Health;
         attackPower = enemyData.Enemy_Attack_Power;   

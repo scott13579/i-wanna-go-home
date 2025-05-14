@@ -61,5 +61,23 @@ public class EnemyTrigger : MonoBehaviour
                 _enemyState.Dead();
             }
         }
+        else if (collision.gameObject.CompareTag("Effect"))
+        {
+            var damage = (int)collision.GetComponent<Explosion>().damage;
+            _enemy.Hp -= damage;
+            DamageNumberHelper.ShowNumberInt(FontType.Damage, transform.position, damage);
+            
+            // 몬스터 피격 VFX
+            ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
+            
+            if (_enemy.Hp > 0)
+            {
+                _enemyState.hit();
+            }
+            else
+            {
+                _enemyState.Dead();
+            }
+        }
     }
 }
