@@ -191,6 +191,9 @@ public class DropZone : MonoBehaviour, IDropHandler
                 Debug.Log("[DropZone] 🟢 UpdateSynergyUI 호출 완료!");
             }
             synergyUI?.UpdateSynergyUI(allSynergies, synergyCounts);
+            
+            // 드래그 성공 사운드 재생
+            AudioManager.Instance.PlaySFX(AudioClipType.ItemEquip);
         }
 
     }
