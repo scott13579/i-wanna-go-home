@@ -1341,6 +1341,7 @@ GameObject:
   - component: {fileID: 4911732743409456005}
   - component: {fileID: 11832741742605603}
   - component: {fileID: 1316034550316505898}
+  - component: {fileID: 3814390086891236727}
   m_Layer: 0
   m_Name: '[Button] PS Cell_00'
   m_TagString: Untagged
@@ -1467,6 +1468,19 @@ MonoBehaviour:
   sourceType: 3
   detailType: 0
   index: 0
+--- !u!114 &3814390086891236727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7376313089317960200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 9
 --- !u!1 &7710760434520513888
 GameObject:
   m_ObjectHideFlags: 0
