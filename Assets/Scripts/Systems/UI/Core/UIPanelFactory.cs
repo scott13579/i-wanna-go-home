@@ -35,7 +35,7 @@ public static class UIPanelFactory
 
         GameObject instance = null;
 
-        if (prefab == null)
+        if (!prefab)
         {
             Debug.LogError("[UIPanelFactory] Prefab is unexpectedly null before instantiating!");
         }
