@@ -5,6 +5,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.EventSystems.EventTrigger;
 using static UnityEngine.InputManagerEntry;
 
 public class ShopManager : MonoBehaviour
@@ -649,25 +650,90 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    public void ShopBuyButton_Enemy((SourceType sourceType, int index) enemy, int index)
+    public void ShopBuyButton_Enemy(EnemyData enemyData, int index)
     {
-        if(enemy != EmptySlot)
+        Debug.Log($"구매한 적 ID: {enemyData.ID}");
+
+        int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
+
+        Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
+
+        EnemyBuy(DataManager.Instance.SoContainer.enemyData.FindEnemy(highestStarID), index);       
+    }
+
+    public void OnClick_ShopBuyButton_Item(int index)
+    {
+        if (index < selectedShowItemsList.Count)
         {
-            EnemyData enemyData = GetShowEnemyData(enemy.index);
+            // 코인 체크 & 인벤 빈칸 체크
+            if (BuyCoinCheck(selectedShowItemsList[index]) &&
+            BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+            {
+                ShopBuyButton_Item(index);
+            }
 
-            Debug.Log($"구매한 적 ID: {enemyData.ID}");
-
-            int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
-
-            Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
-
-            EnemyBuy(DataManager.Instance.SoContainer.enemyData.FindEnemy(highestStarID), index);
+            else
+            {
+                Debug.Log("구매 조건 불만족");
+            }
         }
+    }
 
-        else
+    public void OnClick_ShopBuyButton_Enemy(int index)
+    {
+        if (index < selectedShowEnemysList.Count)
         {
-            Debug.LogWarning("빈 슬롯 입니다.");
+            if (selectedShowEnemysList[index] != EmptySlot)
+            {
+                EnemyData enemyData = GetShowEnemyData(selectedShowEnemysList[index].index);
+
+                if (BuyCoinCheck(selectedShowEnemysList[index]))
+                {
+                    if (BuyInventoryEmptyCheck(selectedShowEnemysList[index]))
+                    {
+                        // 실제 구매
+                        ShopBuyButton_Enemy(enemyData, index);
+
+                    }
+
+                    else
+                    {
+                        int upgradeNeedCount = GetEnemyUpgradeNeedCount();
+                        bool canUpgrade = CheckID_StarLevelUpNeedCount(SourceType.Enemy, enemyData.ID, upgradeNeedCount);
+
+                        if (canUpgrade)
+                        {
+                            // 실제 구매
+                            ShopBuyButton_Enemy(enemyData, index);
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (인벤 부족)");
+                        }
+                    }
+                }
+
+                else
+                {
+                    Debug.Log("구매 조건 불만족 (골드 부족)");
+                }
+            }
+
+            else
+            {
+                Debug.LogWarning("빈 슬롯 입니다.");
+            }
+
+
+           
         }
+    }
+
+
+    public int GetEnemyUpgradeNeedCount()
+    {
+        return enemyNeedCountHave_To_StarUpgrade;
     }
 
     // 실제 구매 동작
