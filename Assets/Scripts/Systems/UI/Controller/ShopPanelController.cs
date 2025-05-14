@@ -207,9 +207,9 @@ public class ShopPanelController : MonoBehaviour
 
         // 리롤 버튼 기능 할당
         shop_Item_RerollButton.onClick.RemoveAllListeners();
-        shop_Item_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Item));
+        shop_Item_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Item));
         shop_Enemy_RerollButton.onClick.RemoveAllListeners();
-        shop_Enemy_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Enemy));
+        shop_Enemy_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Enemy));
 
         // 판매 버튼 기능 할당
         sellButton_Weapon.onClick.RemoveAllListeners();
@@ -226,6 +226,10 @@ public class ShopPanelController : MonoBehaviour
         shop_Item_LockButton.onClick.AddListener(() => ShopTopLockActive(!currentGameProgressDataManager.itemLockCheck));
         shop_Enemy_LockButton.onClick.RemoveAllListeners();
         shop_Enemy_LockButton.onClick.AddListener(() => ShopBottomLockActive(!currentGameProgressDataManager.enemyLockCheck));
+
+        // 상점 레벨업 기능 할당
+        shop_Item_LevelUpButton.onClick.RemoveAllListeners();
+        shop_Item_LevelUpButton.onClick.AddListener(() => OnClick_ShopLevelUp());
 
         currentStageText.text = $"{shopManager.currentStage}층";
 
@@ -913,7 +917,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     #endregion
 
 
-    #region 버튼 동작 관련 (구매, 판매, 리롤, 잠금)
+    #region 버튼 동작 관련 (구매, 판매, 리롤, 잠금, 레벨업)
 
     void ButtonInit()
     {
@@ -991,7 +995,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     }
 
 
-    void ShopReroll(SourceType sourceType)
+    void OnClick_ShopReroll(SourceType sourceType)
     {
         switch (sourceType)
         { 
@@ -1035,6 +1039,31 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             shop_Enemy_LockButton.GetComponent<Image>().color = new Color32(255, 255, 255, 255);
     }
    
+
+    void OnClick_ShopLevelUp()
+    {
+        if (currentGameProgressDataManager.GetShopLevel() < ShopItemLoader.maxShopLevel)
+        {
+            int needCoinValue = ShopItemLoader.maxShopLevel + currentGameProgressDataManager.GetShopLevel() - 1;
+
+            if (currentGameProgressDataManager.GetCoin() >= needCoinValue)
+            {
+                currentGameProgressDataManager.RemoveCoin(needCoinValue); // 코인 감소
+
+                currentGameProgressDataManager.ShopLevelUp(); // 레벨업
+            }
+
+            else
+            {
+                Debug.Log("골드 부족");
+            }
+        }
+
+        else
+        {
+            Debug.Log("최대 레벨 도달");
+        }
+    }
 
     #endregion
 
