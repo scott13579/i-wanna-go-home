@@ -339,11 +339,14 @@ public class GameProgressDataManager
         var byRarity = new Dictionary<int, List<EnemyData>>();
         for (int i = 0; i < enemyDataList.Count; i++)
         {
-            EnemyData e = enemyDataList[i];
-            int r = e.Enemy_Rarity;
-            if (!byRarity.ContainsKey(r))
-                byRarity[r] = new List<EnemyData>();
-            byRarity[r].Add(e);
+            if (enemyDataList[i].ID > 4000 && enemyDataList[i].ID < 4100)
+            {
+                EnemyData e = enemyDataList[i];
+                int r = e.Enemy_Rarity;
+                if (!byRarity.ContainsKey(r))
+                    byRarity[r] = new List<EnemyData>();
+                byRarity[r].Add(e);
+            }
         }
 
         // 6) 뽑힌 몹 ID 기록용 (풀 제거용)
