@@ -34,7 +34,7 @@ MonoBehaviour:
     Weapon_Base_Price: 10
     Weapon_Rarity: 2
     Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 2.5
+    Weapon_Attack_Speed_Multiplier: 3.5
     Weapon_Range_Multiplier: 7
     Weapon_Effect: 
   - ID: 1201
@@ -46,7 +46,7 @@ MonoBehaviour:
     Weapon_Base_Price: 10
     Weapon_Rarity: 3
     Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 2.5
+    Weapon_Attack_Speed_Multiplier: 30
     Weapon_Range_Multiplier: 7
     Weapon_Effect: 
   - ID: 1301

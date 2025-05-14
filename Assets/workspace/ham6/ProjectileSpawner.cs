@@ -50,15 +50,15 @@ public class ProjectileSpawner : MonoBehaviour
     /// <summary>
     /// 지정한 ID에 해당하는 투사체를 spawnCenter 위치에 스폰한다.
     /// </summary>
-    public void SpawnProjectile(int ID, Vector3 spawnCenter, WeaponData weaponData)
+    public GameObject SpawnProjectile(WeaponData weaponData, Vector3 spawnCenter)
     {
-        if (!pools.ContainsKey(ID))
+        if (!pools.ContainsKey(weaponData.ID))
         {
-            Debug.LogWarning($"ID {ID}에 해당하는 오브젝트 풀이 존재하지 않습니다.");
-            return;
+            Debug.LogWarning($"ID {weaponData.ID}에 해당하는 오브젝트 풀이 존재하지 않습니다.");
+            return null;
         }
 
-        List<GameObject> pool = pools[ID];
+        List<GameObject> pool = pools[weaponData.ID];
         GameObject selected = null;
 
         for (int i = 0; i < pool.Count; i++)
@@ -69,28 +69,32 @@ public class ProjectileSpawner : MonoBehaviour
                 selected.transform.position = spawnCenter;
                 selected.SetActive(true);
 
-                // 🔄 재사용 시 Init 호출
+                //재사용 시 Init 호출
                 var bullet = selected.GetComponent<Bullet>();
                 if (bullet != null)
-                    bullet.Init(weaponData);
+                    //TODO: 관통력에 관해 추가해야함
+                    bullet.Init(weaponData,1);
 
-                return;
+                return selected;
             }
         }
 
-        // 🔨 새로 생성
-        if (projectilePrefabs.TryGetValue(ID, out GameObject prefab))
+        //새로 생성
+        if (projectilePrefabs.TryGetValue(weaponData.ID, out GameObject prefab))
         {
             selected = Instantiate(prefab, spawnCenter, Quaternion.identity, transform);
             pool.Add(selected);
 
             var bullet = selected.GetComponent<Bullet>();
             if (bullet != null)
-                bullet.Init(weaponData);
+                bullet.Init(weaponData,1);
+            
+            return selected;
         }
         else
         {
-            Debug.LogWarning($"{ID} 투사체 프리팹이 등록되어 있지 않습니다.");
+            Debug.LogWarning($"{weaponData.ID} 투사체 프리팹이 등록되어 있지 않습니다.");
+            return null;
         }
     }
 }

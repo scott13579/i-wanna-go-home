@@ -6,8 +6,6 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
-using System.Security.Policy;
-using NugetForUnity;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -23,11 +21,15 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text currentDifficultyText;
     [SerializeField] TMP_Text currentStageText;
 
+    [Header("잠금 스프라이트")]
+    [SerializeField] Sprite lockSprite;
+
     // 상점 매니저에서 로드된 SO들을 출력해주는 함수
     [Header("정적 데이터-상단 패널")]
     [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Button shop_Item_RerollButton;
-    [SerializeField] Button shop_Item_LockButton;   
+    [SerializeField] Button shop_Item_LockButton;
+    [SerializeField] Button shop_Item_LevelUpButton;
     [SerializeField] TMP_Text shop_LevelText;
     [SerializeField] TMP_Text shop_LevelExperienceText;
     [SerializeField] TMP_Text shop_LevelPriceText;
@@ -208,9 +210,9 @@ public class ShopPanelController : MonoBehaviour
 
         // 리롤 버튼 기능 할당
         shop_Item_RerollButton.onClick.RemoveAllListeners();
-        shop_Item_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Item));
+        shop_Item_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Item));
         shop_Enemy_RerollButton.onClick.RemoveAllListeners();
-        shop_Enemy_RerollButton.onClick.AddListener(() => ShopReroll(SourceType.Enemy));
+        shop_Enemy_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Enemy));
 
         // 판매 버튼 기능 할당
         sellButton_Weapon.onClick.RemoveAllListeners();
@@ -228,14 +230,15 @@ public class ShopPanelController : MonoBehaviour
         shop_Enemy_LockButton.onClick.RemoveAllListeners();
         shop_Enemy_LockButton.onClick.AddListener(() => ShopBottomLockActive(!currentGameProgressDataManager.enemyLockCheck));
 
-        currentStageText.text = $"{shopManager.currentStage}층";
+        // 상점 레벨업 기능 할당
+        shop_Item_LevelUpButton.onClick.RemoveAllListeners();
+        shop_Item_LevelUpButton.onClick.AddListener(() => OnClick_ShopLevelUp());
 
-        ShopItemListShowInit();
-        ShopDynamicDataShowInit();
+        currentStageText.text = $"{shopManager.currentStage}층";
 
         dragContainer = new DragContainer();
 
-        InitDetailShow(); // 상세 팝업 초기화
+        ShopAllReload(); // 표기 로드
 
         InitDragAndDropZones(); // 드래그 동작 초기화
 
@@ -248,7 +251,9 @@ public class ShopPanelController : MonoBehaviour
         itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
 
         scrollContentLayoutManager.StageSelectPopSet(itemInventoryMaxCellCount, inventory_Item_ImageArray);
-        
+
+
+
         // 시너지 UI 갱신
         var progressData = GameManager.Instance.LoadGameProgressDataManager();
         var synergyManager = GameManager.Instance.LoadGamesynergyManager();
@@ -267,20 +272,51 @@ public class ShopPanelController : MonoBehaviour
         ShopItemListShowInit(); // 정적 SO 
         ShopDynamicDataShowInit(); // 동적 SO
         InitDetailShow(); // 상세 팝업 초기화
+        InventoryLockSet(); // 인벤 잠금 초기화
     }
    
+    public void InventoryLockSet()
+    {
+        int unlockWeaponIndex = shopManager.GetUnlockWeaponInventoryIndex();
+        int unlockEnemyIndex = shopManager.GetUnlockPlacedEnemyIndex();
+
+        // 무기 인벤토리 해금 UI
+        for (int i = 0; i < inventory_Weapon_ImageArray.Length; i++)
+        {
+            if (i > unlockWeaponIndex)
+            {
+                inventory_Weapon_ImageArray[i].sprite = lockSprite;
+                shopManager.ImageShow(inventory_Weapon_ImageArray[i]);
+            }
+        }
+
+        // 적 배치 슬롯 해금 UI
+        for (int i = 0; i < placed_Enemy_ImageArray.Length; i++)
+        {
+            if (i > unlockEnemyIndex)
+            {
+                placed_Enemy_ImageArray[i].sprite = lockSprite;
+                shopManager.ImageShow(placed_Enemy_ImageArray[i]);
+            }
+        }
+    }
 
     #region 정적 SO
     public void ShopItemListShowInit()
     {
         currentDifficultyText.text = $"입사 {currentGameProgressDataManager.GetDifficulty().ToString()}년차";
         shop_LevelText.text = $"상점 {currentGameProgressDataManager.GetShopLevel()} 레벨";
-        shop_LevelExperienceText.text = $"{0} xp/{10} xp (Temp)"; // TODO 상점 경험치
+        shop_LevelExperienceText.text = null;//$"{0} xp/{10} xp (Temp)";
         shop_LevelPriceText.text = shopManager.GetShopLevelUpPrice().ToString();
         shop_ItemRerollPriceText.text = shopManager.GetRerollPrice().ToString();
         shop_EnemyRerollPriceText.text = shopManager.GetRerollPrice().ToString();
         currentCoinText.text = currentGameProgressDataManager.GetCoin().ToString();
 
+        // 최대 레벨 도달시 버튼 숨기기
+        if (currentGameProgressDataManager.GetShopLevel() >= 10)
+            shop_Item_LevelUpButton.gameObject.SetActive(false);
+        else
+            shop_Item_LevelUpButton.gameObject.SetActive(true);
 
         // 아이템, 무기, 적의 데이터를 업데이트하는 코드
         UpdateShopItemDisplay(shopManager.selectedShowItemsList);
@@ -914,7 +950,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     #endregion
 
 
-    #region 버튼 동작 관련 (구매, 판매, 리롤, 잠금)
+    #region 버튼 동작 관련 (구매, 판매, 리롤, 잠금, 레벨업)
 
     void ButtonInit()
     {
@@ -935,44 +971,18 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        if (index < shopManager.selectedShowItemsList.Count)
-        {
-            // 코인 체크 & 인벤 빈칸 체크
-            if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]) &&
-            shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
-            {
-                shopManager.ShopBuyButton_Item(index);
+        shopManager.OnClick_ShopBuyButton_Item(index);
 
-                // 정보 리로드
-                ShopAllReload();
-            }
-
-            else
-            {
-                Debug.Log("구매 조건 불만족");
-            }
-        }
-          
+        // 정보 리로드
+        ShopAllReload();
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        if (index < shopManager.selectedShowEnemysList.Count)
-        {
-            if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
-                shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
-            {
-                // 실제 구매
-                shopManager.ShopBuyButton_Enemy(shopManager.selectedShowEnemysList[index], index);
-                
-                // 인벤토리 및 상품 UI 갱신
-                ShopAllReload();
-            }
-            else
-            {
-                Debug.Log("구매 조건 불만족");
-            }
-        }
+        shopManager.OnClick_ShopBuyButton_Enemy(index);
+
+        // 인벤토리 및 상품 UI 갱신
+        ShopAllReload();
     }
 
 
@@ -1018,7 +1028,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     }
 
 
-    void ShopReroll(SourceType sourceType)
+    void OnClick_ShopReroll(SourceType sourceType)
     {
         switch (sourceType)
         { 
@@ -1062,6 +1072,13 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             shop_Enemy_LockButton.GetComponent<Image>().color = new Color32(255, 255, 255, 255);
     }
    
+
+    void OnClick_ShopLevelUp()
+    {
+        shopManager.OnClick_ShopLevelUp();
+
+        ShopAllReload();
+    }
 
     #endregion
 
