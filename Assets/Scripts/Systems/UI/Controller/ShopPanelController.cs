@@ -6,8 +6,6 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
-using System.Security.Policy;
-using NugetForUnity;
 
 public class ShopPanelController : MonoBehaviour
 {
