@@ -1423,6 +1423,7 @@ GameObject:
   - component: {fileID: 7552821326413828400}
   - component: {fileID: 251266017955673066}
   - component: {fileID: 5834960638436185975}
+  - component: {fileID: 551461399452659505}
   m_Layer: 0
   m_Name: SellButton
   m_TagString: Untagged
@@ -1533,6 +1534,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &551461399452659505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4847398507326717911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &5051447578895354497
 GameObject:
   m_ObjectHideFlags: 0

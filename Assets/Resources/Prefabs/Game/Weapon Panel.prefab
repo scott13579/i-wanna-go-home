@@ -435,6 +435,7 @@ GameObject:
   - component: {fileID: 2137327750657375705}
   - component: {fileID: 9184393272162360934}
   - component: {fileID: 8777289070413977904}
+  - component: {fileID: 497684334134882664}
   m_Layer: 0
   m_Name: '[Button] Weapon'
   m_TagString: Untagged
@@ -544,6 +545,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &497684334134882664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5984153896230921672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &6162560568588322825
 GameObject:
   m_ObjectHideFlags: 0
