@@ -54,7 +54,8 @@ public class Timer : MonoBehaviour
         {
             if (stageManager.currentStage % 5 == 1) // 16 11 6 1 스테이지라면
             {
-                stageManager.EndStage(StageClearType.Lose); // 보스 스테이지는 패배처리
+                // stageManager.EndStage(StageClearType.Lose); // 보스 스테이지는 패배처리
+                GameManager.Instance.OnGameEnd(StageClearType.GameWin);
             }
 
             else // 일반 스테이지는 버티면 승리
