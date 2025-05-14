@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Managers.Settings;
 
 public static class UIPanelFactory
@@ -31,37 +31,46 @@ public static class UIPanelFactory
 
         // 🔹 3. 프리팹 인스턴스화
         // TODO Instantiate 직전 추가 로그 / 크래시 디버깅용 제거할 것
-        if (prefab != null)
+        // 프리팹이 null이 아님을 확인하는 로그 추가
+
+        GameObject instance = null;
+
+        if (prefab == null)
         {
-            Debug.Log($"[UIPanelFactory] Prefab loaded successfully. Name: {prefab.name}, IsValid: {(prefab != null).ToString()}");
-            // 더 심화적인 확인 (Optional, 하지만 SIGSEGV의 경우 유용할 수 있음)
-            GameObject go = prefab.gameObject; // prefab은 GameObject 타입이므로 자기 자신
-            Debug.Log($"[UIPanelFactory] Prefab GameObject reference: {go?.ToString() ?? "Null Reference Exception likely after this"}");
-            if (go != null) Debug.Log($"[UIPanelFactory] Prefab Instance ID: {go.GetInstanceID()}");
+            Debug.LogError("[UIPanelFactory] Prefab is unexpectedly null before instantiating!");
         }
         else
         {
-            // 이 else문 안으로는 오면 안 됩니다. 이미 위에서 null 체크를 했기 때문입니다.
-            // 만약 왔다면 매우 이상한 상황입니다.
-            Debug.LogError("[UIPanelFactory] Prefab unexpectedly null right before Instantiate!");
+            Debug.Log($"[UIPanelFactory] Prefab loaded successfully. Name: {prefab.name}, IsValid: {(prefab != null)}");
+            Debug.Log($"[UIPanelFactory] Prefab GameObject reference: {prefab.ToString()}");
+
+            // 인스턴스화
+            instance = Object.Instantiate(prefab, parentTransform);
+
+            if (instance == null)
+            {
+                Debug.LogError("[UIPanelFactory] Instantiate returned null object!");
+            }
+            else
+            {
+                Debug.Log($"[UIPanelFactory] Prefab Instance ID: {instance.GetInstanceID()}");
+            }
         }
 
-        // TODO 크래시 디버깅용 제거할 것 끝
-        
-        var instance = Object.Instantiate(prefab, parentTransform);
-
-        // 🔹 4. 위치 설정 적용
-        var rt = instance.GetComponent<RectTransform>();
-        if (rt != null)
-            UIPositionUtil.ApplyUIElementInfo(rt, elementInfo);
-
-        // 🔹 5. UI 스케일 가져오기
-        float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.UIScale, 0.5f, 2.0f);
-
-        // 🔹 6. Game Panel일 경우 → 내부 자식 패널에만 스케일 적용
-        if (elementInfo.prefabPath.Contains("Game Panel"))
+        if (instance != null) 
         {
-            string[] scalableChildren = {
+            // 🔹 4. 위치 설정 적용
+            var rt = instance.GetComponent<RectTransform>();
+            if (rt != null)
+                UIPositionUtil.ApplyUIElementInfo(rt, elementInfo);
+
+            // 🔹 5. UI 스케일 가져오기
+            float scale = Mathf.Clamp(SettingsManager.Instance.Settings.uiSettings.UIScale, 0.5f, 2.0f);
+
+            // 🔹 6. Game Panel일 경우 → 내부 자식 패널에만 스케일 적용
+            if (elementInfo.prefabPath.Contains("Game Panel"))
+            {
+                string[] scalableChildren = {
                 "Top Panel/Stage Panel",
                 "Top Panel/Timer Panel",
                 "Top Panel/Difficulty Level Panel",
@@ -69,45 +78,47 @@ public static class UIPanelFactory
                 "Side Panel" // ← 사이드 패널 전체도 축소
             };
 
-            foreach (var path in scalableChildren)
-            {
-                var target = instance.transform.Find(path);
-                if (target != null)
+                foreach (var path in scalableChildren)
                 {
-                    target.localScale = Vector3.one * scale;
-                    Debug.Log($"[UIPanelFactory] Scaled {path} → {scale}");
+                    var target = instance.transform.Find(path);
+                    if (target != null)
+                    {
+                        target.localScale = Vector3.one * scale;
+                        Debug.Log($"[UIPanelFactory] Scaled {path} → {scale}");
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"[UIPanelFactory] Not found: {path}");
+                    }
                 }
-                else
-                {
-                    Debug.LogWarning($"[UIPanelFactory] Not found: {path}");
-                }
-            }
-        }
-        else
-        {
-            // 🔹 7. 일반 패널은 ContentRoot 전체에만 scale 적용
-            var contentRoot = instance.transform.Find("ContentRoot");
-            if (contentRoot != null)
-            {
-                contentRoot.localScale = Vector3.one * scale;
-                Debug.Log($"[UIPanelFactory] Applied uiScale={scale} to ContentRoot of {elementInfo.prefabPath}");
             }
             else
             {
-                Debug.LogWarning($"[UIPanelFactory] ContentRoot not found in {elementInfo.prefabPath}");
+                // 🔹 7. 일반 패널은 ContentRoot 전체에만 scale 적용
+                var contentRoot = instance.transform.Find("ContentRoot");
+                if (contentRoot != null)
+                {
+                    contentRoot.localScale = Vector3.one * scale;
+                    Debug.Log($"[UIPanelFactory] Applied uiScale={scale} to ContentRoot of {elementInfo.prefabPath}");
+                }
+                else
+                {
+                    Debug.LogWarning($"[UIPanelFactory] ContentRoot not found in {elementInfo.prefabPath}");
+                }
+            }
+
+            // 🔹 8. 월드 공간 UI인 경우, 위치/회전/스케일 적용
+            if (elementInfo.isWorldSpace)
+            {
+                var t = instance.transform;
+                t.localPosition = elementInfo.pos ?? Vector3.zero;
+                t.localRotation = elementInfo.rot.HasValue ? Quaternion.Euler(elementInfo.rot.Value) : Quaternion.identity;
+                t.localScale = elementInfo.scale ?? Vector3.one;
+
+                Debug.Log($"[UIPanelFactory] Applied world-space transform to {elementInfo.prefabPath}");
             }
         }
-
-        // 🔹 8. 월드 공간 UI인 경우, 위치/회전/스케일 적용
-        if (elementInfo.isWorldSpace)
-        {
-            var t = instance.transform;
-            t.localPosition = elementInfo.pos ?? Vector3.zero;
-            t.localRotation = elementInfo.rot.HasValue ? Quaternion.Euler(elementInfo.rot.Value) : Quaternion.identity;
-            t.localScale = elementInfo.scale ?? Vector3.one;
-
-            Debug.Log($"[UIPanelFactory] Applied world-space transform to {elementInfo.prefabPath}");
-        }
+        
 
         return instance;
     }
