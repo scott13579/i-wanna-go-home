@@ -6,7 +6,8 @@ using UnityEngine;
 
 public enum FontType
 {
-    Damage,
+    DamagePlayer,
+    DamageEnemy,
     Critical,
     Gold,
     // 필요한 다른 타입 추가

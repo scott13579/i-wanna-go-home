@@ -25,14 +25,16 @@ public class DataManager : PersistentMonoSingleton<DataManager>
         base.Awake();
         DontDestroyOnLoad(gameObject);
         DamageNumberHelper.LoadAllPrefabs();
-        
+
+        // 런타임 변동 데이터 저장 경로 설정
+        InitializeRuntimeSaveLoadPath();
+
         // try
         // {
         //     base.Awake();
         //     Debug.Log("DataManager Awake");
         //
-        //     // 런타임 변동 데이터 저장 경로 설정
-        //     InitializeRuntimeSaveLoadPath();
+
         //
         //     // DebugUtility 로그 플러싱 코루틴 시작
         //     StartCoroutine(LogFlushCoroutine());
@@ -64,7 +66,7 @@ public class DataManager : PersistentMonoSingleton<DataManager>
         //     throw; // TODO 예외 처리
         // }
     }
-    
+
     private IEnumerator LogFlushCoroutine()
     {
         // 0.1초 간격으로 DebugUtility.FlushMessages()를 호출

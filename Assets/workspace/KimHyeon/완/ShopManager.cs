@@ -53,15 +53,14 @@ public class ShopManager : MonoBehaviour
         weaponNeedCountHave_To_StarUpgrade = 1;
         enemyNeedCountHave_To_StarUpgrade = 2;
 
-        // TODO currentGameProgressData에 따라 자원, 현재 정보 표기
-
+        
 
 
         LoadBaseShopLists_Top(); // 등장 가능 목록 설정 (상단 무기 & 아이템)
         LoadBaseShopLists_Bottom(); // 등장 가능 목록 설정 (하단 적)
 
         #region 상점 판매 목록 로드
-        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
+        // TODO (보류)selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
 
         #endregion
 
@@ -82,6 +81,7 @@ public class ShopManager : MonoBehaviour
         // 상점 패널 열기        
         if (shopPanelController != null)
             shopPanelController.Open();
+
     }
 
     public void ShopClose()
@@ -147,7 +147,7 @@ public class ShopManager : MonoBehaviour
             selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
         }
 
-        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
+        // TODO (보류)selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
     }
 
     void LockTopLoaded()
@@ -229,16 +229,6 @@ public class ShopManager : MonoBehaviour
     { floor => floor >= 16 && floor <= 19, new List<int> { 1, 2 } },
     { floor => floor >= 13 && floor <= 15, new List<int> { 1, 2, 3 } },
     { floor => floor <= 12, new List<int> { 1, 2, 3 } },
-    // 추가 규칙 추가 작성 가능
-};
-
-    // 상점 레벨별 허용 레어도 규칙 - n레벨부터 n레벨 까지 등장 가능한 적 희귀도
-    Dictionary<Func<int, bool>, List<int>> shopLevelRarityRules = new Dictionary<Func<int, bool>, List<int>>()
-{
-    { level => level <= 1, new List<int> { 1 } },
-    { level => level >= 2 && level <= 3, new List<int> { 1, 2 } },
-    { level => level >= 4 && level <= 5, new List<int> { 1, 2, 3 } },
-    { level => level >= 6, new List<int> { 1, 2, 3 } },
     // 추가 규칙 추가 작성 가능
 };
 
@@ -327,23 +317,15 @@ public class ShopManager : MonoBehaviour
 
     void LoadBaseShopLists_Bottom() // 구매 가능 목록 리스트 로드
     {
-        // 현재 상점 레벨에 맞는 레어도 찾기
-        List<int> allowedRarities_ShopLevel = new List<int>();
-        foreach (var rule in shopLevelRarityRules)
-        {
-            if (rule.Key(currentGameProgressDataManager.GetShopLevel()))
-            {
-                allowedRarities_ShopLevel = rule.Value;
-                break;
-            }
-        }
+        int currentShopLevel = currentGameProgressDataManager.GetShopLevel();
+
+        //  rarityChances 기반으로 등장 가능한 희귀도 도출
+        List<int> allowedRarities_ShopLevel = ShopItemLoader.GetAvailableRaritiesFromChanceTable(currentShopLevel);
 
         if (allowedRarities_ShopLevel.Count == 0)
         {
-            Debug.LogWarning($"No rarity rule matched for Shop Level {currentGameProgressDataManager.GetShopLevel()}");
+            Debug.LogWarning($"[상점 레벨 {currentShopLevel}] 등장 가능한 희귀도가 없습니다.");
         }
-
-
 
 
         // 1. 초기 적 데이터 구성: 백의 자리가 0인 적만 추가
@@ -468,7 +450,7 @@ public class ShopManager : MonoBehaviour
         }
     }
 
-
+    
 
 
     void LoadDynamicInfo() // 최신 동적 SO 상태 로드
@@ -528,6 +510,83 @@ public class ShopManager : MonoBehaviour
 
         return sprite;
     }
+
+    
+    public (Sprite, Color32) LoadRaritySpriteAndColor(int rarity)
+    {
+        string type = null;
+        Color32 color = new Color32(255, 255, 255, 255);
+
+        switch (rarity)
+        {
+            case 1:
+                type = "Rarity_1";
+                color = new Color32(255, 255, 255, 255);
+                break;
+            case 2:
+                type = "Rarity_2";
+                color = new Color32(128, 255, 128, 255);
+                break;
+            case 3:
+                type = "Rarity_3";
+                color = new Color32(64, 128, 255, 255);
+                break;
+            case 4:
+                type = "Rarity_4";
+                color = new Color32(170, 85, 255, 255);
+                break;
+            case 5:
+                type = "Rarity_5";
+                color = new Color32(255, 128, 0, 255);
+                break;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>($"Sprites/RarityBackPanel/{type}");
+
+        if (sprite == null)
+        {
+            Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/RarityBackPanel/{type}");
+        }
+
+        return (sprite, color);
+    }
+
+
+    public Sprite LoadStarGradeSprite(int id)
+    {
+        int starLevel = GetStarGradeFromID(id) + 1;
+
+        string type = null;
+
+        switch (starLevel)
+        {
+            case 1:
+                type = "Star_1";
+                break;
+            case 2:
+                type = "Star_2";
+                break;
+            case 3:
+                type = "Star_3";
+                break;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>($"Sprites/StarLevel/{type}");
+
+        if (sprite == null && id != 0)
+        {
+            Debug.LogWarning($"스프라이트를 찾을 수 없습니다: Sprites/StarLevel/{type}");
+        }
+
+        if(id == 0)
+        {
+            sprite = Resources.Load<Sprite>($"Sprites/StarLevel/Default");
+        }
+
+        return sprite;
+    }
+
+
 
     public void ImageShow(Image image)
     {
@@ -647,12 +706,15 @@ public class ShopManager : MonoBehaviour
     {
         bool emptyCheck = true;
 
-        // TODO 중복 승급 조건 추가 필요
         switch (item.sourceType)
         {
             case SourceType.Weapon:
                 if (currentGameProgressDataManager.InventoryFullCheck_Weapon())
                     emptyCheck = false;
+
+                if (currentGameProgressDataManager.GetWeaponInventoryCount() - 1 >= GetUnlockWeaponInventoryIndex())
+                    emptyCheck = false;
+
                 break;
 
             case SourceType.Enemy:
@@ -1133,13 +1195,7 @@ public class ShopManager : MonoBehaviour
     }
     #endregion
 
-    #region 드래그 & 드랍
-
-    // 동적 SO의 셀을 드래그 & 드랍 시 인덱스를 기반으로 동적 SO에서 바꿔치기 후 재로드하는 방식
-
-
-    #endregion
-
+    
 
     #region 성급 관련
 
@@ -1384,5 +1440,8 @@ public class ShopManager : MonoBehaviour
     }
 
     #endregion
+
+    
+    
 
 }
