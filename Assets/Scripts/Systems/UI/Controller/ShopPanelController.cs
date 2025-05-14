@@ -25,7 +25,8 @@ public class ShopPanelController : MonoBehaviour
     [Header("정적 데이터-상단 패널")]
     [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Button shop_Item_RerollButton;
-    [SerializeField] Button shop_Item_LockButton;   
+    [SerializeField] Button shop_Item_LockButton;
+    [SerializeField] Button shop_Item_LevelUpButton;
     [SerializeField] TMP_Text shop_LevelText;
     [SerializeField] TMP_Text shop_LevelExperienceText;
     [SerializeField] TMP_Text shop_LevelPriceText;
@@ -273,7 +274,7 @@ public class ShopPanelController : MonoBehaviour
     {
         currentDifficultyText.text = $"입사 {currentGameProgressDataManager.GetDifficulty().ToString()}년차";
         shop_LevelText.text = $"상점 {currentGameProgressDataManager.GetShopLevel()} 레벨";
-        shop_LevelExperienceText.text = $"{0} xp/{10} xp (Temp)"; // TODO 상점 경험치
+        shop_LevelExperienceText.text = null;//$"{0} xp/{10} xp (Temp)";
         shop_LevelPriceText.text = shopManager.GetShopLevelUpPrice().ToString();
         shop_ItemRerollPriceText.text = shopManager.GetRerollPrice().ToString();
         shop_EnemyRerollPriceText.text = shopManager.GetRerollPrice().ToString();

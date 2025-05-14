@@ -912,7 +912,7 @@ GameObject:
   - component: {fileID: 7619359003781556484}
   - component: {fileID: 5470367260590669499}
   m_Layer: 0
-  m_Name: '[Panel] XP Price'
+  m_Name: '[Panel] Level Price'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1337,6 +1337,7 @@ MonoBehaviour:
   - {fileID: 374717900746618040}
   shop_Item_RerollButton: {fileID: 5355893807695057182}
   shop_Item_LockButton: {fileID: 5267951677309418457}
+  shop_Item_LevelUpButton: {fileID: 7596489111812840000}
   shop_LevelText: {fileID: 8482806201095585377}
   shop_LevelExperienceText: {fileID: 6695222066468767036}
   shop_LevelPriceText: {fileID: 1854112062708302162}
@@ -5102,7 +5103,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5599635642189090458
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6463,7 +6464,7 @@ GameObject:
   - component: {fileID: 5049118591004868006}
   - component: {fileID: 5461365159746699761}
   m_Layer: 0
-  m_Name: '[Text] XP'
+  m_Name: '[Text] Level'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6516,7 +6517,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "XP \uAD6C\uB9E4"
+  m_text: "\uC0C1\uC810 Lv UP"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 68a9da77daf3b3e49b8195c63b78c3e3, type: 2}
   m_sharedMaterial: {fileID: 8517301723360006187, guid: 68a9da77daf3b3e49b8195c63b78c3e3,
@@ -7099,7 +7100,7 @@ GameObject:
   - component: {fileID: 7766805039825188902}
   - component: {fileID: 7596489111812840000}
   m_Layer: 0
-  m_Name: '[Button] XP'
+  m_Name: '[Button] Level'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9929,7 +9930,7 @@ GameObject:
   - component: {fileID: 2861490345508684237}
   - component: {fileID: 1200675213491456639}
   m_Layer: 0
-  m_Name: PS XP Panel
+  m_Name: PS Level Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10109,7 +10110,7 @@ GameObject:
   - component: {fileID: 3443850271771072773}
   - component: {fileID: 8461032902940362593}
   m_Layer: 0
-  m_Name: '[Image] XP'
+  m_Name: '[Image] Level'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11395,7 +11396,7 @@ GameObject:
   - component: {fileID: 3604578748214339487}
   - component: {fileID: 1854112062708302162}
   m_Layer: 0
-  m_Name: '[Text] XP Price'
+  m_Name: '[Text] Level Price'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
