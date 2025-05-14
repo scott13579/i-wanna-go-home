@@ -25,7 +25,7 @@ public class PlayerTrigger : MonoBehaviour
         {
             //TODO :아이템 획득시 코드 추가
             // Coin 획득 VFX
-            ParticleManager.Instance.Play(ParticleType.Gain, transform.position, Quaternion.identity);
+            ParticleManager.Instance.Play(ParticleType.Gain, collision.transform.position, Quaternion.identity);
             GameManager.Instance.LoadGameProgressDataManager().AddCoin(1);
             collision.gameObject.SetActive(false);
         }
