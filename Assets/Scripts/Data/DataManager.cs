@@ -24,6 +24,7 @@ public class DataManager : PersistentMonoSingleton<DataManager>
     {
         base.Awake();
         DontDestroyOnLoad(gameObject);
+        DamageNumberHelper.LoadAllPrefabs();
         
         // try
         // {
