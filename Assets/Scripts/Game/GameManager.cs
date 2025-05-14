@@ -191,10 +191,11 @@ public class GameManager : PersistentMonoSingleton<GameManager>
    
 
     #region 상점 시작과 종료
-    public void OpenShop()
+    public async void OpenShop()
     {
         currentState = GameState.Shop;
-        
+
+        await gameProgressDataManager.AllSOSave();
 
         // 상점 매니저 생성
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
@@ -204,7 +205,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         shopManager.ShopOpen(); // 상점 열기
     }
 
-    public void CloseShop()
+    public async void CloseShop()
     {
         currentState = GameState.Playing;
 
@@ -212,6 +213,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         DestroyMonoManager(ref shopManager);
 
+        await gameProgressDataManager.AllSOSave();
 
         // 스테이지 전환
         OnNextStageManagerCreate();
