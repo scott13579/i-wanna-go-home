@@ -15,7 +15,7 @@ public class ShopItemLoader
 
     // 최소/최대 Shop Level 정의
     const int minShopLevel = 1;
-    const int maxShopLevel = 10;
+    public const int maxShopLevel = 10;
 
     #region 아이템 & 무기 희귀도 별 최저 최대 확률 설정
     private static readonly Dictionary<int, float> StartProbability_Item = new()

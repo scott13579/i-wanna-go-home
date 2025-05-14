@@ -49,7 +49,7 @@ public class ShopManager : MonoBehaviour
         this.shopPanelController = shopPanelController;
         currentStage = stageLevel;
         rerollNeedCoin = 2;
-        shopLevelUpPrice = 5;
+        shopLevelUpPrice = GetShopLevelUpPrice();
         weaponNeedCountHave_To_StarUpgrade = 1;
         enemyNeedCountHave_To_StarUpgrade = 2;
 
@@ -259,6 +259,7 @@ public class ShopManager : MonoBehaviour
 
     public int GetShopLevelUpPrice()
     {
+        shopLevelUpPrice= ShopItemLoader.maxShopLevel + currentGameProgressDataManager.GetShopLevel() - 1;
         return shopLevelUpPrice;
     }
 
@@ -1327,7 +1328,54 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    
+
+
+    #endregion
+
+
+    #region 상점 레벨업 관련
+    public void OnClick_ShopLevelUp()
+    {
+        if (currentGameProgressDataManager.GetShopLevel() < ShopItemLoader.maxShopLevel)
+        {
+            shopLevelUpPrice = GetShopLevelUpPrice();
+
+            if (currentGameProgressDataManager.GetCoin() >= shopLevelUpPrice)
+            {
+                currentGameProgressDataManager.RemoveCoin(shopLevelUpPrice); // 코인 감소
+
+                currentGameProgressDataManager.ShopLevelUp(); // 레벨업               
+            }
+
+            else
+            {
+                Debug.Log("골드 부족");
+            }
+        }
+
+        else
+        {
+            Debug.Log("최대 레벨 도달");
+        }
+    }
+
+    public int GetUnlockWeaponInventoryIndex()
+    {
+        int unlockIndex = 0; // 기본 해금 칸 (0부터 unlockIndex인덱스 까지 확인하는용)
+
+        unlockIndex = unlockIndex + (currentGameProgressDataManager.GetShopLevel() / 2);
+
+        return unlockIndex;
+    }
+
+    public int GetUnlockPlacedEnemyIndex()
+    {
+        int unlockIndex = 0; // 기본 해금 칸 (0부터 unlockIndex인덱스 까지 확인하는용)
+
+        unlockIndex = unlockIndex + currentGameProgressDataManager.GetShopLevel() - 1;
+
+        return unlockIndex;
+    }
 
     #endregion
 
