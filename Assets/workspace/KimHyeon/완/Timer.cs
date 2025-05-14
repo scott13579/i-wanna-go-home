@@ -16,7 +16,7 @@ public class Timer : MonoBehaviour
     {
         this.stageManager = stageManager;
         this.timerText = text;
-        roundDuration = 20f;
+        roundDuration = 30f;
     }
 
     public void StartTimer()
