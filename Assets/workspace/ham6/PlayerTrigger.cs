@@ -46,9 +46,11 @@ public class PlayerTrigger : MonoBehaviour
     private void TryTakeDamage(Collider collision)
     {
         if (isInvincible) return; // 무적 중이면 데미지 무시
-        
+
+        int damageAmount = (int)collision.GetComponent<Enemy>().attackPower;
         Debug.Log($"{gameProgressData.GetCurrentPlayerHP()}가");
-        gameProgressData.RemoveCurrentPlayerHP((int)collision.GetComponent<Enemy>().attackPower);
+        gameProgressData.RemoveCurrentPlayerHP(damageAmount);
+        DamageNumberHelper.ShowNumberInt(FontType.DamagePlayer, transform.position, damageAmount);
         Debug.Log($"{gameProgressData.GetCurrentPlayerHP()}로 바뀜");
 
         StartCoroutine(InvincibilityCoroutine());

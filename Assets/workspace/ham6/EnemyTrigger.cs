@@ -21,7 +21,7 @@ public class EnemyTrigger : MonoBehaviour
         {
             var damage = (int)collision.GetComponentInParent<Weapon>().attackDamage;
             _enemy.Hp -= damage;
-            DamageNumberHelper.ShowNumberInt(FontType.Damage, transform.position, damage);
+            DamageNumberHelper.ShowNumberInt(FontType.DamageEnemy, transform.position, damage);
             
             // 몬스터 피격 VFX
             ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
@@ -43,7 +43,7 @@ public class EnemyTrigger : MonoBehaviour
         {
             var damage = (int)collision.GetComponent<Bullet>().damage;
             _enemy.Hp -= damage;
-            DamageNumberHelper.ShowNumberInt(FontType.Damage, transform.position, damage);
+            DamageNumberHelper.ShowNumberInt(FontType.DamageEnemy, transform.position, damage);
             
             // 몬스터 피격 VFX
             ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
