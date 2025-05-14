@@ -106,7 +106,7 @@ public class EnemySpawner : MonoBehaviour
         enemy.Init(enemyData); // 적 스탯 초기화
         enemy.OnSpawn();
         // TODO: 현재 Spawn 소리가 진동이 너무 심해서 에셋 교체해야될 거 같음.
-        ParticleManager.Instance.Play(ParticleType.Spawn, enemy.transform.position, Quaternion.identity);
+        // ParticleManager.Instance.Play(ParticleType.Spawn, enemy.transform.position, Quaternion.identity);
         return enemy;
     }
 
