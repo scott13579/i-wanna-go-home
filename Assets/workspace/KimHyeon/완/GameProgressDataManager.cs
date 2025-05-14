@@ -105,8 +105,6 @@ public class GameProgressDataManager
     // 처음 부터 시작 시 모든 다이나믹 데이터 초기화
     public async Task ResetAllDynamicData()
     {
-        // TODO 새로운 게임일때, 재시작할때 호출 필요
-
         await DataManager.Instance.ResetAllRuntimeDataAsync();
 
         dynamicCharacterDataSO.characterList.Clear();
@@ -518,13 +516,7 @@ public class GameProgressDataManager
 
     public bool InventoryFullCheck_Weapon()
     {
-        int filledCount = 0;
-        foreach (var weapon in inventoryWeaponDataSO.weaponList)
-        {
-            if (weapon.ID != 0)
-                filledCount++;
-        }
-        return filledCount >= weaponFullValue;
+        return GetWeaponInventoryCount() >= weaponFullValue;
     }
 
     public bool InventoryFullCheck_Enemy()
@@ -538,6 +530,16 @@ public class GameProgressDataManager
         return filledCount >= enemyFullValue;
     }
 
+    public int GetWeaponInventoryCount()
+    {
+        int filledCount = 0;
+        foreach (var weapon in inventoryWeaponDataSO.weaponList)
+        {
+            if (weapon.ID != 0)
+                filledCount++;
+        }
+        return filledCount;
+    }
 
 
     #endregion
