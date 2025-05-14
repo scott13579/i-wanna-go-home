@@ -8,8 +8,8 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
     
     private float lastAppliedSpeed = 0f;
 
-    private float cachedDamage = 0f;
-    private float cachedRadius = 0f;
+    public float cachedDamage = 0f;
+    public float cachedRadius = 0f;
 
     public void ApplyToPlayer(GameObject player, int unitCount)
     {
@@ -26,24 +26,44 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
     public void ApplyToEnemy(GameObject enemy, int unitCount)
     {
         var stats = enemy.GetComponent<EnemyState>();
+        var _enemyData = enemy.GetComponent<Enemy>()._enemyData;
         if (stats == null || registeredCallbacks.ContainsKey(stats)) return;
+        if (_enemyData.Enemy_Trait != "관종")
+        {        
+            Debug.Log($"{enemy.name}의 타입이{_enemyData.Enemy_Trait}라서 관종 시너지 적용 안 됨");
+            return;
+        }
 
+        Debug.Log($"{enemy.name} → 시너지 적용됨: 관종 | 유닛 수: {unitCount}");
+        
         cachedDamage = 10f + unitCount * 5f;
-        cachedRadius = 3f + unitCount * 1f;
+        cachedRadius = 3f + unitCount * 5f;
 
         // 죽을 때 폭발시키는 이벤트 콜백 등록
         Action<GameObject> onDeath = (deadEnemy) =>
         {
-            Collider[] hits = Physics.OverlapSphere(deadEnemy.transform.position, cachedRadius);
+            /*
+             Collider[] hits = Physics.OverlapSphere(deadEnemy.transform.position, cachedRadius);
             foreach (var hit in hits)
             {
                 if (hit.CompareTag("Enemy") && hit.gameObject != deadEnemy)
                     hit.GetComponent<Enemy>().Hp -= (int)cachedDamage;
                 else if (hit.CompareTag("Player"))
-                    GameManager.Instance.LoadGameProgressDataManager().LoadToDynamicCharacterData().Character_Health -= (int)cachedDamage;
+                    GameManager.Instance.LoadGameProgressDataManager().RemoveCurrentPlayerHP((int)cachedDamage);
             }
-
-            Debug.Log("💥 폭발 시너지 발동!");
+            */
+            
+            GameObject playedParticle;
+            ParticleManager.Instance.Play(ParticleType.Explosion, enemy.transform.position, Quaternion.identity,out playedParticle);
+            if (playedParticle != null)
+            {
+                var explosion = playedParticle.GetComponent<Explosion>();
+                if (explosion != null)
+                {
+                    explosion.setExplosion(cachedDamage, cachedRadius);
+                }
+            }
+            Debug.Log("폭발 시너지 발동!");
         };
 
         stats.OnDeath += onDeath;

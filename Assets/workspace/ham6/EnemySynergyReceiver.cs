@@ -18,7 +18,7 @@ public class EnemySynergyReceiver : MonoBehaviour
                 effect.ApplyToEnemy(this.gameObject, data.Synergy_Unit_Count);
                 appliedEffects.Add(effect);
                 
-                Debug.Log($"{gameObject.name} → 시너지 적용됨: {data.Synergy_Name} | 유닛 수: {data.Synergy_Unit_Count}");
+                Debug.Log($"{gameObject.name} → 시너지 적용 시도 됨: {data.Synergy_Name} | 유닛 수: {data.Synergy_Unit_Count}");
             }
             else
             {

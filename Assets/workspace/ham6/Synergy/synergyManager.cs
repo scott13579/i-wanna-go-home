@@ -21,8 +21,13 @@ public class synergyManager
     public void Initialize()
     {
         // ✅ 한글 이름 기준으로 시너지 효과 등록
-        synergyEffects["인사팀"] = new AttentionSeekerSynergyEffect(); // 예시
+        synergyEffects["관종"] = new AttentionSeekerSynergyEffect(); // 예시
         // 추가 시 synergyEffects["법무팀"] = new XXXSynergyEffect(); 등
+    }
+
+    public ISynergyEffect GetSynergyEffect(string synergyName)
+    {
+        return synergyEffects["synergyName"]; // 예시
     }
 
     public Dictionary<string, int> GetSynergyCounts()

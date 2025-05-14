@@ -11,7 +11,8 @@ public enum ParticleType {
     Stab,
     Swinging,
     Throw,
-    Victory
+    Victory,
+    Explosion,
 }
 
 public class ParticleManager : MonoBehaviour
@@ -108,6 +109,36 @@ public class ParticleManager : MonoBehaviour
         {
             AudioManager.Instance.PlayParticleSFX(clip);
         }
+    }
+    
+    //파티클 오브젝트를 사용하기 위해 추가한 클래스
+    public void Play(ParticleType type, Vector3 position, Quaternion rotation, out GameObject playedObject)
+    {
+        playedObject = null;
+        if (!prefabMap.ContainsKey(type)) return;
+
+        GameObject particle = pool[type].Count > 0
+            ? pool[type].Dequeue()
+            : Instantiate(prefabMap[type], transform);
+
+        var autoReturn = particle.GetComponent<AutoReturnParticle>();
+        if (autoReturn == null)
+        {
+            autoReturn = particle.AddComponent<AutoReturnParticle>();
+            autoReturn.Init(type);
+        }
+
+        particle.transform.SetPositionAndRotation(position, rotation);
+        particle.SetActive(true);
+        autoReturn.Play();
+        
+        // 사운드 재생
+        if (clipMap.TryGetValue(type, out var clip))
+        {
+            AudioManager.Instance.PlayParticleSFX(clip);
+        }
+        
+        playedObject = particle;
     }
 
     public void ReturnToPool(ParticleType type, GameObject particle)

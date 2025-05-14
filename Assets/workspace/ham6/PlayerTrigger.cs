@@ -33,6 +33,21 @@ public class PlayerTrigger : MonoBehaviour
             DamageNumberHelper.ShowNumberInt(FontType.Gold, collision.transform.position, coinAmount);
             collision.gameObject.SetActive(false);
         }
+        else if (collision.CompareTag("Effect"))
+        {
+            var damage = (int)collision.GetComponent<Explosion>().damage;
+            gameProgressData.RemoveCurrentPlayerHP(damage);
+            
+            if (gameProgressData.GetCurrentPlayerHP() > 0)
+            {
+                Debug.Log("_playerState.hit 동작");
+                _playerState.hit();
+            }
+            else
+            {
+                _playerState.Dead();
+            }
+        }
     }
     
     private void OnTriggerStay(Collider collision)
