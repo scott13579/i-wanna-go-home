@@ -1359,6 +1359,24 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+    public int GetUnlockWeaponInventoryIndex()
+    {
+        int unlockIndex = 0; // 기본 해금 칸 (0부터 unlockIndex인덱스 까지 확인하는용)
+
+        unlockIndex = unlockIndex + (currentGameProgressDataManager.GetShopLevel() / 2);
+
+        return unlockIndex;
+    }
+
+    public int GetUnlockPlacedEnemyIndex()
+    {
+        int unlockIndex = 0; // 기본 해금 칸 (0부터 unlockIndex인덱스 까지 확인하는용)
+
+        unlockIndex = unlockIndex + currentGameProgressDataManager.GetShopLevel() - 1;
+
+        return unlockIndex;
+    }
+
     #endregion
 
 }

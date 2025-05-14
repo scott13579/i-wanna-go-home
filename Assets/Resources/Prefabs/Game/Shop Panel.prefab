@@ -1330,6 +1330,7 @@ MonoBehaviour:
   currentCoinText: {fileID: 7575287510290992418}
   currentDifficultyText: {fileID: 8618393977717078169}
   currentStageText: {fileID: 731000707055906121}
+  lockSprite: {fileID: 21300000, guid: c9a83b73de30a4148a0ca7cf96885b60, type: 3}
   shop_Item_BuyButtonArray:
   - {fileID: 1057033775967957799}
   - {fileID: 1180705152912309416}

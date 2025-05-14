@@ -21,6 +21,9 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text currentDifficultyText;
     [SerializeField] TMP_Text currentStageText;
 
+    [Header("잠금 스프라이트")]
+    [SerializeField] Sprite lockSprite;
+
     // 상점 매니저에서 로드된 SO들을 출력해주는 함수
     [Header("정적 데이터-상단 패널")]
     [SerializeField] Button[] shop_Item_BuyButtonArray;
@@ -233,12 +236,9 @@ public class ShopPanelController : MonoBehaviour
 
         currentStageText.text = $"{shopManager.currentStage}층";
 
-        ShopItemListShowInit();
-        ShopDynamicDataShowInit();
-
         dragContainer = new DragContainer();
 
-        InitDetailShow(); // 상세 팝업 초기화
+        ShopAllReload(); // 표기 로드
 
         InitDragAndDropZones(); // 드래그 동작 초기화
 
@@ -251,7 +251,9 @@ public class ShopPanelController : MonoBehaviour
         itemInventoryIndex = new int[inventory_Item_ImageArray.Length];   
 
         scrollContentLayoutManager.StageSelectPopSet(itemInventoryMaxCellCount, inventory_Item_ImageArray);
-        
+
+
+
         // 시너지 UI 갱신
         var progressData = GameManager.Instance.LoadGameProgressDataManager();
         var synergyManager = GameManager.Instance.LoadGamesynergyManager();
@@ -270,8 +272,34 @@ public class ShopPanelController : MonoBehaviour
         ShopItemListShowInit(); // 정적 SO 
         ShopDynamicDataShowInit(); // 동적 SO
         InitDetailShow(); // 상세 팝업 초기화
+        InventoryLockSet(); // 인벤 잠금 초기화
     }
    
+    public void InventoryLockSet()
+    {
+        int unlockWeaponIndex = shopManager.GetUnlockWeaponInventoryIndex();
+        int unlockEnemyIndex = shopManager.GetUnlockPlacedEnemyIndex();
+
+        // 무기 인벤토리 해금 UI
+        for (int i = 0; i < inventory_Weapon_ImageArray.Length; i++)
+        {
+            if (i > unlockWeaponIndex)
+            {
+                inventory_Weapon_ImageArray[i].sprite = lockSprite;
+                shopManager.ImageShow(inventory_Weapon_ImageArray[i]);
+            }
+        }
+
+        // 적 배치 슬롯 해금 UI
+        for (int i = 0; i < placed_Enemy_ImageArray.Length; i++)
+        {
+            if (i > unlockEnemyIndex)
+            {
+                placed_Enemy_ImageArray[i].sprite = lockSprite;
+                shopManager.ImageShow(placed_Enemy_ImageArray[i]);
+            }
+        }
+    }
 
     #region 정적 SO
     public void ShopItemListShowInit()
