@@ -69,7 +69,7 @@ public class ParticleManager : MonoBehaviour
                 prefabMap[type] = prefab;
                 pool[type] = new Queue<GameObject>();
 
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 50; i++)
                 {
                     GameObject go = Instantiate(prefab, transform);
                     go.AddComponentIfMissing<AutoReturnParticle>().Init(type);

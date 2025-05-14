@@ -1352,7 +1352,7 @@ MonoBehaviour:
   - {fileID: 374717900746618040}
   shop_Item_RerollButton: {fileID: 5355893807695057182}
   shop_Item_LockButton: {fileID: 5267951677309418457}
-  shop_Item_LevelUpButton: {fileID: 0}
+  shop_Item_LevelUpButton: {fileID: 7596489111812840000}
   shop_LevelText: {fileID: 8482806201095585377}
   shop_LevelExperienceText: {fileID: 6695222066468767036}
   shop_LevelPriceText: {fileID: 1854112062708302162}
