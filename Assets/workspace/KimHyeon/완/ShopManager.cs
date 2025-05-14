@@ -137,9 +137,6 @@ public class ShopManager : MonoBehaviour
                     currentGameProgressDataManager.GetShopLevel());
             }
 
-            // 잠금 목록 초기화
-            currentGameProgressDataManager.lockedItems.Clear();
-            currentGameProgressDataManager.lockedEnemys.Clear();
         }
 
         else if(sourceType == SourceType.Item)
@@ -274,6 +271,12 @@ public class ShopManager : MonoBehaviour
         {
             currentGameProgressDataManager.lockedItems = new List<(SourceType sourceType, int index)>(selectedShowItemsList);
         }
+
+        else
+        {
+            // 잠금 목록 초기화
+            currentGameProgressDataManager.lockedItems.Clear();
+        }
     }
 
     public void EnemyListLock()
@@ -281,6 +284,12 @@ public class ShopManager : MonoBehaviour
         if (currentGameProgressDataManager.enemyLockCheck)
         {
             currentGameProgressDataManager.lockedEnemys = new List<(SourceType sourceType, int index)>(selectedShowEnemysList);
+        }
+
+        else
+        {
+            // 잠금 목록 초기화
+            currentGameProgressDataManager.lockedEnemys.Clear();
         }
     }
 
@@ -387,6 +396,23 @@ public class ShopManager : MonoBehaviour
             // 해당 종류의 최고 성급 ID 구하기
             int highStarID = GetHighestStarID(SourceType.Enemy, kindID);
 
+            HashSet<int> lockedIndexes = new HashSet<int>();
+
+            if (currentGameProgressDataManager.enemyLockCheck)
+            {
+                Debug.Log($"잠금 상태 로드: 최고 등급 ID: <color=yellow>{highStarID}</color>");
+                // lockedEnemys 리스트에서 Enemy 타입의 index만 추출
+                foreach (var locked in currentGameProgressDataManager.lockedEnemys)
+                {
+                    if (locked.sourceType == SourceType.Enemy)
+                    {
+                        lockedIndexes.Add(locked.index);
+                    }
+                }
+            }
+
+
+
             // 최고 성급 보유 중이면 전체 제거 → 빈 데이터로 대체
             if (highStarID != 0 && CheckID_StarLevelUpNeedCount(SourceType.Enemy, highStarID, 1))
             {
@@ -394,9 +420,23 @@ public class ShopManager : MonoBehaviour
                 {
                     if (GetKindID(enemyDatas_Limit[i].ID) == kindID)
                     {
-                        enemyDatas_Limit[i] = new EnemyData();
+                        Debug.Log($"제거될 하위성급 값: <color=yellow>{enemyDatas_Limit[i].ID}</color>, 인덱스: {i}");
+                        // 잠금 인덱스면 건너뜀
+                        if (lockedIndexes.Contains(i))
+                        {
+                            Debug.Log($"{i}인덱스 건너뛰기");
+                            continue;
+                        }
+
+                        else
+                        {
+                            enemyDatas_Limit[i] = new EnemyData();
+                        }
+
                     }
                 }
+
+
             }
             else
             {
@@ -414,6 +454,13 @@ public class ShopManager : MonoBehaviour
                 {
                     if (GetKindID(enemyDatas_Limit[i].ID) == kindID && ((enemyDatas_Limit[i].ID / 100) % 10) == 0)
                     {
+                        // 잠금 인덱스는 건너뛰기
+                        if (lockedIndexes.Contains(i))
+                        {
+                            Debug.Log($"{i}인덱스 건너뛰기");
+                            continue;
+                        }
+
                         enemyDatas_Limit[i] = new EnemyData();
                         totalWeight--;
                     }
@@ -451,6 +498,9 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region 스프라이트 로드 관련
 
     // 스프라이트 찾기
     public Sprite LoadSprite(SourceType sourceType, int id)
@@ -776,11 +826,9 @@ public class ShopManager : MonoBehaviour
     // 최고 성급 하위 적 제거
     private void RemoveLowerEnemiesOfMaxStarForBought(EnemyData boughtEnemy)
     {
-        // 구매한 적의 kindID 구하기
         int boughtKindID = GetKindID(boughtEnemy.ID);
         int boughtHighestID = GetHighestStarID(SourceType.Enemy, boughtKindID);
 
-        // 구매한 적이 최고 성급인지 확인
         bool isBoughtHighestStar = (boughtEnemy.ID == boughtHighestID);
 
         if (!isBoughtHighestStar)
@@ -794,13 +842,25 @@ public class ShopManager : MonoBehaviour
             usedIndices.Add(slot.index);
         }
 
-        // 구매한 적 종류에 대한 하위 적을 제거
+        HashSet<int> lockedIndexes = new HashSet<int>();
+        foreach (var locked in currentGameProgressDataManager.lockedEnemys)
+        {
+            if (locked.sourceType == SourceType.Enemy)
+            {
+                lockedIndexes.Add(locked.index);
+            }
+        }
+
         for (int i = 0; i < enemyDatas_Limit.Count; i++)
         {
-            if (usedIndices.Contains(i)) continue;
+            if (usedIndices.Contains(i) || lockedIndexes.Contains(i))
+            {
+                // 선택된 인덱스나 잠금된 인덱스는 건너뜁니다.
+                continue;
+            }
 
             EnemyData data = enemyDatas_Limit[i];
-            if (data.ID == 0) continue; // 빈 슬롯
+            if (data.ID == 0) continue; // 빈 슬롯이면 건너뜀
 
             int kindID = GetKindID(data.ID);
             if (kindID == boughtKindID && (data.ID / 100) % 10 == 0) // 백의 자리 == 0인 경우
@@ -820,7 +880,7 @@ public class ShopManager : MonoBehaviour
             case SourceType.Item:
                 if (RerollCoinCheck())
                 {
-                    RemoveLowerEnemiesOfMaxStar();
+                    //RemoveLowerEnemiesOfMaxStar();
 
                     ShopGoodsInit(sourceType);
 
