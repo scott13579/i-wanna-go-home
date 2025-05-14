@@ -81,6 +81,7 @@ public class ShopManager : MonoBehaviour
         // 상점 패널 열기        
         if (shopPanelController != null)
             shopPanelController.Open();
+
     }
 
     public void ShopClose()
@@ -230,16 +231,6 @@ public class ShopManager : MonoBehaviour
     { floor => floor <= 12, new List<int> { 1, 2, 3 } },
     // 추가 규칙 추가 작성 가능
 };
-    /*
-    // 상점 레벨별 허용 레어도 규칙 - n레벨부터 n레벨 까지 등장 가능한 적 희귀도
-    Dictionary<Func<int, bool>, List<int>> shopLevelRarityRules = new Dictionary<Func<int, bool>, List<int>>()
-{
-    { level => level <= 1, new List<int> { 1 } },
-    { level => level >= 2 && level <= 3, new List<int> { 1, 2 } },
-    { level => level >= 4 && level <= 5, new List<int> { 1, 2, 3 } },
-    { level => level >= 6, new List<int> { 1, 2, 3 } },
-    // 추가 규칙 추가 작성 가능
-};*/
 
     // 적 희귀도별 구매 가능한 최대 개수
     Dictionary<int, int> enemyBuyAbleMaxCount = new Dictionary<int, int>()
