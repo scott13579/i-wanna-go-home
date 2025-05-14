@@ -230,7 +230,7 @@ public class ShopManager : MonoBehaviour
     { floor => floor <= 12, new List<int> { 1, 2, 3 } },
     // 추가 규칙 추가 작성 가능
 };
-
+    /*
     // 상점 레벨별 허용 레어도 규칙 - n레벨부터 n레벨 까지 등장 가능한 적 희귀도
     Dictionary<Func<int, bool>, List<int>> shopLevelRarityRules = new Dictionary<Func<int, bool>, List<int>>()
 {
@@ -239,7 +239,7 @@ public class ShopManager : MonoBehaviour
     { level => level >= 4 && level <= 5, new List<int> { 1, 2, 3 } },
     { level => level >= 6, new List<int> { 1, 2, 3 } },
     // 추가 규칙 추가 작성 가능
-};
+};*/
 
     // 적 희귀도별 구매 가능한 최대 개수
     Dictionary<int, int> enemyBuyAbleMaxCount = new Dictionary<int, int>()
@@ -326,23 +326,15 @@ public class ShopManager : MonoBehaviour
 
     void LoadBaseShopLists_Bottom() // 구매 가능 목록 리스트 로드
     {
-        // 현재 상점 레벨에 맞는 레어도 찾기
-        List<int> allowedRarities_ShopLevel = new List<int>();
-        foreach (var rule in shopLevelRarityRules)
-        {
-            if (rule.Key(currentGameProgressDataManager.GetShopLevel()))
-            {
-                allowedRarities_ShopLevel = rule.Value;
-                break;
-            }
-        }
+        int currentShopLevel = currentGameProgressDataManager.GetShopLevel();
+
+        //  rarityChances 기반으로 등장 가능한 희귀도 도출
+        List<int> allowedRarities_ShopLevel = ShopItemLoader.GetAvailableRaritiesFromChanceTable(currentShopLevel);
 
         if (allowedRarities_ShopLevel.Count == 0)
         {
-            Debug.LogWarning($"No rarity rule matched for Shop Level {currentGameProgressDataManager.GetShopLevel()}");
+            Debug.LogWarning($"[상점 레벨 {currentShopLevel}] 등장 가능한 희귀도가 없습니다.");
         }
-
-
 
 
         // 1. 초기 적 데이터 구성: 백의 자리가 0인 적만 추가
@@ -467,7 +459,7 @@ public class ShopManager : MonoBehaviour
         }
     }
 
-
+    
 
 
     void LoadDynamicInfo() // 최신 동적 SO 상태 로드
@@ -546,11 +538,11 @@ public class ShopManager : MonoBehaviour
                 break;
             case 3:
                 type = "Rarity_3";
-                color = new Color32(128, 128, 255, 255);
+                color = new Color32(64, 128, 255, 255);
                 break;
             case 4:
                 type = "Rarity_4";
-                color = new Color32(255, 128, 255, 255);
+                color = new Color32(170, 85, 255, 255);
                 break;
             case 5:
                 type = "Rarity_5";
