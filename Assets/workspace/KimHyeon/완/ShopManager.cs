@@ -387,7 +387,7 @@ public class ShopManager : MonoBehaviour
     {
         var groupedByKind = allOwned.GroupBy(e => GetKindID(e.ID));
 
-        foreach (var group in groupedByKind)
+        foreach (var group in groupedByKind) 
         {
             int rawKindID = group.Key;
             int kindID = GetKindID(rawKindID);
@@ -898,6 +898,8 @@ public class ShopManager : MonoBehaviour
             case SourceType.Enemy:
                 if (RerollCoinCheck())
                 {
+                    LoadBaseShopLists_Bottom(); // 품목 재설정
+
                     RemoveLowerEnemiesOfMaxStar();
 
                     ShopGoodsInit(sourceType);
