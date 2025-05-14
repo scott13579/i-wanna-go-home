@@ -647,12 +647,15 @@ public class ShopManager : MonoBehaviour
     {
         bool emptyCheck = true;
 
-        // TODO 중복 승급 조건 추가 필요
         switch (item.sourceType)
         {
             case SourceType.Weapon:
                 if (currentGameProgressDataManager.InventoryFullCheck_Weapon())
                     emptyCheck = false;
+
+                if (currentGameProgressDataManager.GetWeaponInventoryCount() - 1 >= GetUnlockWeaponInventoryIndex())
+                    emptyCheck = false;
+
                 break;
 
             case SourceType.Enemy:
@@ -1133,13 +1136,7 @@ public class ShopManager : MonoBehaviour
     }
     #endregion
 
-    #region 드래그 & 드랍
-
-    // 동적 SO의 셀을 드래그 & 드랍 시 인덱스를 기반으로 동적 SO에서 바꿔치기 후 재로드하는 방식
-
-
-    #endregion
-
+    
 
     #region 성급 관련
 

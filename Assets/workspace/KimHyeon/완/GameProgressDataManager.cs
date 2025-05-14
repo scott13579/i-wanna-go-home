@@ -518,13 +518,7 @@ public class GameProgressDataManager
 
     public bool InventoryFullCheck_Weapon()
     {
-        int filledCount = 0;
-        foreach (var weapon in inventoryWeaponDataSO.weaponList)
-        {
-            if (weapon.ID != 0)
-                filledCount++;
-        }
-        return filledCount >= weaponFullValue;
+        return GetWeaponInventoryCount() >= weaponFullValue;
     }
 
     public bool InventoryFullCheck_Enemy()
@@ -538,6 +532,16 @@ public class GameProgressDataManager
         return filledCount >= enemyFullValue;
     }
 
+    public int GetWeaponInventoryCount()
+    {
+        int filledCount = 0;
+        foreach (var weapon in inventoryWeaponDataSO.weaponList)
+        {
+            if (weapon.ID != 0)
+                filledCount++;
+        }
+        return filledCount;
+    }
 
 
     #endregion

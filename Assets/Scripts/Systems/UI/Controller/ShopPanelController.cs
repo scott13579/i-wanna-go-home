@@ -923,6 +923,45 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
     }
 
 
+    public int GetUnlockWeaponInventoryIndex()
+    {
+        return shopManager.GetUnlockWeaponInventoryIndex();
+    }
+
+    public int GetUnlockPlacedEnemyIndex()
+    {
+        return shopManager.GetUnlockPlacedEnemyIndex();
+    }
+
+
+    public bool UnlockCellCheck(DragSourceType dragSourceType, int index) // 드래그 & 드랍 잠김 체크
+    {
+        switch (dragSourceType)
+        {
+            case DragSourceType.Weapon:
+                if (index > GetUnlockWeaponInventoryIndex())
+                {
+                    Debug.Log($"무기 <color=yellow>{index}</color> 인덱스 잠김");
+                    dragContainer.Reset();
+                    return false;
+                }
+                break;
+
+            case DragSourceType.PlacedEnemy:
+                if (index > GetUnlockPlacedEnemyIndex())
+                {
+                    Debug.Log($"적 <color=yellow>{index}</color> 인덱스 잠김");
+                    dragContainer.Reset();
+                    return false;
+                }
+                break;
+        }
+
+        return true;
+    }
+
+
+
     public void ImageShow(Image image)
     {
         shopManager?.ImageShow(image);

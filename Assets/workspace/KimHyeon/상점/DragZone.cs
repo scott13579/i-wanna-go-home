@@ -42,11 +42,20 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             return;
         }
 
+
+       
+
         dragContainer.dragSprite = this_Image.sprite;
         (dragContainer.dragIndex, dragContainer.type) = shopPanelController.ImageToFindIndexAndType(sourceType, this_Image);
         dragContainer.soIndex = shopPanelController.GetItemInventorySOIndex(dragContainer.type, this_Image);
 
-        if(dragContainer.dragSprite != null)
+
+        // 잠긴칸 확인
+        if (!shopPanelController.UnlockCellCheck(dragContainer.type, dragContainer.dragIndex))
+            return;
+
+
+        if (dragContainer.dragSprite != null)
         {
             Debug.Log(
           $"드래그 시작 셀 인덱스: <color=cyan>{dragContainer.dragIndex}</color>, " +
@@ -60,34 +69,37 @@ public class DragZone : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public void OnDrag(PointerEventData eventData)
     {
         // 드래그중인 스프라이트를 표기
-        if (this_Image.sprite != null)
+        if (dragContainer.dragSprite != null)
         {
-            if (dragObject == null)
+            if (this_Image.sprite != null)
             {
-                // 드래그 중 보여줄 오브젝트 생성
-                dragObject = Instantiate(shopPanelController.GetDragPrefab(), shopPanelController.transform);
-                Image dragImage = dragObject.transform.GetChild(0).GetComponent<Image>();
-                dragImage.sprite = this_Image.sprite;
+                if (dragObject == null)
+                {
+                    // 드래그 중 보여줄 오브젝트 생성
+                    dragObject = Instantiate(shopPanelController.GetDragPrefab(), shopPanelController.transform);
+                    Image dragImage = dragObject.transform.GetChild(0).GetComponent<Image>();
+                    dragImage.sprite = this_Image.sprite;
 
-                // 드래그 이미지는 클릭 안되도록
-                dragImage.raycastTarget = false;
-                dragObject.GetComponent<Image>().raycastTarget = false;
+                    // 드래그 이미지는 클릭 안되도록
+                    dragImage.raycastTarget = false;
+                    dragObject.GetComponent<Image>().raycastTarget = false;
 
-                dragObject.name = "DragObject";
+                    dragObject.name = "DragObject";
+                }
+
+                // 마우스를 따라다니게
+                dragObject.transform.position = Input.mousePosition;
             }
-
-            // 마우스를 따라다니게
-            dragObject.transform.position = Input.mousePosition;
-        }           
+        }
+                  
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        Debug.Log("드래그 끝, 드래그 컨테이너 초기화");
-
         // 생성된 드래그 오브젝트 제거
         if (dragObject != null)
         {
+            Debug.Log("드래그 끝, 드래그 컨테이너 초기화");
             Destroy(dragObject);
             dragObject = null;
         }
