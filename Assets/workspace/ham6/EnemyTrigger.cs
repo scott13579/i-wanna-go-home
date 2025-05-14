@@ -33,6 +33,14 @@ public class EnemyTrigger : MonoBehaviour
         {
             _enemy.Hp -= (int)collision.GetComponent<Bullet>().damage;
 
+            // 몬스터 피격 VFX
+            ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
+            // ParticleManager.Instance.Play(ParticleType.CriticalHit, transform.position, Quaternion.identity);
+            
+            // 찌르기 VFX 
+            ParticleManager.Instance.Play(ParticleType.Stab, transform.position, Quaternion.identity);
+            
+            
             if (_enemy.Hp > 0)
             {
                 _enemyState.hit();

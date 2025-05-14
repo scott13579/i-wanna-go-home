@@ -46,8 +46,15 @@ public class GameProgressDataManager
     #region 동적 데이터 : Json 방식 (처음부터 게임 새로 시작 시 초기화)
 
     GameProgressData data = new();
-    
+
     #endregion
+
+
+
+  
+
+
+
 
 
     public GameProgressDataManager() 
@@ -600,7 +607,7 @@ public class GameProgressDataManager
         data.currentPlayerHP -= amount;
         JsonDataHandler.Save(data, "gameProgressData");
     }
-    
+
     public void SetCurrentPlayerHP(float amount) // 플레이어 현재 체력 수정
     {
         data.currentPlayerHP = amount;
@@ -634,6 +641,24 @@ public class GameProgressDataManager
 
 
     #endregion
+
+
+
+
+
+
+
+
+
+
+    [Header("상점 잠금 관련")]
+    public List<(ShopManager.SourceType sourceType, int index)> lockedItems = new();
+    public List<(ShopManager.SourceType sourceType, int index)> lockedEnemys = new();
+    public bool itemLockCheck;
+    public bool enemyLockCheck;
+
+
+
 }
 
 
