@@ -284,6 +284,11 @@ public class ShopPanelController : MonoBehaviour
         shop_EnemyRerollPriceText.text = shopManager.GetRerollPrice().ToString();
         currentCoinText.text = currentGameProgressDataManager.GetCoin().ToString();
 
+        // 최대 레벨 도달시 버튼 숨기기
+        if (currentGameProgressDataManager.GetShopLevel() >= 10)
+            shop_Item_LevelUpButton.gameObject.SetActive(false);
+        else
+            shop_Item_LevelUpButton.gameObject.SetActive(true);
 
         // 아이템, 무기, 적의 데이터를 업데이트하는 코드
         UpdateShopItemDisplay(shopManager.selectedShowItemsList);
@@ -1042,27 +1047,9 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
 
     void OnClick_ShopLevelUp()
     {
-        if (currentGameProgressDataManager.GetShopLevel() < ShopItemLoader.maxShopLevel)
-        {
-            int needCoinValue = ShopItemLoader.maxShopLevel + currentGameProgressDataManager.GetShopLevel() - 1;
+        shopManager.OnClick_ShopLevelUp();
 
-            if (currentGameProgressDataManager.GetCoin() >= needCoinValue)
-            {
-                currentGameProgressDataManager.RemoveCoin(needCoinValue); // 코인 감소
-
-                currentGameProgressDataManager.ShopLevelUp(); // 레벨업
-            }
-
-            else
-            {
-                Debug.Log("골드 부족");
-            }
-        }
-
-        else
-        {
-            Debug.Log("최대 레벨 도달");
-        }
+        ShopAllReload();
     }
 
     #endregion
