@@ -933,44 +933,18 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        if (index < shopManager.selectedShowItemsList.Count)
-        {
-            // 코인 체크 & 인벤 빈칸 체크
-            if (shopManager.BuyCoinCheck(shopManager.selectedShowItemsList[index]) &&
-            shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowItemsList[index]))
-            {
-                shopManager.ShopBuyButton_Item(index);
+        shopManager.OnClick_ShopBuyButton_Item(index);
 
-                // 정보 리로드
-                ShopAllReload();
-            }
-
-            else
-            {
-                Debug.Log("구매 조건 불만족");
-            }
-        }
-          
+        // 정보 리로드
+        ShopAllReload();
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        if (index < shopManager.selectedShowEnemysList.Count)
-        {
-            if (shopManager.BuyCoinCheck(shopManager.selectedShowEnemysList[index]) &&
-                shopManager.BuyInventoryEmptyCheck(shopManager.selectedShowEnemysList[index]))
-            {
-                // 실제 구매
-                shopManager.ShopBuyButton_Enemy(shopManager.selectedShowEnemysList[index], index);
-                
-                // 인벤토리 및 상품 UI 갱신
-                ShopAllReload();
-            }
-            else
-            {
-                Debug.Log("구매 조건 불만족");
-            }
-        }
+        shopManager.OnClick_ShopBuyButton_Enemy(index);
+
+        // 인벤토리 및 상품 UI 갱신
+        ShopAllReload();
     }
 
 
