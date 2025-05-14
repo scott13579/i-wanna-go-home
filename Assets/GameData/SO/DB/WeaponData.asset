@@ -22,8 +22,8 @@ MonoBehaviour:
     Weapon_Base_Price: 10
     Weapon_Rarity: 1
     Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 2.5
-    Weapon_Range_Multiplier: 7
+    Weapon_Attack_Speed_Multiplier: 1.2
+    Weapon_Range_Multiplier: 10
     Weapon_Effect: 
   - ID: 1101
     Weapon_Name: "\uBD84\uD544-2"
@@ -82,8 +82,8 @@ MonoBehaviour:
     Weapon_Base_Price: 20
     Weapon_Rarity: 2
     Weapon_Attack_Multiplier: 1
-    Weapon_Attack_Speed_Multiplier: 1
-    Weapon_Range_Multiplier: 5
+    Weapon_Attack_Speed_Multiplier: 0.7
+    Weapon_Range_Multiplier: 3
     Weapon_Effect: 
   - ID: 1102
     Weapon_Name: "\uD050\uB300-2"
@@ -143,7 +143,7 @@ MonoBehaviour:
     Weapon_Rarity: 3
     Weapon_Attack_Multiplier: 2
     Weapon_Attack_Speed_Multiplier: 0.2
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1103
     Weapon_Name: "\uCCA0\uC81C \uC790-2"
@@ -203,7 +203,7 @@ MonoBehaviour:
     Weapon_Rarity: 4
     Weapon_Attack_Multiplier: 0.1
     Weapon_Attack_Speed_Multiplier: 3
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1104
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C-2"

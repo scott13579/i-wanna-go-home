@@ -18,14 +18,12 @@ public class ClosestEnemyTracker : MonoBehaviour
     [Tooltip("경고 반경 내에 적이 있는지 여부")]
     public bool isEnemyInAlertRange;
 
-    private Weapon _weapon;
     private WeaponState _weapon_State;
     
-    void Awake()
+    void Start()
     {
-        _weapon = GetComponentInChildren<Weapon>();
         _weapon_State = GetComponent<WeaponState>();
-        //Weapon_Range_Radius = _weapon.Weapon_Range_Multiplier * 플레이어 정보
+        Weapon_Range_Radius = GetComponentInChildren<Weapon>().attackRange;
     }
     
     void Update()

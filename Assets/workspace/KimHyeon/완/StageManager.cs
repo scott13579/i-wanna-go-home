@@ -16,6 +16,9 @@ public class StageManager : MonoSingleton<StageManager>
     GameObject itemSpawnerGameObjectbj;
     ItemSpawner itemSpawner;
     
+    GameObject projectileSpawnerGameObjectbj;
+    ProjectileSpawner projectileSpawner;
+    
     private GameObject currentWeapon;
 
     Timer timer; // 타이머 객체
@@ -89,6 +92,12 @@ public class StageManager : MonoSingleton<StageManager>
             itemSpawnerGameObjectbj = new GameObject("ItemSpawner"); // 새 GameObject 생성
         }
         itemSpawner = itemSpawnerGameObjectbj.AddComponent<ItemSpawner>();
+        
+        if (!projectileSpawnerGameObjectbj)
+        {
+            projectileSpawnerGameObjectbj = new GameObject("ProjectileSpawner"); // 새 GameObject 생성
+        }
+        projectileSpawner = projectileSpawnerGameObjectbj.AddComponent<ProjectileSpawner>();
 
         enemySpawnRangeValue = new Vector3(80f, 0, 80f);
     }
@@ -130,6 +139,7 @@ public class StageManager : MonoSingleton<StageManager>
         Destroy(currentWeapon);
         Destroy(itemSpawnerGameObjectbj);
         Destroy(weaponManagerGameObjectbj);
+        Destroy(projectileSpawnerGameObjectbj);
 
         if (timer != null) // 타이머 제거
         {

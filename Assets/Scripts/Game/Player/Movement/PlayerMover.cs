@@ -21,7 +21,7 @@ public class PlayerMover : MonoBehaviour
     
     public void Init(CharacterData characterData)
     {
-        Character_Move_Speed = characterData.Character_Move_Speed;
+        Character_Move_Speed = 1f + (characterData.Character_Move_Speed / 100f);
         GameManager.Instance.LoadGameProgressDataManager().SetCurrentPlayerHP(characterData.Character_Health);
     }
     
@@ -62,7 +62,7 @@ public class PlayerMover : MonoBehaviour
         if (inputDir.sqrMagnitude > 0.01f)
         {
             inputDir = inputDir.normalized;
-            Vector3 move = inputDir * Character_Move_Speed * Time.fixedDeltaTime;
+            Vector3 move = inputDir * 5 * Character_Move_Speed * Time.fixedDeltaTime;
 
             // 벽 충돌 검사 추가 (선택 사항)
             if (!Physics.Raycast(rb.position, inputDir, out RaycastHit hit, move.magnitude + 1f, LayerMask.GetMask("Wall")))
