@@ -50,13 +50,14 @@ public class FollowCameraStrategy : CameraStrategy {
         desiredPosition += pushDirection * pushBackStrength;
 
         // 5. 위치 이동
-        cameraTransform.position = Vector3.SmoothDamp(
-            cameraTransform.position,
-            desiredPosition,
-            ref currentVelocity,
-            smoothTime
-        );
-
+        // cameraTransform.position = Vector3.SmoothDamp(
+        //     cameraTransform.position,
+        //     desiredPosition,
+        //     ref currentVelocity,
+        //     smoothTime
+        // );
+        cameraTransform.position = desiredPosition;
+        
         // 6. 회전
         Vector3 directionToTarget = target.position - cameraTransform.position;
         if (directionToTarget.sqrMagnitude > 0.01f) {
