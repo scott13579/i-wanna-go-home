@@ -13,6 +13,9 @@ public class AudioSettingsUIController : MonoBehaviour
     private void Start()
     {
         var audioSettings = SettingsManager.Instance.audioSettings;
+        
+        uiSfxSlider.maxValue = 1f;
+        particleSfxSlider.maxValue = 0.5f;
 
         // 초기 값 반영
         masterSlider.value = audioSettings.masterVolume;

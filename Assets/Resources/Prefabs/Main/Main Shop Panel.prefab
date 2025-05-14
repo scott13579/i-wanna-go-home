@@ -749,6 +749,7 @@ GameObject:
   - component: {fileID: 2808246275819729897}
   - component: {fileID: 2046027349832043832}
   - component: {fileID: 3082988209631151354}
+  - component: {fileID: 2348312278984907460}
   m_Layer: 0
   m_Name: '[Button] etc'
   m_TagString: Untagged
@@ -870,6 +871,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2348312278984907460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2439941699055798285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &2473057245197120195
 GameObject:
   m_ObjectHideFlags: 0
@@ -1450,6 +1464,7 @@ GameObject:
   - component: {fileID: 7320542857279712422}
   - component: {fileID: 8037191416219101595}
   - component: {fileID: 4617729320519219169}
+  - component: {fileID: 4433372416740218156}
   m_Layer: 0
   m_Name: '[Button] Char Shop Cell'
   m_TagString: Untagged
@@ -1561,6 +1576,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4433372416740218156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581081616647142680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &3690108680206557062
 GameObject:
   m_ObjectHideFlags: 0
@@ -2783,6 +2811,7 @@ GameObject:
   - component: {fileID: 4075806411770035991}
   - component: {fileID: 7222154436162189585}
   - component: {fileID: 5313695424881909938}
+  - component: {fileID: 7739609225751195315}
   m_Layer: 0
   m_Name: '[Button] Back'
   m_TagString: Untagged
@@ -2904,6 +2933,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7739609225751195315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5219304905674387762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &5341598506721526828
 GameObject:
   m_ObjectHideFlags: 0
@@ -4108,6 +4150,7 @@ GameObject:
   - component: {fileID: 7028475451274726577}
   - component: {fileID: 6567712662513101294}
   - component: {fileID: 4259889498270110779}
+  - component: {fileID: 4061669878237319636}
   m_Layer: 0
   m_Name: '[Button] Char'
   m_TagString: Untagged
@@ -4229,6 +4272,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4061669878237319636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8028135252977406748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8418698245719033225
 GameObject:
   m_ObjectHideFlags: 0
