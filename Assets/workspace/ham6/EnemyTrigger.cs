@@ -19,6 +19,13 @@ public class EnemyTrigger : MonoBehaviour
         if (collision.gameObject.CompareTag("Weapon"))
         {
             _enemy.Hp -= (int)collision.GetComponentInParent<Weapon>().attackDamage;
+            
+            // 몬스터 피격 VFX
+            ParticleManager.Instance.Play(ParticleType.NormalHit, transform.position, Quaternion.identity);
+            // ParticleManager.Instance.Play(ParticleType.CriticalHit, transform.position, Quaternion.identity);
+            
+            // 찌르기 VFX 
+            ParticleManager.Instance.Play(ParticleType.Stab, transform.position, Quaternion.identity);
 
             if (_enemy.Hp > 0)
             {
@@ -39,7 +46,6 @@ public class EnemyTrigger : MonoBehaviour
             
             // 찌르기 VFX 
             ParticleManager.Instance.Play(ParticleType.Stab, transform.position, Quaternion.identity);
-            
             
             if (_enemy.Hp > 0)
             {
