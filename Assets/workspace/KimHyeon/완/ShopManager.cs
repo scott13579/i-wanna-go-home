@@ -53,15 +53,14 @@ public class ShopManager : MonoBehaviour
         weaponNeedCountHave_To_StarUpgrade = 1;
         enemyNeedCountHave_To_StarUpgrade = 2;
 
-        // TODO currentGameProgressData에 따라 자원, 현재 정보 표기
-
+        
 
 
         LoadBaseShopLists_Top(); // 등장 가능 목록 설정 (상단 무기 & 아이템)
         LoadBaseShopLists_Bottom(); // 등장 가능 목록 설정 (하단 적)
 
         #region 상점 판매 목록 로드
-        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
+        // TODO (보류)selectedShowItemsList, selectedShowEnemysList를 Json으로 저장된게 있으면 로드해서 그걸로 사용
 
         #endregion
 
@@ -147,7 +146,7 @@ public class ShopManager : MonoBehaviour
             selectedShowEnemysList = ShopItemLoader.LoadShopBuyEnemyList(enemyDatas_Limit, shopPanelController.GetEnemyCellLength(), currentGameProgressDataManager.GetShopLevel());
         }
 
-        // TODO selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
+        // TODO (보류)selectedShowItemsList, selectedShowEnemysList를 Json으로 저장 (로드한거 없으면)
     }
 
     void LockTopLoaded()

@@ -75,7 +75,7 @@ public class StageManager : MonoSingleton<StageManager>
 
     void StageInit()
     {
-        // TODO 스테이지 생성 - 리소시즈 방식으로
+        // 스테이지 생성
         SpawnPlayerPrefab();
 
         if (!weaponManagerGameObjectbj)
@@ -189,15 +189,6 @@ public class StageManager : MonoSingleton<StageManager>
 
 
 
-    #region 스테이지 진행 중 저장 데이터 변동 처리
-
-    // TODO currentGameProgressDataManager 의 함수 사용
-    public void CoinPlus(int coinValue) // 스테이지 중 실시간 코인 획득 저장
-    {
-        currentGameProgressDataManager.AddCoin(coinValue);
-    }
-
-    #endregion
 
 
 
