@@ -1097,6 +1097,7 @@ GameObject:
   - component: {fileID: 4221159272341049860}
   - component: {fileID: 75304934783635896}
   - component: {fileID: 8185757230567339729}
+  - component: {fileID: 7049689981485337752}
   m_Layer: 0
   m_Name: '[Button] 30 fps'
   m_TagString: Untagged
@@ -1206,6 +1207,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7049689981485337752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305818466975575670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &1335063880832114877
 GameObject:
   m_ObjectHideFlags: 0
@@ -3039,6 +3053,7 @@ GameObject:
   - component: {fileID: 8887604178969039485}
   - component: {fileID: 5571882537336099078}
   - component: {fileID: 5435040698469711442}
+  - component: {fileID: 3973810108202985918}
   m_Layer: 0
   m_Name: '[Button] Windowed Mode'
   m_TagString: Untagged
@@ -3148,6 +3163,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3973810108202985918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2488016642560647406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &2543428715261673234
 GameObject:
   m_ObjectHideFlags: 0
@@ -3777,6 +3805,7 @@ GameObject:
   - component: {fileID: 436159188907947275}
   - component: {fileID: 6178243395791501065}
   - component: {fileID: 1443996303103687771}
+  - component: {fileID: 8236734411615725581}
   m_Layer: 0
   m_Name: '[Button] Medium'
   m_TagString: Untagged
@@ -3886,6 +3915,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8236734411615725581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2876821469898648465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &2928542862133896319
 GameObject:
   m_ObjectHideFlags: 0
@@ -4272,6 +4314,7 @@ GameObject:
   - component: {fileID: 2718097477834113807}
   - component: {fileID: 7448830463079191751}
   - component: {fileID: 5679677875657973313}
+  - component: {fileID: 3234124123788771258}
   m_Layer: 0
   m_Name: '[Button] Main'
   m_TagString: Untagged
@@ -4393,6 +4436,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3234124123788771258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3402186949152881179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &3417533249525109294
 GameObject:
   m_ObjectHideFlags: 0
@@ -4538,6 +4594,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4396293556858746374}
   - component: {fileID: 6606315668484917024}
+  - component: {fileID: 5506238703936131877}
   m_Layer: 0
   m_Name: '[Toggle] Camera Shake'
   m_TagString: Untagged
@@ -4613,6 +4670,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &5506238703936131877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3422626482898580110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &3536101999972340914
 GameObject:
   m_ObjectHideFlags: 0
@@ -5095,6 +5165,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6848255836347154515}
   - component: {fileID: 4378743343185447144}
+  - component: {fileID: 9072401249890121547}
   m_Layer: 0
   m_Name: '[Toggle] Hint'
   m_TagString: Untagged
@@ -5170,6 +5241,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &9072401249890121547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3920477925270394147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &3998718484668865270
 GameObject:
   m_ObjectHideFlags: 0
@@ -5180,6 +5264,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4187566626630459440}
   - component: {fileID: 4667850966944728381}
+  - component: {fileID: 5906561029030389527}
   m_Layer: 0
   m_Name: '[Toggle] Enemy HP Bar'
   m_TagString: Untagged
@@ -5255,6 +5340,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &5906561029030389527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3998718484668865270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4050447880071017220
 GameObject:
   m_ObjectHideFlags: 0
@@ -5419,6 +5517,7 @@ GameObject:
   - component: {fileID: 7354809460548932102}
   - component: {fileID: 7054348705321824490}
   - component: {fileID: 8415991235332936781}
+  - component: {fileID: 505812199758452451}
   m_Layer: 0
   m_Name: '[Button] 60 fps'
   m_TagString: Untagged
@@ -5528,6 +5627,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &505812199758452451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4340042668278420620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4521453805436975657
 GameObject:
   m_ObjectHideFlags: 0
@@ -5540,6 +5652,7 @@ GameObject:
   - component: {fileID: 4086866871508151049}
   - component: {fileID: 7166325057970879828}
   - component: {fileID: 7088665734758291148}
+  - component: {fileID: 3917024222718873182}
   m_Layer: 0
   m_Name: '[Button] 1280 x 720'
   m_TagString: Untagged
@@ -5649,6 +5762,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3917024222718873182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4521453805436975657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4618456592921316881
 GameObject:
   m_ObjectHideFlags: 0
@@ -5661,6 +5787,7 @@ GameObject:
   - component: {fileID: 6190247917263758148}
   - component: {fileID: 5381559449258335522}
   - component: {fileID: 8836423142328620436}
+  - component: {fileID: 483121944840495481}
   m_Layer: 0
   m_Name: '[Button] FullScreen Mode'
   m_TagString: Untagged
@@ -5770,6 +5897,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &483121944840495481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4618456592921316881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4628922733811985321
 GameObject:
   m_ObjectHideFlags: 0
@@ -5780,6 +5920,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5400381544323496596}
   - component: {fileID: 6452348320046594727}
+  - component: {fileID: 7810981923930345768}
   m_Layer: 0
   m_Name: '[Toggle] Invert Y Axis'
   m_TagString: Untagged
@@ -5855,6 +5996,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &7810981923930345768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4628922733811985321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4641349162426286650
 GameObject:
   m_ObjectHideFlags: 0
@@ -5865,6 +6019,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7229730472657557261}
   - component: {fileID: 8062502460271178897}
+  - component: {fileID: 2778990343120127433}
   m_Layer: 0
   m_Name: '[Toggle] Mute'
   m_TagString: Untagged
@@ -5940,6 +6095,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!114 &2778990343120127433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4641349162426286650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4660318791192149845
 GameObject:
   m_ObjectHideFlags: 0
@@ -6150,6 +6318,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6031421405951039786}
   - component: {fileID: 5153127006926500628}
+  - component: {fileID: 8206941755237071810}
   m_Layer: 0
   m_Name: '[Toggle] Damage Text'
   m_TagString: Untagged
@@ -6225,6 +6394,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &8206941755237071810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4833353226253640546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &4956372203092876764
 GameObject:
   m_ObjectHideFlags: 0
@@ -6237,6 +6419,7 @@ GameObject:
   - component: {fileID: 6923716276459965670}
   - component: {fileID: 2767299422609802422}
   - component: {fileID: 8092141530324481674}
+  - component: {fileID: 7008254160081619230}
   m_Layer: 0
   m_Name: '[Button] 1600 x 900'
   m_TagString: Untagged
@@ -6346,6 +6529,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7008254160081619230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4956372203092876764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &5028779633999652721
 GameObject:
   m_ObjectHideFlags: 0
@@ -7151,6 +7347,7 @@ GameObject:
   m_Component:
   - component: {fileID: 730417302639300933}
   - component: {fileID: 1100006393073057721}
+  - component: {fileID: 3088372002789968646}
   m_Layer: 0
   m_Name: '[Toggle] Auto Save'
   m_TagString: Untagged
@@ -7226,6 +7423,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &3088372002789968646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5480561543558594059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7665bef7adacfa642a38493e1bac78c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &5484649242410329836
 GameObject:
   m_ObjectHideFlags: 0
@@ -8157,6 +8367,7 @@ GameObject:
   - component: {fileID: 3965794849659471990}
   - component: {fileID: 2589472832452851437}
   - component: {fileID: 3476691344192080722}
+  - component: {fileID: 8659461446976390828}
   m_Layer: 0
   m_Name: '[Button] Exclusive Mode'
   m_TagString: Untagged
@@ -8266,6 +8477,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8659461446976390828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6018871946429847841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &6108266324983689575
 GameObject:
   m_ObjectHideFlags: 0
@@ -8808,6 +9032,7 @@ GameObject:
   - component: {fileID: 2422646873797489130}
   - component: {fileID: 6206434416405316987}
   - component: {fileID: 2383054008325147799}
+  - component: {fileID: 3268888282150496217}
   m_Layer: 0
   m_Name: '[Button] 1920 x 1080'
   m_TagString: Untagged
@@ -8917,6 +9142,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3268888282150496217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6402775750449007109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &6535639079098047765
 GameObject:
   m_ObjectHideFlags: 0
@@ -9276,6 +9514,7 @@ GameObject:
   - component: {fileID: 4378075931871372447}
   - component: {fileID: 1140052953132374175}
   - component: {fileID: 5521207209834255396}
+  - component: {fileID: 7994824253735007714}
   m_Layer: 0
   m_Name: '[Button] High'
   m_TagString: Untagged
@@ -9385,6 +9624,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7994824253735007714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6843031615585742356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &6916759900574862989
 GameObject:
   m_ObjectHideFlags: 0
@@ -9809,6 +10061,7 @@ GameObject:
   - component: {fileID: 5391448533963651159}
   - component: {fileID: 4095229432058744029}
   - component: {fileID: 5418857338696583611}
+  - component: {fileID: 2252444032288219732}
   m_Layer: 0
   m_Name: '[Button] Sound'
   m_TagString: Untagged
@@ -9930,6 +10183,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2252444032288219732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7110962968779922246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &7175330564238286489
 GameObject:
   m_ObjectHideFlags: 0
@@ -10301,6 +10567,7 @@ GameObject:
   - component: {fileID: 3410789654039995403}
   - component: {fileID: 899680218723455748}
   - component: {fileID: 7771889606061141223}
+  - component: {fileID: 6522587020993170034}
   m_Layer: 0
   m_Name: '[Button] Video'
   m_TagString: Untagged
@@ -10422,6 +10689,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6522587020993170034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7491265938316263822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &7513310008147478644
 GameObject:
   m_ObjectHideFlags: 0
@@ -10646,6 +10926,7 @@ GameObject:
   - component: {fileID: 2019571861983459157}
   - component: {fileID: 1332767808162690447}
   - component: {fileID: 3899829622386846888}
+  - component: {fileID: 2726195586362777844}
   m_Layer: 0
   m_Name: '[Button] X'
   m_TagString: Untagged
@@ -10767,6 +11048,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2726195586362777844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7813115797344246084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &7860516375277934934
 GameObject:
   m_ObjectHideFlags: 0
@@ -11407,6 +11701,7 @@ GameObject:
   - component: {fileID: 7496395252892957947}
   - component: {fileID: 258547547120126941}
   - component: {fileID: 7196215067013895133}
+  - component: {fileID: 4903365039459250195}
   m_Layer: 0
   m_Name: '[Button] 144 fps'
   m_TagString: Untagged
@@ -11516,6 +11811,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4903365039459250195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8387063747606221160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8389082104051563466
 GameObject:
   m_ObjectHideFlags: 0
@@ -11738,6 +12046,7 @@ GameObject:
   - component: {fileID: 5907191115849400910}
   - component: {fileID: 6823177665369587080}
   - component: {fileID: 1314077874192544934}
+  - component: {fileID: 8061173683605121836}
   m_Layer: 0
   m_Name: '[Button] Gameplay'
   m_TagString: Untagged
@@ -11859,6 +12168,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8061173683605121836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8405763310025187572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8444335197434292773
 GameObject:
   m_ObjectHideFlags: 0
@@ -12192,6 +12514,7 @@ GameObject:
   - component: {fileID: 6323310649603879952}
   - component: {fileID: 3049091697756389684}
   - component: {fileID: 6629568712146731002}
+  - component: {fileID: 4647983643603285823}
   m_Layer: 0
   m_Name: '[Button] Low'
   m_TagString: Untagged
@@ -12301,6 +12624,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4647983643603285823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8600505073869238135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &8623477566489444774
 GameObject:
   m_ObjectHideFlags: 0
@@ -12429,7 +12765,7 @@ GameObject:
   - component: {fileID: 8643377228157958868}
   - component: {fileID: 8072368232347207029}
   m_Layer: 0
-  m_Name: Master Sound Panel (1)
+  m_Name: Master Sound Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12721,6 +13057,7 @@ GameObject:
   - component: {fileID: 2725568695187427427}
   - component: {fileID: 807823005006244146}
   - component: {fileID: 789480961982629045}
+  - component: {fileID: 2443594948696569469}
   m_Layer: 0
   m_Name: '[Button] Accessibility'
   m_TagString: Untagged
@@ -12842,6 +13179,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2443594948696569469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9153104753286393109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clipType: 8
 --- !u!1 &9178843320617352152
 GameObject:
   m_ObjectHideFlags: 0
