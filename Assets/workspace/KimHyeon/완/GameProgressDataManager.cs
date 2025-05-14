@@ -9,7 +9,7 @@ using UnityEngine;
 public class GameProgressData
 {
     public int coin = 500; // 플레이 중인 게임 재화
-    public int shopLevel = 20; // 플레이 중인 게임 상점 레벨
+    public int shopLevel = 1; // 플레이 중인 게임 상점 레벨
     public int stageDifficultyLevel = 0; // 플레이 중인 게임 승천 레벨
     public int lastPlayedStage = 20; // 가장 최근 스테이지 저장 (스테이지 마다 변동)
     public float currentPlayerHP = 0;
