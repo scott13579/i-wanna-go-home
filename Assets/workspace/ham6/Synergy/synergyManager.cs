@@ -20,7 +20,7 @@ public class synergyManager
 
     public void Initialize()
     {
-        // ✅ 한글 이름 기준으로 시너지 효과 등록
+        // ✅ 한글 이름 기준으로 시너지 효과 
         synergyEffects["관종"] = new AttentionSeekerSynergyEffect(); // 예시
         // 추가 시 synergyEffects["법무팀"] = new XXXSynergyEffect(); 등
     }
@@ -68,7 +68,7 @@ public class synergyManager
 
             if (!seenIds.Add(adjustedId)) continue;
 
-            // ✅ Trait와 Type을 그대로 시너지 이름으로 사용 (한글 기준)
+            //Trait와 Type을 그대로 시너지 이름으로 사용 (한글 기준)
             if (_counts.ContainsKey(e.Enemy_Trait))
                 _counts[e.Enemy_Trait]++;
 
@@ -98,25 +98,37 @@ public class synergyManager
 
             if (best != null)
                 activeSynergies.Add(best);
-        }
+        } 
+        LogSynergies();
+        LogActiveSynergies();
     }
 
     public void LogActiveSynergies()
     {
         if (activeSynergies == null || activeSynergies.Count == 0)
         {
-            Debug.Log("🔍 현재 발동 중인 시너지가 없습니다.");
+            Debug.Log("현재 발동 중인 시너지가 없습니다.");
             return;
         }
 
-        Debug.Log("=== 🔥 현재 발동 중인 시너지 목록 ===");
+        Debug.Log("=== 현재 발동 중인 시너지 목록 ===");
         foreach (var synergy in activeSynergies)
         {
-            Debug.Log($"🧩 {synergy.Synergy_Name} | 조건: {synergy.Synergy_Unit_Count} | 효과: {synergy.Synergy_Effect_On_Player}");
+            Debug.Log($"{synergy.Synergy_Name} | 조건: {synergy.Synergy_Unit_Count} | 효과: {synergy.Synergy_Effect_On_Player}");
         }
         Debug.Log("===================================");
     }
 
+    public void LogSynergies()
+    {
+        Debug.Log("=== 현재 소유중인 시너지 목록 ===");
+        foreach (var synergy in _counts)
+        {
+            Debug.Log($"{synergy.Key}, {synergy.Value}개 있음");
+        }
+        Debug.Log("===================================");
+    }
+    
     public List<SynergyData> GetAllSynergiesForUI()
     {
         return synergyList.synergyList;
