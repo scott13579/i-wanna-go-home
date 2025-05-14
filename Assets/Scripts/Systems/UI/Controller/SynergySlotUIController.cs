@@ -3,6 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+public enum SynergyType
+{
+    AttentionSeeker, 
+    Brawler, 
+    HRTeam,
+    LegalTeam, 
+    // 필요시 추가
+}
+
 public class SynergySlotUIController : MonoBehaviour
 {
     [SerializeField] private GameObject synergySlotPrefab;
@@ -43,10 +52,56 @@ public class SynergySlotUIController : MonoBehaviour
                 : levels.Last().Synergy_Unit_Count;
 
             // 슬롯 생성
+            var synergyDataForIcon = levels.Last(); // 가장 높은 레벨 기준
+            Sprite icon = LoadSynergyIconFromID(synergyDataForIcon.ID);
+
             GameObject go = Instantiate(synergySlotPrefab, slotParent);
             var slotUI = go.GetComponent<SynergySlotCell>();
-            slotUI.SetCell(synergyName, currentCount, requiredCount);
-            spawnedSlots.Add(go);
+            slotUI.SetCell(synergyName, currentCount, requiredCount, icon);
         }
     }
+
+    // ID → Enum 변환
+    SynergyType? ConvertIdToSynergyType(int id)
+    {
+        if (System.Enum.IsDefined(typeof(SynergyType), id))
+            return (SynergyType)id;
+        else
+            return null;
+    }
+    
+    private static readonly Dictionary<int, SynergyType> idToTypeMap = new()
+    {
+        { 6011, SynergyType.AttentionSeeker },
+        { 6012, SynergyType.AttentionSeeker },
+        { 6013, SynergyType.AttentionSeeker },
+
+        { 6008, SynergyType.Brawler },
+        { 6009, SynergyType.Brawler },
+        { 6010, SynergyType.Brawler },
+
+        { 6001, SynergyType.HRTeam },
+        { 6002, SynergyType.HRTeam },
+        { 6003, SynergyType.HRTeam },
+
+        { 6004, SynergyType.LegalTeam },
+        { 6005, SynergyType.LegalTeam },
+        { 6006, SynergyType.LegalTeam },
+        { 6007, SynergyType.LegalTeam },
+    };
+
+    
+    Sprite LoadSynergyIconFromID(int id)
+    {
+        if (idToTypeMap.TryGetValue(id, out SynergyType type))
+        {
+            return Resources.Load<Sprite>($"Sprites/SynergyIcons/{type}");
+        }
+        else
+        {
+            Debug.LogWarning($"[SynergyUI] Unknown ID {id} for synergy icon.");
+            return null;
+        }
+    }
+
 }

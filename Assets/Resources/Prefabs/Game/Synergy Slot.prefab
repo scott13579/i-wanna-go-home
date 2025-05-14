@@ -299,6 +299,7 @@ MonoBehaviour:
   synergyNameText: {fileID: 2048978177541899660}
   countText: {fileID: 9098558754380902516}
   backgroundImage: {fileID: 0}
+  iconImage: {fileID: 6705628415314823383}
 --- !u!1 &6087870593782129243
 GameObject:
   m_ObjectHideFlags: 0
