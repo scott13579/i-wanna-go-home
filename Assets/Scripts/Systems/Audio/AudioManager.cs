@@ -77,6 +77,10 @@ public class AudioManager : PersistentMonoSingleton<AudioManager>
         LoadClip(AudioClipType.EnemyDeath, "Enemy/Death");
         LoadClip(AudioClipType.ItemPickup, "Item/Pickup");
         LoadClip(AudioClipType.CoinPickup, "Item/CoinPickup");
+        
+        LoadClip(AudioClipType.UIHover, "UI/Hover");   // Resources/Audio/SFX/UI/Hover.wav (또는 .mp3) 파일 필요
+        LoadClip(AudioClipType.UIClick, "UI/Click"); // Resources/Audio/SFX/UI/Click.wav (또는 .mp3) 파일 필요
+
     }
 
     private void LoadClip(AudioClipType type, string path)
