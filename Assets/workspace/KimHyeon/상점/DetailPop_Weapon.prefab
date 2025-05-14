@@ -692,7 +692,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff99c6a0a8f14034eab0ad08242a3d7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clipType: 8
+  clipType: 11
 --- !u!1 &3906997025567332291
 GameObject:
   m_ObjectHideFlags: 0
