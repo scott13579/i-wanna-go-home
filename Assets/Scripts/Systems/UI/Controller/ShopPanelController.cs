@@ -6,6 +6,7 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
+using static UnityEditor.Progress;
 
 public class ShopPanelController : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Sprite lockSprite;
 
     // 상점 매니저에서 로드된 SO들을 출력해주는 함수
+    #region 상점 상단, 하단 패널 할당
     [Header("정적 데이터-상단 패널")]
     [SerializeField] Button[] shop_Item_BuyButtonArray;
     [SerializeField] Button shop_Item_RerollButton;
@@ -48,7 +50,7 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] shop_ItemAttackSpeed_IconArray;
     [SerializeField] Image[] shop_ItemRange_IconArray;
     [SerializeField] Image[] shop_ItemPrice_IconArray;
-
+    
     [Header("정적 데이터-하단 패널")]
     [SerializeField] Button[] shop_Enemy_BuyButtonArray;
     [SerializeField] Button shop_Enemy_RerollButton;
@@ -64,7 +66,9 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] shop_EnemyType_IconArray;
     [SerializeField] Image[] shop_EnemyTrait_IconArray;
     [SerializeField] Image[] shop_EnemyPrice_IconArray;
+    #endregion
 
+    #region 상점 동적 데이터 할당 (인벤 등)
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
     public int[] itemInventoryIndex;
@@ -77,7 +81,10 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] placed_Enemy_StarLevelImageArray;
     [SerializeField] Image[] default_Enemy_ImageArray;
     [SerializeField] Image[] default_Enemy_StarLevelImageArray;
+    #endregion
 
+    // 캐릭터 상세정보 팝업을 위한 할당
+    [SerializeField] Image character_Image;
 
     // 아이템 스크롤 뷰 매니저
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
@@ -98,6 +105,8 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] GameObject detailPop_Enemy;
     [SerializeField] Button sellButton_Enemy;
 
+    [SerializeField] GameObject detailPop_Character;
+
     [SerializeField] Button openedPopClosePanelButton; // 클릭으로 닫기를 위한 패널형 버튼
 
     public enum EnemyPopType { Inventory, Placed, None }
@@ -115,13 +124,14 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Transform detailPop_WeaponTransform;
     [SerializeField] Transform detailPop_ItemTransform;
     [SerializeField] Transform detailPop_EnemyTransform;
+    [SerializeField] Transform detailPop_CharacterTransform;
     GameObject openedPop; // 현재 열린 팝업 확인 및 접근용
     int selectedIndex; // 상세팝업 판매 인덱스 저장용
 
-    [Header("상세 팝업 마우스 판정 범위 추가")] // 안씀
-    [SerializeField] RectTransform popupRect_Weapon;
-    [SerializeField] RectTransform popupRect_Item;
-    [SerializeField] RectTransform popupRect_Enemy;
+    //[Header("상세 팝업 마우스 판정 범위 추가")] // 안씀
+    //[SerializeField] RectTransform popupRect_Weapon;
+    //[SerializeField] RectTransform popupRect_Item;
+    //[SerializeField] RectTransform popupRect_Enemy;
 
     #region 상세팝업 UI 매핑
     [Header("상세 팝업 UI 매핑 : 무기")]
@@ -193,6 +203,22 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text enemy_SellButton_Text;
     [SerializeField] Image enemy_SellCoin_Image;
     [SerializeField] TMP_Text enemy_SellCoin_Text;
+
+
+    [Header("상세 팝업 UI 매핑 : 캐릭터")]
+    [SerializeField] TMP_Text characterNameText;
+    [SerializeField] TMP_Text character_Hp_StatText;
+    [SerializeField] TMP_Text character_Hp_StatValueText;
+    [SerializeField] TMP_Text character_Speed_StatText;
+    [SerializeField] TMP_Text character_Speed_StatValueText;
+    [SerializeField] TMP_Text character_AttackSpeed_StatText;
+    [SerializeField] TMP_Text character_AttackSpeed_StatValueText;
+    [SerializeField] TMP_Text character_AttackPower_StatText;
+    [SerializeField] TMP_Text character_AttackPower_StatValueText;
+    [SerializeField] TMP_Text character_AttackRange_StatText;
+    [SerializeField] TMP_Text character_AttackRange_StatValueText;
+    [SerializeField] TMP_Text character_HpRegen_StatText;
+    [SerializeField] TMP_Text character_HpRegen_StatValueText;
 
     #endregion
 
@@ -749,7 +775,6 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         DetailPopHide();  // 기존 팝업 닫기
 
         openedPop = null;
-        RectTransform popupRect = null;
 
         object data = null;
         bool sellActive = false;
@@ -803,6 +828,32 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                 enemyPopType = EnemyPopType.None;
                 sellActive = false;
                 break;
+
+            case ShopDetailPopShow.DetailType.Character:
+                CharacterData characterData = currentGameProgressDataManager.LoadToDynamicCharacterData();
+
+                SetupPopup(detailPop_Character, detailPop_CharacterTransform);
+
+                
+
+                characterNameText.text = characterData.Character_Name;
+
+                character_Hp_StatText.text = "체력 : ";
+                character_Hp_StatValueText.text = characterData.Character_Health.ToString();
+                character_Speed_StatText.text = "이동 속도 : ";
+                character_Speed_StatValueText.text = characterData.Character_Move_Speed.ToString();
+                character_AttackSpeed_StatText.text = "공격 속도 : ";
+                character_AttackSpeed_StatValueText.text = characterData.Character_Attack_Speed.ToString();
+                character_AttackPower_StatText.text = "공격력 : ";
+                character_AttackPower_StatValueText.text = characterData.Character_Attack_Power.ToString();
+                character_AttackRange_StatText.text = "사거리 : ";
+                character_AttackRange_StatValueText.text = characterData.Character_Range.ToString();
+                character_HpRegen_StatText.text = "체력 재생 : ";
+                character_HpRegen_StatValueText.text = characterData.Character_HP_Regeneration.ToString();
+
+
+
+                break;
         }
         #endregion
 
@@ -814,7 +865,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             case SourceType.Item:
                 if (data is ItemData item && item.ID != 0)
                 {
-                    SetupPopup(detailPop_Item, detailPop_ItemTransform, popupRect_Item);
+                    SetupPopup(detailPop_Item, detailPop_ItemTransform);
                     //Debug.Log($"표기 아이템 ID: {item.ID}");
 
                     item_Image.sprite = shopManager.LoadSprite(sourceType, item.ID);
@@ -842,7 +893,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             case SourceType.Weapon:
                 if (data is WeaponData weapon && weapon.ID != 0)
                 {
-                    SetupPopup(detailPop_Weapon, detailPop_WeaponTransform, popupRect_Weapon);
+                    SetupPopup(detailPop_Weapon, detailPop_WeaponTransform);
                     sellButton_Weapon.gameObject.SetActive(sellActive);
                     //Debug.Log($"표기 무기 ID: {weapon.ID}");
 
@@ -874,7 +925,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             case SourceType.Enemy:
                 if (data is EnemyData enemy && enemy.ID != 0)
                 {
-                    SetupPopup(detailPop_Enemy, detailPop_EnemyTransform, popupRect_Enemy);
+                    SetupPopup(detailPop_Enemy, detailPop_EnemyTransform);
                     sellButton_Enemy.gameObject.SetActive(sellActive);
                     //Debug.Log($"표기 적 ID: {enemy.ID}");
 
@@ -916,13 +967,13 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         return;
 
         // 내부 헬퍼 함수
-        void SetupPopup(GameObject popObj, Transform popTransform, RectTransform rect)
+        void SetupPopup(GameObject popObj, Transform popTransform)
         {
             popObj.SetActive(true);
             popObj.transform.position = popTransform.position;
             openedPop = popObj;
             selectedIndex = index;
-            popupRect = rect;
+            //popupRect = rect;
         }
     }
 
@@ -978,20 +1029,21 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         openedPopClosePanelButton.gameObject.SetActive(!auto);
     }
 
-    
 
-    
+
+
 
     #endregion
 
-    #region 드래그 동작 관련
+    #region 드래그 동작 관련 (상세팝업 초기화 포함)
 
-    void InitDragAndDropZones()
+    void InitDragAndDropZones() // 상세 팝업을 위한 초기화
     {
         InitZonesForArray(inventory_Weapon_ImageArray);
         InitZonesForArray(inventory_Enemy_ImageArray);
         InitZonesForArray(placed_Enemy_ImageArray);
         InitZonesForArray(default_Enemy_ImageArray);
+        InitZones(character_Image);
     }
 
     public void InitZonesForArray(Image[] imageArray)
@@ -1013,6 +1065,17 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                 detailPop.Init(this, i);
         }
     }
+
+    public void InitZones(Image image)
+    {
+        if (image != null)
+        {
+            var detailPop = image.transform.parent.GetComponent<ShopDetailPopShow>();
+            if (detailPop != null)
+                detailPop.Init(this, 0);
+        }
+    }
+
 
     // 셀 인덱스 찾기
     public (int index, DragSourceType dragSourceType) ImageToFindIndexAndType(ShopManager.SourceType sourceType, Image image)
