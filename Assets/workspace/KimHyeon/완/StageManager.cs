@@ -29,8 +29,6 @@ public class StageManager : MonoSingleton<StageManager>
     public Transform playerTransform;
 
     StageClearType clearType; // 상태 저장
-    
-    public int DifficultyLevel => GameManager.Instance.LoadGameProgressDataManager()?.StageDifficultyLevel ?? 0;
 
     public void StartStage(GameProgressDataManager gameProgressDataManager) // 해당 스테이지 시작
     {
