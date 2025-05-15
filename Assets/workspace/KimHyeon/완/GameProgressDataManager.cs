@@ -72,9 +72,8 @@ public class GameProgressDataManager
         weaponFullValue = 6;
         enemyFullValue = 10;
 
-        coin = GetCoin();
-        killCount = GetKillCount();
-        currentPlayerHp = (int)GetCurrentPlayerHP();
+        coin = 0;
+        killCount = 0;
     }
 
     public async Task InitAsync()
@@ -556,7 +555,12 @@ public class GameProgressDataManager
     {
         data.coin += coin;
         data.killCount += killCount;
+
         JsonDataHandler.Save(data, "gameProgressData");
+
+        coin = 0;
+        killCount = 0;
+        //currentPlayerHp = (int)GetCurrentPlayerHP();
     }
 
     public void ShopLevelUp() // 상점 레벨업
@@ -639,6 +643,8 @@ public class GameProgressDataManager
 
 
     public int GetCoin() { RunTimeDataLoadJson();  return data.coin; } // 코인 확인
+
+    public int GetStageCoin() { return coin; } // 스테이지 코인 확인
 
     public int GetDifficulty() { RunTimeDataLoadJson(); return data.stageDifficultyLevel;  } 
 

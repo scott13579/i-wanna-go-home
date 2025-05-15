@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -107,7 +107,7 @@ public class EndPanelController : MonoBehaviour
     // 코인, 골드, 돈 가져오기
     public void UpdateCoin()
     {
-        int coin = GameManager.Instance.LoadGameProgressDataManager().GetCoin();
+        int coin = GameManager.Instance.LoadGameProgressDataManager().GetCoin() + GameManager.Instance.LoadGameProgressDataManager().GetStageCoin();
         coinText.text = coin.ToString();
     }
     
