@@ -587,6 +587,16 @@ public class ShopManager : MonoBehaviour
     }
 
 
+    public void SetRaritySpriteAndColor(int rarity, Image image = null, TMP_Text text = null)
+    {
+        (Sprite sprite, Color32 Color) gradeEffect = LoadRaritySpriteAndColor(rarity);
+
+        if(image  != null)
+            image.sprite = gradeEffect.sprite;
+        if(text != null)
+            text.color = gradeEffect.Color;
+    }
+
 
     public void ImageShow(Image image)
     {
