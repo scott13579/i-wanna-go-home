@@ -10,7 +10,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     public enum GameState { Wait, Playing, Shop, Paused }
     public GameState currentState { get; private set; } = GameState.Wait;
     GameState previousState;
-
+    
 
     // 게임 시작 시(하나의 회차) 관리를 위해 생성되는 객체들
     CharacterSelectManager characterSelectManager;  // 최초 캐릭터 선택 객체 생성
