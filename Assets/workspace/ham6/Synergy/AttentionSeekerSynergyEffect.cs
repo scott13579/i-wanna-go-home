@@ -10,6 +10,8 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
 
     public float cachedDamage = 0f;
     public float cachedRadius = 0f;
+    
+    float EXPLOSION_DAMAGE_MULTIPLIER = 1;
 
     public void ApplyToPlayer(GameObject player, int unitCount)
     {
@@ -35,9 +37,18 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
         }
 
         Debug.Log($"{enemy.name} → 시너지 적용됨: 관종 | 유닛 수: {unitCount}");
+
         
-        cachedDamage = 10f + unitCount * 5f;
-        cachedRadius = 3f + unitCount * 5f;
+        if (unitCount >= 5) EXPLOSION_DAMAGE_MULTIPLIER = 0.6f;
+        else if (unitCount >= 3) EXPLOSION_DAMAGE_MULTIPLIER = 0.3f;
+        else if (unitCount >= 1) EXPLOSION_DAMAGE_MULTIPLIER = 0.1f;
+        
+        cachedDamage = _enemyData.Enemy_Health * EXPLOSION_DAMAGE_MULTIPLIER;
+        if (cachedDamage < 1)
+        {
+            cachedDamage = 1;
+        }
+        cachedRadius = 1;
 
         // 죽을 때 폭발시키는 이벤트 콜백 등록
         Action<GameObject> onDeath = (deadEnemy) =>
