@@ -11,13 +11,16 @@ public class Timer : MonoBehaviour
     private bool isRunning = false;
     Coroutine timerCoroutine;
     private TextMeshProUGUI timerText;
-    
+
     public void Init(StageManager stageManager, TextMeshProUGUI text)
     {
         this.stageManager = stageManager;
         this.timerText = text;
+        
         roundDuration = 60f;
-    }
+        timerText.text = $"남은 시간:{Mathf.CeilToInt(roundDuration)}초";
+
+}
 
     public void StartTimer()
     {
