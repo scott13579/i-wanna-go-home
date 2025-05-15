@@ -12,6 +12,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
     public float cachedRadius = 0f;
     
     float EXPLOSION_DAMAGE_MULTIPLIER = 1;
+    float SPEED_MULTIPLIER = 1;
 
     public void ApplyToPlayer(GameObject player, int unitCount)
     {
@@ -28,6 +29,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
     public void ApplyToEnemy(GameObject enemy, int unitCount)
     {
         var stats = enemy.GetComponent<EnemyState>();
+        var _enemy = enemy.GetComponent<Enemy>();
         var _enemyData = enemy.GetComponent<Enemy>()._enemyData;
         if (stats == null || registeredCallbacks.ContainsKey(stats)) return;
         if (_enemyData.Enemy_Trait != "관종")
@@ -37,29 +39,24 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
         }
 
         Debug.Log($"{enemy.name} → 시너지 적용됨: 관종 | 유닛 수: {unitCount}");
-
         
         if (unitCount >= 5) EXPLOSION_DAMAGE_MULTIPLIER = 0.6f;
         else if (unitCount >= 3) EXPLOSION_DAMAGE_MULTIPLIER = 0.3f;
         else if (unitCount >= 1) EXPLOSION_DAMAGE_MULTIPLIER = 0.1f;
         
-        cachedDamage = _enemyData.Enemy_Health * (1 + EXPLOSION_DAMAGE_MULTIPLIER);
+        if (unitCount >= 5) SPEED_MULTIPLIER = 100f;
+        else if (unitCount >= 3) SPEED_MULTIPLIER = 50f;
+        else if (unitCount >= 1) SPEED_MULTIPLIER = 30f;
+        
+        Debug.Log($"{enemy}의 이동속도가 {_enemy.move_Speed}에서");
+        _enemy.setSpeed(SPEED_MULTIPLIER);
+        Debug.Log($"{_enemy.move_Speed}로 바뀜");
+
         cachedRadius = 1;
 
         // 죽을 때 폭발시키는 이벤트 콜백 등록
         Action<GameObject> onDeath = (deadEnemy) =>
         {
-            /*
-             Collider[] hits = Physics.OverlapSphere(deadEnemy.transform.position, cachedRadius);
-            foreach (var hit in hits)
-            {
-                if (hit.CompareTag("Enemy") && hit.gameObject != deadEnemy)
-                    hit.GetComponent<Enemy>().Hp -= (int)cachedDamage;
-                else if (hit.CompareTag("Player"))
-                    GameManager.Instance.LoadGameProgressDataManager().RemoveCurrentPlayerHP((int)cachedDamage);
-            }
-            */
-            
             GameObject playedParticle;
             ParticleManager.Instance.Play(ParticleType.Explosion, enemy.transform.position, Quaternion.identity,out playedParticle);
             if (playedParticle != null)
@@ -88,6 +85,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
                 stats.OnDeath -= callback;
         }
         
+        //TODO: 나중에 수정
         var player = GameObject.FindWithTag("Player");
         var playerStats = player?.GetComponent<PlayerMover>();
         if (playerStats != null)
