@@ -12,6 +12,7 @@ public class Enemy : MonoBehaviour
     public float move_Speed;
     public float gold_Drop;
     public string enemy_Type;
+    public string enemy_Trait;
     public EnemyData _enemyData;
     
     public void Init(EnemyData enemyData)
@@ -24,6 +25,7 @@ public class Enemy : MonoBehaviour
         move_Speed = enemyData.Enemy_Move_Speed;
         gold_Drop = enemyData.Enemy_Gold_Drop;
         enemy_Type = enemyData.Enemy_Type;
+        enemy_Trait = enemyData.Enemy_Trait;
         // 여기서 ScriptableObject 로부터 데이터 초기화할 수도 있음
     }
 
@@ -37,5 +39,10 @@ public class Enemy : MonoBehaviour
     public void OnDespawn()
     {
         gameObject.SetActive(false);
+    }
+    
+    public void setSpeed(float speed)
+    {
+        move_Speed = move_Speed * (1 + (speed / 100));
     }
 }
