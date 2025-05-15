@@ -58,6 +58,7 @@ public class SynergySlotUIController : MonoBehaviour
             GameObject go = Instantiate(synergySlotPrefab, slotParent);
             var slotUI = go.GetComponent<SynergySlotCell>();
             slotUI.SetCell(synergyName, currentCount, requiredCount, icon);
+            spawnedSlots.Add(go);
         }
     }
 
