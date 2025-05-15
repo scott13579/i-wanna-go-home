@@ -218,6 +218,9 @@ public class GameManager : PersistentMonoSingleton<GameManager>
 
         // 스테이지 전환
         OnNextStageManagerCreate();
+        
+        UIManager.Instance.GetComponentFromPanel<SynergySlotUIController>(UIPanelType.GamePanel)
+            ?.ForceRefreshSynergyUI();
     }
 
 

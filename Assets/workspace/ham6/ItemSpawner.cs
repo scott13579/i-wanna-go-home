@@ -13,6 +13,9 @@ public class ItemSpawner : MonoBehaviour
     
     public static ItemSpawner Instance { get; private set; }
     
+    [SerializeField]
+    private int initialPoolSize = 50; // 풀 초기 크기
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -25,10 +28,20 @@ public class ItemSpawner : MonoBehaviour
         LoadItemPrefabs();
         
         pools = new List<GameObject>[itemPrefabs.Count];
-
-        for (int index = 0; index < pools.Length; index++)
+        
+        int index = 0;
+        foreach (var kvp in itemPrefabs)
         {
             pools[index] = new List<GameObject>();
+
+            for (int i = 0; i < initialPoolSize; i++)
+            {
+                GameObject obj = Instantiate(kvp.Value, transform);
+                obj.SetActive(false);
+                pools[index].Add(obj);
+            }
+
+            index++;
         }
         
     }

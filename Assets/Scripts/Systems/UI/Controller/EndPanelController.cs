@@ -7,9 +7,10 @@ using UnityEngine.UI;
 
 public class EndPanelController : MonoBehaviour
 {
-    [Header("층수/ 승천")]
+    [Header("층수/ 승천 /코인")]
     [SerializeField] private TMP_Text floorText;
     [SerializeField] private TMP_Text difficultyText;   // 예: "승천"
+    [SerializeField] private TMP_Text coinText;
     
     [Header("UI Buttons")]
     [SerializeField] private Button restartButton;
@@ -102,6 +103,18 @@ public class EndPanelController : MonoBehaviour
             _ => $"입사{level}년차"
         };
     }
+    
+    // 코인, 골드, 돈 가져오기
+    public void UpdateCoin()
+    {
+        int coin = GameManager.Instance.LoadGameProgressDataManager().GetCoin();
+        coinText.text = coin.ToString();
+    }
+    
+    public void SetDataManager(GameProgressDataManager manager)
+    {
+        gameProgressDataManager = manager;
+    }
 
     
     public void InitEndGameResult()
@@ -111,6 +124,7 @@ public class EndPanelController : MonoBehaviour
         ShowCharacterStats();
         UpdateFloor();
         UpdateDifficulty();
+        UpdateCoin();
     }
 
     void ShowWeapons()
