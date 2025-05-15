@@ -7,10 +7,10 @@ public class FollowCameraStrategy : CameraStrategy {
 
     public float smoothTime = .1f;
     public float rotationSmoothTime = 0.8f;
-    public float wallCheckDistance = 20f;
+    public float wallCheckDistance = 26f;
     public float pushBackStrength = 5f;
 
-    public float cameraDistance = 20f;
+    public float cameraDistance = 17f;
 
     public Transform target;
     private Vector3 currentVelocity = Vector3.zero;
