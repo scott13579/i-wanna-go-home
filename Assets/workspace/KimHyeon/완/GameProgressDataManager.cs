@@ -22,7 +22,7 @@ public class GameProgressDataManager
     // 런타임 캐릭터 정보를 저장할 SO 
     CharacterDataSO dynamicCharacterDataSO;
     // 플레이어 정보는 접근하기 용이하게 할당
-    CharacterData currentCharacterData;
+    public CharacterData currentCharacterData;
     public int StageDifficultyLevel => data.stageDifficultyLevel;
     CharacterData selectedBaseCharacterData;
 
@@ -161,7 +161,7 @@ public class GameProgressDataManager
         }
 
     }
-
+    
    
 
     #endregion
