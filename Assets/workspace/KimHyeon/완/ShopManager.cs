@@ -555,7 +555,7 @@ public class ShopManager : MonoBehaviour
     public Sprite LoadStarGradeSprite(SourceType sourceType, int id)
     {
         int starLevel = GetStarGradeFromID(id) + 1;
-
+        
         string type = null;
 
         switch (sourceType)
@@ -573,10 +573,10 @@ public class ShopManager : MonoBehaviour
                         type = "Weapon_Star_3";
                         break;
                     case 4:
-                        type = "Weapon_Star_3";
+                        type = "Weapon_Star_4";
                         break;
                     case 5:
-                        type = "Weapon_Star_3";
+                        type = "Weapon_Star_5";
                         break;
                 }
                 break;
