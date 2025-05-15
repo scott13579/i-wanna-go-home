@@ -9,7 +9,8 @@ public static class UIPanelFactory
         // TODO: 크래시 디버깅용 제거할 것
         Debug.Log($"[UIPanelFactory] Attempting to load prefab at path: {elementInfo.prefabPath}");
         // TODO: 크래시 디버깅용 제거할 것
-        var prefab = Resources.Load<GameObject>(elementInfo.prefabPath);
+        //var prefab = Resources.Load<GameObject>(elementInfo.prefabPath);
+        var prefab = UIPrefabManager.Instance.GetPrefab(elementInfo.prefabPath);
         if (prefab == null)
         {
             Debug.LogError($"[UIPanelFactory] Failed to load prefab at path: {elementInfo.prefabPath}");
