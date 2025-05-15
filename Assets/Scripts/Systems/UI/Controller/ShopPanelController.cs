@@ -71,6 +71,7 @@ public class ShopPanelController : MonoBehaviour
     public int[] itemInventoryIndex;
     [SerializeField] TextMeshProUGUI[] inventory_Item_AmountTextArray;
     [SerializeField] Image[] inventory_Weapon_ImageArray;
+    [SerializeField] Image[] inventory_Weapon_StarLevelImageArray;
     [SerializeField] Image[] inventory_Enemy_ImageArray;
     [SerializeField] Image[] inventory_Enemy_StarLevelImageArray;
     [SerializeField] Image[] placed_Enemy_ImageArray;
@@ -539,6 +540,17 @@ public class ShopPanelController : MonoBehaviour
 
 
 
+        // 무기 성급 배경
+        for (int i = 0; i < inventory_Weapon_StarLevelImageArray.Length; i++)
+        {
+            if (currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList.Count > i)
+            {
+                int id = currentGameProgressDataManager.LoadToInventoryWeaponSO().weaponList[i].ID;
+
+                inventory_Weapon_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(SourceType.Weapon, id);
+            }
+        }
+
         // 적 성급 배경
         for (int i = 0; i < inventory_Enemy_StarLevelImageArray.Length; i++)
         {
@@ -546,7 +558,7 @@ public class ShopPanelController : MonoBehaviour
             {
                 int id = currentGameProgressDataManager.LoadToInventoryEnemySO().enemyList[i].ID;
 
-                inventory_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(id);
+                inventory_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(SourceType.Enemy, id);
             }
         }
 
@@ -557,7 +569,7 @@ public class ShopPanelController : MonoBehaviour
             {
                 int id = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[i].ID;
 
-                placed_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(id);
+                placed_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(SourceType.Enemy, id);
             }
         }
     }

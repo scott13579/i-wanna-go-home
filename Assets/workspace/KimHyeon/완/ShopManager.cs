@@ -552,24 +552,51 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    public Sprite LoadStarGradeSprite(int id)
+    public Sprite LoadStarGradeSprite(SourceType sourceType, int id)
     {
         int starLevel = GetStarGradeFromID(id) + 1;
 
         string type = null;
 
-        switch (starLevel)
+        switch (sourceType)
         {
-            case 1:
-                type = "Star_1";
+            case SourceType.Weapon:
+                switch (starLevel)
+                {
+                    case 1:
+                        type = "Weapon_Star_1";
+                        break;
+                    case 2:
+                        type = "Weapon_Star_2";
+                        break;
+                    case 3:
+                        type = "Weapon_Star_3";
+                        break;
+                    case 4:
+                        type = "Weapon_Star_3";
+                        break;
+                    case 5:
+                        type = "Weapon_Star_3";
+                        break;
+                }
                 break;
-            case 2:
-                type = "Star_2";
-                break;
-            case 3:
-                type = "Star_3";
+            case SourceType.Enemy:
+                switch (starLevel)
+                {
+                    case 1:
+                        type = "Enemy_Star_1";
+                        break;
+                    case 2:
+                        type = "Enemy_Star_2";
+                        break;
+                    case 3:
+                        type = "Enemy_Star_3";
+                        break;
+                }
                 break;
         }
+
+        
 
         Sprite sprite = Resources.Load<Sprite>($"Sprites/StarLevel/{type}");
 
