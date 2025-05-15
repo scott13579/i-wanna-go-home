@@ -550,6 +550,8 @@ public class GameProgressDataManager
     public void ShopLevelUp() // 상점 레벨업
     {        
         data.shopLevel++;
+        if (data.shopLevel > ShopItemLoader.maxShopLevel) // 예외처리
+            data.shopLevel = ShopItemLoader.maxShopLevel;
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
@@ -564,6 +566,8 @@ public class GameProgressDataManager
     {
         data.coin -= amount;
         Debug.Log($"남은 코인: {data.coin}");
+        if(data.coin < 0)  // 예외처리
+            data.coin = 0;
         JsonDataHandler.Save(data, "gameProgressData");
         TryUpdateCoinUI();
     }
@@ -608,6 +612,8 @@ public class GameProgressDataManager
     public void RemoveCurrentPlayerHP(int amount) // 플레이어 현재 체력 감소
     {
         data.currentPlayerHP -= amount;
+        if (data.currentPlayerHP < 0)  // 예외처리
+            data.currentPlayerHP = 0;
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
