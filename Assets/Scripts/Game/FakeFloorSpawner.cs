@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class 
-    FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
+public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
 {
     [Header("층 프리팹")]
     [SerializeField] private GameObject floorPrefab;
@@ -13,25 +12,18 @@ public class
     [Header("층 간의 간격")]
     [SerializeField] private float floorSpacing = 4.5f;
 
+    [Header("맨 아래에 위치할 오브젝트")]
+    [SerializeField] private GameObject bottomObjectPrefab;
+
     // 생성된 층들을 담는 리스트
     private List<GameObject> spawnedFloors = new();
 
-    // 프리팹 내에 있는 FakeFloor 부모 객체
-    private Transform fakeFloorParent;
+    // 바닥 오브젝트 인스턴스
+    private GameObject bottomObjectInstance;
 
     private void Start()
     {
-        CacheFakeFloorParent();
         GenerateInitialFloors();
-    }
-
-    private void CacheFakeFloorParent()
-    {
-        fakeFloorParent = gameObject.transform.parent;
-        if (fakeFloorParent == null)
-        {
-            Debug.LogError("FakeFloor 자식 오브젝트를 찾을 수 없습니다. FakeFloorSpawner 오브젝트 하위에 'FakeFloor'라는 GameObject를 추가해주세요.");
-        }
     }
 
     private void GenerateInitialFloors()
@@ -39,8 +31,15 @@ public class
         for (int i = 0; i < initialFloorCount; i++)
         {
             Vector3 spawnPosition = transform.position + Vector3.down * floorSpacing * i;
-            GameObject floor = Instantiate(floorPrefab, spawnPosition, Quaternion.identity, fakeFloorParent);
+            GameObject floor = Instantiate(floorPrefab, spawnPosition, Quaternion.identity, transform);
             spawnedFloors.Add(floor);
+        }
+
+        // 맨 아래 바닥 오브젝트 생성 (한 칸 위에 배치)
+        if (bottomObjectPrefab != null)
+        {
+            Vector3 bottomPosition = transform.position + Vector3.down * floorSpacing * (initialFloorCount - 1); // = initialFloorCount
+            bottomObjectInstance = Instantiate(bottomObjectPrefab, bottomPosition, Quaternion.identity, transform);
         }
     }
 
@@ -51,9 +50,21 @@ public class
     {
         if (spawnedFloors.Count == 0) return;
 
-        int lastIndex = spawnedFloors.Count - 1;
-        GameObject floorToRemove = spawnedFloors[lastIndex];
-        spawnedFloors.RemoveAt(lastIndex);
+        GameObject floorToRemove = spawnedFloors[0]; // 가장 아래층
+        spawnedFloors.RemoveAt(0);
         Destroy(floorToRemove);
+
+        // 모든 층들을 한 칸씩 아래로 이동
+        for (int i = 0; i < spawnedFloors.Count; i++)
+        {
+            Vector3 newPosition = transform.position + Vector3.down * floorSpacing * i;
+            spawnedFloors[i].transform.position = newPosition;
+        }
+
+        // 바닥 오브젝트 위치도 함께 재조정
+        if (bottomObjectInstance != null)
+        {
+            bottomObjectInstance.transform.position += Vector3.up * floorSpacing;
+        }
     }
 }
