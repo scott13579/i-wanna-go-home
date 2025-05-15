@@ -1740,6 +1740,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   synergySlotPrefab: {fileID: 5658591588252837264, guid: 641522a9e429bfb4f9cc67cd8a88df9d,
     type: 3}
+  synergyDividerPrefab: {fileID: 5644371644809859589, guid: bbca02655f94b1b41bf7089c4b76e847,
+    type: 3}
   slotParent: {fileID: 3680171614884216324}
 --- !u!1 &902370690525027282
 GameObject:
