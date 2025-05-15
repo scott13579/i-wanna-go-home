@@ -552,24 +552,51 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    public Sprite LoadStarGradeSprite(int id)
+    public Sprite LoadStarGradeSprite(SourceType sourceType, int id)
     {
         int starLevel = GetStarGradeFromID(id) + 1;
-
+        
         string type = null;
 
-        switch (starLevel)
+        switch (sourceType)
         {
-            case 1:
-                type = "Star_1";
+            case SourceType.Weapon:
+                switch (starLevel)
+                {
+                    case 1:
+                        type = "Weapon_Star_1";
+                        break;
+                    case 2:
+                        type = "Weapon_Star_2";
+                        break;
+                    case 3:
+                        type = "Weapon_Star_3";
+                        break;
+                    case 4:
+                        type = "Weapon_Star_4";
+                        break;
+                    case 5:
+                        type = "Weapon_Star_5";
+                        break;
+                }
                 break;
-            case 2:
-                type = "Star_2";
-                break;
-            case 3:
-                type = "Star_3";
+            case SourceType.Enemy:
+                switch (starLevel)
+                {
+                    case 1:
+                        type = "Enemy_Star_1";
+                        break;
+                    case 2:
+                        type = "Enemy_Star_2";
+                        break;
+                    case 3:
+                        type = "Enemy_Star_3";
+                        break;
+                }
                 break;
         }
+
+        
 
         Sprite sprite = Resources.Load<Sprite>($"Sprites/StarLevel/{type}");
 
@@ -586,6 +613,16 @@ public class ShopManager : MonoBehaviour
         return sprite;
     }
 
+
+    public void SetRaritySpriteAndColor(int rarity, Image image = null, TMP_Text text = null)
+    {
+        (Sprite sprite, Color32 Color) gradeEffect = LoadRaritySpriteAndColor(rarity);
+
+        if(image  != null)
+            image.sprite = gradeEffect.sprite;
+        if(text != null)
+            text.color = gradeEffect.Color;
+    }
 
 
     public void ImageShow(Image image)
@@ -776,16 +813,79 @@ public class ShopManager : MonoBehaviour
     {
         if (index < selectedShowItemsList.Count)
         {
-            // 코인 체크 & 인벤 빈칸 체크
-            if (BuyCoinCheck(selectedShowItemsList[index]) &&
-            BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+            if (selectedShowItemsList[index] != EmptySlot)
             {
-                ShopBuyButton_Item(index);
+                var selected = selectedShowItemsList[index];
+
+                switch (selected.sourceType)
+                {
+                    case SourceType.Item:
+                        ItemData itemData = GetShowItemData(selected.index);
+
+                        if (BuyCoinCheck(selectedShowItemsList[index]))
+                        {
+                            if (BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+                            {
+                                ShopBuyButton_Item(index);
+                            }
+
+                            else
+                            {
+                                Debug.Log("구매 조건 불만족 (인벤 부족)");
+                            }
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (골드 부족)");
+                        }
+
+                        break;
+
+                    case SourceType.Weapon:
+                        WeaponData weaponData = GetShowWeaponData(selected.index);
+
+                        // 코인 체크 & 인벤 빈칸 체크
+                        if (BuyCoinCheck(selectedShowItemsList[index]))
+                        {
+                            if (BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+                            {
+                                ShopBuyButton_Item(index);
+                            }
+
+                            else
+                            {
+                                int upgradeNeedCount = GetWeaponUpgradeNeedCount();
+                                bool canUpgrade = CheckID_StarLevelUpNeedCount(SourceType.Weapon, weaponData.ID, upgradeNeedCount);
+
+                                if (canUpgrade)
+                                {
+                                    // 실제 구매
+                                    ShopBuyButton_Item(index);
+                                }
+
+                                else
+                                {
+                                    Debug.Log("구매 조건 불만족 (인벤 부족)");
+                                }
+                            }
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (골드 부족)");
+                        }
+                        break;
+
+                    default:
+                        Debug.LogWarning("빈 슬롯 입니다.");
+                        break;
+                }
             }
 
             else
             {
-                Debug.Log("구매 조건 불만족");
+                Debug.LogWarning("빈 슬롯 입니다.");
             }
         }
     }
@@ -841,6 +941,11 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+
+    public int GetWeaponUpgradeNeedCount()
+    {
+        return weaponNeedCountHave_To_StarUpgrade;
+    }
 
     public int GetEnemyUpgradeNeedCount()
     {
