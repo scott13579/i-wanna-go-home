@@ -7,6 +7,7 @@
     MyPanel,
     MainShopPanel,
     GameStartPanel,
+    Logo,
     
     // Game UI
     ItemPanel,
