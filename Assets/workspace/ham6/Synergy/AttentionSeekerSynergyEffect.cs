@@ -34,11 +34,11 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
         if (stats == null || registeredCallbacks.ContainsKey(stats)) return;
         if (_enemyData.Enemy_Trait != "관종")
         {        
-            Debug.Log($"{enemy.name}의 타입이{_enemyData.Enemy_Trait}라서 관종 시너지 적용 안 됨");
+            //Debug.Log($"{enemy.name}의 타입이{_enemyData.Enemy_Trait}라서 관종 시너지 적용 안 됨");
             return;
         }
 
-        Debug.Log($"{enemy.name} → 시너지 적용됨: 관종 | 유닛 수: {unitCount}");
+        //Debug.Log($"{enemy.name} → 시너지 적용됨: 관종 | 유닛 수: {unitCount}");
         
         if (unitCount >= 5) EXPLOSION_DAMAGE_MULTIPLIER = 0.6f;
         else if (unitCount >= 3) EXPLOSION_DAMAGE_MULTIPLIER = 0.3f;
@@ -48,9 +48,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
         else if (unitCount >= 3) SPEED_MULTIPLIER = 50f;
         else if (unitCount >= 1) SPEED_MULTIPLIER = 30f;
         
-        Debug.Log($"{enemy}의 이동속도가 {_enemy.move_Speed}에서");
         _enemy.setSpeed(SPEED_MULTIPLIER);
-        Debug.Log($"{_enemy.move_Speed}로 바뀜");
 
         cachedRadius = 1;
 
@@ -67,7 +65,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
                     explosion.setExplosion(cachedDamage, cachedRadius);
                 }
             }
-            Debug.Log("폭발 시너지 발동!");
+            //Debug.Log("폭발 시너지 발동!");
         };
 
         stats.OnDeath += onDeath;

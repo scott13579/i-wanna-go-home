@@ -158,8 +158,6 @@ public class EnemyAI : MonoBehaviour
     #region ▶ Wander 전용 함수들
     private void UpdateWander()
     {
-        Debug.Log($"{gameObject}의 이동방식이 관종입니다.");
-        
         wanderTimer -= Time.deltaTime;
         if (wanderTimer <= 0f || Vector3.Distance(transform.position, wanderTarget) < 0.2f)
             PickNewWanderTarget();

@@ -11,7 +11,7 @@ public static class JsonDataHandler
         string path = GetPath(fileName);
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(path, json);
-        Debug.Log($"저장됨: {path}");
+        //Debug.Log($"저장됨: {path}");
     }
 
 

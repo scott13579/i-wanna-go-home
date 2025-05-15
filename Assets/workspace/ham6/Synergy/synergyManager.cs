@@ -99,8 +99,8 @@ public class synergyManager
             if (best != null)
                 activeSynergies.Add(best);
         } 
-        LogSynergies();
-        LogActiveSynergies();
+        //LogSynergies();
+        //LogActiveSynergies();
     }
 
     public void LogActiveSynergies()

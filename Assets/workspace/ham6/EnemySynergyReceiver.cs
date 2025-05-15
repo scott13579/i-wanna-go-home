@@ -18,11 +18,11 @@ public class EnemySynergyReceiver : MonoBehaviour
                 effect.ApplyToEnemy(this.gameObject, data.Synergy_Unit_Count);
                 appliedEffects.Add(effect);
                 
-                Debug.Log($"{gameObject.name} → 시너지 적용 시도 됨: {data.Synergy_Name} | 유닛 수: {data.Synergy_Unit_Count}");
+                //Debug.Log($"{gameObject.name} → 시너지 적용 시도 됨: {data.Synergy_Name} | 유닛 수: {data.Synergy_Unit_Count}");
             }
             else
             {
-                Debug.Log($"{gameObject.name} 에 적용될 {data.Synergy_Name} 시너지의 effect가 존재하지 않응");
+                //Debug.Log($"{gameObject.name} 에 적용될 {data.Synergy_Name} 시너지의 effect가 존재하지 않응");
             }
         }
     }
