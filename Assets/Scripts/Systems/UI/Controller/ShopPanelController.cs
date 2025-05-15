@@ -76,6 +76,8 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] Image[] placed_Enemy_ImageArray;
     [SerializeField] Image[] placed_Enemy_StarLevelImageArray;
     [SerializeField] Image[] default_Enemy_ImageArray;
+    [SerializeField] Image[] default_Enemy_StarLevelImageArray;
+
 
     // 아이템 스크롤 뷰 매니저
     [SerializeField] ScrollContentLayoutManager scrollContentLayoutManager;
@@ -624,6 +626,18 @@ public class ShopPanelController : MonoBehaviour
                 placed_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(SourceType.Enemy, id);
             }
         }
+
+        // 디폴트존 성급 배경
+        for (int i = 0; i < default_Enemy_StarLevelImageArray.Length; i++)
+        {
+            if (currentGameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList.Count > i)
+            {
+                int id = currentGameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList[i].ID;
+
+                default_Enemy_StarLevelImageArray[i].sprite = shopManager.LoadStarGradeSprite(SourceType.Enemy, id);
+            }
+        }
+        
     }
 
     // 스크롤로 인한 로드
@@ -802,6 +816,13 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
                     data = currentGameProgressDataManager.LoadToPlacedEnemySO().enemyList[index];
                 enemyPopType = EnemyPopType.Placed;
                 sellActive = true;
+                break;
+
+            case ShopDetailPopShow.DetailType.EnemyDefault:
+                if (index < currentGameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList.Count)
+                    data = currentGameProgressDataManager.LoadToDefaultEnemyDataSO().enemyList[index];
+                enemyPopType = EnemyPopType.None;
+                sellActive = false;
                 break;
         }
         #endregion
@@ -991,6 +1012,7 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
         InitZonesForArray(inventory_Weapon_ImageArray);
         InitZonesForArray(inventory_Enemy_ImageArray);
         InitZonesForArray(placed_Enemy_ImageArray);
+        InitZonesForArray(default_Enemy_ImageArray);
     }
 
     public void InitZonesForArray(Image[] imageArray)
