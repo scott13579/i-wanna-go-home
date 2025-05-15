@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2e1484e943345ea4da98d06ccaebce72
+guid: f1e08d2c0d3903d439c59917628d893c
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -82,6 +82,19 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -110,13 +123,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Star_1_0
+      name: Enemy_Star_2_0
       rect:
         serializedVersion: 2
-        x: 168
-        y: 191
-        width: 690
-        height: 649
+        x: 144
+        y: 171
+        width: 730
+        height: 689
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 100, y: 100, z: 100, w: 100}
@@ -124,8 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 928ea83257a302d4eb4003300af53421
-      internalID: -1567500314
+      spriteID: 7bd60f01686d5764ca98899551b284ec
+      internalID: 1937961620
       vertices: []
       indices: 
       edges: []
@@ -133,7 +146,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 6223dc7d970d3a44da868cb6851c8d5d
+    spriteID: d2d369c83ab412441a79562d835226eb
     internalID: 0
     vertices: []
     indices: 
@@ -141,7 +154,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Star_1_0: -1567500314
+      Enemy_Star_2_0: 1937961620
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

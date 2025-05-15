@@ -7,7 +7,7 @@ public class SynergySlotCell : MonoBehaviour
 {
     [SerializeField] private TMP_Text synergyNameText;
     [SerializeField] private TMP_Text countText;
-    [SerializeField] private Image backgroundImage; // 배경 강조용 (선택 사항)
+    [SerializeField] private Image backgroundImage; // ✅ 배경 강조용 (선택 사항)
     [SerializeField] private Image iconImage; // 시너지 아이콘용
 
     // 색상 정의
@@ -33,5 +33,10 @@ public class SynergySlotCell : MonoBehaviour
 
         synergyNameText.color = stageColor;
         countText.color = stageColor;
+
+        if (iconImage != null && icon != null)
+        {
+            iconImage.sprite = icon;
+        }
     }
 }
