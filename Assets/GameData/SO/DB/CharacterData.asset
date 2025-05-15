@@ -16,7 +16,7 @@ MonoBehaviour:
   - ID: 3001
     Character_Name: "\uC2E0\uC785"
     Character_Info: 
-    Character_Health: 30
+    Character_Health: 500
     Character_HP_Regeneration: 0
     Character_Move_Speed: 5
     Character_Attack_Speed: 1
