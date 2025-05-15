@@ -1163,6 +1163,7 @@ GameObject:
   - component: {fileID: 3829755942965773575}
   - component: {fileID: 8183323596199355922}
   - component: {fileID: 2638580998860989529}
+  - component: {fileID: 242462511668135746}
   m_Layer: 0
   m_Name: '[Image] Basic Enemy_00'
   m_TagString: Untagged
@@ -1228,6 +1229,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &242462511668135746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 781636062354739300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9658e69b4016c114691b4a1a01f1d5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sourceType: 2
+  detailType: 6
+  index: 0
 --- !u!1 &823956606837476093
 GameObject:
   m_ObjectHideFlags: 0
@@ -1606,6 +1622,10 @@ MonoBehaviour:
   - {fileID: 4379502898984414826}
   - {fileID: 911572011827075395}
   - {fileID: 6584761336207723890}
+  default_Enemy_StarLevelImageArray:
+  - {fileID: 2638580998860989529}
+  - {fileID: 6261230608764352147}
+  - {fileID: 7460392193102364450}
   scrollContentLayoutManager: {fileID: 5863049089869916200}
   dragPrefab: {fileID: 6733628134540975408, guid: 1ef6692a9c23dee4d88f989572469016,
     type: 3}
@@ -9635,6 +9655,7 @@ GameObject:
   - component: {fileID: 5144538638718965018}
   - component: {fileID: 6935912972543572383}
   - component: {fileID: 6261230608764352147}
+  - component: {fileID: 210382990653078151}
   m_Layer: 0
   m_Name: '[Image] Basic Enemy_00 (1)'
   m_TagString: Untagged
@@ -9700,6 +9721,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &210382990653078151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8107559216179533336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9658e69b4016c114691b4a1a01f1d5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sourceType: 2
+  detailType: 6
+  index: 0
 --- !u!1 &8135511548729997934
 GameObject:
   m_ObjectHideFlags: 0
@@ -11205,6 +11241,7 @@ GameObject:
   - component: {fileID: 8590514000666116956}
   - component: {fileID: 6280224386404508698}
   - component: {fileID: 7460392193102364450}
+  - component: {fileID: 5237342607377938202}
   m_Layer: 0
   m_Name: '[Image] Basic Enemy_00 (2)'
   m_TagString: Untagged
@@ -11270,6 +11307,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5237342607377938202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8761516870366314295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9658e69b4016c114691b4a1a01f1d5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sourceType: 2
+  detailType: 6
+  index: 0
 --- !u!1 &8784186754116992859
 GameObject:
   m_ObjectHideFlags: 0
