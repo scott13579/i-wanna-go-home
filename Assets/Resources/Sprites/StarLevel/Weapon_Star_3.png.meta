@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 63b14e969ed3a00469c522535ac0f069
+guid: 8aad86e0c89c6ea4d95218a0c6882cc7
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -123,13 +123,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Star_3_0
+      name: Star_1_0
       rect:
         serializedVersion: 2
         x: 168
-        y: 191
-        width: 694
-        height: 640
+        y: 193
+        width: 690
+        height: 642
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 100, y: 100, z: 100, w: 100}
@@ -137,8 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f1433715d3b72034a8b542fb0a6d4516
-      internalID: -261110644
+      spriteID: 4e5232480b5c8c94e9c944dd541f6f25
+      internalID: 2061916551
       vertices: []
       indices: 
       edges: []
@@ -146,7 +146,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: dc0d578773f51744ea9fc67cb8bd9791
+    spriteID: 501f1a0fd2b4c164a8dc6408cced6bb7
     internalID: 0
     vertices: []
     indices: 
@@ -154,7 +154,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Star_3_0: -261110644
+      Star_1_0: 2061916551
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
