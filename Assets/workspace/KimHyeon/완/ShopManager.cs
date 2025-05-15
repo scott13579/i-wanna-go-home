@@ -776,6 +776,9 @@ public class ShopManager : MonoBehaviour
             case SourceType.Item:
                 ItemData itemData = GetShowItemData(selected.index);
                 Debug.Log($"구매한 아이템 ID: {itemData.ID}");
+                
+                currentGameProgressDataManager.RemoveCoin((int)itemData.Item_Base_Price); // 코인 감소
+
                 ItemBuy(itemData, index);
                 break;
 
@@ -783,6 +786,8 @@ public class ShopManager : MonoBehaviour
                 WeaponData weaponData = GetShowWeaponData(selected.index);
 
                 Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+
+                currentGameProgressDataManager.RemoveCoin((int)weaponData.Weapon_Base_Price); // 코인 감소
 
                 int highestStarID = TryPromoteToHighestID(SourceType.Weapon, weaponData.ID, weaponNeedCountHave_To_StarUpgrade);
 
@@ -801,6 +806,8 @@ public class ShopManager : MonoBehaviour
     public void ShopBuyButton_Enemy(EnemyData enemyData, int index)
     {
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
+
+        currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price); // 코인 감소
 
         int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
 
@@ -955,8 +962,6 @@ public class ShopManager : MonoBehaviour
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData, int index)
     {
-        currentGameProgressDataManager.RemoveCoin((int)itemData.Item_Base_Price);
-
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
 
         currentGameProgressDataManager.LoadToCharacterStats().ApplyItemEffect(itemData);
@@ -966,8 +971,6 @@ public class ShopManager : MonoBehaviour
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
-        currentGameProgressDataManager.RemoveCoin((int)weaponData.Weapon_Base_Price);
-
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
 
         selectedShowItemsList[index] = EmptySlot;
@@ -975,8 +978,6 @@ public class ShopManager : MonoBehaviour
 
     public void EnemyBuy(EnemyData enemyData, int index)
     {
-        currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price);
-
         if (BuyInventoryEmptyCheck(selectedShowEnemysList[index])) // 일반적인 구매
             currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData); 
         else // 구매 승급시 인벤 없을때 즉시 배치
