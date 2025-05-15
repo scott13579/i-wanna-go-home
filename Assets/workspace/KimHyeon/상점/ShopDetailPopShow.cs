@@ -9,7 +9,7 @@ public class ShopDetailPopShow : MonoBehaviour, IPointerEnterHandler, IPointerEx
 {
     ShopPanelController shopPanelController;
 
-    public enum DetailType { ShopTop, ShopDown, WeaponInventory, ItemInventory, EnemyInventory, EnemyPlaced } // 참조 위치 판단용
+    public enum DetailType { ShopTop, ShopDown, WeaponInventory, ItemInventory, EnemyInventory, EnemyPlaced, EnemyDefault } // 참조 위치 판단용
 
     // 팝업 타입을 위한 변수
     [SerializeField] ShopManager.SourceType sourceType;

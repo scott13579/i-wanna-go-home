@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
+using Systems.UI.Controller;
 using UnityEngine.Serialization;
 
 public class MainMenuButtonsController : MonoBehaviour {
@@ -141,11 +142,13 @@ public class MainMenuButtonsController : MonoBehaviour {
     private void HideMainMenuPanelToLeft()
     {
         mainMenuPanelRect.DOAnchorPosX(-2000f, duration).SetEase(Ease.InOutCubic);
+        UIManager.Instance.GetComponentFromPanel<LogoPanelController>(UIPanelType.Logo).Hide();
     }
 
     public void ShowMainMenuPanelFromRight()
     {
         mainMenuPanelRect.anchoredPosition = new Vector2(-1000f, 0);
+        UIManager.Instance.GetComponentFromPanel<LogoPanelController>(UIPanelType.Logo).Show();
 
         mainMenuPanelRect.DOAnchorPos(Vector2.zero, duration)
             .SetEase(Ease.InOutCubic)

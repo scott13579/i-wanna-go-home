@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 63ccf0d1dd3079e4db4b5f3c9a5c6cfe
+guid: 46f6e77d8a5d0a4408751751cbf6c9c0
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -72,19 +72,6 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
@@ -94,7 +81,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
-    buildTarget: iPhone
+    buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -123,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Star_1_0
+      name: Star_3_0
       rect:
         serializedVersion: 2
-        x: 168
+        x: 166
         y: 191
-        width: 690
-        height: 649
+        width: 694
+        height: 642
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 100, y: 100, z: 100, w: 100}
@@ -137,8 +124,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 928ea83257a302d4eb4003300af53421
-      internalID: -1567500314
+      spriteID: b535c6832a09ada42b3c6414b6544354
+      internalID: -370643388
       vertices: []
       indices: 
       edges: []
@@ -146,7 +133,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 6223dc7d970d3a44da868cb6851c8d5d
+    spriteID: adf9522b99f286a42bd334323402d5db
     internalID: 0
     vertices: []
     indices: 
@@ -154,7 +141,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Star_1_0: -1567500314
+      Star_3_0: -370643388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
