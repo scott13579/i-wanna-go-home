@@ -23,7 +23,12 @@ public class LobbyUIContext : IUIPanelProvider
             {
                 UIPanelType.MainMenuPanel,
                 new UIElementInfo("Prefabs/Main/Main Menu Panel",
-                    UILayerPath.MainLayer, AnchorPreset.StretchAll)
+                    UILayerPath.MainLayer, AnchorPreset.StretchAll, 0, 0, false)
+            },
+            {
+                UIPanelType.Logo,
+                new UIElementInfo("Prefabs/Main/Logo",
+                    UILayerPath.MainLayer, AnchorPreset.BottomRight, 0, 0, false)
             },
             {
                 UIPanelType.GameStartPanel,
