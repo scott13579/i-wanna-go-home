@@ -23,22 +23,7 @@ public class UIManager : PersistentMonoSingleton<UIManager>
     
     [SerializeField] private CoinUIController coinUIController;
     public CoinUIController CoinUI => coinUIController;
-
-    //  WorldCanvas 위치/회전/스케일 프리셋
-    private readonly Dictionary<string, (Vector3 pos, Vector3 rot, Vector3 scale)> worldCanvasPresets =
-        new()
-        {
-            {
-                "Computer",
-                (new Vector3(7.884f, 2.233f, 8.927f), new Vector3(0, -90, 0), new Vector3(0.00057f, 0.00054f, 1f))
-            },
-            {
-                "Board",
-                (new Vector3(-19.956f, 3.001f, 22.314f), new Vector3(0, 180f, 0),
-                    new Vector3(0.00052f, 0.00052f, 0.00052f))
-            }
-        };
-
+    
     protected override void Awake()
     {
         base.Awake();
