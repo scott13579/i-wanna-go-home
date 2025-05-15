@@ -12,6 +12,7 @@ public class PlayerState : MonoBehaviour
         _player = GetComponent<PlayerMover>();
         //TODO: 사용에 문제가 있음
         material = GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterial;
+        material.color = Color.white;
     }
 
     public void hit()
