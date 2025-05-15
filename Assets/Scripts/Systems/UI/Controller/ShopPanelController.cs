@@ -44,11 +44,11 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text[] shop_ItemAttackSpeedTextArray;
     [SerializeField] TMP_Text[] shop_ItemRangeTextArray;
     [SerializeField] TMP_Text[] shop_ItemPriceTextArray;
-    [SerializeField] Image[] shop_ItemRarity_ImageArray;
-    [SerializeField] Image[] shop_ItemAttack_ImageArray;
-    [SerializeField] Image[] shop_ItemAttackSpeed_ImageArray;
-    [SerializeField] Image[] shop_ItemRange_ImageArray;
-    [SerializeField] Image[] shop_ItemPrice_ImageArray;
+    [SerializeField] Image[] shop_ItemRarity_IconArray;
+    [SerializeField] Image[] shop_ItemAttack_IconArray;
+    [SerializeField] Image[] shop_ItemAttackSpeed_IconArray;
+    [SerializeField] Image[] shop_ItemRange_IconArray;
+    [SerializeField] Image[] shop_ItemPrice_IconArray;
 
     [Header("정적 데이터-하단 패널")]
     [SerializeField] Button[] shop_Enemy_BuyButtonArray;
@@ -62,9 +62,9 @@ public class ShopPanelController : MonoBehaviour
     [SerializeField] TMP_Text[] shop_EnemyTypeTextArray;
     [SerializeField] TMP_Text[] shop_EnemyTraitTextArray;
     [SerializeField] TMP_Text[] shop_EnemyPriceTextArray;
-    [SerializeField] Image[] shop_EnemyType_ImageArray;
-    [SerializeField] Image[] shop_EnemyTrait_ImageArray;
-    [SerializeField] Image[] shop_EnemyPrice_ImageArray;
+    [SerializeField] Image[] shop_EnemyType_IconArray;
+    [SerializeField] Image[] shop_EnemyTrait_IconArray;
+    [SerializeField] Image[] shop_EnemyPrice_IconArray;
 
     [Header("동적 데이터")]
     [SerializeField] Image[] inventory_Item_ImageArray;
@@ -366,8 +366,11 @@ public class ShopPanelController : MonoBehaviour
 
                             shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Item, itemData.ID);
 
+                            SetSlotImageShow(SourceType.Item, i); // 슬롯 보이기 지정
+
                             // 희귀도에 따른 스프라이트와 색 지정
                             shopManager.SetRaritySpriteAndColor(itemData.Item_Rarity, shop_Item_RarityImageArray[i], shop_ItemNameTextArray[i]);
+
                             break;
 
                         case ShopManager.SourceType.Weapon:
@@ -383,6 +386,9 @@ public class ShopPanelController : MonoBehaviour
 
                             shop_Item_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Weapon, weaponData.ID);
 
+                            SetSlotImageShow(SourceType.Weapon, i); // 슬롯 보이기 지정
+                            
+
                             // 희귀도에 따른 스프라이트와 색 지정
                             shopManager.SetRaritySpriteAndColor(weaponData.Weapon_Rarity, shop_Item_RarityImageArray[i], shop_ItemNameTextArray[i]);
                             break;
@@ -392,7 +398,6 @@ public class ShopPanelController : MonoBehaviour
                             break;
                     }
 
-                    shopManager.ImageShow(shop_Item_ImageArray[i]);
                 }
 
                 else
@@ -432,7 +437,7 @@ public class ShopPanelController : MonoBehaviour
                     shop_EnemyPriceTextArray[i].text = enemyData.Enemy_Price.ToString();
                     shop_Enemy_ImageArray[i].sprite = shopManager.LoadSprite(ShopManager.SourceType.Enemy, enemyData.ID);
 
-                    shopManager.ImageShow(shop_Enemy_ImageArray[i]);
+                    SetSlotImageShow(SourceType.Enemy, i); // 슬롯 보이기 지정
 
                     // 희귀도에 따른 스프라이트와 색 지정
                     shopManager.SetRaritySpriteAndColor(enemyData.Enemy_Rarity, shop_Enemy_RarityImageArray[i], shop_EnemyNameTextArray[i]);                    
@@ -470,6 +475,12 @@ public class ShopPanelController : MonoBehaviour
 
                 shopManager.ImageHide(shop_Item_ImageArray[i]);
 
+                shopManager.ImageHide(shop_ItemRarity_IconArray[i]);
+                shopManager.ImageHide(shop_ItemAttack_IconArray[i]);
+                shopManager.ImageHide(shop_ItemAttackSpeed_IconArray[i]);
+                shopManager.ImageHide(shop_ItemRange_IconArray[i]);
+                shopManager.ImageHide(shop_ItemPrice_IconArray[i]);
+                
                 break;
             case SourceType.Enemy:
 
@@ -480,11 +491,47 @@ public class ShopPanelController : MonoBehaviour
 
                 shopManager.ImageHide(shop_Enemy_ImageArray[i]);
 
+                shopManager.ImageHide(shop_EnemyType_IconArray[i]);
+                shopManager.ImageHide(shop_EnemyTrait_IconArray[i]);
+                shopManager.ImageHide(shop_EnemyPrice_IconArray[i]);
+
                 break;
         }
       
     }
 
+    // 슬롯 보이기 지정
+    void SetSlotImageShow(SourceType sourceType, int i)
+    {
+        switch (sourceType)
+        {
+            case SourceType.Item:
+                shopManager.ImageShow(shop_Item_ImageArray[i]);
+
+                shopManager.ImageShow(shop_ItemRarity_IconArray[i]);
+                shopManager.ImageHide(shop_ItemAttack_IconArray[i]);
+                shopManager.ImageHide(shop_ItemAttackSpeed_IconArray[i]);
+                shopManager.ImageHide(shop_ItemRange_IconArray[i]);
+                shopManager.ImageShow(shop_ItemPrice_IconArray[i]);
+                break;
+            case SourceType.Weapon:
+                shopManager.ImageShow(shop_Item_ImageArray[i]);
+
+                shopManager.ImageHide(shop_ItemRarity_IconArray[i]);
+                shopManager.ImageShow(shop_ItemAttack_IconArray[i]);
+                shopManager.ImageShow(shop_ItemAttackSpeed_IconArray[i]);
+                shopManager.ImageShow(shop_ItemRange_IconArray[i]);
+                shopManager.ImageShow(shop_ItemPrice_IconArray[i]);
+                break;
+            case SourceType.Enemy:
+                shopManager.ImageShow(shop_Enemy_ImageArray[i]);
+
+                shopManager.ImageShow(shop_EnemyType_IconArray[i]);
+                shopManager.ImageShow(shop_EnemyTrait_IconArray[i]);
+                shopManager.ImageShow(shop_EnemyPrice_IconArray[i]);
+                break;
+        }
+    }
     #endregion
 
     #region 동적 SO

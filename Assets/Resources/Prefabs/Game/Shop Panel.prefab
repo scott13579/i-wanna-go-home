@@ -1397,27 +1397,27 @@ MonoBehaviour:
   - {fileID: 3799746625737574637}
   - {fileID: 6790825652291859216}
   - {fileID: 2443941163471143165}
-  shop_ItemRarity_ImageArray:
+  shop_ItemRarity_IconArray:
   - {fileID: 7890271422455787459}
   - {fileID: 8337855639535738956}
   - {fileID: 1815145367422327729}
   - {fileID: 7415165110801868892}
-  shop_ItemAttack_ImageArray:
+  shop_ItemAttack_IconArray:
   - {fileID: 2168980024511947959}
   - {fileID: 58582383088413496}
   - {fileID: 7662473181997830341}
   - {fileID: 1549755846599140136}
-  shop_ItemAttackSpeed_ImageArray:
+  shop_ItemAttackSpeed_IconArray:
   - {fileID: 4269035726193900004}
   - {fileID: 2735737578192533099}
   - {fileID: 5724629598969187734}
   - {fileID: 3505696289363771003}
-  shop_ItemRange_ImageArray:
+  shop_ItemRange_IconArray:
   - {fileID: 7511787107565284956}
   - {fileID: 8572277645988782547}
   - {fileID: 2049256057528277550}
   - {fileID: 7180760904573266371}
-  shop_ItemPrice_ImageArray:
+  shop_ItemPrice_IconArray:
   - {fileID: 6371544869082653931}
   - {fileID: 5090657224368663396}
   - {fileID: 3180411433613627545}
@@ -1467,19 +1467,19 @@ MonoBehaviour:
   - {fileID: 2992538582302390025}
   - {fileID: 1168833433214624221}
   - {fileID: 6794221244057989955}
-  shop_EnemyType_ImageArray:
+  shop_EnemyType_IconArray:
   - {fileID: 3920996750695023478}
   - {fileID: 6245098915433200198}
   - {fileID: 7179023639336751176}
   - {fileID: 6493669331256198812}
   - {fileID: 1472481588007228418}
-  shop_EnemyTrait_ImageArray:
+  shop_EnemyTrait_IconArray:
   - {fileID: 3020173156893930017}
   - {fileID: 5271725979677805329}
   - {fileID: 8944959543268008223}
   - {fileID: 5016384788918548427}
   - {fileID: 859251341066708309}
-  shop_EnemyPrice_ImageArray:
+  shop_EnemyPrice_IconArray:
   - {fileID: 6128761342371238494}
   - {fileID: 3876643104389786478}
   - {fileID: 55896748245172576}
@@ -14361,6 +14361,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4911732743409456005, guid: 714e71a7c5739f74784ec38af22ee242,
+        type: 3}
+      propertyPath: m_Type
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4911732743409456005, guid: 714e71a7c5739f74784ec38af22ee242,
         type: 3}
