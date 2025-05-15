@@ -17,7 +17,7 @@ public class Timer : MonoBehaviour
         this.stageManager = stageManager;
         this.timerText = text;
         
-        roundDuration = 60f;
+        roundDuration = 30f;
         timerText.text = $"남은 시간:{Mathf.CeilToInt(roundDuration)}초";
 
 }
