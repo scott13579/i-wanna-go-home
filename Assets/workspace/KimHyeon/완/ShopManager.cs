@@ -776,16 +776,79 @@ public class ShopManager : MonoBehaviour
     {
         if (index < selectedShowItemsList.Count)
         {
-            // 코인 체크 & 인벤 빈칸 체크
-            if (BuyCoinCheck(selectedShowItemsList[index]) &&
-            BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+            if (selectedShowItemsList[index] != EmptySlot)
             {
-                ShopBuyButton_Item(index);
+                var selected = selectedShowItemsList[index];
+
+                switch (selected.sourceType)
+                {
+                    case SourceType.Item:
+                        ItemData itemData = GetShowItemData(selected.index);
+
+                        if (BuyCoinCheck(selectedShowItemsList[index]))
+                        {
+                            if (BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+                            {
+                                ShopBuyButton_Item(index);
+                            }
+
+                            else
+                            {
+                                Debug.Log("구매 조건 불만족 (인벤 부족)");
+                            }
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (골드 부족)");
+                        }
+
+                        break;
+
+                    case SourceType.Weapon:
+                        WeaponData weaponData = GetShowWeaponData(selected.index);
+
+                        // 코인 체크 & 인벤 빈칸 체크
+                        if (BuyCoinCheck(selectedShowItemsList[index]))
+                        {
+                            if (BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+                            {
+                                ShopBuyButton_Item(index);
+                            }
+
+                            else
+                            {
+                                int upgradeNeedCount = GetWeaponUpgradeNeedCount();
+                                bool canUpgrade = CheckID_StarLevelUpNeedCount(SourceType.Weapon, weaponData.ID, upgradeNeedCount);
+
+                                if (canUpgrade)
+                                {
+                                    // 실제 구매
+                                    ShopBuyButton_Item(index);
+                                }
+
+                                else
+                                {
+                                    Debug.Log("구매 조건 불만족 (인벤 부족)");
+                                }
+                            }
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (골드 부족)");
+                        }
+                        break;
+
+                    default:
+                        Debug.LogWarning("빈 슬롯 입니다.");
+                        break;
+                }
             }
 
             else
             {
-                Debug.Log("구매 조건 불만족");
+                Debug.LogWarning("빈 슬롯 입니다.");
             }
         }
     }
@@ -841,6 +904,11 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+
+    public int GetWeaponUpgradeNeedCount()
+    {
+        return weaponNeedCountHave_To_StarUpgrade;
+    }
 
     public int GetEnemyUpgradeNeedCount()
     {
