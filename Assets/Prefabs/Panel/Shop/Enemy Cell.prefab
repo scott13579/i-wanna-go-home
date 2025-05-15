@@ -105,6 +105,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 992878418, guid: 45ba8cd9d7ee2ff4294abbd562befc6c,
         type: 3}
+    - target: {fileID: 4191690965709238502, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4191690965709238502, guid: 1fe4da7c1302c0248a476cd8371ea68d,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 4936433139045248825, guid: 1fe4da7c1302c0248a476cd8371ea68d,
         type: 3}
       propertyPath: m_Pivot.x
