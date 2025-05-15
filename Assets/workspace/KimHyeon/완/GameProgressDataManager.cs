@@ -51,7 +51,9 @@ public class GameProgressDataManager
 
 
 
-  
+    int coin;
+    int killCount;
+    int currentPlayerHp;
 
 
 
@@ -70,6 +72,9 @@ public class GameProgressDataManager
         weaponFullValue = 6;
         enemyFullValue = 10;
 
+        coin = GetCoin();
+        killCount = GetKillCount();
+        currentPlayerHp = (int)GetCurrentPlayerHP();
     }
 
     public async Task InitAsync()
@@ -547,8 +552,15 @@ public class GameProgressDataManager
 
     #region Json 동적 데이터 관련
 
+    public void StageJsonSave()
+    {
+        data.coin += coin;
+        data.killCount += killCount;
+        JsonDataHandler.Save(data, "gameProgressData");
+    }
+
     public void ShopLevelUp() // 상점 레벨업
-    {        
+    {
         data.shopLevel++;
         if (data.shopLevel > ShopItemLoader.maxShopLevel) // 예외처리
             data.shopLevel = ShopItemLoader.maxShopLevel;
@@ -557,8 +569,8 @@ public class GameProgressDataManager
 
     public void AddCoin(int amount) // 코인 증가 (스테이지 상점 재화)
     {
-        data.coin += amount;
-        JsonDataHandler.Save(data, "gameProgressData");
+        coin++;
+        
         TryUpdateCoinUI();
     }
 
@@ -593,8 +605,7 @@ public class GameProgressDataManager
 
     public void KillCountPlus() // 스테이지 킬수 증가
     {
-        data.killCount++;
-        JsonDataHandler.Save(data, "gameProgressData");
+        killCount++;
     }
 
     public void KillCountReset() // 스테이지 킬수 리셋 (스테이지 종료 시)

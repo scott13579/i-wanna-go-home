@@ -197,6 +197,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         currentState = GameState.Shop;
 
         await gameProgressDataManager.AllSOSave();
+        gameProgressDataManager.StageJsonSave();
 
         // 상점 매니저 생성
         shopManager = CreateMonoManagerObject<ShopManager>("ShopManager");
@@ -215,6 +216,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         DestroyMonoManager(ref shopManager);
 
         await gameProgressDataManager.AllSOSave();
+
 
         // 스테이지 전환
         OnNextStageManagerCreate();
