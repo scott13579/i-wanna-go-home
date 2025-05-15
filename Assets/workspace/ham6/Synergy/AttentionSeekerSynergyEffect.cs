@@ -43,11 +43,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
         else if (unitCount >= 3) EXPLOSION_DAMAGE_MULTIPLIER = 0.3f;
         else if (unitCount >= 1) EXPLOSION_DAMAGE_MULTIPLIER = 0.1f;
         
-        cachedDamage = _enemyData.Enemy_Health * EXPLOSION_DAMAGE_MULTIPLIER;
-        if (cachedDamage < 1)
-        {
-            cachedDamage = 1;
-        }
+        cachedDamage = _enemyData.Enemy_Health * (1 + EXPLOSION_DAMAGE_MULTIPLIER);
         cachedRadius = 1;
 
         // 죽을 때 폭발시키는 이벤트 콜백 등록
