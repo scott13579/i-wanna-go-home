@@ -221,35 +221,7 @@ public class ShopPanelController : MonoBehaviour
         this.shopManager = shopManager;
         currentGameProgressDataManager = gameProgressDataManager;
 
-        // 다음 스테이지 버튼 기능 할당
-        nextStageButton.onClick.RemoveAllListeners();
-        nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
-
-        // 리롤 버튼 기능 할당
-        shop_Item_RerollButton.onClick.RemoveAllListeners();
-        shop_Item_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Item));
-        shop_Enemy_RerollButton.onClick.RemoveAllListeners();
-        shop_Enemy_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Enemy));
-
-        // 판매 버튼 기능 할당
-        sellButton_Weapon.onClick.RemoveAllListeners();
-        sellButton_Weapon.onClick.AddListener(() => SellInventory(SourceType.Weapon));
-        sellButton_Enemy.onClick.RemoveAllListeners();
-        sellButton_Enemy.onClick.AddListener(() => SellInventory(SourceType.Enemy));
-
-        // 상세 팝업 닫기 기능 할당
-        openedPopClosePanelButton.onClick.RemoveAllListeners();
-        openedPopClosePanelButton.onClick.AddListener(() => OnClick_DetailPopHide());
-
-        // 잠금 버튼 기능 할당
-        shop_Item_LockButton.onClick.RemoveAllListeners();
-        shop_Item_LockButton.onClick.AddListener(() => ShopTopLockActive(!currentGameProgressDataManager.itemLockCheck));
-        shop_Enemy_LockButton.onClick.RemoveAllListeners();
-        shop_Enemy_LockButton.onClick.AddListener(() => ShopBottomLockActive(!currentGameProgressDataManager.enemyLockCheck));
-
-        // 상점 레벨업 기능 할당
-        shop_Item_LevelUpButton.onClick.RemoveAllListeners();
-        shop_Item_LevelUpButton.onClick.AddListener(() => OnClick_ShopLevelUp());
+       
 
         currentStageText.text = $"{shopManager.currentStage}층";
 
@@ -749,7 +721,14 @@ public class ShopPanelController : MonoBehaviour
             var detailPop = shopDownDetailPopShowArray[i];
             if (detailPop != null)
             {
-                detailPop.Init(this, i, ShopDetailPopShow.DetailType.ShopDown, shopManager.selectedShowEnemysList[i].sourceType);
+                if(shopManager.selectedShowEnemysList.Count > i)
+                {
+                    detailPop.Init(this, i, ShopDetailPopShow.DetailType.ShopDown, shopManager.selectedShowEnemysList[i].sourceType);
+                }
+                else
+                {
+                    Debug.Log("모든 적 매진");
+                }
             }
         }
     }
@@ -1169,22 +1148,77 @@ EnemyPlaced : Enemy -> 적 상세팝업(판매 활성화) [적 배치 인덱스 
             shop_Enemy_BuyButtonArray[i].onClick.RemoveAllListeners();
             shop_Enemy_BuyButtonArray[i].onClick.AddListener(() => { OnClick_ShopBuyButton_Enemy(capturedIndex); });
         }
+
+
+        // 다음 스테이지 버튼 기능 할당
+        nextStageButton.onClick.RemoveAllListeners();
+        nextStageButton.onClick.AddListener(() => shopManager.ShopClose());
+
+        // 리롤 버튼 기능 할당
+        shop_Item_RerollButton.onClick.RemoveAllListeners();
+        shop_Item_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Item));
+        shop_Enemy_RerollButton.onClick.RemoveAllListeners();
+        shop_Enemy_RerollButton.onClick.AddListener(() => OnClick_ShopReroll(SourceType.Enemy));
+
+        // 판매 버튼 기능 할당
+        sellButton_Weapon.onClick.RemoveAllListeners();
+        sellButton_Weapon.onClick.AddListener(() => SellInventory(SourceType.Weapon));
+        sellButton_Enemy.onClick.RemoveAllListeners();
+        sellButton_Enemy.onClick.AddListener(() => SellInventory(SourceType.Enemy));
+
+        // 상세 팝업 닫기 기능 할당
+        openedPopClosePanelButton.onClick.RemoveAllListeners();
+        openedPopClosePanelButton.onClick.AddListener(() => OnClick_DetailPopHide());
+
+        // 잠금 버튼 기능 할당
+        shop_Item_LockButton.onClick.RemoveAllListeners();
+        shop_Item_LockButton.onClick.AddListener(() => ShopTopLockActive(!currentGameProgressDataManager.itemLockCheck));
+        shop_Enemy_LockButton.onClick.RemoveAllListeners();
+        shop_Enemy_LockButton.onClick.AddListener(() => ShopBottomLockActive(!currentGameProgressDataManager.enemyLockCheck));
+
+        // 상점 레벨업 기능 할당
+        shop_Item_LevelUpButton.onClick.RemoveAllListeners();
+        shop_Item_LevelUpButton.onClick.AddListener(() => OnClick_ShopLevelUp());
     }
 
     public void OnClick_ShopBuyButton_Item(int index)
     {
-        shopManager.OnClick_ShopBuyButton_Item(index);
+        if (index < shopManager.selectedShowItemsList.Count)
+        {
+            if (shopManager.selectedShowItemsList[index].index != -1)
+            {
+                shopManager.OnClick_ShopBuyButton_Item(index);
 
-        // 정보 리로드
-        ShopAllReload();
+                // 정보 리로드
+                ShopAllReload();
+            }
+
+            else
+            {
+                Debug.Log("빈칸 구매 실패");
+            }
+        }
+           
     }
 
     public void OnClick_ShopBuyButton_Enemy(int index)
     {
-        shopManager.OnClick_ShopBuyButton_Enemy(index);
+        if (index < shopManager.selectedShowEnemysList.Count)
+        {
+            if (shopManager.selectedShowEnemysList[index] != EmptySlot)
+            {
+                shopManager.OnClick_ShopBuyButton_Enemy(index);
 
-        // 인벤토리 및 상품 UI 갱신
-        ShopAllReload();
+                // 인벤토리 및 상품 UI 갱신
+                ShopAllReload();
+            }
+
+            else
+            {
+                Debug.Log("빈칸 구매 실패");
+            }
+        }
+           
     }
 
 
