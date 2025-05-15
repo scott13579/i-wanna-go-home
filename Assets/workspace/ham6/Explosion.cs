@@ -23,13 +23,14 @@ public class Explosion : MonoBehaviour
     public void setExplosion(float damage,float radius)
     {
         this.damage = damage;
-        this.radius = radius;
+        //this.radius = radius;
         /*
         if (col != null)
             col.radius = radius;*/
-        
+        /*
         if (visualEffectTransform != null)
             visualEffectTransform.localScale = Vector3.one * radius;
+        */
     }
 
     private void DisableSelf()
