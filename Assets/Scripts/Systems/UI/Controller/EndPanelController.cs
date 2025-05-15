@@ -39,6 +39,7 @@ public class EndPanelController : MonoBehaviour
     private PopupPanelController optionsPanel;
     private RectTransform popupPanelRect;
     private PopupPanelController popupPanel;
+    private GameProgressDataManager gameProgressDataManager;
 
     private void Start()
     {
@@ -81,7 +82,13 @@ public class EndPanelController : MonoBehaviour
     // 층수 가져오기
     public void UpdateFloor()
     {
-        int stage = StageManager.Instance.currentStage;
+        if (gameProgressDataManager == null)
+        {
+            Debug.LogWarning("GameProgressDataManager가 할당되지 않았습니다.");
+            return;
+        }
+
+        int stage = gameProgressDataManager.GetRecentSavedStageCount();
         floorText.text = $"{stage}층";
     }
     
