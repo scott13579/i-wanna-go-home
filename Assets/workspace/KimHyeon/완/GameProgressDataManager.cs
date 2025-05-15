@@ -22,7 +22,7 @@ public class GameProgressDataManager
     // 런타임 캐릭터 정보를 저장할 SO 
     CharacterDataSO dynamicCharacterDataSO;
     // 플레이어 정보는 접근하기 용이하게 할당
-    CharacterData currentCharacterData;
+    public CharacterData currentCharacterData;
     public int StageDifficultyLevel => data.stageDifficultyLevel;
     CharacterData selectedBaseCharacterData;
 
@@ -161,7 +161,7 @@ public class GameProgressDataManager
         }
 
     }
-
+    
    
 
     #endregion
@@ -550,6 +550,8 @@ public class GameProgressDataManager
     public void ShopLevelUp() // 상점 레벨업
     {        
         data.shopLevel++;
+        if (data.shopLevel > ShopItemLoader.maxShopLevel) // 예외처리
+            data.shopLevel = ShopItemLoader.maxShopLevel;
         JsonDataHandler.Save(data, "gameProgressData");
     }
 
@@ -564,6 +566,8 @@ public class GameProgressDataManager
     {
         data.coin -= amount;
         Debug.Log($"남은 코인: {data.coin}");
+        if(data.coin < 0)  // 예외처리
+            data.coin = 0;
         JsonDataHandler.Save(data, "gameProgressData");
         TryUpdateCoinUI();
     }
@@ -608,6 +612,8 @@ public class GameProgressDataManager
     public void RemoveCurrentPlayerHP(int amount) // 플레이어 현재 체력 감소
     {
         data.currentPlayerHP -= amount;
+        if (data.currentPlayerHP < 0)  // 예외처리
+            data.currentPlayerHP = 0;
         JsonDataHandler.Save(data, "gameProgressData");
     }
 

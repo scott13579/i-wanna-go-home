@@ -552,24 +552,51 @@ public class ShopManager : MonoBehaviour
     }
 
 
-    public Sprite LoadStarGradeSprite(int id)
+    public Sprite LoadStarGradeSprite(SourceType sourceType, int id)
     {
         int starLevel = GetStarGradeFromID(id) + 1;
-
+        
         string type = null;
 
-        switch (starLevel)
+        switch (sourceType)
         {
-            case 1:
-                type = "Star_1";
+            case SourceType.Weapon:
+                switch (starLevel)
+                {
+                    case 1:
+                        type = "Weapon_Star_1";
+                        break;
+                    case 2:
+                        type = "Weapon_Star_2";
+                        break;
+                    case 3:
+                        type = "Weapon_Star_3";
+                        break;
+                    case 4:
+                        type = "Weapon_Star_4";
+                        break;
+                    case 5:
+                        type = "Weapon_Star_5";
+                        break;
+                }
                 break;
-            case 2:
-                type = "Star_2";
-                break;
-            case 3:
-                type = "Star_3";
+            case SourceType.Enemy:
+                switch (starLevel)
+                {
+                    case 1:
+                        type = "Enemy_Star_1";
+                        break;
+                    case 2:
+                        type = "Enemy_Star_2";
+                        break;
+                    case 3:
+                        type = "Enemy_Star_3";
+                        break;
+                }
                 break;
         }
+
+        
 
         Sprite sprite = Resources.Load<Sprite>($"Sprites/StarLevel/{type}");
 
@@ -586,6 +613,16 @@ public class ShopManager : MonoBehaviour
         return sprite;
     }
 
+
+    public void SetRaritySpriteAndColor(int rarity, Image image = null, TMP_Text text = null)
+    {
+        (Sprite sprite, Color32 Color) gradeEffect = LoadRaritySpriteAndColor(rarity);
+
+        if(image  != null)
+            image.sprite = gradeEffect.sprite;
+        if(text != null)
+            text.color = gradeEffect.Color;
+    }
 
 
     public void ImageShow(Image image)
@@ -739,6 +776,9 @@ public class ShopManager : MonoBehaviour
             case SourceType.Item:
                 ItemData itemData = GetShowItemData(selected.index);
                 Debug.Log($"구매한 아이템 ID: {itemData.ID}");
+                
+                currentGameProgressDataManager.RemoveCoin((int)itemData.Item_Base_Price); // 코인 감소
+
                 ItemBuy(itemData, index);
                 break;
 
@@ -746,6 +786,8 @@ public class ShopManager : MonoBehaviour
                 WeaponData weaponData = GetShowWeaponData(selected.index);
 
                 Debug.Log($"구매한 무기 ID: {weaponData.ID}");
+
+                currentGameProgressDataManager.RemoveCoin((int)weaponData.Weapon_Base_Price); // 코인 감소
 
                 int highestStarID = TryPromoteToHighestID(SourceType.Weapon, weaponData.ID, weaponNeedCountHave_To_StarUpgrade);
 
@@ -765,6 +807,8 @@ public class ShopManager : MonoBehaviour
     {
         Debug.Log($"구매한 적 ID: {enemyData.ID}");
 
+        currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price); // 코인 감소
+
         int highestStarID = TryPromoteToHighestID(SourceType.Enemy, enemyData.ID, enemyNeedCountHave_To_StarUpgrade);
 
         Debug.Log($"승급된 적 ID: {highestStarID} (구매한 ID 동일 시 일반 구매)");
@@ -776,16 +820,79 @@ public class ShopManager : MonoBehaviour
     {
         if (index < selectedShowItemsList.Count)
         {
-            // 코인 체크 & 인벤 빈칸 체크
-            if (BuyCoinCheck(selectedShowItemsList[index]) &&
-            BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+            if (selectedShowItemsList[index] != EmptySlot)
             {
-                ShopBuyButton_Item(index);
+                var selected = selectedShowItemsList[index];
+
+                switch (selected.sourceType)
+                {
+                    case SourceType.Item:
+                        ItemData itemData = GetShowItemData(selected.index);
+
+                        if (BuyCoinCheck(selectedShowItemsList[index]))
+                        {
+                            if (BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+                            {
+                                ShopBuyButton_Item(index);
+                            }
+
+                            else
+                            {
+                                Debug.Log("구매 조건 불만족 (인벤 부족)");
+                            }
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (골드 부족)");
+                        }
+
+                        break;
+
+                    case SourceType.Weapon:
+                        WeaponData weaponData = GetShowWeaponData(selected.index);
+
+                        // 코인 체크 & 인벤 빈칸 체크
+                        if (BuyCoinCheck(selectedShowItemsList[index]))
+                        {
+                            if (BuyInventoryEmptyCheck(selectedShowItemsList[index]))
+                            {
+                                ShopBuyButton_Item(index);
+                            }
+
+                            else
+                            {
+                                int upgradeNeedCount = GetWeaponUpgradeNeedCount();
+                                bool canUpgrade = CheckID_StarLevelUpNeedCount(SourceType.Weapon, weaponData.ID, upgradeNeedCount);
+
+                                if (canUpgrade)
+                                {
+                                    // 실제 구매
+                                    ShopBuyButton_Item(index);
+                                }
+
+                                else
+                                {
+                                    Debug.Log("구매 조건 불만족 (인벤 부족)");
+                                }
+                            }
+                        }
+
+                        else
+                        {
+                            Debug.Log("구매 조건 불만족 (골드 부족)");
+                        }
+                        break;
+
+                    default:
+                        Debug.LogWarning("빈 슬롯 입니다.");
+                        break;
+                }
             }
 
             else
             {
-                Debug.Log("구매 조건 불만족");
+                Debug.LogWarning("빈 슬롯 입니다.");
             }
         }
     }
@@ -842,6 +949,11 @@ public class ShopManager : MonoBehaviour
     }
 
 
+    public int GetWeaponUpgradeNeedCount()
+    {
+        return weaponNeedCountHave_To_StarUpgrade;
+    }
+
     public int GetEnemyUpgradeNeedCount()
     {
         return enemyNeedCountHave_To_StarUpgrade;
@@ -850,8 +962,6 @@ public class ShopManager : MonoBehaviour
     // 실제 구매 동작
     public void ItemBuy(ItemData itemData, int index)
     {
-        currentGameProgressDataManager.RemoveCoin((int)itemData.Item_Base_Price);
-
         currentGameProgressDataManager.ItemCreate_In_Inventory(itemData);
 
         currentGameProgressDataManager.LoadToCharacterStats().ApplyItemEffect(itemData);
@@ -861,8 +971,6 @@ public class ShopManager : MonoBehaviour
 
     public void WeaponBuy(WeaponData weaponData, int index)
     {
-        currentGameProgressDataManager.RemoveCoin((int)weaponData.Weapon_Base_Price);
-
         currentGameProgressDataManager.WeaponCreate_In_Inventory(weaponData);
 
         selectedShowItemsList[index] = EmptySlot;
@@ -870,8 +978,6 @@ public class ShopManager : MonoBehaviour
 
     public void EnemyBuy(EnemyData enemyData, int index)
     {
-        currentGameProgressDataManager.RemoveCoin((int)enemyData.Enemy_Price);
-
         if (BuyInventoryEmptyCheck(selectedShowEnemysList[index])) // 일반적인 구매
             currentGameProgressDataManager.EnemyCreate_In_Inventory(enemyData); 
         else // 구매 승급시 인벤 없을때 즉시 배치
