@@ -6,7 +6,6 @@ using TMPro;
 using System;
 using System.Linq;
 using static ShopManager;
-using static UnityEditor.Progress;
 
 public class ShopPanelController : MonoBehaviour
 {
