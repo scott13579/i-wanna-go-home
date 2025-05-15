@@ -1064,6 +1064,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   floorText: {fileID: 8616713893601656403}
   difficultyText: {fileID: 4446896622520946799}
+  coinText: {fileID: 5856752234626764537}
   restartButton: {fileID: 6336731258031617202}
   exitButton: {fileID: 5250038408353244554}
   optionsButton: {fileID: 1322414364006430535}
