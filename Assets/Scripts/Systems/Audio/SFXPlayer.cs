@@ -72,6 +72,8 @@ public class SFXPlayer : MonoBehaviour
             source.volume *= 2.5f;
         if (clip.name == "Buy")
             source.volume *= 7f;
+        if (clip.name == "Sell")
+            source.volume *= 7f;
         
         source.Play();
 
@@ -91,6 +93,8 @@ public class SFXPlayer : MonoBehaviour
         if (clip.name == "ButtonClick")
             source.volume *= 2.5f;
         if (clip.name == "Buy")
+            source.volume *= 7f;
+        if (clip.name == "Sell")
             source.volume *= 7f;
         
         source.Play();
