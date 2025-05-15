@@ -7207,7 +7207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   floorPrefab: {fileID: 3726291700707203070, guid: 2e5e4b3b011ef284b979dd12eda7e9a1,
     type: 3}
-  initialFloorCount: 20
+  initialFloorCount: 5
   floorSpacing: 7
   bottomObjectPrefab: {fileID: 8010473158749860191, guid: 6dfc22bebf0c4e444a53fd0eff1a403e,
     type: 3}

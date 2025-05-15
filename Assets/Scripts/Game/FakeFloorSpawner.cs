@@ -6,11 +6,10 @@ public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
     [Header("층 프리팹")]
     [SerializeField] private GameObject floorPrefab;
 
-    [Header("생성할 층 수")]
-    [SerializeField] private int initialFloorCount = 19;
+    private int initialFloorCount;
 
     [Header("층 간의 간격")]
-    [SerializeField] private float floorSpacing = 4.5f;
+    [SerializeField] private float floorSpacing = 7f;
 
     [Header("맨 아래에 위치할 오브젝트")]
     [SerializeField] private GameObject bottomObjectPrefab;
@@ -23,6 +22,7 @@ public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
 
     private void Start()
     {
+        initialFloorCount = GameManager.Instance.currentStage-1;
         GenerateInitialFloors();
     }
 
@@ -48,6 +48,7 @@ public class FakeFloorSpawner : MonoSingleton<FakeFloorSpawner>
     /// </summary>
     public void RemoveOneFloor()
     {
+        initialFloorCount--;
         if (spawnedFloors.Count == 0) return;
 
         GameObject floorToRemove = spawnedFloors[0]; // 가장 아래층

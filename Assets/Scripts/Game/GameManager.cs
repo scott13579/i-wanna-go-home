@@ -18,7 +18,7 @@ public class GameManager : PersistentMonoSingleton<GameManager>
     synergyManager synergyManager; // 한 회차의 게임의 시너지를 관리할 객체
     GameEndHandler gameEndHandler; // 한 회차 종료를 관리할 객체
     DetailPopupManager detailPopupManager; // 상세 팝업을 관리할 객체
-    int currentStage; // 현재 스테이지 관리
+    public int currentStage; // 현재 스테이지 관리
 
     // 스테이지 시작 시 관리를 위해 생성되는 객체들
     StageManager currentStageManager; // 하나의 스테이지를 관리할 객체
@@ -43,7 +43,8 @@ public class GameManager : PersistentMonoSingleton<GameManager>
         gameEndHandler = null; // 게임 종료 핸들러 제거
         synergyManager = null;
         DestroyMonoManager(ref detailPopupManager); // 상세 팝업 관리자 제거
-        currentStage = 21; // 스테이지 진행도 초기화
+        // currentStage = 21; // 스테이지 진행도 초기화
+        currentStage = 6; // 스테이지 6으로 사용
         
         gameProgressDataManager = new GameProgressDataManager(); // 한 회차의 게임의 재화 및 정보를 관리할 객체 생성
         await gameProgressDataManager.InitAsync();

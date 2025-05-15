@@ -82,13 +82,9 @@ public class EndPanelController : MonoBehaviour
     // 층수 가져오기
     public void UpdateFloor()
     {
-        if (gameProgressDataManager == null)
-        {
-            Debug.LogWarning("GameProgressDataManager가 할당되지 않았습니다.");
-            return;
-        }
-
-        int stage = gameProgressDataManager.GetRecentSavedStageCount();
+        //원래 이러면 안되지만 야매로
+        int stage = GameManager.Instance.currentStage;
+        
         floorText.text = $"{stage}층";
     }
     
