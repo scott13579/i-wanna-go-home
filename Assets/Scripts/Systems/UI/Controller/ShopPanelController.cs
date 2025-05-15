@@ -473,6 +473,8 @@ public class ShopPanelController : MonoBehaviour
                 shop_ItemAttackSpeedTextArray[i].text = null;
                 shop_ItemRangeTextArray[i].text = null;
 
+                
+                shopManager.ImageHide(shop_Item_RarityImageArray[i]);
                 shopManager.ImageHide(shop_Item_ImageArray[i]);
 
                 shopManager.ImageHide(shop_ItemRarity_IconArray[i]);
@@ -489,6 +491,7 @@ public class ShopPanelController : MonoBehaviour
                 shop_EnemyTraitTextArray[i].text = null;
                 shop_EnemyPriceTextArray[i].text = null;
 
+                shopManager.ImageHide(shop_Enemy_RarityImageArray[i]);
                 shopManager.ImageHide(shop_Enemy_ImageArray[i]);
 
                 shopManager.ImageHide(shop_EnemyType_IconArray[i]);
@@ -506,6 +509,7 @@ public class ShopPanelController : MonoBehaviour
         switch (sourceType)
         {
             case SourceType.Item:
+                shopManager.ImageShow(shop_Item_RarityImageArray[i]);
                 shopManager.ImageShow(shop_Item_ImageArray[i]);
 
                 shopManager.ImageShow(shop_ItemRarity_IconArray[i]);
@@ -515,6 +519,7 @@ public class ShopPanelController : MonoBehaviour
                 shopManager.ImageShow(shop_ItemPrice_IconArray[i]);
                 break;
             case SourceType.Weapon:
+                shopManager.ImageShow(shop_Item_RarityImageArray[i]);
                 shopManager.ImageShow(shop_Item_ImageArray[i]);
 
                 shopManager.ImageHide(shop_ItemRarity_IconArray[i]);
@@ -524,6 +529,7 @@ public class ShopPanelController : MonoBehaviour
                 shopManager.ImageShow(shop_ItemPrice_IconArray[i]);
                 break;
             case SourceType.Enemy:
+                shopManager.ImageShow(shop_Enemy_RarityImageArray[i]);
                 shopManager.ImageShow(shop_Enemy_ImageArray[i]);
 
                 shopManager.ImageShow(shop_EnemyType_IconArray[i]);
