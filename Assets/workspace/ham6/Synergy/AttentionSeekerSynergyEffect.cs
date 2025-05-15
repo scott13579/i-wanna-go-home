@@ -48,6 +48,7 @@ public class AttentionSeekerSynergyEffect : ISynergyEffect
         else if (unitCount >= 3) SPEED_MULTIPLIER = 50f;
         else if (unitCount >= 1) SPEED_MULTIPLIER = 30f;
         
+        cachedDamage = _enemyData.Enemy_Health * (1 + EXPLOSION_DAMAGE_MULTIPLIER);
         _enemy.setSpeed(SPEED_MULTIPLIER);
 
         cachedRadius = 1;
