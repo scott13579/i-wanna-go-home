@@ -7,6 +7,9 @@ public class ProjectileSpawner : MonoBehaviour
     private Dictionary<int, List<GameObject>> pools = new Dictionary<int, List<GameObject>>();
 
     public static ProjectileSpawner Instance { get; private set; }
+    
+    [SerializeField]
+    private int initialPoolSize = 10; // 미리 생성할 개수
 
     private void Awake()
     {
@@ -37,7 +40,16 @@ public class ProjectileSpawner : MonoBehaviour
                 if (prefab != null)
                 {
                     projectilePrefabs[weapon.ID] = prefab;
-                    pools[weapon.ID] = new List<GameObject>(); // 풀 초기화
+                    List<GameObject> pool = new List<GameObject>();
+                    pools[weapon.ID] = pool;
+
+                    // 초기화: 10개 프리팹 미리 생성
+                    for (int j = 0; j < initialPoolSize; j++)
+                    {
+                        GameObject obj = Instantiate(prefab, transform);
+                        obj.SetActive(false);
+                        pool.Add(obj);
+                    }
                 }
                 else
                 {
