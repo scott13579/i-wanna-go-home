@@ -19,59 +19,11 @@ MonoBehaviour:
     Weapon_Info: 
     Weapon_Category: "\uC6D0\uAC70\uB9AC"
     Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
-    Weapon_Base_Price: 10
+    Weapon_Base_Price: 12
     Weapon_Rarity: 1
-    Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 2.5
-    Weapon_Range_Multiplier: 7
-    Weapon_Effect: 
-  - ID: 1101
-    Weapon_Name: "\uBD84\uD544-2"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uC6D0\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
-    Weapon_Base_Price: 10
-    Weapon_Rarity: 2
-    Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 3.5
-    Weapon_Range_Multiplier: 7
-    Weapon_Effect: 
-  - ID: 1201
-    Weapon_Name: "\uBD84\uD544-3"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uC6D0\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
-    Weapon_Base_Price: 10
-    Weapon_Rarity: 3
-    Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 30
-    Weapon_Range_Multiplier: 7
-    Weapon_Effect: 
-  - ID: 1301
-    Weapon_Name: "\uBD84\uD544-4"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uC6D0\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
-    Weapon_Base_Price: 10
-    Weapon_Rarity: 4
-    Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 2.5
-    Weapon_Range_Multiplier: 7
-    Weapon_Effect: 
-  - ID: 1401
-    Weapon_Name: "\uBD84\uD544-5"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uC6D0\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
-    Weapon_Base_Price: 10
-    Weapon_Rarity: 5
-    Weapon_Attack_Multiplier: 0.2
-    Weapon_Attack_Speed_Multiplier: 2.5
-    Weapon_Range_Multiplier: 7
+    Weapon_Attack_Multiplier: 0.1
+    Weapon_Attack_Speed_Multiplier: 2
+    Weapon_Range_Multiplier: 10
     Weapon_Effect: 
   - ID: 1002
     Weapon_Name: "\uD050\uB300"
@@ -79,74 +31,14 @@ MonoBehaviour:
     Weapon_Info: 
     Weapon_Category: "\uADFC\uAC70\uB9AC"
     Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 20
-    Weapon_Rarity: 2
-    Weapon_Attack_Multiplier: 1
-    Weapon_Attack_Speed_Multiplier: 1
-    Weapon_Range_Multiplier: 5
-    Weapon_Effect: 
-  - ID: 1102
-    Weapon_Name: "\uD050\uB300-2"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 20
-    Weapon_Rarity: 3
-    Weapon_Attack_Multiplier: 1
-    Weapon_Attack_Speed_Multiplier: 1
-    Weapon_Range_Multiplier: 5
-    Weapon_Effect: 
-  - ID: 1202
-    Weapon_Name: "\uD050\uB300-3"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 20
-    Weapon_Rarity: 4
-    Weapon_Attack_Multiplier: 1
-    Weapon_Attack_Speed_Multiplier: 1
-    Weapon_Range_Multiplier: 5
-    Weapon_Effect: 
-  - ID: 1302
-    Weapon_Name: "\uD050\uB300-4"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 20
-    Weapon_Rarity: 5
-    Weapon_Attack_Multiplier: 1
-    Weapon_Attack_Speed_Multiplier: 1
-    Weapon_Range_Multiplier: 5
-    Weapon_Effect: 
-  - ID: 1402
-    Weapon_Name: "\uD050\uB300-5"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 20
-    Weapon_Rarity: 6
+    Weapon_Base_Price: 10
+    Weapon_Rarity: 1
     Weapon_Attack_Multiplier: 1
     Weapon_Attack_Speed_Multiplier: 1
     Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1003
-    Weapon_Name: "\uCCA0\uC81C \uC790"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 30
-    Weapon_Rarity: 3
-    Weapon_Attack_Multiplier: 2
-    Weapon_Attack_Speed_Multiplier: 0.2
-    Weapon_Range_Multiplier: 3
-    Weapon_Effect: 
-  - ID: 1103
-    Weapon_Name: "\uCCA0\uC81C \uC790-2"
+    Weapon_Name: "\uACE8\uD504\uCC44"
     Weapon_StarLevel: 0
     Weapon_Info: 
     Weapon_Category: "\uADFC\uAC70\uB9AC"
@@ -155,43 +47,7 @@ MonoBehaviour:
     Weapon_Rarity: 4
     Weapon_Attack_Multiplier: 2
     Weapon_Attack_Speed_Multiplier: 0.2
-    Weapon_Range_Multiplier: 3
-    Weapon_Effect: 
-  - ID: 1203
-    Weapon_Name: "\uCCA0\uC81C \uC790-3"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 30
-    Weapon_Rarity: 5
-    Weapon_Attack_Multiplier: 2
-    Weapon_Attack_Speed_Multiplier: 0.2
-    Weapon_Range_Multiplier: 3
-    Weapon_Effect: 
-  - ID: 1303
-    Weapon_Name: "\uCCA0\uC81C \uC790-4"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 30
-    Weapon_Rarity: 6
-    Weapon_Attack_Multiplier: 2
-    Weapon_Attack_Speed_Multiplier: 0.2
-    Weapon_Range_Multiplier: 3
-    Weapon_Effect: 
-  - ID: 1403
-    Weapon_Name: "\uCCA0\uC81C \uC790-5"
-    Weapon_StarLevel: 0
-    Weapon_Info: 
-    Weapon_Category: "\uADFC\uAC70\uB9AC"
-    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
-    Weapon_Base_Price: 30
-    Weapon_Rarity: 7
-    Weapon_Attack_Multiplier: 2
-    Weapon_Attack_Speed_Multiplier: 0.2
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1004
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C"
@@ -203,7 +59,43 @@ MonoBehaviour:
     Weapon_Rarity: 4
     Weapon_Attack_Multiplier: 0.1
     Weapon_Attack_Speed_Multiplier: 3
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 
+  - ID: 1101
+    Weapon_Name: "\uBD84\uD544-2"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uC6D0\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
+    Weapon_Base_Price: 24
+    Weapon_Rarity: 2
+    Weapon_Attack_Multiplier: 0.1
+    Weapon_Attack_Speed_Multiplier: 2.5
+    Weapon_Range_Multiplier: 10
+    Weapon_Effect: 
+  - ID: 1102
+    Weapon_Name: "\uD050\uB300-2"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 20
+    Weapon_Rarity: 2
+    Weapon_Attack_Multiplier: 1.5
+    Weapon_Attack_Speed_Multiplier: 1
+    Weapon_Range_Multiplier: 10
+    Weapon_Effect: 
+  - ID: 1103
+    Weapon_Name: "\uACE8\uD504\uCC44-2"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 60
+    Weapon_Rarity: 5
+    Weapon_Attack_Multiplier: 2
+    Weapon_Attack_Speed_Multiplier: 0.2
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1104
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C-2"
@@ -211,11 +103,47 @@ MonoBehaviour:
     Weapon_Info: 
     Weapon_Category: "\uC624\uB77C"
     Weapon_Subcategory: "\uD68C\uC804\uD615 \uBB34\uAE30"
-    Weapon_Base_Price: 40
+    Weapon_Base_Price: 80
     Weapon_Rarity: 5
     Weapon_Attack_Multiplier: 0.1
     Weapon_Attack_Speed_Multiplier: 3
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 
+  - ID: 1201
+    Weapon_Name: "\uBD84\uD544-3"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uC6D0\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
+    Weapon_Base_Price: 48
+    Weapon_Rarity: 3
+    Weapon_Attack_Multiplier: 0.1
+    Weapon_Attack_Speed_Multiplier: 10
+    Weapon_Range_Multiplier: 10
+    Weapon_Effect: 
+  - ID: 1202
+    Weapon_Name: "\uD050\uB300-3"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 40
+    Weapon_Rarity: 3
+    Weapon_Attack_Multiplier: 2
+    Weapon_Attack_Speed_Multiplier: 2
+    Weapon_Range_Multiplier: 20
+    Weapon_Effect: 
+  - ID: 1203
+    Weapon_Name: "\uACE8\uD504\uCC44-3"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 120
+    Weapon_Rarity: 5
+    Weapon_Attack_Multiplier: 2
+    Weapon_Attack_Speed_Multiplier: 0.2
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1204
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C-3"
@@ -223,11 +151,47 @@ MonoBehaviour:
     Weapon_Info: 
     Weapon_Category: "\uC624\uB77C"
     Weapon_Subcategory: "\uD68C\uC804\uD615 \uBB34\uAE30"
-    Weapon_Base_Price: 40
-    Weapon_Rarity: 6
+    Weapon_Base_Price: 160
+    Weapon_Rarity: 5
     Weapon_Attack_Multiplier: 0.1
     Weapon_Attack_Speed_Multiplier: 3
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 
+  - ID: 1301
+    Weapon_Name: "\uBD84\uD544-4"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uC6D0\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
+    Weapon_Base_Price: 96
+    Weapon_Rarity: 4
+    Weapon_Attack_Multiplier: 0.2
+    Weapon_Attack_Speed_Multiplier: 30
+    Weapon_Range_Multiplier: 10
+    Weapon_Effect: 
+  - ID: 1302
+    Weapon_Name: "\uD050\uB300-4"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 80
+    Weapon_Rarity: 4
+    Weapon_Attack_Multiplier: 3
+    Weapon_Attack_Speed_Multiplier: 10
+    Weapon_Range_Multiplier: 30
+    Weapon_Effect: 
+  - ID: 1303
+    Weapon_Name: "\uACE8\uD504\uCC44-4"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 240
+    Weapon_Rarity: 5
+    Weapon_Attack_Multiplier: 2
+    Weapon_Attack_Speed_Multiplier: 0.2
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1304
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C-4"
@@ -235,11 +199,47 @@ MonoBehaviour:
     Weapon_Info: 
     Weapon_Category: "\uC624\uB77C"
     Weapon_Subcategory: "\uD68C\uC804\uD615 \uBB34\uAE30"
-    Weapon_Base_Price: 40
-    Weapon_Rarity: 7
+    Weapon_Base_Price: 320
+    Weapon_Rarity: 5
     Weapon_Attack_Multiplier: 0.1
     Weapon_Attack_Speed_Multiplier: 3
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
+    Weapon_Effect: 
+  - ID: 1401
+    Weapon_Name: "\uBD84\uD544-5"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uC6D0\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD22C\uC0AC\uCCB4 \uC6D0\uAC70\uB9AC"
+    Weapon_Base_Price: 192
+    Weapon_Rarity: 5
+    Weapon_Attack_Multiplier: 0.5
+    Weapon_Attack_Speed_Multiplier: 50
+    Weapon_Range_Multiplier: 10
+    Weapon_Effect: 
+  - ID: 1402
+    Weapon_Name: "\uD050\uB300-5"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uCC0C\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 160
+    Weapon_Rarity: 5
+    Weapon_Attack_Multiplier: 10
+    Weapon_Attack_Speed_Multiplier: 20
+    Weapon_Range_Multiplier: 50
+    Weapon_Effect: 
+  - ID: 1403
+    Weapon_Name: "\uACE8\uD504\uCC44-5"
+    Weapon_StarLevel: 0
+    Weapon_Info: 
+    Weapon_Category: "\uADFC\uAC70\uB9AC"
+    Weapon_Subcategory: "\uD718\uB450\uB974\uAE30 \uADFC\uAC70\uB9AC"
+    Weapon_Base_Price: 480
+    Weapon_Rarity: 5
+    Weapon_Attack_Multiplier: 2
+    Weapon_Attack_Speed_Multiplier: 0.2
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
   - ID: 1404
     Weapon_Name: "\uC790\uAE30\uAC1C\uBC1C\uC11C-5"
@@ -247,9 +247,9 @@ MonoBehaviour:
     Weapon_Info: 
     Weapon_Category: "\uC624\uB77C"
     Weapon_Subcategory: "\uD68C\uC804\uD615 \uBB34\uAE30"
-    Weapon_Base_Price: 40
-    Weapon_Rarity: 8
+    Weapon_Base_Price: 640
+    Weapon_Rarity: 5
     Weapon_Attack_Multiplier: 0.1
     Weapon_Attack_Speed_Multiplier: 3
-    Weapon_Range_Multiplier: 3
+    Weapon_Range_Multiplier: 5
     Weapon_Effect: 
