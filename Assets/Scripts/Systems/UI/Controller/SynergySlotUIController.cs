@@ -139,4 +139,40 @@ public class SynergySlotUIController : MonoBehaviour
             return null;
         }
     }
+    
+    private void OnEnable()
+    {
+        if (GameManager.Instance == null)
+            return;
+
+        var synergyManager = GameManager.Instance.LoadGamesynergyManager();
+        var progressData = GameManager.Instance.LoadGameProgressDataManager();
+
+        if (synergyManager == null || progressData == null)
+            return;
+        
+        synergyManager.UpdateSynergies(progressData);
+
+        var synergyCounts = synergyManager.GetSynergyCounts();
+        var allSynergies = synergyManager.GetAllSynergiesForUI();
+
+        UpdateSynergyUI(allSynergies, synergyCounts);
+        Debug.Log("GamePanel 시너지 UI 초기화");
+    }
+    
+    public void ForceRefreshSynergyUI()
+    {
+        var synergyManager = GameManager.Instance?.LoadGamesynergyManager();
+        var progressData = GameManager.Instance?.LoadGameProgressDataManager();
+
+        if (synergyManager == null || progressData == null) return;
+
+        synergyManager.UpdateSynergies(progressData);
+
+        var synergyCounts = synergyManager.GetSynergyCounts();
+        var allSynergies = synergyManager.GetAllSynergiesForUI();
+
+        UpdateSynergyUI(allSynergies, synergyCounts);
+    }
+
 }
