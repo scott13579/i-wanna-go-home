@@ -104,7 +104,7 @@ public class WeaponAttack : MonoBehaviour
             while (Vector3.Distance(handChild.position, attackPos) > 0.01f)
             {
                 handChild.position = Vector3.MoveTowards(handChild.position, attackPos, 25 * attackCooldown * Time.deltaTime);
-                Debug.Log("앞으로 이동");
+                //Debug.Log("앞으로 이동");
                 yield return null;
             }
 
@@ -113,7 +113,7 @@ public class WeaponAttack : MonoBehaviour
             {
                 batChild.transform.tag = "Untagged";
                 handChild.localPosition = Vector3.MoveTowards(handChild.localPosition, new Vector3(0,0,0), 50 * attackCooldown * Time.deltaTime);
-                Debug.Log("계산 후 복귀");
+                //Debug.Log("계산 후 복귀");
                 yield return null;
             }
         }

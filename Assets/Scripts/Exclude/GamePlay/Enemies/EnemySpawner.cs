@@ -107,7 +107,7 @@ public class EnemySpawner : MonoBehaviour
                     yield return new WaitForSeconds(1.5f);
 
                     Enemy enemy = SpawnEnemy(enemyData, spawnPoint);
-                    Debug.Log($"{enemyData.Enemy_Name} 스폰 완료 (체력:{enemyData.Enemy_Health}, 리스폰 쿨타임:{enemyData.Enemy_Respawn_Interval}초)");
+                    //Debug.Log($"{enemyData.Enemy_Name} 스폰 완료 (체력:{enemyData.Enemy_Health}, 리스폰 쿨타임:{enemyData.Enemy_Respawn_Interval}초)");
                 }
             }
 

@@ -396,7 +396,7 @@ public class GameProgressDataManager
 
             // 4-6) 기록 및 생성 호출
             selectedIds.Add(choice.ID);
-            Debug.Log($"선택된 적: {choice.Enemy_Name} (Rarity {pickedRarity})");
+            //Debug.Log($"선택된 적: {choice.Enemy_Name} (Rarity {pickedRarity})");
             EnemyCreate_In_DefaultEnemy(choice);
         }
     }
@@ -576,12 +576,12 @@ public class GameProgressDataManager
     {
         if (UIManager.Instance != null && UIManager.Instance.CoinUI != null)
         {
-            Debug.Log("Coin UI Controller 연결");
+            //Debug.Log("Coin UI Controller 연결");
             UIManager.Instance.CoinUI.UpdateCoin();
         }
         else
         {
-            Debug.Log("Coin UI Controller 연결 실패");
+            //Debug.Log("Coin UI Controller 연결 실패");
         }
     }
 

@@ -30,7 +30,7 @@ public class PlayerTrigger : MonoBehaviour
             int coinAmount = 1;
             //ParticleManager.Instance.Play(ParticleType.Gain, collision.transform.position, Quaternion.identity);
             GameManager.Instance.LoadGameProgressDataManager().AddCoin(coinAmount);
-            DamageNumberHelper.ShowNumberInt(FontType.Gold, collision.transform.position, coinAmount);
+            //DamageNumberHelper.ShowNumberInt(FontType.Gold, collision.transform.position, coinAmount);
             collision.gameObject.SetActive(false);
         }
         else if (collision.CompareTag("Effect"))
@@ -40,7 +40,7 @@ public class PlayerTrigger : MonoBehaviour
             
             if (gameProgressData.GetCurrentPlayerHP() > 0)
             {
-                Debug.Log("_playerState.hit 동작");
+                //Debug.Log("_playerState.hit 동작");
                 _playerState.hit();
             }
             else
@@ -63,16 +63,14 @@ public class PlayerTrigger : MonoBehaviour
         if (isInvincible) return; // 무적 중이면 데미지 무시
 
         int damageAmount = (int)collision.GetComponent<Enemy>().attackPower;
-        Debug.Log($"{gameProgressData.GetCurrentPlayerHP()}가");
         gameProgressData.RemoveCurrentPlayerHP(damageAmount);
         DamageNumberHelper.ShowNumberInt(FontType.DamagePlayer, transform.position, damageAmount);
-        Debug.Log($"{gameProgressData.GetCurrentPlayerHP()}로 바뀜");
 
         StartCoroutine(InvincibilityCoroutine());
 
         if (gameProgressData.GetCurrentPlayerHP() > 0)
         {
-            Debug.Log("_playerState.hit 동작");
+            //Debug.Log("_playerState.hit 동작");
             _playerState.hit();
         }
         else
